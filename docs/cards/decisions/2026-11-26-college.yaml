@@ -1,11 +1,11 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Stale-number run at 07:05 MT. I searched for news from the last few hours behind Pinnacle's moves on Duke at Wake
-  Forest and the CHECK games and found nothing published since yesterday; the only quarterback stories are old and
-  priced (Ohio State without Julian Sayin since October, Wyoming's Tyler Hughes fracture, North Texas down three
-  quarterbacks). Duke at Wake Forest over is the only flagged side and is a Pass; all five CHECK rows are held and no
-  adjustments were added.
+  Scheduled run at 08:17 MT, about an hour after the 07:05 run. New searches for quarterback news on Duke at Wake
+  Forest, Georgia Tech at Georgia and the rest of the slate returned only items from earlier seasons; the known stories
+  are old and priced (Ohio State without Julian Sayin since October, Wyoming's Tyler Hughes fracture, North Texas down
+  three quarterbacks). Duke at Wake Forest over is still the only flagged side and stays a Pass; all five CHECK rows
+  stay held and no adjustments were added.
 decisions:
   - game: "Duke Blue Devils at Wake Forest Demon Deacons"
     market: total
