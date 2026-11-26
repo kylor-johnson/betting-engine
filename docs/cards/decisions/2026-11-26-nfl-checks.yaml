@@ -1,0 +1,55 @@
+checks:
+  - key: "401873081|team_total|away_under"
+    verdict: hold
+    why: "Checked both final Thanksgiving reports. Chicago has Kyler Gordon, Elijah Hicks and Roschon Johnson out and Tyrique Stevenson questionable; Detroit has Skyler Gill-Howard and Ennis Rakestraw Jr. out and Chuck Clark and D.J. Wonnum game-time decisions (Yahoo Sports and chicagobears.com, Nov 25). Caleb Williams and Jared Goff are active with no note (ESPN feed). Two Detroit defenders out push the Bears' number up, not down; nothing found that the market has wrong. Indoor game, no weather."
+    source: "https://sports.yahoo.com/nfl/articles/bears-vs-lions-latest-injury-001516019.html"
+  - key: "401873089|total|over"
+    verdict: hold
+    why: "Malik Willis is on injured reserve with a groin/core injury (Hafley Monday, via Joe Schad, ESPN feed Nov 23 10:19 MT) and Kyle McCord starts for Miami; the model assumes the usual starter, and a 40 total already prices the backup. No newer Jets or Dolphins news found this morning."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873083|side|home"
+    verdict: hold
+    why: "Mason Rudolph starts Friday and Pittsburgh waived Aaron Rodgers on Wednesday (ESPN feed Nov 25 14:48 MT). The model assumes Rodgers; Pinnacle has moved Pittsburgh to +4. No newer report this morning."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873083|total|over"
+    verdict: hold
+    why: "Same game as the side row: Rudolph replaces the waived Rodgers (ESPN feed Nov 25). The model assumes Rodgers; a 36.5 to 37 total prices the backup. Nothing found that the market has wrong."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873093|total|over"
+    verdict: hold
+    why: "Drake Maye is out and Tommy DeVito starts (Vrabel via Mike Reiss, ESPN feed Nov 23 18:15 MT), and Justin Herbert (concussion) did not practice Wednesday and is still Questionable (Noah Furtado, The Athletic, ESPN feed Nov 25 13:27 MT). The model assumes both usual starters; a 35.5 total prices a backup and a doubtful Herbert."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873092|total|over"
+    verdict: hold
+    why: "Josh Johnson is preparing to start for Carson Beck (back), per Mike LaFleur (Cardinals site, ESPN feed Nov 25 12:27 MT), and Arizona claimed Kedon Slovis off waivers (Josh Weinfuss, ESPN feed Nov 25 14:42 MT). The model assumes the usual starter; the market is pricing the backup."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873092|side|home"
+    verdict: hold
+    why: "Same game as the total row: Josh Johnson is preparing to start with Beck (back) out of practice and Minshew on injured reserve (ESPN feed Nov 25). The model assumes the usual starter; Washington at 7.5 on the road already prices a backup."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873088|side|home"
+    verdict: hold
+    why: "Colts waived Daniel Jones and named Anthony Richardson the starter (Steichen, ESPN feed Nov 20 11:16 MT), and signed Shane Buechele Tuesday (ESPN feed Nov 24 15:05 MT). The model's usual starter is wrong."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873090|side|away"
+    verdict: clear
+    because: "Cleared on Nov 23 and since issued; kept so the record shows it. Cam Ward and Trevor Lawrence are both active and no Tennessee starter absence explains the gap (ESPN feed Nov 22 to 23)."
+    market_assumes: "Both usual starting quarterbacks play; Tennessee's Tyjae Spears and Jaylen Harrell moves to injured reserve are known."
+    why: "Checked both teams' quarterbacks again this morning: Cam Ward and Trevor Lawrence are active with no new note."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "prop|00-0040236|carries|over|8.5|401873081"
+    verdict: hold
+    why: "Roschon Johnson (ankle) is ruled out (Bears final report, Nov 25), which is public and already in the market; nothing says Monangai's role has changed beyond that."
+    source: "https://www.chicagobears.com/news/three-bears-players-ruled-out-of-thanksgiving-game-in-detroit-injury-update"
+  - key: "prop|00-0040236|rushing_yards|over|33.5|401873081"
+    verdict: hold
+    why: "Same as his carries row: Roschon Johnson out is public since Nov 25."
+    source: "https://www.chicagobears.com/news/three-bears-players-ruled-out-of-thanksgiving-game-in-detroit-injury-update"
+  - key: "prop|00-0034857|rushing_yards|under|36.5|401873082"
+    verdict: hold
+    why: "Josh Allen is active with no injury note (ESPN feed Nov 22). The projection rests on a two-game drop in his rushing share, which is not news."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "prop|00-0039894|receptions|over|2.5|401873082"
+    verdict: hold
+    why: "Kansas City's final report has Walker III out and Noah Gray questionable (Nov 25), both public. Xavier Worthy has no entry."
+    source: "https://sports.yahoo.com/nfl/articles/kansas-city-chiefs-final-injury-172920455.html"

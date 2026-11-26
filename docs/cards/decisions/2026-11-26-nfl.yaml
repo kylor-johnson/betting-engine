@@ -1,0 +1,56 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  Stale-number run (07:04 MT Thanksgiving morning). I found no news published overnight that explains a Pinnacle move:
+  the ESPN injury feed has no new quarterback note for any Thursday or Friday team since Wednesday evening, and the
+  final Wednesday reports (Chiefs: Kenneth Walker III, Jaylon Moore, Omarr Norman-Lott out; Bills: nobody out, five
+  questionable; Yahoo/AtoZ and buffalobills.com, Nov 25) are a day old and public. Both flagged sides are Passes.
+  The Buffalo wind forecast has dropped to 17 mph, below yesterday's 20 mph condition, so the wind Under is now a Pass.
+decisions:
+  - game: "Kansas City Chiefs at Buffalo Bills"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Wagerhouse deals Bills -3 at even money where Pinnacle has -2.5 at -127; that is the same price for a half point,
+      not news. I looked for anything published in the last few hours and found only the Wednesday final reports:
+      Walker III, Moore and Norman-Lott out for Kansas City, Benford, Kincaid, Torrence and others questionable for
+      Buffalo (Nov 25, public a day). Nothing says Pinnacle is behind, so a price gap alone is not a reason.
+  - game: "Kansas City Chiefs at Buffalo Bills"
+    market: total
+    side: under
+    status: Pass
+    why_pass: >
+      Changed from yesterday's Conditional. The Open-Meteo forecast on the sheet now has 17 mph wind, below the 20 mph
+      condition, and the numbers no longer flag the Under. The playbook already issued its own Under at an earlier
+      number; this $0 record has nothing new to add.
+  - game: "Denver Broncos at Pittsburgh Steelers"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Flagged only by the unpriced part of my own Rudolph entry. Pinnacle has moved Pittsburgh from about +2.5 to +4
+      since Pelissero's Nov 24 21:25 MT report and the Nov 25 Rodgers release, and Wagerhouse is at the same +4. I
+      found no newer Steelers or Broncos news this morning, and nothing sourced says the market's move is too small.
+  - game: "Atlanta Falcons at Minnesota Vikings"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept; not flagged. Kyler Murray (hamstring) was limited in Wednesday's walkthrough (ESPN feed, Nov 25 16:01 MT)
+      and is still Questionable. Kirk Cousins started the last two games, and nothing says Murray will start.
+  - game: "Baltimore Ravens at Houston Texans"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept; not flagged. Lamar Jackson has been out since Nov 1 and the market has priced Brissett for weeks. It would
+      change only with news the market has not priced, such as a Stroud or Brissett injury.
+  - game: "Seattle Seahawks at San Francisco 49ers"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept; not flagged. Purdy did not practice Wednesday with an ankle injury (Vic Tafur, The Athletic, ESPN feed
+      Nov 25 12:57 MT) and is Questionable, not ruled out; Darnold practiced fully Wednesday (John Boyle, Seahawks
+      site, ESPN feed Nov 25 16:41 MT). A Seattle side would rest on my own guess at the chance Purdy sits.

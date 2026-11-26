@@ -2,7 +2,7 @@
 
 How these are made: PLAYBOOK.md. Our team points come from the College game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4). Full-game picks: staked. Props: off. Units: $25; A = 1 unit, B = half a unit; a $0 stake is a paper pick: do not bet it. At most one unit a game across picks and teaser legs; a pick Pinnacle has moved against since we first priced it is not issued.
 
-**Record:** no graded picks yet; 13 open.
+**Record:** no graded picks yet; 14 open.
 
 ## Issued (frozen at the number shown; $0 = paper)
 
@@ -13,6 +13,7 @@ How these are made: PLAYBOOK.md. Our team points come from the College game-scri
 | Over 37 (-110) | Minnesota at Wisconsin | B | $12.5 | Over 37.5 | Fri 5:30 PM | our handicap Minnesota 15.4, Wisconsin 25.4 (market Minnesota 15.0, Wisconsin 22.5). Blended at the playbook weight, our total number is 38.7 against Wagerhouse's 37; win chance 56.8% against 52.4% needed. |
 | Over 38.5 (-110) | Michigan at Ohio St | B | $12.5 | Over 39.5 | Sat 10:00 AM | our handicap Michigan 15.5, Ohio St 29.5 (market Michigan 14.2, Ohio St 24.2). Blended at the playbook weight, our total number is 40.8 against Wagerhouse's 38.5; win chance 56.5% against 52.4% needed. |
 | Boston College +25.5 (-110) | Boston College at Miami Florida | B | $12.5 | Boston College +25 | Sat 10:00 AM | our handicap Boston College 16.9, Miami Florida 38.0 (market Boston College 14.7, Miami Florida 39.3). Blended at the playbook weight, our side number is -23.7 against Wagerhouse's -25.5; win chance 55.6% against 52.4% needed. |
+| Northwestern -2.5 (-110) | Illinois at Northwestern | B | $12.5 | Northwestern -2.5 | Sat 10:30 AM | our handicap Illinois 22.4, Northwestern 27.5 (market Illinois 23.6, Northwestern 26.4). Blended at the playbook weight, our side number is -3.4 against Wagerhouse's -2.5; win chance 57.6% against 52.4% needed. |
 | Middle Tennessee St -3 (-110) | New Mexico St at Middle Tennessee St | B | $12.5 | Middle Tennessee St -3 | Sat 12:00 PM | our handicap New Mexico St 23.9, Middle Tennessee St 30.4 (market New Mexico St 24.2, Middle Tennessee St 27.3). Blended at the playbook weight, our side number is -3.9 against Wagerhouse's -3; win chance 56.0% against 52.4% needed. |
 | Virginia +3 (-110) | Virginia at Virginia Tech | B | $12.5 | Virginia +3 | Sat 1:00 PM | our handicap Virginia 27.3, Virginia Tech 24.4 (market Virginia 24.0, Virginia Tech 27.0). Blended at the playbook weight, our side number is -1.6 against Wagerhouse's -3; win chance 55.8% against 52.4% needed. |
 | South Florida -6.5 (-110) | Tulane at South Florida | B | $12.5 | South Florida -7 | Sat 1:30 PM | our handicap Tulane 20.3, South Florida 32.0 (market Tulane 18.2, South Florida 24.8). Blended at the playbook weight, our side number is -7.8 against Wagerhouse's -6.5; win chance 57.8% against 52.4% needed. |
@@ -30,7 +31,7 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 |---|---|---|---|---|---|
 | Georgia Tech +35.5 (-110) | Georgia Tech at Georgia | +7.4% | -32.2 / -35.0 / -23.7 | CHECK held: Same as yesterday. I searched for Georgia Tech and Georgia quarterback news for this game and found no current injury report for either side, and nothing new in the 08:16 run. (An earlier note named Lincoln Kienholz as Georgia Tech's starter; a 2026 Louisville page lists him on Louisville's roster, so that claim is withdrawn as unverified.) Finding nothing is a hold. | `401856760|side|away` |
 | Over 45.5 (-110) | UAB at North Texas | +7.4% | 50.1 / 45.3 / 59.1 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401862843|total|over` |
-| Over 37.5 (-110) | Michigan at Ohio St | +6.3% | 40.4 / 37.9 / 45.0 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401858540|total|over` |
+| Over 37.5 (-110) | Michigan at Ohio St | +5.4% | 40.1 / 37.4 / 45.0 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401858540|total|over` |
 | Over 45 (-110) | Connecticut at Wyoming | +4.8% | 47.9 / 45.1 / 53.2 | CHECK held: Wyoming starter Tyler Hughes has a small forearm fracture, and Landon Sims has made at least two straight starts in his place, including the 24-17 loss to New Mexico (Wyo4News). A backup quarterback for Wyoming explains a lower total than a points model built partly on Hughes's games. I found no update on Hughes for UConn and no news for UConn's side. | `401861969|total|over` |
 | Over 41 (-110) | Sam Houston St at Florida Intl | +4.5% | 43.6 / 41.1 / 48.2 | CHECK held: I searched for Sam Houston and FIU quarterback or injury news this week. The only 2026 item was a September roster move (backup DJ Bailey off the Sam Houston roster, KBTX); everything else was from earlier seasons. Finding nothing is a hold. | `401871082|total|over` |
 
@@ -43,7 +44,9 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
 | Wagerhouse trailing Pinnacle | TCU +15.5 (TCU at Texas Tech) | -110 | Wagerhouse -15.5, Pinnacle -14.5 (home spread) |
+| Wagerhouse trailing Pinnacle | UTSA pick (Tulsa at UTSA) | -110 | Wagerhouse -0, Pinnacle -1.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Under 66.5 (Temple at Memphis) | -110 | Wagerhouse 66.5, Pinnacle 65.5 |
+| Wagerhouse trailing Pinnacle | North Dakota St -8 (North Dakota St at San Jose St) | -110 | Wagerhouse +8, Pinnacle +9 (home spread) |
 | Wagerhouse trailing Pinnacle | Texas -11 (Texas at Texas A&M) | -110 | Wagerhouse +11, Pinnacle +12 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 67.5 (West Virginia at Utah) | -110 | Wagerhouse 67.5, Pinnacle 68.5 |
 | Wagerhouse trailing Pinnacle | West Virginia +26 (West Virginia at Utah) | -110 | Wagerhouse -26, Pinnacle -25 (home spread) |
