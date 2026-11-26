@@ -1,0 +1,36 @@
+checks:
+  - key: "401856760|side|away"
+    verdict: hold
+    why: >
+      Searched again at 07:05 MT for Georgia Tech and Georgia quarterback news for this game and found no current
+      injury or availability report for either side. Finding nothing is a hold.
+    source: "https://www.ajc.com/sports/2026/11/everything-to-know-georgia-tech-louisville/"
+  - key: "401862843|total|over"
+    verdict: hold
+    why: >
+      The market knows what the model cannot see. North Texas has lost three quarterbacks (starter Tayven Jackson ruled
+      out, backup Chaston Ditta not ready, Chris Jimerson Jr. hurt at Tulane; Denton Record-Chronicle, Nov 21, updated
+      Nov 23), and a wide receiver may take the snaps. A points model built from games with a real quarterback will sit
+      above a market that has priced that. Today's search found nothing newer for either team.
+    source: "https://dentonrc.com/sports/colleges/mean_green/unt-falls-in-heartbreaker-at-tulane-after-losing-third-qb-this-season/article_43584c12-0f62-422b-a74d-93de23f88d88.html"
+  - key: "401861969|total|over"
+    verdict: hold
+    why: >
+      Wyoming starter Tyler Hughes has a small forearm fracture and Landon Sims has been starting in his place
+      (Wyo4News). A backup quarterback explains a lower total than a model built partly on Hughes's games. Today's
+      search found no update on Hughes and nothing for UConn.
+    source: "https://wyo4news.com/sports-2/cowboys-fall-24-17-in-frigid-laramie-showdown/"
+  - key: "401858540|total|over"
+    verdict: hold
+    why: >
+      The market knows something the model does not weigh: Ohio State starter Julian Sayin hurt his throwing arm in
+      October, Ryan Day said he would probably be out several weeks (Eleven Warriors, October 2026), and later reports
+      call him out indefinitely (CBS Sports). A model built partly on Sayin's games will sit above a market pricing his
+      backup. I found no Michigan quarterback news.
+    source: "https://www.elevenwarriors.com/ohio-state-football/2026/10/164658/presser-bullets-ryan-day-says-julian-sayin-will-probably-be-out-for-several-weeks-and-the-moment-wasnt-too-big-for"
+  - key: "401862841|total|over"
+    verdict: hold
+    why: >
+      Searched for Army and Rice quarterback or injury news this week; every result was from earlier seasons. Finding
+      nothing is a hold.
+    source: "https://www.espn.com/college-football/game/_/gameId/401114238"

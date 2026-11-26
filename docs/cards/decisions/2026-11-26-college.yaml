@@ -1,0 +1,38 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  Stale-number run at 07:05 MT. I searched for news from the last few hours behind Pinnacle's moves on Duke at Wake
+  Forest and the CHECK games and found nothing published since yesterday; the only quarterback stories are old and
+  priced (Ohio State without Julian Sayin since October, Wyoming's Tyler Hughes fracture, North Texas down three
+  quarterbacks). Duke at Wake Forest over is the only flagged side and is a Pass; all five CHECK rows are held and no
+  adjustments were added.
+decisions:
+  - game: "Duke Blue Devils at Wake Forest Demon Deacons"
+    market: total
+    side: over
+    status: Pass
+    why_pass: >
+      The edge is only Wagerhouse sitting a point under Pinnacle and DraftKings, which opened and still sit at the same
+      higher number. That is a price gap, not news. I searched for Duke and Wake Forest quarterback news this week and
+      found only items from earlier seasons. This would change with a sourced quarterback change that raises scoring
+      and that Wagerhouse has not followed.
+  - game: "Louisville Cardinals at Kentucky Wildcats"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      No longer flagged. The edge was only a juice gap at the same number, and I found no Louisville or Kentucky
+      quarterback news this week.
+  - game: "Notre Dame Fighting Irish at Syracuse Orange"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      No longer flagged. The only news hurts Syracuse: starting quarterback Steve Angeli is ruled out with a shoulder
+      injury (ESPN, Nov 23). A price gap against the news is not a reason.
+  - game: "San Diego State Aztecs at Washington State Cougars"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      No longer flagged. No quarterback news found for either team; a price gap with no news behind it is not a reason.
