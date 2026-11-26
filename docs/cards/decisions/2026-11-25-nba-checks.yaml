@@ -1,8 +1,8 @@
 checks:
   - key: "401909324|total|over"
     verdict: hold
-    why: "The market knows about missing players the NBA script cannot see, and now one more. Sacramento's Zach LaVine (knee) went from questionable to out on the official report (feed Nov 25 15:40 MT), and Pinnacle has already moved most of the way for it. Golden State is without Stephen Curry (oblique tear, feed Nov 12 10:03 MT), Jimmy Butler, Kristaps Porzingis and Moses Moody, with Brandon Williams (Nov 24 13:58 MT) and Yaxel Lendeborg (Nov 24 16:20 MT) questionable. DraftKings' total fell from its opener, which fits all of this. Nothing says the low total is wrong."
-    source: "https://www.espn.com/nba/injuries"
+    why: "The market knows about missing players the NBA script cannot see, and now one more. Sacramento's Zach LaVine (knee) went from questionable to out on the official report (feed Nov 25 15:40 MT), and Pinnacle has already moved most of the way for it. Golden State is without Stephen Curry (oblique tear, feed Nov 12 10:03 MT), Jimmy Butler, Kristaps Porzingis and Moses Moody, with Brandon Williams questionable (Nov 24 13:58 MT). The 18:30 MT run checked Yaxel Lendeborg: he was questionable with an illness on the Nov 24 official report, and NBC Sports now relays Danny Emerman (Steve Kerr) saying he is expected to play (no publish time shown on the page). An illness questionable is usually expected to play, so the total most likely already assumed him in, and one rookie forward playing does not explain a gap this size. DraftKings' total fell from its opener, which fits the missing players. Nothing says the low total is wrong."
+    source: "https://www.nbcsports.com/nba/yaxel-lendeborg/0000019e-64c9-da88-a5df-e7cd39b50000/news"
   - key: "401909321|total|over"
     verdict: hold
     why: "Memphis is missing Scotty Pippen Jr. (back, ruled out Nov 24 16:04 MT), Jerami Grant (calf, Nov 22 21:04 MT), Cameron Boozer (ankle, Nov 23 16:07 MT) and GG Jackson; the Clippers are without Bradley Beal and Jordan Miller. DraftKings' total fell from its opener, which fits a thinner Memphis rotation that our script cannot see. I found nothing saying the market total is wrong."
