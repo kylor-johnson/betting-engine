@@ -1,6 +1,9 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
+  10:04 MT run, started by Case Keenum listed Out: he is Chicago's backup, made inactive for the Thanksgiving game (ESPN feed
+  Nov 26 09:36 MT), and Caleb Williams is active, so it changes nothing and needs no adjustment. The Buffalo forecast is back up to
+  16.2 mph, so the wind model flags the Under 46 again and it is a Conditional on the wind holding; Denver -4 stays a Pass.
   Scheduled 08:15 MT re-check: the ESPN feed has no quarterback note newer than the 07:04 run (latest is Jordan Love and Matthew Stafford
   box scores from Wednesday night), the same two sides are flagged, and both stay Passes. One new CHECK row (Raiders at Browns Over 40) is
   held: both starters are active and I found no news the market is missing.
@@ -22,11 +25,18 @@ decisions:
   - game: "Kansas City Chiefs at Buffalo Bills"
     market: total
     side: under
-    status: Pass
-    why_pass: >
-      Changed from yesterday's Conditional. The Open-Meteo forecast on the sheet now has 17 mph wind, below the 20 mph
-      condition, and the numbers no longer flag the Under. The playbook already issued its own Under at an earlier
-      number; this $0 record has nothing new to add.
+    status: Conditional
+    summary: >
+      The tested wind model's pick: Open-Meteo forecasts about 16 mph wind with rain at kickoff in Buffalo, worth
+      about a point and a half off the total, if the forecast holds.
+    condition: "Buffalo forecast still at or above 16 mph two hours before kickoff."
+    reasons:
+      price: "Flagged by the wind model on the sheet; Wagerhouse and Pinnacle are on the same total, so this is the model's number, not a book gap."
+      matchup: "Context only: the efficiency total for context is 49.2, above the market, so the lean comes from weather alone and not from the units."
+      situation: "Open-air Highmark Stadium, 36.8 F, 9 mm of rain and 16.2 mph wind forecast at kickoff (Open-Meteo, 8.3 hours out on the sheet)."
+      priced_in: "DraftKings opened this total at 50.5 and it is 45.5 now, Pinnacle 46, so the market has already moved several points for the cold, rain and wind; the bet only holds if the wind model's tested effect is not fully inside that move, which is the model's claim and is weaker since 2024."
+      kills_it: "Forecast wind drops below 16 mph, or the total falls past the limit before kickoff."
+
   - game: "Denver Broncos at Pittsburgh Steelers"
     market: spread
     side: away

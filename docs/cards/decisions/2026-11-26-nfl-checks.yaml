@@ -1,7 +1,7 @@
 checks:
   - key: "401873081|team_total|away_under"
     verdict: hold
-    why: "Checked both final Thanksgiving reports. Chicago has Kyler Gordon, Elijah Hicks and Roschon Johnson out and Tyrique Stevenson questionable; Detroit has Skyler Gill-Howard and Ennis Rakestraw Jr. out and Chuck Clark and D.J. Wonnum game-time decisions (Yahoo Sports and chicagobears.com, Nov 25). Caleb Williams and Jared Goff are active with no note (ESPN feed). Two Detroit defenders out push the Bears' number up, not down; nothing found that the market has wrong. Indoor game, no weather."
+    why: "Checked both final Thanksgiving reports. Chicago has Kyler Gordon, Elijah Hicks and Roschon Johnson out and Tyrique Stevenson questionable; Detroit has Skyler Gill-Howard and Ennis Rakestraw Jr. out and Chuck Clark and D.J. Wonnum game-time decisions (Yahoo Sports and chicagobears.com, Nov 25). Caleb Williams and Jared Goff are active with no note (ESPN feed). Two Detroit defenders out push the Bears' number up, not down; nothing found that the market has wrong. Indoor game, no weather. Rechecked 10:04 MT: Case Keenum, the backup, is inactive (ESPN feed Nov 26 09:36 MT) and Williams is active, so nothing changes."
     source: "https://sports.yahoo.com/nfl/articles/bears-vs-lions-latest-injury-001516019.html"
   - key: "401873089|total|over"
     verdict: hold
