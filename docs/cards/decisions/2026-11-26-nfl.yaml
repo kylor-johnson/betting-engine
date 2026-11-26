@@ -1,6 +1,11 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
+  13:34 MT run, started by Cole Payton listed Out: the ESPN feed marks him inactive for today's game at Dallas (Nov 26 13:14 MT).
+  He is Philadelphia's backup; Joe Milton started Sunday's win over Pittsburgh and Tanner McKee (ribs) practiced fully Tuesday, and
+  Dallas -8.5 has not moved from DraftKings' opener, so it needs no adjustment and nothing is flagged in that game. Thursday's
+  practice notes since the last run (Beck did not practice, Herbert did not practice, Murray limited; ESPN feed Nov 26) support the
+  existing holds. The Buffalo wind forecast has eased to 14.4 mph; the Under 46 stays a Conditional on 14 mph.
   10:04 MT run, started by Case Keenum listed Out: he is Chicago's backup, made inactive for the Thanksgiving game (ESPN feed
   Nov 26 09:36 MT), and Caleb Williams is active, so it changes nothing and needs no adjustment. The Buffalo forecast is back up to
   16.2 mph, so the wind model flags the Under 46 again and it is a Conditional on the wind holding; Denver -4 stays a Pass.
@@ -27,15 +32,15 @@ decisions:
     side: under
     status: Conditional
     summary: >
-      The tested wind model's pick: Open-Meteo forecasts about 16 mph wind with rain at kickoff in Buffalo, worth
-      about a point and a half off the total, if the forecast holds.
-    condition: "Buffalo forecast still at or above 16 mph two hours before kickoff."
+      The tested wind model's pick: Open-Meteo forecasts about 14 mph wind with rain at kickoff in Buffalo, worth
+      about a point off the total, if the forecast holds.
+    condition: "Buffalo forecast still at or above 14 mph two hours before kickoff."
     reasons:
       price: "Flagged by the wind model on the sheet; Wagerhouse and Pinnacle are on the same total, so this is the model's number, not a book gap."
-      matchup: "Context only: the efficiency total for context is 49.2, above the market, so the lean comes from weather alone and not from the units."
-      situation: "Open-air Highmark Stadium, 36.8 F, 9 mm of rain and 16.2 mph wind forecast at kickoff (Open-Meteo, 8.3 hours out on the sheet)."
+      matchup: "Context only: the engine's own rating total sits above the market, so the lean comes from weather alone and not from the units."
+      situation: "Open-air Highmark Stadium, 35.8 F, 14.4 mm of rain and 14.4 mph wind forecast at kickoff (Open-Meteo, 4.8 hours out on the sheet)."
       priced_in: "DraftKings opened this total at 50.5 and it is 45.5 now, Pinnacle 46, so the market has already moved several points for the cold, rain and wind; the bet only holds if the wind model's tested effect is not fully inside that move, which is the model's claim and is weaker since 2024."
-      kills_it: "Forecast wind drops below 16 mph, or the total falls past the limit before kickoff."
+      kills_it: "Forecast wind drops below 14 mph, or the total falls past the limit before kickoff."
 
   - game: "Denver Broncos at Pittsburgh Steelers"
     market: spread

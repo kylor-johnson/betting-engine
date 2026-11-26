@@ -17,7 +17,7 @@ checks:
     source: "https://www.espn.com/nfl/injuries"
   - key: "401873093|total|over"
     verdict: hold
-    why: "Drake Maye is out and Tommy DeVito starts (Vrabel via Mike Reiss, ESPN feed Nov 23 18:15 MT), and Justin Herbert (concussion) did not practice Wednesday and is still Questionable (Noah Furtado, The Athletic, ESPN feed Nov 25 13:27 MT). The model assumes both usual starters; a 35.5 total prices a backup and a doubtful Herbert."
+    why: "Drake Maye is out and Tommy DeVito starts (Vrabel via Mike Reiss, ESPN feed Nov 23 18:15 MT), and Justin Herbert (concussion) did not practice Wednesday and is still Questionable (Noah Furtado, The Athletic, ESPN feed Nov 25 13:27 MT). The model assumes both usual starters; a 35.5 total prices a backup and a doubtful Herbert. Rechecked 13:34 MT: Herbert again did not practice Thursday (Furtado, ESPN feed Nov 26 11:59 MT) and the Chargers signed Jake Browning (ESPN feed Nov 26 11:51 MT), which points the same way the market already has."
     source: "https://www.espn.com/nfl/injuries"
   - key: "401873092|total|over"
     verdict: hold
@@ -25,7 +25,7 @@ checks:
     source: "https://www.espn.com/nfl/injuries"
   - key: "401873092|side|home"
     verdict: hold
-    why: "Same game as the total row: Josh Johnson is preparing to start with Beck (back) out of practice and Minshew on injured reserve (ESPN feed Nov 25). The model assumes the usual starter; Washington at 7.5 on the road already prices a backup."
+    why: "Same game as the total row: Josh Johnson is preparing to start with Beck (back) out of practice and Minshew on injured reserve (ESPN feed Nov 25). The model assumes the usual starter; Washington at 7.5 on the road already prices a backup. Rechecked 13:34 MT: Beck was a non-participant again Thursday (Darren Urban, ESPN feed Nov 26 13:11 MT), so the backup the market prices is still the likely starter."
     source: "https://www.espn.com/nfl/injuries"
   - key: "401873088|side|home"
     verdict: hold
