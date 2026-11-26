@@ -1,21 +1,33 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Scheduled run at 08:17 MT, about an hour after the 07:05 run. New searches for quarterback news on Duke at Wake
-  Forest, Georgia Tech at Georgia and the rest of the slate returned only items from earlier seasons; the known stories
-  are old and priced (Ohio State without Julian Sayin since October, Wyoming's Tyler Hughes fracture, North Texas down
-  three quarterbacks). Duke at Wake Forest over is still the only flagged side and stays a Pass; all five CHECK rows
-  stay held and no adjustments were added.
+  Stale-number run at 13:34 MT. I searched for news behind Pinnacle's recent moves (TCU at Texas Tech, Tulsa at UTSA,
+  Texas at Texas A&M, Cincinnati at BYU, Arizona State at Arizona, Michigan State at Rutgers) and found no quarterback
+  news published in the last few hours. Every result was from earlier seasons, or was older 2026 news that the market
+  has already had days to price. The only open quarterback question is Rutgers: Greg Schiano has not said whether AJ
+  Surace or Dylan Lonergan starts at Michigan State (247Sports, reported about two days ago). Both flagged sides are
+  Passes, all CHECK rows stay held and no adjustments were added.
 decisions:
+  - game: "Michigan State Spartans at Rutgers Scarlet Knights"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Wagerhouse has the same number as Pinnacle and DraftKings; the edge is only that Wagerhouse charges standard juice
+      where Pinnacle charges more on Rutgers. That is a price gap, not news. The one real story is the Rutgers
+      quarterback: Lonergan has missed time with repeated head injuries, and Schiano would not name a starter between
+      him and Surace (247Sports, Tuesday practice report). That has been public for days, and the line has moved toward
+      Rutgers since it opened. Nothing I found says the market has it wrong. This would change with a sourced Michigan
+      State quarterback change that Pinnacle has not moved for.
   - game: "Duke Blue Devils at Wake Forest Demon Deacons"
     market: total
     side: over
     status: Pass
     why_pass: >
       The edge is only Wagerhouse sitting a point under Pinnacle and DraftKings, which opened and still sit at the same
-      higher number. That is a price gap, not news. I searched for Duke and Wake Forest quarterback news this week and
-      found only items from earlier seasons. This would change with a sourced quarterback change that raises scoring
-      and that Wagerhouse has not followed.
+      higher number. That is a price gap, not news. Searches this morning and this afternoon found no Duke or Wake
+      Forest quarterback news this week. This would change with a sourced quarterback change that raises scoring and
+      that Wagerhouse has not followed.
   - game: "Louisville Cardinals at Kentucky Wildcats"
     market: spread
     side: home

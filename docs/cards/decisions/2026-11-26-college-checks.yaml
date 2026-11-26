@@ -28,6 +28,12 @@ checks:
       call him out indefinitely (CBS Sports). A model built partly on Sayin's games will sit above a market pricing his
       backup. I found no Michigan quarterback news.
     source: "https://www.elevenwarriors.com/ohio-state-football/2026/10/164658/presser-bullets-ryan-day-says-julian-sayin-will-probably-be-out-for-several-weeks-and-the-moment-wasnt-too-big-for"
+  - key: "401871082|total|over"
+    verdict: hold
+    why: >
+      Searched at 13:40 MT for Sam Houston and FIU quarterback or injury news for this game; every result was from the
+      2024 season. Finding nothing is a hold.
+    source: "https://www.espn.com/college-football/story/_/id/41952379/sam-houston-beats-florida-international-become-bowl-eligible-following-transition-fbs"
   - key: "401862841|total|over"
     verdict: hold
     why: >
