@@ -1,6 +1,6 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Thu Nov 26, 7:03 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Thu Nov 26, 8:03 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
@@ -8,9 +8,9 @@ From 2026-11-23 (Mountain). Updated Thu Nov 26, 7:03 AM MT. Your wagers come fro
 |---|---|---|---|---|
 | **Model** (every staked pick, at the stake and number sent) | 32 sent, 10 graded | 5-5-0 | +0.25u (+$44.16) | 16 units ($537.50) recommended in all; luck range ±3.36u (±$114.79) |
 | **Model, paper picks** (not sent; graded at the stake they would carry) | 1 issued, 1 graded | 1-0-0 | +0.43u (+$10.78) | not sent: paper lanes, the one-unit-a-game cap, the weekly cap, a stop |
-| **You, on the model's picks** | 29 | 4-2 | +$56.05 | followed 26 of 32 picks |
-| **You, your own bets** | 13 | 5-5 | −$88.92 | not on the model's list |
-| **You, everything** | 46 (30 open) | 9-7 | −$32.87 | the account's own grading |
+| **You, on the model's picks** | 31 | 4-6 | −$43.95 | followed 26 of 32 picks |
+| **You, your own bets** | 22 | 7-12 | −$320.18 | not on the model's list |
+| **You, everything** | 57 (28 open) | 11-18 | −$364.13 | the account's own grading |
 
 ## Money rules
 
@@ -51,8 +51,8 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Tue 11:32 AM | College | Over 38.5 | -110 | Over 39.5 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
 | Tue 12:32 PM | NBA | Orlando Magic team total over 105 | -115 | Orlando Magic team total over 105.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
 | Wed 8:02 AM | NFL | Under 55.5 | -110 | Under 55 | ½ unit ($25) | open | bet: same number | open, $25 at risk |
-| Wed 8:02 AM | NBA | Los Angeles Clippers team total over 111 | -115 | Los Angeles Clippers team total over 111 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $25 vs $12.5 sent | open, $25 at risk |
-| Wed 9:02 AM | NBA | Charlotte Hornets team total over 112.5 | -115 | Charlotte Hornets team total over 113 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $25 vs $12.5 sent | open, $25 at risk |
+| Wed 8:02 AM | NBA | Los Angeles Clippers team total over 111 | -115 | Los Angeles Clippers team total over 111 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $50 vs $12.5 sent, 2 wagers on it | L −$25.00; open, $25 at risk |
+| Wed 9:02 AM | NBA | Charlotte Hornets team total over 112.5 | -115 | Charlotte Hornets team total over 113 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $50 vs $12.5 sent, 2 wagers on it | L −$25.00; open, $25 at risk |
 | Wed 9:14 AM | College | Stanford +7.5 | -110 | Stanford +7.5 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
 | Wed 9:14 AM | College | Over 39.5 | -110 | Over 40 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
 | Wed 9:14 AM | College | Rutgers +3 | -110 | Rutgers +3 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
@@ -62,7 +62,7 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Wed 9:14 AM | College | Over 40 | -110 | Over 40 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
 | Wed 10:02 AM | College | Bowling Green -3 | -110 | Bowling Green -3 | ½ unit ($12.50) | open | not bet | — |
 | Wed 6:32 PM | College | Northwestern -2.5 | -110 | Northwestern -2.5 | ½ unit ($12.50) | open | not bet | — |
-| Mon 3:51 PM | NFL | Teaser Green Bay Packers +8 / Pittsburgh Steelers +8.5 | -110 |  | 1 unit ($50) | open | bet: 2 wagers on it | open, $25 at risk; open, $25 at risk |
+| Mon 3:51 PM | NFL | Teaser Green Bay Packers +8 / Pittsburgh Steelers +8.5 | -110 |  | 1 unit ($50) | open | bet: 2 wagers on it | L −$25.00; L −$25.00 |
 | Wed 2:02 PM | NFL | Teaser Washington Commanders -1.5 / Seattle Seahawks +8.5 | -110 |  | 0 units ($0) | open | not bet | — |
 
 ## Your bets that were not on the model's list
@@ -82,6 +82,15 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Tue 8:47 PM | G323395561  Basketball - Denver Nuggets vs Dallas Mavericks / Game / Winner (2 way) / Denver Nuggets -113 | live | $56.5 | L −$56.50 |
 | Tue 9:29 PM | G323403373  Basketball - Denver Nuggets vs Dallas Mavericks / Game / Point spread / Denver Nuggets +7.5 -122 | live | $61 | L −$61.00 |
 | Tue 9:41 PM | G323405460  Basketball - Denver Nuggets vs Dallas Mavericks / Game / Point spread / Denver Nuggets +1.5 -127 | live | $63.5 | L −$63.50 |
+| Wed 8:06 AM | Basketball #517 Clippers U 111 -115 - For Game | E | $12.5 | W +$10.87 |
+| Wed 9:09 AM | Basketball #510 Hornets U 112½ -115 - For Game | E | $12.5 | W +$10.87 |
+| Wed 4:39 PM | Football #105 Packers +½ -160 - For 1st Quarter | straight | $25 | L −$25.00 |
+| Wed 5:04 PM | Football #105 Green Bay Packers +8½  - For Game Football #111 Kansas City Chiefs +9  - For Game | teaser | $50 | L −$50.00 |
+| Wed 5:06 PM | Football #1105063 Jordan Love/TD Passes O 1½ -120 - For Game | L | $36 | L −$36.00 |
+| Wed 6:16 PM | G323504402  Football - Los Angeles Rams vs Green Bay Packers / 1st Quarter / Point spread / Green Bay Packers  | live | $25 | L −$25.00 |
+| Wed 6:37 PM | G323511506  Football - Los Angeles Rams vs Green Bay Packers / Game / Total / Over 42.5 -120 | live | $24 | L −$24.00 |
+| Wed 6:37 PM | G323511636  Football - Los Angeles Rams vs Green Bay Packers / Game / Point spread / Green Bay Packers +6.5 -1 | live | $46 | L −$46.00 |
+| Wed 8:24 PM | G323539339  Football - Los Angeles Rams vs Green Bay Packers / Game / Winner (2 way) / Green Bay Packers +253 | live | $47 | L −$47.00 |
 
 Left out of the model comparison (still counted in your account total): Donovan Mitchell/3pt Shots Made U 2½ +105 ($12): placed by mistake instead of the Mitchell points+rebounds+assists under (Kylor, Nov 23); Los Angeles Clippers U 111 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Charlotte Hornets U 112.5 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Boston College/Miami Florida O 53.5 -110 ($12): placed by mistake: the pick was Boston College +25.5 (Kylor, Nov 25)
 

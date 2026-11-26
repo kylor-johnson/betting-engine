@@ -37,6 +37,10 @@ checks:
     market_assumes: "Both usual starting quarterbacks play; Tennessee's Tyjae Spears and Jaylen Harrell moves to injured reserve are known."
     why: "Checked both teams' quarterbacks again this morning: Cam Ward and Trevor Lawrence are active with no new note."
     source: "https://www.espn.com/nfl/injuries"
+  - key: "401873086|total|over"
+    verdict: hold
+    why: "New CHECK row this morning. Deshaun Watson and Fernando Mendoza are both listed Active in the ESPN feed with no injury note (Watson's last entry Nov 15, Mendoza's Nov 22), and a web search found no dated Browns or Raiders injury report for this week yet. The model sits about four points above a total that has been 40 to 40.5 since it opened, and I found nothing saying the market is wrong. Open-Meteo has 5 mph wind, so weather is not a factor."
+    source: "https://www.espn.com/nfl/injuries"
   - key: "prop|00-0040236|carries|over|8.5|401873081"
     verdict: hold
     why: "Roschon Johnson (ankle) is ruled out (Bears final report, Nov 25), which is public and already in the market; nothing says Monangai's role has changed beyond that."
