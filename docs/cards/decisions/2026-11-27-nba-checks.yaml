@@ -1,0 +1,5 @@
+checks:
+  - key: "401909334|team_total|home_over"
+    verdict: hold
+    why: "Utah is without Lauri Markkanen (hand fracture, feed Nov 11 11:22 MT) and Jaren Jackson Jr. (MCL, Oct 27), and both centers, Jusuf Nurkic (foot, Nov 26 17:08 MT) and Jaxson Hayes (knee, Nov 26 17:11 MT), are questionable tonight; Denver has no one on the feed. Pinnacle has Denver -10 and DraftKings moved from 9.5 to 10.5, so the market's low Utah number fits a thin, possibly center-less roster that our box-score script cannot see. Nothing new on Utah since yesterday's report, and I found no source saying the market is wrong."
+    source: "https://www.espn.com/nba/injuries"
