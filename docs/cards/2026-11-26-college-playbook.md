@@ -48,6 +48,7 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 | Wagerhouse trailing Pinnacle | Under 66.5 (Temple at Memphis) | -110 | Wagerhouse 66.5, Pinnacle 65.5 |
 | Wagerhouse trailing Pinnacle | North Dakota St -8 (North Dakota St at San Jose St) | -110 | Wagerhouse +8, Pinnacle +9 (home spread) |
 | Wagerhouse trailing Pinnacle | Texas -11 (Texas at Texas A&M) | -110 | Wagerhouse +11, Pinnacle +12 (home spread) |
+| Wagerhouse trailing Pinnacle | Wisconsin -8 (Minnesota at Wisconsin) | -110 | Wagerhouse -8, Pinnacle -9 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 67.5 (West Virginia at Utah) | -110 | Wagerhouse 67.5, Pinnacle 68.5 |
 | Wagerhouse trailing Pinnacle | West Virginia +26 (West Virginia at Utah) | -110 | Wagerhouse -26, Pinnacle -25 (home spread) |
 | Wagerhouse trailing Pinnacle | Under 54.5 (Louisiana Tech at Georgia Southern) | -110 | Wagerhouse 54.5, Pinnacle 53.5 |
@@ -55,6 +56,7 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 | Wagerhouse trailing Pinnacle | Over 53.5 (Louisville at Kentucky) | -110 | Wagerhouse 53.5, Pinnacle 54.5 |
 | Wagerhouse trailing Pinnacle | Under 50 (LSU at Arkansas) | -110 | Wagerhouse 50, Pinnacle 49 |
 | Wagerhouse trailing Pinnacle | Under 54 (Kennesaw St at Western Kentucky) | -110 | Wagerhouse 54, Pinnacle 53 |
+| Wagerhouse trailing Pinnacle | Over 49.5 (Southern Miss at Old Dominion) | -110 | Wagerhouse 49.5, Pinnacle 50.5 |
 | Wagerhouse trailing Pinnacle | Over 40.5 (Sam Houston St at Florida Intl) | -110 | Wagerhouse 40.5, Pinnacle 41.5 |
 | Wagerhouse trailing Pinnacle | Over 50.5 (Virginia at Virginia Tech) | -110 | Wagerhouse 50.5, Pinnacle 52 |
 | Wagerhouse trailing Pinnacle | Cincinnati +15.5 (Cincinnati at BYU) | -110 | Wagerhouse -15.5, Pinnacle -14.5 (home spread) |

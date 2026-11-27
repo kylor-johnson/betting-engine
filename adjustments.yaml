@@ -29,3 +29,19 @@ adjustments:
     source: "https://www.espn.com/nba/injuries"
     added: "2026-11-26 17:00 MT"
     news_at: "2026-11-26 15:13 MT"
+  - game: "Miami Heat at New York Knicks"
+    team: "New York Knicks"
+    market: spread
+    points: -1.5
+    reason: "OG Anunoby (calf) is doubtful for Friday's game against the Heat (official report via ESPN feed, Nov 26 14:57 MT). Starter likely out, sized 1.5 (not measured, range 1 to 2)."
+    source: "https://www.espn.com/nba/injuries"
+    added: "2026-11-26 18:30 MT"
+    news_at: "2026-11-26 14:57 MT"
+  - game: "Dallas Mavericks at Phoenix Suns"
+    team: "Dallas Mavericks"
+    market: spread
+    points: -1.5
+    reason: "Dereck Lively II (foot) is out for Friday's game against the Suns (official report via ESPN feed, Nov 26 16:56 MT). Starting center out, sized 1.5 (not measured, range 1 to 2)."
+    source: "https://www.espn.com/nba/injuries"
+    added: "2026-11-26 18:30 MT"
+    news_at: "2026-11-26 16:56 MT"
