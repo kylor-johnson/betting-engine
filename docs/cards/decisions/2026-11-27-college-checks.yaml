@@ -1,0 +1,58 @@
+checks:
+  - key: "401856759|team_total|away_under"
+    verdict: hold
+    why: >
+      The market knows what the model cannot see, and it points the other way from this pick. Florida State interim
+      coach Rick Stockstill expects few if any players back: the Seminoles are without their top four running backs,
+      best receiver, most important lineman, two regular defensive linemen and both starting cornerbacks (Florida State
+      On SI via Yahoo, Nov 26 08:00 MT). Missing both starting corners makes more Florida points likelier, not fewer,
+      and the market has moved toward Florida and up on the total since it opened. Nothing says it is wrong.
+    source: "https://sports.yahoo.com/college-football/articles/rick-stockstill-reveals-where-fsu-150004156.html"
+  - key: "401856760|side|away"
+    verdict: hold
+    why: >
+      Searched again at 09:15 MT for Georgia Tech and Georgia quarterback news for this game and found no current
+      injury or availability report for either side. Finding nothing is a hold.
+    source: "https://www.ajc.com/sports/2026/11/everything-to-know-georgia-tech-louisville/"
+  - key: "401862843|side|home"
+    verdict: hold
+    why: >
+      The market knows what the model cannot see. North Texas starter Tayven Jackson is ruled out, backup Chaston Ditta
+      is not ready, and Chris Jimerson Jr. was hurt at Tulane (Denton Record-Chronicle, Nov 21, updated Nov 23). A
+      model built from games with a real quarterback will make North Texas a bigger favourite than a market that has
+      priced this. This morning's search found nothing newer.
+    source: "https://dentonrc.com/sports/colleges/mean_green/unt-falls-in-heartbreaker-at-tulane-after-losing-third-qb-this-season/article_43584c12-0f62-422b-a74d-93de23f88d88.html"
+  - key: "401862843|total|over"
+    verdict: hold
+    why: >
+      The market knows what the model cannot see. North Texas has lost three quarterbacks (Denton Record-Chronicle,
+      Nov 21, updated Nov 23), and a points model built from games with a real quarterback will sit above a market that
+      has priced that. Nothing newer found for either team.
+    source: "https://dentonrc.com/sports/colleges/mean_green/unt-falls-in-heartbreaker-at-tulane-after-losing-third-qb-this-season/article_43584c12-0f62-422b-a74d-93de23f88d88.html"
+  - key: "401858540|total|over"
+    verdict: hold
+    why: >
+      The market knows something the model does not weigh: Ohio State starter Julian Sayin hurt his throwing arm in
+      October and is being held out (Eleven Warriors, October 2026; CBS Sports), so a model built partly on his games
+      sits above a market pricing his backup. Michigan's Bryce Underwood is expected to start despite his hamstring
+      (ESPN's Pete Thamel, Nov 26), which is what the market already assumed. Nothing here says the market is wrong.
+    source: "https://espn.com/college-football/story/_/id/50606615/sources-michigan-qb-bryce-underwood-play-vs-ohio-state"
+  - key: "401871082|total|over"
+    verdict: hold
+    why: >
+      Searched again this morning for Sam Houston and FIU quarterback or injury news for this game; every result was
+      from earlier seasons. Finding nothing is a hold.
+    source: "https://www.espn.com/college-football/story/_/id/41952379/sam-houston-beats-florida-international-become-bowl-eligible-following-transition-fbs"
+  - key: "401861969|total|over"
+    verdict: hold
+    why: >
+      Wyoming starter Tyler Hughes has a small forearm fracture and Landon Sims has been starting in his place
+      (Wyo4News). A backup quarterback explains a lower total than a model built partly on Hughes's games. No update
+      found on Hughes and nothing for UConn.
+    source: "https://wyo4news.com/sports-2/cowboys-fall-24-17-in-frigid-laramie-showdown/"
+  - key: "401862841|total|over"
+    verdict: hold
+    why: >
+      Searched for Army and Rice quarterback or injury news this week; every result was from earlier seasons. Finding
+      nothing is a hold.
+    source: "https://www.espn.com/college-football/game/_/gameId/401114238"

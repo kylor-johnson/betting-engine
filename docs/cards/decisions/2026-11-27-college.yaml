@@ -1,0 +1,60 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  Stale-number run at 09:15 MT. Searches this morning found no quarterback news published in the last few hours that
+  explains a Pinnacle move Wagerhouse has missed; nearly every result was from earlier seasons. The newest relevant
+  report is Florida State's long injury list before the Florida game (Florida State On SI via Yahoo, Nov 26 08:00 MT),
+  which is not quarterback news and which the market has already moved toward Florida for. No adjustments were added.
+  Both flagged sides are Passes and every CHECK row stays held.
+decisions:
+  - game: "New Mexico State Aggies at Middle Tennessee Blue Raiders"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Wagerhouse has the same number as Pinnacle and DraftKings, and DraftKings has not moved from its opener. The only
+      edge is that Wagerhouse charges standard juice where Pinnacle charges more on Middle Tennessee. That is a price
+      gap, not news. I searched for quarterback or injury news for either team this week and every result was from
+      earlier seasons.
+  - game: "Duke Blue Devils at Wake Forest Demon Deacons"
+    market: total
+    side: over
+    status: Pass
+    why_pass: >
+      The edge is only Wagerhouse sitting a point under Pinnacle and DraftKings, which opened and still sit at the same
+      higher number. That is a price gap, not news. Searches this week found no Duke or Wake Forest starting
+      quarterback news; Thursday's ACC report lists Duke freshman Terry Walker III out, but he is not the starter. This
+      would change with a sourced quarterback change that raises scoring and that Wagerhouse has not followed.
+  - game: "Michigan State Spartans at Rutgers Scarlet Knights"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      No longer flagged. The edge was a juice gap at the same number. Michigan State is without starter Milivojevic and
+      Rutgers lists Lonergan probable (Detroit Free Press, Nov 26), all on Wednesday's Big Ten report and already priced.
+  - game: "Notre Dame Fighting Irish at Syracuse Orange"
+    market: total
+    side: over
+    status: Pass
+    why_pass: >
+      No longer flagged. The only quarterback news lowers scoring: Syracuse starter Steve Angeli is ruled out (ESPN,
+      Nov 23), and the market has had days to price it.
+  - game: "Notre Dame Fighting Irish at Syracuse Orange"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      No longer flagged. The only news hurts Syracuse: starting quarterback Steve Angeli is ruled out (ESPN, Nov 23).
+  - game: "Louisville Cardinals at Kentucky Wildcats"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      No longer flagged. The edge was only a juice gap at the same number, and I found no Louisville or Kentucky
+      quarterback news this week.
+  - game: "San Diego State Aztecs at Washington State Cougars"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      No longer flagged. No quarterback news found for either team; a price gap with no news behind it is not a reason.
