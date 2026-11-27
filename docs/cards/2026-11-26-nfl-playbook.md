@@ -2,14 +2,12 @@
 
 How these are made: PLAYBOOK.md. Our team points come from the NFL game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4, props 0.15). Full-game picks: staked. Props: staked. Units: $50; A = 1 unit, B = half a unit; a $0 stake is a paper pick: do not bet it. At most one unit a game across picks and teaser legs; a pick Pinnacle has moved against since we first priced it is not issued.
 
-**Record:** 3-1-0, +1.01 units at the grade's size (+1.01 staked), closing-line value -1.1% win chance; 6 open.
+**Record:** 3-2-0, +0.51 units at the grade's size (+0.51 staked), closing-line value -0.1% win chance; 5 open.
 
 ## Issued (frozen at the number shown; $0 = paper)
 
 | Pick | Game | Grade | Stake | Don't bet past | Start (MT) | Why |
 |---|---|---|---|---|---|---|
-| Josh Allen over 244.5 Passing Yards (+148) | Kansas City Chiefs at Buffalo Bills | B | $25 | over 244.5 at +136 or better (a lower line is fine) | Thu 6:20 PM | typical outcome 246.4 against a line of 244.5; chance over: ours 44%, Pinnacle 38%; BUF at 25.3 points in our script against 25.5 in the market. Win chance 44.3% against 40.3% at Pinnacle's price. |
-| Under 48 (-110) | Kansas City Chiefs at Buffalo Bills | B | $25 | Under 47.5 | Thu 6:20 PM | our handicap Kansas City Chiefs 19.6, Buffalo Bills 24.1 (market Kansas City Chiefs 22.5, Buffalo Bills 25.0). Blended at the playbook weight, our total number is 46.2 against Wagerhouse's 48; win chance 55.6% against 52.4% needed. |
 | Under 42.5 (-110) | Atlanta Falcons at Minnesota Vikings | B | $25 | Under 41.5 | Sun 11:00 AM | our handicap Atlanta Falcons 17.2, Minnesota Vikings 21.3 (market Atlanta Falcons 17.2, Minnesota Vikings 24.2). Blended at the playbook weight, our total number is 40.4 against Wagerhouse's 42.5; win chance 56.5% against 52.4% needed. |
 | Tennessee Titans +15 (-110) | Tennessee Titans at Jacksonville Jaguars | B | $25 | Tennessee Titans +14.5 | Sun 11:00 AM | our handicap Tennessee Titans 20.1, Jacksonville Jaguars 31.0 (market Tennessee Titans 16.5, Jacksonville Jaguars 31.0). Blended at the playbook weight, our side number is -13.6 against Wagerhouse's -15; win chance 56.4% against 52.4% needed. |
 
@@ -29,16 +27,16 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Emmett Johnson under 79.5 Rushing Yards (Pinnacle -110) | Kansas City Chiefs at Buffalo Bills | +3.7% | typical outcome 34.6 against a line of 79.5; chance over: ours 44%, Pinnacle 50%; role up (78% share last two games vs 29%) (+19% on the projection) | under the minimum edge | `prop|00-0041013|rushing_yards|under|79.5|401873082` |
-| Emmett Johnson under 19.5 Rush Attempts (Pinnacle -114) | Kansas City Chiefs at Buffalo Bills | +3.6% | typical outcome 11 against a line of 19.5; chance over: ours 43%, Pinnacle 49%; role up (78% share last two games vs 29%) (+19% on the projection) | under the minimum edge | `prop|00-0041013|carries|under|19.5|401873082` |
 | Michael Pittman Jr. over 1.5 Receptions (Pinnacle +113) | Denver Broncos at Pittsburgh Steelers | +2.8% | typical outcome 3 against a line of 1.5; chance over: ours 50%, Pinnacle 44% | under the minimum edge | `prop|00-0036252|receptions|over|1.5|401873083` |
-| Josh Allen under 38.5 Rushing Yards (Pinnacle -108) | Kansas City Chiefs at Buffalo Bills | +2.3% | typical outcome 16.8 against a line of 38.5; chance over: ours 46%, Pinnacle 50%; role down (8% share last two games vs 20%) (-16% on the projection) | under the minimum edge | `prop|00-0034857|rushing_yards|under|38.5|401873082` |
-| Emmett Johnson under 0.5 Touchdowns (Pinnacle +136) | Kansas City Chiefs at Buffalo Bills | +1.4% | typical outcome 0 against a line of 0.5; chance over: ours 56%, Pinnacle 60% | under the minimum edge | `prop|00-0041013|tds|under|0.5|401873082` |
 | Tory Horton over 3.5 Receiving Yards (Pinnacle -114) | Seattle Seahawks at San Francisco 49ers | +1.2% | typical outcome 13.6 against a line of 3.5; chance over: ours 54%, Pinnacle 50% | under the minimum edge | `prop|00-0040648|receiving_yards|over|3.5|401873091` |
 | Jaylen Warren under 14.5 Rush Attempts (Pinnacle +101) | Denver Broncos at Pittsburgh Steelers | +1.0% | typical outcome 11 against a line of 14.5; chance over: ours 49%, Pinnacle 53%; role down (38% share last two games vs 56%) (-9% on the projection) | under the minimum edge | `prop|00-0037228|carries|under|14.5|401873083` |
 | Jack Bech over 1.5 Receptions (Pinnacle +111) | Las Vegas Raiders at Cleveland Browns | +1.0% | typical outcome 2 against a line of 1.5; chance over: ours 48%, Pinnacle 44% | under the minimum edge | `prop|00-0040729|receptions|over|1.5|401873086` |
 | Theo Johnson over 6.5 Receiving Yards (Pinnacle -108) | New York Giants at Indianapolis Colts | +1.0% | typical outcome 19.4 against a line of 6.5; chance over: ours 53%, Pinnacle 49% | under the minimum edge | `prop|00-0039847|receiving_yards|over|6.5|401873088` |
-| Michael Pittman Jr. over 10.5 Receiving Yards (Pinnacle -112) | Denver Broncos at Pittsburgh Steelers | +0.9% | typical outcome 25.9 against a line of 10.5; chance over: ours 54%, Pinnacle 50% | under the minimum edge | `prop|00-0036252|receiving_yards|over|10.5|401873083` |
+| Michael Pittman Jr. over 10.5 Receiving Yards (Pinnacle -112) | Denver Broncos at Pittsburgh Steelers | +0.9% | typical outcome 26.3 against a line of 10.5; chance over: ours 54%, Pinnacle 50% | under the minimum edge | `prop|00-0036252|receiving_yards|over|10.5|401873083` |
+| Justin Jefferson under 85.5 Receiving Yards (Pinnacle -114) | Atlanta Falcons at Minnesota Vikings | +0.9% | typical outcome 52.3 against a line of 85.5; chance over: ours 46%, Pinnacle 50% | under the minimum edge | `prop|00-0036322|receiving_yards|under|85.5|401873084` |
+| Quinshon Judkins over 1.5 Receptions (Pinnacle +116) | Las Vegas Raiders at Cleveland Browns | +0.8% | typical outcome 2 against a line of 1.5; chance over: ours 47%, Pinnacle 43% | under the minimum edge | `prop|00-0040784|receptions|over|1.5|401873086` |
+| Jonah Coleman under 18.5 Rush Attempts (Pinnacle +100) | Denver Broncos at Pittsburgh Steelers | +0.8% | typical outcome 15 against a line of 18.5; chance over: ours 49%, Pinnacle 53%; out: J.K. Dobbins; role up (67% share last two games vs 45%) (+17% on the projection) | under the minimum edge | `prop|00-0041496|carries|under|18.5|401873083` |
+| Justin Jefferson under 6.5 Receptions (Pinnacle -118) | Atlanta Falcons at Minnesota Vikings | +0.7% | typical outcome 5 against a line of 6.5; chance over: ours 45%, Pinnacle 49% | under the minimum edge | `prop|00-0036322|receptions|under|6.5|401873084` |
 
 ## News on this card (adjustments.yaml)
 
@@ -50,7 +48,6 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
-| Wagerhouse trailing Pinnacle | Kansas City Chiefs +3 (Kansas City Chiefs at Buffalo Bills) | -120 | Wagerhouse -3, Pinnacle -2.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Pittsburgh Steelers +3 (Denver Broncos at Pittsburgh Steelers) | -120 | Wagerhouse +3, Pinnacle +2.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Under 37 (Denver Broncos at Pittsburgh Steelers) | -110 | Wagerhouse 37, Pinnacle 36 |
 | Wagerhouse trailing Pinnacle | Denver Broncos -3 (Denver Broncos at Pittsburgh Steelers) | -120 | Wagerhouse +3, Pinnacle +3.5 (home spread) |

@@ -26,8 +26,18 @@ checks:
       The market knows something the model does not weigh: Ohio State starter Julian Sayin hurt his throwing arm in
       October, Ryan Day said he would probably be out several weeks (Eleven Warriors, October 2026), and later reports
       call him out indefinitely (CBS Sports). A model built partly on Sayin's games will sit above a market pricing his
-      backup. I found no Michigan quarterback news.
-    source: "https://www.elevenwarriors.com/ohio-state-football/2026/10/164658/presser-bullets-ryan-day-says-julian-sayin-will-probably-be-out-for-several-weeks-and-the-moment-wasnt-too-big-for"
+      backup. Michigan's Bryce Underwood (hamstring) was questionable on Wednesday's Big Ten report. He is expected to
+      start (ClutchPoints citing ESPN's Pete Thamel, Nov 26 15:36 MT), which keeps the starter Whittingham named on
+      Monday and the market already assumed. Nothing here says the market is wrong.
+    source: "https://sports.yahoo.com/college-football/articles/michigan-qb-bryce-underwood-status-223640866.html"
+  - key: "401862843|side|home"
+    verdict: hold
+    why: >
+      The market knows what the model cannot see. North Texas starter Tayven Jackson is ruled out, backup Chaston Ditta
+      is not ready, and Chris Jimerson Jr. was hurt at Tulane (Denton Record-Chronicle, Nov 21, updated Nov 23). A
+      model built from games with a real quarterback will make North Texas a bigger favourite than a market that has
+      priced this. Tonight's search found nothing newer.
+    source: "https://dentonrc.com/sports/colleges/mean_green/unt-falls-in-heartbreaker-at-tulane-after-losing-third-qb-this-season/article_43584c12-0f62-422b-a74d-93de23f88d88.html"
   - key: "401871082|total|over"
     verdict: hold
     why: >

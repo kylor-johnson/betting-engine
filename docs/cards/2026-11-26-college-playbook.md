@@ -29,8 +29,8 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
+| North Texas -2.5 (-110) | UAB at North Texas | +9.5% | -5.2 / -2.7 / -12.4 | CHECK held: The market knows what the model cannot see. North Texas has lost three quarterbacks: starter Tayven Jackson (upper body, UTSA game) is already ruled out for UAB, backup Chaston Ditta is "not going to be ready," and Chris Jimerson Jr. hurt his knee at Tulane (Denton Record-Chronicle, Nov 21, updated Nov 23) and has since been ruled out for the season (Wisevoter citing the Record-Chronicle, updated Nov 25). Wide receiver James Tyre may take the snaps. The model's number is built from games played with a real quarterback, so a short North Texas price is what you would expect. No adjustment was added because neither page gives a publication time, and the news is four days old, so Pinnacle has had time to move for it. | `401862843|side|home` |
 | Georgia Tech +35.5 (-110) | Georgia Tech at Georgia | +7.4% | -32.2 / -35.0 / -23.7 | CHECK held: Searched again at 07:05 MT for Georgia Tech and Georgia quarterback news for this game and found no current injury or availability report for either side. Finding nothing is a hold. | `401856760|side|away` |
-| Over 45.5 (-110) | UAB at North Texas | +7.4% | 50.1 / 45.3 / 59.1 | CHECK held: The market knows what the model cannot see. North Texas has lost three quarterbacks (starter Tayven Jackson ruled out, backup Chaston Ditta not ready, Chris Jimerson Jr. hurt at Tulane; Denton Record-Chronicle, Nov 21, updated Nov 23), and a wide receiver may take the snaps. A points model built from games with a real quarterback will sit above a market that has priced that. Today's search found nothing newer for either team. | `401862843|total|over` |
 | Over 45 (-110) | Connecticut at Wyoming | +6.8% | 48.5 / 45.9 / 53.2 | CHECK held: Wyoming starter Tyler Hughes has a small forearm fracture and Landon Sims has been starting in his place (Wyo4News). A backup quarterback explains a lower total than a model built partly on Hughes's games. Today's search found no update on Hughes and nothing for UConn. | `401861969|total|over` |
 | Over 40.5 (-110) | Sam Houston St at Florida Intl | +6.1% | 43.6 / 41.2 / 48.2 | CHECK held: Searched at 13:40 MT for Sam Houston and FIU quarterback or injury news for this game; every result was from the 2024 season. Finding nothing is a hold. | `401871082|total|over` |
 | Over 37.5 (-110) | Michigan at Ohio St | +5.4% | 40.1 / 37.4 / 45.0 | CHECK held: The market knows something the model does not weigh: Ohio State starter Julian Sayin hurt his throwing arm in October, Ryan Day said he would probably be out several weeks (Eleven Warriors, October 2026), and later reports call him out indefinitely (CBS Sports). A model built partly on Sayin's games will sit above a market pricing his backup. I found no Michigan quarterback news. | `401858540|total|over` |
@@ -43,24 +43,27 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
-| Wagerhouse trailing Pinnacle | TCU +15.5 (TCU at Texas Tech) | -110 | Wagerhouse -15.5, Pinnacle -14.5 (home spread) |
+| Wagerhouse trailing Pinnacle | Over 44.5 (Toledo at Ohio) | -110 | Wagerhouse 44.5, Pinnacle 45.5 |
 | Wagerhouse trailing Pinnacle | UTSA pick (Tulsa at UTSA) | -110 | Wagerhouse -0, Pinnacle -1.5 (home spread) |
-| Wagerhouse trailing Pinnacle | Under 66.5 (Temple at Memphis) | -110 | Wagerhouse 66.5, Pinnacle 65.5 |
 | Wagerhouse trailing Pinnacle | North Dakota St -8 (North Dakota St at San Jose St) | -110 | Wagerhouse +8, Pinnacle +9 (home spread) |
+| Wagerhouse trailing Pinnacle | Under 66.5 (Temple at Memphis) | -110 | Wagerhouse 66.5, Pinnacle 65.5 |
 | Wagerhouse trailing Pinnacle | Texas -11 (Texas at Texas A&M) | -110 | Wagerhouse +11, Pinnacle +12 (home spread) |
 | Wagerhouse trailing Pinnacle | Wisconsin -8 (Minnesota at Wisconsin) | -110 | Wagerhouse -8, Pinnacle -9 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 67.5 (West Virginia at Utah) | -110 | Wagerhouse 67.5, Pinnacle 68.5 |
 | Wagerhouse trailing Pinnacle | West Virginia +26 (West Virginia at Utah) | -110 | Wagerhouse -26, Pinnacle -25 (home spread) |
-| Wagerhouse trailing Pinnacle | Under 54.5 (Louisiana Tech at Georgia Southern) | -110 | Wagerhouse 54.5, Pinnacle 53.5 |
 | Wagerhouse trailing Pinnacle | Over 37.5 (Michigan at Ohio St) | -110 | Wagerhouse 37.5, Pinnacle 38.5 |
 | Wagerhouse trailing Pinnacle | Over 53.5 (Louisville at Kentucky) | -110 | Wagerhouse 53.5, Pinnacle 54.5 |
+| Wagerhouse trailing Pinnacle | Under 54.5 (Louisiana Tech at Georgia Southern) | -110 | Wagerhouse 54.5, Pinnacle 53.5 |
+| Wagerhouse trailing Pinnacle | Over 53 (North Carolina St at North Carolina) | -110 | Wagerhouse 53, Pinnacle 54 |
 | Wagerhouse trailing Pinnacle | Under 50 (LSU at Arkansas) | -110 | Wagerhouse 50, Pinnacle 49 |
 | Wagerhouse trailing Pinnacle | Under 54 (Kennesaw St at Western Kentucky) | -110 | Wagerhouse 54, Pinnacle 53 |
 | Wagerhouse trailing Pinnacle | Over 49.5 (Southern Miss at Old Dominion) | -110 | Wagerhouse 49.5, Pinnacle 50.5 |
 | Wagerhouse trailing Pinnacle | Over 40.5 (Sam Houston St at Florida Intl) | -110 | Wagerhouse 40.5, Pinnacle 41.5 |
+| Wagerhouse trailing Pinnacle | UL Lafayette -4.5 (UL Lafayette at Georgia St) | -110 | Wagerhouse +4.5, Pinnacle +5.5 (home spread) |
+| Wagerhouse trailing Pinnacle | Missouri St +18.5 (Liberty at Missouri St) | -110 | Wagerhouse +18.5, Pinnacle +17.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 50.5 (Virginia at Virginia Tech) | -110 | Wagerhouse 50.5, Pinnacle 52 |
-| Wagerhouse trailing Pinnacle | Cincinnati +15.5 (Cincinnati at BYU) | -110 | Wagerhouse -15.5, Pinnacle -14.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Under 50.5 (UTEP at Northern Illinois) | -110 | Wagerhouse 50.5, Pinnacle 49.5 |
+| Wagerhouse trailing Pinnacle | Cincinnati +15.5 (Cincinnati at BYU) | -110 | Wagerhouse -15.5, Pinnacle -14.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 54.5 (Duke at Wake Forest) | -110 | Wagerhouse 54.5, Pinnacle 55.5 |
 | Wagerhouse trailing Pinnacle | Under 47 (San Diego St at Washington St) | -110 | Wagerhouse 47, Pinnacle 46 |
 | Wagerhouse trailing Pinnacle | Arizona St +8.5 (Arizona St at Arizona) | -110 | Wagerhouse -8.5, Pinnacle -7.5 (home spread) |
