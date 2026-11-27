@@ -12,20 +12,20 @@ Luck range: how far the units could land from zero by chance alone for a bettor 
 | NBA | team_total | 3 | 0-3 | -1.50 | ±1.62 | -5.5% on 3 |
 | NFL | prop | 2 | 2-0 | +1.04 | ±1.52 | -2.1% on 2 |
 | NFL | team_total | 2 | 1-1 | -0.02 | ±1.43 | +2.5% on 2 |
-| NFL | total | 1 | 0-1 | -0.50 | ±0.95 | -1.2% on 1 |
+| NFL | total | 2 | 1-1 | -0.05 | ±1.35 | +2.4% on 2 |
 
 ## Weight re-fit from graded candidates
 
 | Sport | Market | Graded candidates | Fitted weight | Current weight | Enough to apply (40+) |
 |---|---|---|---|---|---|
-| College | side | 2 | 0.0 | 0.25 | no |
-| College | team_total | 3 | 0.0 | 0.4 | no |
-| College | total | 2 | 1.0 | 0.35 | no |
+| College | side | 3 | 0.0 | 0.25 | no |
+| College | team_total | 5 | 1.0 | 0.4 | no |
+| College | total | 3 | 1.0 | 0.35 | no |
 | NBA | prop | 922 | 0.0 | 0.25 | yes |
 | NBA | side | 7 | 1.0 | 0.25 | no |
 | NBA | team_total | 15 | 0.0 | 0.4 | no |
 | NBA | total | 16 | 0.0 | 0.35 | no |
-| NFL | prop | 92 | 0.421 | 0.15 | yes |
-| NFL | side | 3 | 0.918 | 0.25 | no |
-| NFL | team_total | 4 | 0.0 | 0.4 | no |
-| NFL | total | 2 | 1.0 | 0.35 | no |
+| NFL | prop | 139 | 0.0 | 0.15 | yes |
+| NFL | side | 4 | 0.882 | 0.25 | no |
+| NFL | team_total | 5 | 0.0 | 0.4 | no |
+| NFL | total | 3 | 1.0 | 0.35 | no |

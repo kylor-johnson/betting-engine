@@ -1,0 +1,38 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  Scheduled 09:12 MT Friday run. No side is flagged on the sheet; the only game today is Denver at Pittsburgh, where the line has
+  moved from DraftKings' opener of Pittsburgh +3 to +4.5 at Pinnacle for Rudolph, and Wagerhouse is on the same number. The ESPN feed has no quarterback note newer than
+  Thursday's practice reports (Herbert and Beck did not practice, Murray limited, Purdy did not practice); Friday's final reports are
+  not out yet, so all four CHECK rows stay held.
+decisions:
+  - game: "Denver Broncos at Pittsburgh Steelers"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept; not flagged this morning. The engine shows Pinnacle has moved 2 points toward Denver since Pelissero's Nov 24 21:25 MT
+      Rudolph report and the Nov 25 Rodgers release, and Wagerhouse is at the same +4.5. No newer Steelers or Broncos news,
+      and nothing sourced says the move is too small.
+  - game: "Atlanta Falcons at Minnesota Vikings"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept; not flagged. Kyler Murray (hamstring) was limited again Thursday (ESPN feed Nov 26 12:47 MT) and is Questionable.
+      Kirk Cousins started the last two games, and nothing says Murray will start.
+  - game: "Baltimore Ravens at Houston Texans"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept; not flagged. Lamar Jackson has been out since Nov 1 and the market has priced Brissett for weeks. It would change
+      only with news the market has not priced, such as a Stroud or Brissett injury.
+  - game: "Seattle Seahawks at San Francisco 49ers"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept; not flagged. Purdy (ankle) did not practice Wednesday or Thursday (Eric Branch, ESPN feed Nov 26 15:01 MT) and is
+      Questionable, not ruled out; Darnold practiced fully Wednesday. A Seattle side would rest on my own guess at the chance
+      Purdy sits.

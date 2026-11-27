@@ -1,0 +1,23 @@
+checks:
+  - key: "401873093|total|over"
+    verdict: hold
+    why: "Drake Maye is out and Tommy DeVito starts (Vrabel via Mike Reiss, ESPN feed Nov 23 18:15 MT); Justin Herbert (concussion) did not practice Wednesday or Thursday and is Questionable (ESPN feed Nov 26 14:00 MT), and the Chargers signed Jake Browning Thursday (ESPN feed Nov 26 11:51 MT). Friday 09:12 MT: no newer Herbert note in the feed and a web search found no Friday report. The model assumes both usual starters; a 35.5 total prices a backup for New England and a doubtful Herbert, so nothing says the market is wrong."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873089|total|over"
+    verdict: hold
+    why: "Malik Willis is on injured reserve (groin/core; Hafley via Joe Schad, ESPN feed Nov 23 10:19 MT) and Kyle McCord starts for Miami; Geno Smith is active for the Jets with no note. The model assumes the usual Miami starter and a 40 total already prices the backup. No newer Jets or Dolphins quarterback news in the feed Friday morning."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873083|total|over"
+    verdict: hold
+    why: "Mason Rudolph starts today and Pittsburgh waived Aaron Rodgers (ESPN feed Nov 25 14:48 MT); Bo Nix active with no note. The model assumes Rodgers; a 37 total prices the backup. The kickoff forecast is 12.1 mph wind and 37.7 F (Open-Meteo on the sheet), below the wind model's threshold. Nothing newer found Friday morning."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873092|side|home"
+    verdict: hold
+    why: "Carson Beck (back) was a non-participant Wednesday and Thursday (Darren Urban, ESPN feed Nov 26 13:11 MT), Josh Johnson is preparing to start (LaFleur, ESPN feed Nov 25 12:27 MT) and Minshew is on injured reserve. The model assumes the usual starter; Washington laying 7 on the road already prices a backup. No Friday report yet in the feed or a web search."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873090|side|away"
+    verdict: clear
+    because: "Cleared on Nov 23 and since issued; kept so the record shows it. Cam Ward and Trevor Lawrence are both active and no Tennessee starter absence explains the gap (ESPN feed Nov 22 to 23)."
+    market_assumes: "Both usual starting quarterbacks play; Tennessee's Tyjae Spears and Jaylen Harrell moves to injured reserve are known."
+    why: "Rechecked Friday morning: Cam Ward is active with no new note in the ESPN feed (last entry Nov 22)."
+    source: "https://www.espn.com/nfl/injuries"

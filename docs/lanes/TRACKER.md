@@ -1,21 +1,21 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Thu Nov 26, 8:03 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Fri Nov 27, 9:14 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
-| **Model** (every staked pick, at the stake and number sent) | 33 sent, 12 graded | 5-7-0 | -0.75u (−$5.84) | 16.5 units ($562.50) recommended in all; luck range ±3.64u (±$134.91) |
+| **Model** (every staked pick, at the stake and number sent) | 36 sent, 13 graded | 6-7-0 | -0.29u (+$16.89) | 18 units ($600.00) recommended in all; luck range ±3.77u (±$143.08) |
 | **Model, paper picks** (not sent; graded at the stake they would carry) | 1 issued, 1 graded | 1-0-0 | +0.43u (+$10.78) | not sent: paper lanes, the one-unit-a-game cap, the weekly cap, a stop |
-| **You, on the model's picks** | 31 | 4-7 | −$68.95 | followed 26 of 33 picks |
-| **You, your own bets** | 23 | 8-12 | −$297.46 | not on the model's list |
-| **You, everything** | 58 (27 open) | 12-19 | −$366.41 | the account's own grading |
+| **You, on the model's picks** | 32 | 5-10 | −$134.86 | followed 27 of 36 picks |
+| **You, your own bets** | 30 | 14-14 | −$227.84 | not on the model's list |
+| **You, everything** | 66 (23 open) | 19-24 | −$362.70 | the account's own grading |
 
 ## Money rules
 
-- This week (Monday to Sunday MT): 16.5 units ($562.50) recommended (no weekly cap).
-- NFL (with teasers): +0.51 units staked result; the stop is at -10 (10.0 units left).
+- This week (Monday to Sunday MT): 18 units ($600.00) recommended (no weekly cap).
+- NFL (with teasers): +0.97 units staked result; the stop is at -10 (10.0 units left).
 - NBA: -1.26 units staked result; the stop is at -10 (8.7 units left).
 - College: +0.00 units staked result; the stop is at -10 (10.0 units left).
 
@@ -26,7 +26,7 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Kind | Picks | Average edge | From the price | From our handicap |
 |---|---|---|---|---|
 | Props | 1 | +4.6% | -2.3% | +6.8% |
-| Full-game | 20 | +4.2% | -1.1% | +5.3% |
+| Full-game | 23 | +4.2% | -1.3% | +5.5% |
 
 ## Every pick sent, and what you did
 
@@ -34,21 +34,21 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 |---|---|---|---|---|---|---|---|---|
 | Mon 3:51 PM | NFL | Washington Commanders team total under 24 | -105 | Washington Commanders team total under 23.5 | ½ unit ($25) | W (+0.48 units, +$23.81) | bet: same number, stake $20.5 vs $25 sent, 2 wagers on it | open, $10 at risk; W +$10.00 |
 | Mon 3:59 PM | NFL | Ja'Marr Chase under 0.5 Touchdowns | +123 | under 0.5 at +111 or better (a higher line is fine) | ½ unit ($25) | W (+0.56 units, +$27.75) | not bet | — |
-| Mon 3:59 PM | NFL | DeVonta Smith under 64.5 Receiving Yards | -114 | under 64.5 at -124 or better (a higher line is fine) | ½ unit ($25) | open | bet: line 2 better, price -111 vs -114 sent | open, $25 at risk |
+| Mon 3:59 PM | NFL | DeVonta Smith under 64.5 Receiving Yards | -114 | under 64.5 at -124 or better (a higher line is fine) | ½ unit ($25) | open | bet: as sent | L −$25.00 |
 | Mon 4:16 PM | NBA | Donovan Mitchell under 36.5 Pts & Rebs & Asts | -108 | under 36.5 at -117 or better (a higher line is fine) | ½ unit ($12.50) | W (+0.43 units, +$10.68) | bet: same number, price -110 vs -108 sent, stake $54.5 vs $12.5 sent, 2 wagers on it | W +$25.00; open, $27 at risk |
 | Mon 4:16 PM | NBA | Coby White under 1.5 Threes Made | +146 | under 1.5 at +134 or better (a higher line is fine) | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: as sent | L −$13.00 |
 | Mon 5:02 PM | NFL | Under 42.5 | -110 | Under 41.5 | ½ unit ($25) | open | bet: same number | open, $25 at risk |
-| Mon 5:02 PM | NFL | Josh Allen over 244.5 Passing Yards | +148 | over 244.5 at +136 or better (a lower line is fine) | ½ unit ($25) | open | bet: line 5 better, price +116 vs +148 sent | open, $25 at risk |
+| Mon 5:02 PM | NFL | Josh Allen over 244.5 Passing Yards | +148 | over 244.5 at +136 or better (a lower line is fine) | ½ unit ($25) | open | bet: as sent | L −$25.00 |
 | Mon 5:02 PM | NBA | Brook Lopez over 12.5 Points | +118 | over 12.5 at +101 or better (a lower line is fine) | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: as sent | L −$13.00 |
 | Mon 5:33 PM | NFL | Tennessee Titans +15 | -110 | Tennessee Titans +14.5 | ½ unit ($25) | open | bet: same number | open, $25 at risk |
 | Mon 5:33 PM | NFL | Stefon Diggs under 4.5 Receptions | +109 | under 4.5 at -104 or better (a higher line is fine) | ½ unit ($25) | W (+0.48 units, +$24.04) | bet: same number, price +105 vs +109 sent | W +$26.25 |
-| Tue 7:02 AM | NFL | Under 48 | -110 | Under 47.5 | ½ unit ($25) | open | bet: same number, stake $10 vs $25 sent | open, $10 at risk |
+| Tue 7:02 AM | NFL | Under 48 | -110 | Under 47.5 | ½ unit ($25) | W (+0.45 units, +$22.73) | bet: same number, stake $10 vs $25 sent | W +$9.09 |
 | Tue 7:02 AM | NBA | John Collins over 1.5 Threes Made | +182 | over 1.5 at +163 or better (a lower line is fine) | ½ unit ($12.50) | W (+0.81 units, +$20.38) | bet: as sent | W +$20.80 |
-| Tue 11:32 AM | College | Over 38.5 | -110 | Over 39.5 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
+| Tue 11:32 AM | College | Washington St -2.5 | -110 | Washington St -3 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
 | Tue 11:32 AM | College | South Florida -6.5 | -110 | South Florida -7 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
 | Tue 11:32 AM | College | Akron +7.5 | -110 | Akron +7 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
 | Tue 11:32 AM | College | Over 37 | -110 | Over 37.5 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
-| Tue 11:32 AM | College | Washington St -2.5 | -110 | Washington St -3 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
+| Tue 11:32 AM | College | Over 38.5 | -110 | Over 39.5 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
 | Tue 12:32 PM | NBA | Orlando Magic team total over 105 | -115 | Orlando Magic team total over 105.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
 | Wed 8:02 AM | NFL | Under 55.5 | -110 | Under 55 | ½ unit ($25) | L (-0.50 units, −$25.00) | bet: same number | L −$25.00 |
 | Wed 8:02 AM | NBA | Los Angeles Clippers team total over 111 | -115 | Los Angeles Clippers team total over 111 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $50 vs $12.5 sent, 2 wagers on it | L −$25.00; open, $25 at risk |
@@ -62,7 +62,10 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Wed 9:14 AM | College | Over 40 | -110 | Over 40 | ½ unit ($12.50) | open | bet: same number | open, $12 at risk |
 | Wed 10:02 AM | College | Bowling Green -3 | -110 | Bowling Green -3 | ½ unit ($12.50) | open | not bet | — |
 | Wed 6:32 PM | College | Northwestern -2.5 | -110 | Northwestern -2.5 | ½ unit ($12.50) | open | not bet | — |
-| Thu 10:38 AM | NFL | Dallas Cowboys team total under 29.5 | +110 | Dallas Cowboys team total under 28.5 | ½ unit ($25) | L (-0.50 units, −$25.00) | not bet | — |
+| Thu 10:38 AM | NFL | Dallas Cowboys team total under 29.5 | +110 | Dallas Cowboys team total under 28.5 | ½ unit ($25) | L (-0.50 units, −$25.00) | bet: same number | L −$25.00 |
+| Fri 9:12 AM | NBA | Memphis Grizzlies team total over 109 | -115 | Memphis Grizzlies team total over 109.5 | ½ unit ($12.50) | open | not bet | — |
+| Fri 9:12 AM | College | Wyoming +3.5 | -110 | Wyoming +3.5 | ½ unit ($12.50) | open | not bet | — |
+| Fri 9:12 AM | College | Iowa team total over 22.5 | -115 | Iowa team total over 23 | ½ unit ($12.50) | open | not bet | — |
 | Mon 3:51 PM | NFL | Teaser Green Bay Packers +8 / Pittsburgh Steelers +8.5 | -110 |  | 1 unit ($50) | open | bet: 2 wagers on it | L −$25.00; L −$25.00 |
 | Wed 2:02 PM | NFL | Teaser Washington Commanders -1.5 / Seattle Seahawks +8.5 | -110 |  | 0 units ($0) | open | not bet | — |
 
@@ -71,7 +74,7 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Placed (MT) | Bet | Type | Risk | Result |
 |---|---|---|---|---|
 | Mon 4:22 PM | Basketball #504004 Donovan Mitchell/3pt Shots Made U 2½ +105 - For Game | L | $12.5 | W +$13.12 |
-| Mon 6:17 PM | Kansas City Chiefs/Buffalo Bills U 48 -110 | straight | $20 | open |
+| Mon 6:17 PM | Football #112 Kansas City Chiefs/Bills U 48 -110 - For Game | L | $20 | W +$18.18 |
 | Mon 6:28 PM | G323212242  Football - Washington Commanders vs Cincinnati Bengals / Game / Total / Under 51.5 -158 | live | $79 | W +$50.00 |
 | Mon 6:45 PM | G323218065  Football - Washington Commanders vs Cincinnati Bengals / Game / Total / Under 44.5 -144 | live | $42.08 | W +$29.22 |
 | Tue 12:02 PM | Tennessee Titans/Jacksonville Jaguars O 47.5 -120 | straight | $24 | open |
@@ -92,7 +95,14 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Wed 6:37 PM | G323511506  Football - Los Angeles Rams vs Green Bay Packers / Game / Total / Over 42.5 -120 | live | $24 | L −$24.00 |
 | Wed 6:37 PM | G323511636  Football - Los Angeles Rams vs Green Bay Packers / Game / Point spread / Green Bay Packers +6.5 -1 | live | $46 | L −$46.00 |
 | Wed 8:24 PM | G323539339  Football - Los Angeles Rams vs Green Bay Packers / Game / Winner (2 way) / Green Bay Packers +253 | live | $47 | L −$47.00 |
+| Thu 9:40 AM | G16097287  Football - Philadelphia Eagles vs Dallas Cowboys / Game / Total Player Rushing Yds / Jashaun Corbin | same-game builder | $35 | W +$21.60 |
+| Thu 9:40 AM | G16097376  Football - Philadelphia Eagles vs Dallas Cowboys / Game / Total Player Rushing Yds / Jashaun Corbin | same-game builder | $10 | W +$16.90 |
+| Thu 9:42 AM | Football #1109070 Saquon Barkley/Receptions U 1½ -135 - For Game | L | $25 | W +$18.51 |
+| Thu 9:42 AM | Football #1111154 Josh Allen/TD Passes U 1½ -150 - For Game | L | $17.5 | W +$11.66 |
+| Thu 9:43 AM | FOOTBALL - #NFL Thanksgiving Special Futures - #Thanksgiving Team With Highest Total Points - #Odds to win Tea | prop | $12.5 | L −$12.50 |
 | Thu 10:51 AM | Football #1107145 Jared Goff/Longest Completion O 38½ -110 - For Game | L | $25 | W +$22.72 |
+| Thu 10:51 AM | Football #1109090 Makai Lemon/Receptions U 3½ -145 - For Game | L | $25 | L −$25.00 |
+| Thu 9:23 PM | G323750606  Football - Buffalo Bills vs Kansas City Chiefs / Game / Winner (2 way) / Buffalo Bills -148 | live | $30 | W +$20.27 |
 
 Left out of the model comparison (still counted in your account total): Donovan Mitchell/3pt Shots Made U 2½ +105 ($12): placed by mistake instead of the Mitchell points+rebounds+assists under (Kylor, Nov 23); Los Angeles Clippers U 111 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Charlotte Hornets U 112.5 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Boston College/Miami Florida O 53.5 -110 ($12): placed by mistake: the pick was Boston College +25.5 (Kylor, Nov 25)
 
