@@ -1,7 +1,7 @@
 checks:
   - key: "401873093|total|over"
     verdict: hold
-    why: "Drake Maye is out and Tommy DeVito starts (Vrabel via Mike Reiss, ESPN feed Nov 23 18:15 MT); Justin Herbert (concussion) did not practice Wednesday or Thursday and is Questionable (ESPN feed Nov 26 14:00 MT), and the Chargers signed Jake Browning Thursday (ESPN feed Nov 26 11:51 MT). Friday 09:12 MT: no newer Herbert note in the feed and a web search found no Friday report. The model assumes both usual starters; a 35.5 total prices a backup for New England and a doubtful Herbert, so nothing says the market is wrong."
+    why: "Drake Maye is out and Tommy DeVito starts (Vrabel via Mike Reiss, ESPN feed Nov 23 18:15 MT); Justin Herbert (concussion) did not practice Wednesday or Thursday and is Questionable (ESPN feed Nov 26 14:00 MT), and the Chargers signed Jake Browning Thursday (ESPN feed Nov 26 11:51 MT). Friday 09:12 MT: no newer Herbert note in the feed and a web search found no Friday report. The model assumes both usual starters; a 35.5 total prices a backup for New England and a doubtful Herbert, so nothing says the market is wrong. Rechecked 13:35 MT: still no Friday Herbert status in the feed or a web search."
     source: "https://www.espn.com/nfl/injuries"
   - key: "401873089|total|over"
     verdict: hold

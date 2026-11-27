@@ -1,6 +1,10 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
+  13:35 MT run for a stale Wagerhouse number. The ESPN feed has no quarterback news since the 11:34 run except game-day
+  inactives for Denver at Pittsburgh (Ehlinger, Allar and Will Howard, Nov 27 11:59 to 12:18 MT, all already priced), and web
+  searches found no Friday report on Herbert, Purdy or the Colts starter; I found nothing that explains Pinnacle's moves, so
+  nothing is a Bet. Colts +6 is newly flagged and passed. From the 11:34 MT run:
   11:34 MT run for Carson Beck (back) ruled out Sunday by Mike LaFleur (Josh Weinfuss, ESPN feed Nov 27 10:36 MT); Josh Johnson
   starts, as he did last week and as Arizona said on Nov 25, so the market has priced him since the line opened and no adjustment
   is added. No side is flagged; Herbert and Purdy have no Friday update in the feed. From the 09:12 MT run:
@@ -39,6 +43,15 @@ decisions:
       Not flagged. Beck being ruled out Friday (ESPN feed Nov 27 10:36 MT) confirms the Josh Johnson start the market has priced
       since the open: Johnson started last week and was named the likely starter Nov 25. Pinnacle has moved toward Arizona, not
       away, and I found nothing the market is missing.
+  - game: "New York Giants at Indianapolis Colts"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Flagged on price alone. DraftKings opened Indianapolis +6.5 and Pinnacle is +5.5, so the market has moved toward the
+      Colts, and Wagerhouse at +6 sits between. I looked for Colts or Giants quarterback news (feed: Riley Leonard and J.J.
+      McCarthy active, Buechele signed Nov 24) and found nothing new that Wagerhouse is missing. The Colts' offense ranks 31st
+      in EPA per play and 32nd per dropback with a -12 turnover margin; that is context, not a reason.
   - game: "Seattle Seahawks at San Francisco 49ers"
     market: spread
     side: away

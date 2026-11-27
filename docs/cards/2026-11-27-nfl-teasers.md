@@ -8,7 +8,6 @@ Rule: a 2-team, 6-point NFL teaser at Wagerhouse's -110. Each leg is a favorite 
 
 | Game | Leg | Teased to | Total | Kickoff (MT) | First seen (MT) |
 |---|---|---|---|---|---|
-| Denver Broncos at Pittsburgh Steelers | Pittsburgh Steelers +2.5 | Pittsburgh Steelers +8.5 | 38 | Fri 1:00 PM | Mon 3:02 PM |
 | New England Patriots at Los Angeles Chargers | Los Angeles Chargers +2 | Los Angeles Chargers +8 | 35.5 | Sun 2:05 PM | Thu 12:11 PM |
 | Washington Commanders at Arizona Cardinals | Washington Commanders -7.5 | Washington Commanders -1.5 | 41.5 | Sun 2:25 PM | Tue 7:02 AM |
 | Seattle Seahawks at San Francisco 49ers | Seattle Seahawks +2.5 | Seattle Seahawks +8.5 | 44.5 | Sun 2:25 PM | Wed 1:40 PM |

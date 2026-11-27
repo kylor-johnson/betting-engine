@@ -8,6 +8,7 @@ Luck range: how far the units could land from zero by chance alone for a bettor 
 
 | Sport | Market | Graded picks | W-L | Units | Luck range | Closing-line value (win chance) |
 |---|---|---|---|---|---|---|
+| College | side | 1 | 0-1 | -0.50 | ±0.95 | +0.0% on 1 |
 | NBA | prop | 5 | 3-2 | +0.67 | ±2.51 | -3.0% on 5 |
 | NBA | team_total | 3 | 0-3 | -1.50 | ±1.62 | -5.5% on 3 |
 | NFL | prop | 4 | 2-2 | +0.04 | ±2.16 | -2.1% on 2 |
