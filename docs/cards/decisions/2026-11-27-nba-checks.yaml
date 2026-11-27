@@ -1,5 +1,17 @@
 checks:
   - key: "401909334|team_total|home_over"
     verdict: hold
-    why: "Utah is without Lauri Markkanen (hand fracture, feed Nov 11 11:22 MT) and Jaren Jackson Jr. (MCL, Oct 27), and both centers, Jusuf Nurkic (foot, Nov 26 17:08 MT) and Jaxson Hayes (knee, Nov 26 17:11 MT), are questionable tonight; Denver has no one on the feed. Pinnacle has Denver -10 and DraftKings moved from 9.5 to 10.5, so the market's low Utah number fits a thin, possibly center-less roster that our box-score script cannot see. Nothing new on Utah since yesterday's report, and I found no source saying the market is wrong."
+    why: "Utah is without Lauri Markkanen (hand fracture, feed Nov 11 11:22 MT) and Jaren Jackson Jr. (MCL, Oct 27), and both centers, Jusuf Nurkic (foot, Nov 26 17:08 MT) and Jaxson Hayes (knee, Nov 26 17:11 MT), are questionable tonight, with Mo Bamba (illness) added as questionable at 09:41 MT today; Denver has no one on the feed. The market's low Utah number fits a thin, possibly center-less roster that our box-score script cannot see. I found no source saying the market is wrong."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401909331|total|over"
+    verdict: hold
+    why: "Minnesota ruled out LaMelo Ball (ankle) at 11:52 MT today and is already without Anthony Edwards (knee surgery, Oct 29); Memphis centers Zach Edey (ankle, Nov 26 16:24 MT) and Isaiah Stewart (hip, Nov 26 16:27 MT) are still questionable, and Jerami Grant and Cameron Boozer are out. Our script works from box scores and cannot see that Minnesota loses its lead guard tonight; a low total with these absences is what the market should post, and I found no source saying it is wrong."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401909326|team_total|home_over"
+    verdict: hold
+    why: "The Knicks ruled out OG Anunoby (calf, 11:20 MT), Jordan Clarkson (foot, 11:19 MT), Miles McBride (groin, 11:21 MT) and Andre Drummond (concussion, 08:36 MT), and Karl-Anthony Towns is questionable with an abdominal contusion (09:51 MT). Our handicap comes from box scores with those players in the rotation; the market's lower Knicks total reflects four rotation players out and Towns in doubt. That is what the market knows and the model does not, so there is no reason to clear."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401909332|total|over"
+    verdict: hold
+    why: "Dallas has Dereck Lively II (foot, Nov 26 16:56 MT), Tobi Lawal, Tarik Biberovic and Sergio de Larrea out, and Kyrie Irving was listed questionable for knee management at 12:07 MT today; DraftKings opened this total 227.5 and it sits near Pinnacle's 226. A possible Irving absence is a reason the market sits below our script, not a sign it is wrong, and I found no report that Irving will play."
     source: "https://www.espn.com/nba/injuries"

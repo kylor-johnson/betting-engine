@@ -45,3 +45,19 @@ adjustments:
     source: "https://www.espn.com/nba/injuries"
     added: "2026-11-26 18:30 MT"
     news_at: "2026-11-26 16:56 MT"
+  - game: "Memphis Grizzlies at Minnesota Timberwolves"
+    team: "Minnesota Timberwolves"
+    market: spread
+    points: -3
+    reason: "LaMelo Ball (left ankle sprain from Wednesday) moved from questionable to out for Friday's game against the Grizzlies (official report via ESPN feed, Nov 27 11:52 MT). Star guard out, sized 3 (not measured, range 2 to 3.5)."
+    source: "https://www.espn.com/nba/injuries"
+    added: "2026-11-27 15:00 MT"
+    news_at: "2026-11-27 11:52 MT"
+  - game: "Golden State Warriors at Portland Trail Blazers"
+    team: "Portland Trail Blazers"
+    market: spread
+    points: -2
+    reason: "Damian Lillard (right calf tightness) was ruled out for Friday's game against the Warriors (official report via ESPN feed, Nov 27 11:38 MT); he was not on the report before. Starting guard out, sized 2 (not measured, range 1.5 to 3)."
+    source: "https://www.espn.com/nba/injuries"
+    added: "2026-11-27 15:00 MT"
+    news_at: "2026-11-27 11:38 MT"

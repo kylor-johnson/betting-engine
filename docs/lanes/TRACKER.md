@@ -1,12 +1,12 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Fri Nov 27, 1:15 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Fri Nov 27, 2:33 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
-| **Model** (every staked pick, at the stake and number sent) | 41 sent, 16 graded | 6-10-0 | -1.79u (−$45.61) | 20.5 units ($662.50) recommended in all; luck range ±4.18u (±$164.12) |
+| **Model** (every staked pick, at the stake and number sent) | 41 sent, 18 graded | 8-10-0 | -0.90u (−$23.38) | 20.5 units ($662.50) recommended in all; luck range ±4.39u (±$167.47) |
 | **Model, paper picks** (not sent; graded at the stake they would carry) | 1 issued, 1 graded | 1-0-0 | +0.43u (+$10.78) | not sent: paper lanes, the one-unit-a-game cap, the weekly cap, a stop |
 | **You, on the model's picks** | 32 | 5-10 | −$134.86 | followed 27 of 41 picks |
 | **You, your own bets** | 30 | 14-14 | −$227.84 | not on the model's list |
@@ -17,7 +17,7 @@ From 2026-11-23 (Mountain). Updated Fri Nov 27, 1:15 PM MT. Your wagers come fro
 - This week (Monday to Sunday MT): 20.5 units ($662.50) recommended (no weekly cap).
 - NFL (with teasers): -0.03 units staked result; the stop is at -10 (10.0 units left).
 - NBA: -1.26 units staked result; the stop is at -10 (8.7 units left).
-- College: -0.50 units staked result; the stop is at -10 (9.5 units left).
+- College: +0.39 units staked result; the stop is at -10 (10.0 units left).
 
 ## Where the edge came from (staked picks)
 
@@ -65,9 +65,9 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Thu 10:38 AM | NFL | Dallas Cowboys team total under 29.5 | +110 | Dallas Cowboys team total under 28.5 | ½ unit ($25) | L (-0.50 units, −$25.00) | bet: same number | L −$25.00 |
 | Fri 9:12 AM | NBA | Memphis Grizzlies team total over 109 | -115 | Memphis Grizzlies team total over 109.5 | ½ unit ($12.50) | open | not bet | — |
 | Fri 9:12 AM | College | Wyoming +3.5 | -110 | Wyoming +3.5 | ½ unit ($12.50) | open | not bet | — |
-| Fri 9:12 AM | College | Iowa team total over 22.5 | -115 | Iowa team total over 23 | ½ unit ($12.50) | open | not bet | — |
+| Fri 9:12 AM | College | Iowa team total over 22.5 | -115 | Iowa team total over 23 | ½ unit ($12.50) | W (+0.43 units, +$10.87) | not bet | — |
 | Fri 9:38 AM | College | Memphis team total under 42.5 | -105 | Memphis team total under 42 | ½ unit ($12.50) | open | not bet | — |
-| Fri 9:38 AM | College | Ohio +3.5 | -110 | Ohio +3.5 | ½ unit ($12.50) | open | not bet | — |
+| Fri 9:38 AM | College | Ohio +3.5 | -110 | Ohio +3.5 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | not bet | — |
 | Fri 11:32 AM | College | Texas A&M team total over 14.5 | -105 | Texas A&M team total over 15 | ½ unit ($12.50) | open | not bet | — |
 | Fri 11:32 AM | College | Air Force +7 | +100 | Air Force +7 | ½ unit ($12.50) | open | not bet | — |
 | Fri 12:32 PM | College | Utah team total under 45 | +100 | Utah team total under 45 | ½ unit ($12.50) | open | not bet | — |

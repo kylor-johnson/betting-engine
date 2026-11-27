@@ -16,26 +16,26 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Utah Jazz team total over 111 (-115) | Denver Nuggets at Utah Jazz | +3.7% | 113.0 / 110.8 / 116.1 | CHECK held: Utah is without Lauri Markkanen (hand fracture, feed Nov 11 11:22 MT) and Jaren Jackson Jr. (MCL, Oct 27), and both centers, Jusuf Nurkic (foot, Nov 26 17:08 MT) and Jaxson Hayes (knee, Nov 26 17:11 MT), are questionable tonight; Denver has no one on the feed. Pinnacle has Denver -10 and DraftKings moved from 9.5 to 10.5, so the market's low Utah number fits a thin, possibly center-less roster that our box-score script cannot see. Nothing new on Utah since yesterday's report, and I found no source saying the market is wrong. | `401909334|team_total|home_over` |
-| New York Knicks team total over 112.5 (-115) | Miami Heat at New York Knicks | +3.4% | 114.5 / 112.3 / 117.7 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401909326|team_total|home_over` |
+| New York Knicks team total over 112.5 (-115) | Miami Heat at New York Knicks | +3.6% | 114.5 / 112.4 / 117.7 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401909326|team_total|home_over` |
 | Over 226 (-110) | Dallas Mavericks at Phoenix Suns | +3.2% | 228.3 / 226.1 / 232.5 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401909332|total|over` |
-| Detroit Pistons team total over 114.5 (-115) | Milwaukee Bucks at Detroit Pistons | +2.6% | 116.2 / 114.9 / 118.2 | under the minimum edge | `401909327|team_total|home_over` |
-| Over 218.5 (-110) | Brooklyn Nets at Toronto Raptors | +2.6% | 220.9 / 219.1 / 224.1 | under the minimum edge | `401909329|total|over` |
+| Detroit Pistons team total over 114.5 (-115) | Milwaukee Bucks at Detroit Pistons | +2.8% | 116.3 / 114.9 / 118.2 | under the minimum edge | `401909327|team_total|home_over` |
+| Utah Jazz team total over 111.5 (-115) | Denver Nuggets at Utah Jazz | +2.6% | 113.2 / 111.3 / 116.1 | under the minimum edge | `401909334|team_total|home_over` |
+| Over 217.5 (-110) | Golden St Warriors at Portland Trail Blazers | +2.4% | 219.8 / 217.9 / 223.4 | under the minimum edge | `401909336|total|over` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Collin Sexton over 9.5 Points (Pinnacle +140) | Los Angeles Lakers at San Antonio Spurs | +3.4% | typical outcome 11 against a line of 9.5; chance over: ours 45%, Pinnacle 39% | under the minimum edge | `prop|4277811|pts|over|9.5|401909333` |
 | Austin Reaves over 17.5 Points (Pinnacle -100) | Los Angeles Lakers at San Antonio Spurs | +3.4% | typical outcome 21.9 against a line of 17.5; chance over: ours 53%, Pinnacle 47% | under the minimum edge | `prop|4066457|pts|over|17.5|401909333` |
+| Collin Sexton over 9.5 Points (Pinnacle +140) | Los Angeles Lakers at San Antonio Spurs | +3.3% | typical outcome 11 against a line of 9.5; chance over: ours 45%, Pinnacle 39% | under the minimum edge | `prop|4277811|pts|over|9.5|401909333` |
 | Austin Reaves over 23.5 Pts & Rebs & Asts (Pinnacle -122) | Los Angeles Lakers at San Antonio Spurs | +3.0% | typical outcome 29 against a line of 23.5; chance over: ours 58%, Pinnacle 51% | under the minimum edge | `prop|4066457|pra|over|23.5|401909333` |
+| Ayo Dosunmu under 4.5 Assists (Pinnacle +113) | Memphis Grizzlies at Minnesota Timberwolves | +2.1% | typical outcome 3 against a line of 4.5; chance over: ours 51%, Pinnacle 56%; out: LaMelo Ball (+6% on the projection) | under the minimum edge | `prop|4397002|ast|under|4.5|401909331` |
 | Brook Lopez over 9.5 Points (Pinnacle -130) | New Orleans Pelicans at Los Angeles Clippers | +1.9% | typical outcome 13.1 against a line of 9.5; chance over: ours 58%, Pinnacle 53% | under the minimum edge | `prop|3448|pts|over|9.5|401909335` |
-| Isaiah Joe under 15.5 Points (Pinnacle -104) | Milwaukee Bucks at Detroit Pistons | +1.9% | typical outcome 12 against a line of 15.5; chance over: ours 47%, Pinnacle 52%; out: Cade Cunningham (+4% on the projection) | under the minimum edge | `prop|4395702|pts|under|15.5|401909327` |
-| Ayo Dosunmu under 4.5 Assists (Pinnacle +113) | Memphis Grizzlies at Minnesota Timberwolves | +1.8% | typical outcome 3 against a line of 4.5; chance over: ours 51%, Pinnacle 56%; out: LaMelo Ball (+6% on the projection) | under the minimum edge | `prop|4397002|ast|under|4.5|401909331` |
-| Tyler Herro over 4.5 Assists (Pinnacle +132) | Milwaukee Bucks at Detroit Pistons | +1.7% | typical outcome 5 against a line of 4.5; chance over: ours 45%, Pinnacle 40%; out: Kasparas Jakucionis; blowout risk (spread 10) | under the minimum edge | `prop|4395725|ast|over|4.5|401909327` |
-| Pascal Siakam over 3.5 Assists (Pinnacle +130) | Philadelphia 76ers at Indiana Pacers | +1.6% | typical outcome 4 against a line of 3.5; chance over: ours 45%, Pinnacle 41% | under the minimum edge | `prop|3149673|ast|over|3.5|401909328` |
+| Isaiah Joe under 15.5 Points (Pinnacle -104) | Milwaukee Bucks at Detroit Pistons | +1.8% | typical outcome 12 against a line of 15.5; chance over: ours 47%, Pinnacle 52%; out: Cade Cunningham (+4% on the projection) | under the minimum edge | `prop|4395702|pts|under|15.5|401909327` |
+| Tyler Herro over 4.5 Assists (Pinnacle +132) | Milwaukee Bucks at Detroit Pistons | +1.7% | typical outcome 4 against a line of 4.5; chance over: ours 45%, Pinnacle 40%; out: Kasparas Jakucionis; blowout risk (spread 10) | under the minimum edge | `prop|4395725|ast|over|4.5|401909327` |
+| Austin Reaves over 3.5 Assists (Pinnacle -114) | Los Angeles Lakers at San Antonio Spurs | +1.5% | typical outcome 4 against a line of 3.5; chance over: ours 55%, Pinnacle 50% | under the minimum edge | `prop|4066457|ast|over|3.5|401909333` |
 | Saddiq Bey over 22.5 Pts & Rebs & Asts (Pinnacle -114) | New Orleans Pelicans at Los Angeles Clippers | +1.4% | typical outcome 25 against a line of 22.5; chance over: ours 55%, Pinnacle 50% | under the minimum edge | `prop|4397136|pra|over|22.5|401909335` |
-| Ayo Dosunmu under 4.5 Rebounds (Pinnacle +116) | Memphis Grizzlies at Minnesota Timberwolves | +1.3% | typical outcome 4 against a line of 4.5; chance over: ours 52%, Pinnacle 57% | under the minimum edge | `prop|4397002|reb|under|4.5|401909331` |
+| Daniss Jenkins under 7.5 Assists (Pinnacle -120) | Milwaukee Bucks at Detroit Pistons | +1.2% | typical outcome 6 against a line of 7.5; chance over: ours 44%, Pinnacle 49%; out: Cade Cunningham; blowout risk (spread 10) (+5% on the projection) | under the minimum edge | `prop|5107199|ast|under|7.5|401909327` |
 
 ## News on this card (adjustments.yaml)
 
@@ -52,3 +52,5 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 |---|---|---|---|
 | Wagerhouse trailing Pinnacle | Over 218 (Brooklyn Nets at Toronto Raptors) | -110 | Wagerhouse 218, Pinnacle 219 |
 | Wagerhouse trailing Pinnacle | Over 222.5 (Memphis Grizzlies at Minnesota Timberwolves) | -110 | Wagerhouse 222.5, Pinnacle 223.5 |
+| Wagerhouse trailing Pinnacle | Under 232 (Denver Nuggets at Utah Jazz) | -110 | Wagerhouse 232, Pinnacle 231 |
+| Wagerhouse trailing Pinnacle | Over 217.5 (Golden St Warriors at Portland Trail Blazers) | -110 | Wagerhouse 217.5, Pinnacle 218.5 |

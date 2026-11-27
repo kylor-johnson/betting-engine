@@ -1,2 +1,7 @@
-slate_note: "09:17 MT scheduled run. No side is flagged and the one CHECK row (Utah Jazz team total over, Nuggets at Jazz) is held: Utah is missing Markkanen and Jackson and has both centers questionable, which the market already prices. The only new news since last night is Andre Drummond ruled out for the Knicks (feed 08:36 MT), a bench center, so no entry; the four news entries from yesterday still count for nothing because Pinnacle had no Friday line stored before the news broke."
-decisions: []
+slate_note: "15:00 MT run on the midday official report. LaMelo Ball moved from questionable to out for Minnesota (11:52 MT) and Damian Lillard was ruled out for Portland (11:38 MT); both are now in adjustments.yaml, Lillard already fully priced by Pinnacle and Ball partly. The Knicks also ruled out Anunoby, Clarkson and McBride (11:19 to 11:21 MT) with Towns questionable, and Kyrie Irving is questionable for Dallas (12:07 MT); none of that is something Wagerhouse trails Pinnacle on, so the only flagged side is a Pass."
+decisions:
+  - game: "Memphis Grizzlies at Minnesota Timberwolves"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: "The flag comes only from my own LaMelo Ball entry. Ball sprained his ankle Wednesday and was questionable since, so the line before the 11:52 MT ruling already assumed a real chance he sat; Pinnacle then moved toward Memphis and Wagerhouse matches Pinnacle at Minnesota -3. That leaves no number Wagerhouse has not priced, only my estimate of how big Ball is, which is never a reason. Memphis also has Zach Edey and Isaiah Stewart questionable, unresolved."
