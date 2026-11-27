@@ -1,0 +1,5 @@
+checks:
+  - key: "401909334|total|over"
+    verdict: hold
+    why: "Utah is missing Lauri Markkanen (hand fracture, feed Nov 11 11:22 MT), Jaren Jackson Jr. (MCL, Oct 27) and Jusuf Nurkic (foot, Nov 20), and Jaxson Hayes was ruled out of Monday's game (Nov 23). Denver has no one on the feed. A thin Utah frontcourt is the kind of thing a market total already prices and our script, built from box scores, may not fully see. A web search turned up no Friday injury report for this game and nothing saying the market total is wrong, so I found nothing the market has missed."
+    source: "https://www.espn.com/nba/injuries"

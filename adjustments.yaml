@@ -13,3 +13,19 @@ adjustments:
     source: "https://www.espn.com/nfl/injuries"
     added: "2026-11-25 08:04 MT"
     news_at: "2026-11-24 21:25 MT"
+  - game: "Milwaukee Bucks at Detroit Pistons"
+    team: "Detroit Pistons"
+    market: spread
+    points: -4
+    reason: "Cade Cunningham (knee) and Duncan Robinson (quadriceps) are out for Friday's game against the Bucks (official report via ESPN feed, Nov 26 15:25 and 15:26 MT); neither was on the report before. Star out (3 to 4) plus rotation shooter (0.5 to 1.5), neither measured; held to the engine's NBA cap of 4."
+    source: "https://www.espn.com/nba/injuries"
+    added: "2026-11-26 17:00 MT"
+    news_at: "2026-11-26 15:25 MT"
+  - game: "Philadelphia 76ers at Indiana Pacers"
+    team: "Philadelphia 76ers"
+    market: spread
+    points: -3
+    reason: "Jaylen Brown (hamstring) is out for Friday's game against the Pacers (official report via ESPN feed, Nov 26 15:13 MT); Joel Embiid (illness) is questionable on the same report and is not counted here. Star out, sized 3 (not measured, range 2.5 to 4)."
+    source: "https://www.espn.com/nba/injuries"
+    added: "2026-11-26 17:00 MT"
+    news_at: "2026-11-26 15:13 MT"
