@@ -1,21 +1,21 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Fri Nov 27, 9:14 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Fri Nov 27, 11:33 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
-| **Model** (every staked pick, at the stake and number sent) | 36 sent, 13 graded | 6-7-0 | -0.29u (+$16.89) | 18 units ($600.00) recommended in all; luck range ±3.77u (±$143.08) |
+| **Model** (every staked pick, at the stake and number sent) | 40 sent, 15 graded | 6-9-0 | -1.29u (−$33.11) | 20 units ($650.00) recommended in all; luck range ±4.07u (±$162.38) |
 | **Model, paper picks** (not sent; graded at the stake they would carry) | 1 issued, 1 graded | 1-0-0 | +0.43u (+$10.78) | not sent: paper lanes, the one-unit-a-game cap, the weekly cap, a stop |
-| **You, on the model's picks** | 32 | 5-10 | −$134.86 | followed 27 of 36 picks |
+| **You, on the model's picks** | 32 | 5-10 | −$134.86 | followed 27 of 40 picks |
 | **You, your own bets** | 30 | 14-14 | −$227.84 | not on the model's list |
 | **You, everything** | 66 (23 open) | 19-24 | −$362.70 | the account's own grading |
 
 ## Money rules
 
-- This week (Monday to Sunday MT): 18 units ($600.00) recommended (no weekly cap).
-- NFL (with teasers): +0.97 units staked result; the stop is at -10 (10.0 units left).
+- This week (Monday to Sunday MT): 20 units ($650.00) recommended (no weekly cap).
+- NFL (with teasers): -0.03 units staked result; the stop is at -10 (10.0 units left).
 - NBA: -1.26 units staked result; the stop is at -10 (8.7 units left).
 - College: +0.00 units staked result; the stop is at -10 (10.0 units left).
 
@@ -26,7 +26,7 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Kind | Picks | Average edge | From the price | From our handicap |
 |---|---|---|---|---|
 | Props | 1 | +4.6% | -2.3% | +6.8% |
-| Full-game | 23 | +4.2% | -1.3% | +5.5% |
+| Full-game | 27 | +4.2% | -1.5% | +5.7% |
 
 ## Every pick sent, and what you did
 
@@ -34,11 +34,11 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 |---|---|---|---|---|---|---|---|---|
 | Mon 3:51 PM | NFL | Washington Commanders team total under 24 | -105 | Washington Commanders team total under 23.5 | ½ unit ($25) | W (+0.48 units, +$23.81) | bet: same number, stake $20.5 vs $25 sent, 2 wagers on it | open, $10 at risk; W +$10.00 |
 | Mon 3:59 PM | NFL | Ja'Marr Chase under 0.5 Touchdowns | +123 | under 0.5 at +111 or better (a higher line is fine) | ½ unit ($25) | W (+0.56 units, +$27.75) | not bet | — |
-| Mon 3:59 PM | NFL | DeVonta Smith under 64.5 Receiving Yards | -114 | under 64.5 at -124 or better (a higher line is fine) | ½ unit ($25) | open | bet: as sent | L −$25.00 |
+| Mon 3:59 PM | NFL | DeVonta Smith under 64.5 Receiving Yards | -114 | under 64.5 at -124 or better (a higher line is fine) | ½ unit ($25) | L (-0.50 units, −$25.00) | bet: as sent | L −$25.00 |
 | Mon 4:16 PM | NBA | Donovan Mitchell under 36.5 Pts & Rebs & Asts | -108 | under 36.5 at -117 or better (a higher line is fine) | ½ unit ($12.50) | W (+0.43 units, +$10.68) | bet: same number, price -110 vs -108 sent, stake $54.5 vs $12.5 sent, 2 wagers on it | W +$25.00; open, $27 at risk |
 | Mon 4:16 PM | NBA | Coby White under 1.5 Threes Made | +146 | under 1.5 at +134 or better (a higher line is fine) | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: as sent | L −$13.00 |
 | Mon 5:02 PM | NFL | Under 42.5 | -110 | Under 41.5 | ½ unit ($25) | open | bet: same number | open, $25 at risk |
-| Mon 5:02 PM | NFL | Josh Allen over 244.5 Passing Yards | +148 | over 244.5 at +136 or better (a lower line is fine) | ½ unit ($25) | open | bet: as sent | L −$25.00 |
+| Mon 5:02 PM | NFL | Josh Allen over 244.5 Passing Yards | +148 | over 244.5 at +136 or better (a lower line is fine) | ½ unit ($25) | L (-0.50 units, −$25.00) | bet: as sent | L −$25.00 |
 | Mon 5:02 PM | NBA | Brook Lopez over 12.5 Points | +118 | over 12.5 at +101 or better (a lower line is fine) | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: as sent | L −$13.00 |
 | Mon 5:33 PM | NFL | Tennessee Titans +15 | -110 | Tennessee Titans +14.5 | ½ unit ($25) | open | bet: same number | open, $25 at risk |
 | Mon 5:33 PM | NFL | Stefon Diggs under 4.5 Receptions | +109 | under 4.5 at -104 or better (a higher line is fine) | ½ unit ($25) | W (+0.48 units, +$24.04) | bet: same number, price +105 vs +109 sent | W +$26.25 |
@@ -66,6 +66,10 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Fri 9:12 AM | NBA | Memphis Grizzlies team total over 109 | -115 | Memphis Grizzlies team total over 109.5 | ½ unit ($12.50) | open | not bet | — |
 | Fri 9:12 AM | College | Wyoming +3.5 | -110 | Wyoming +3.5 | ½ unit ($12.50) | open | not bet | — |
 | Fri 9:12 AM | College | Iowa team total over 22.5 | -115 | Iowa team total over 23 | ½ unit ($12.50) | open | not bet | — |
+| Fri 9:38 AM | College | Memphis team total under 42.5 | -105 | Memphis team total under 42 | ½ unit ($12.50) | open | not bet | — |
+| Fri 9:38 AM | College | Ohio +3.5 | -110 | Ohio +3.5 | ½ unit ($12.50) | open | not bet | — |
+| Fri 11:32 AM | College | Texas A&M team total over 14.5 | -105 | Texas A&M team total over 15 | ½ unit ($12.50) | open | not bet | — |
+| Fri 11:32 AM | College | Air Force +7 | +100 | Air Force +7 | ½ unit ($12.50) | open | not bet | — |
 | Mon 3:51 PM | NFL | Teaser Green Bay Packers +8 / Pittsburgh Steelers +8.5 | -110 |  | 1 unit ($50) | open | bet: 2 wagers on it | L −$25.00; L −$25.00 |
 | Wed 2:02 PM | NFL | Teaser Washington Commanders -1.5 / Seattle Seahawks +8.5 | -110 |  | 0 units ($0) | open | not bet | — |
 

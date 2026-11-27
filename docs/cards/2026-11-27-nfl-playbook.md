@@ -2,7 +2,7 @@
 
 How these are made: PLAYBOOK.md. Our team points come from the NFL game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4, props 0.15). Full-game picks: staked. Props: staked. Units: $50; A = 1 unit, B = half a unit; a $0 stake is a paper pick: do not bet it. At most one unit a game across picks and teaser legs; a pick Pinnacle has moved against since we first priced it is not issued.
 
-**Record:** 4-2-0, +0.97 units at the grade's size (+0.97 staked), closing-line value +0.9% win chance; 4 open.
+**Record:** 4-4-0, -0.03 units at the grade's size (-0.03 staked), closing-line value +0.9% win chance; 2 open.
 
 ## Issued (frozen at the number shown; $0 = paper)
 
@@ -18,24 +18,24 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
 | Over 35.5 (-110) | New England Patriots at Los Angeles Chargers | +8.7% | 39.1 / 35.4 / 45.8 | CHECK held: Drake Maye is out and Tommy DeVito starts (Vrabel via Mike Reiss, ESPN feed Nov 23 18:15 MT); Justin Herbert (concussion) did not practice Wednesday or Thursday and is Questionable (ESPN feed Nov 26 14:00 MT), and the Chargers signed Jake Browning Thursday (ESPN feed Nov 26 11:51 MT). Friday 09:12 MT: no newer Herbert note in the feed and a web search found no Friday report. The model assumes both usual starters; a 35.5 total prices a backup for New England and a doubtful Herbert, so nothing says the market is wrong. | `401873093|total|over` |
-| Pittsburgh Steelers team total over 16.5 (-105) | Denver Broncos at Pittsburgh Steelers | +6.3% | 18.2 / 16.2 / 21.7 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401873083|team_total|home_over` |
-| Over 40 (-110) | New York Jets at Miami Dolphins | +4.4% | 41.7 / 40.1 / 44.8 | CHECK held: Malik Willis is on injured reserve (groin/core; Hafley via Joe Schad, ESPN feed Nov 23 10:19 MT) and Kyle McCord starts for Miami; Geno Smith is active for the Jets with no note. The model assumes the usual Miami starter and a 40 total already prices the backup. No newer Jets or Dolphins quarterback news in the feed Friday morning. | `401873089|total|over` |
-| Over 39.5 (-110) | Las Vegas Raiders at Cleveland Browns | +3.4% | 40.9 / 39.7 / 43.1 | Not issued: Pinnacle moved 1 against this side since we first priced it (40.5 to 39.5). | `401873086|total|over` |
+| Pittsburgh Steelers team total over 16.5 (-105) | Denver Broncos at Pittsburgh Steelers | +6.4% | 18.2 / 16.2 / 21.8 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401873083|team_total|home_over` |
+| Over 40 (-110) | New York Jets at Miami Dolphins | +4.2% | 41.8 / 40.1 / 45.1 | CHECK held: Malik Willis is on injured reserve (groin/core; Hafley via Joe Schad, ESPN feed Nov 23 10:19 MT) and Kyle McCord starts for Miami; Geno Smith is active for the Jets with no note. The model assumes the usual Miami starter and a 40 total already prices the backup. No newer Jets or Dolphins quarterback news in the feed Friday morning. | `401873089|total|over` |
 | Arizona Cardinals +7 (-120) | Washington Commanders at Arizona Cardinals | +3.3% | 5.6 / 6.6 / 2.7 | CHECK held: Carson Beck (back) was a non-participant Wednesday and Thursday (Darren Urban, ESPN feed Nov 26 13:11 MT), Josh Johnson is preparing to start (LaFleur, ESPN feed Nov 25 12:27 MT) and Minshew is on injured reserve. The model assumes the usual starter; Washington laying 7 on the road already prices a backup. No Friday report yet in the feed or a web search. | `401873092|side|home` |
+| Over 39.5 (-110) | Las Vegas Raiders at Cleveland Browns | +3.2% | 40.8 / 39.4 / 43.6 | CHECK held: New CHECK row this morning. Deshaun Watson and Fernando Mendoza are both listed Active in the ESPN feed with no injury note (Watson's last entry Nov 15, Mendoza's Nov 22), and a web search found no dated Browns or Raiders injury report for this week yet. The model sits about four points above a total that has been 40 to 40.5 since it opened, and I found nothing saying the market is wrong. Open-Meteo has 5 mph wind, so weather is not a factor. | `401873086|total|over` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
 | Michael Pittman Jr. over 1.5 Receptions (Pinnacle +106) | Denver Broncos at Pittsburgh Steelers | +2.9% | typical outcome 3 against a line of 1.5; chance over: ours 51%, Pinnacle 46% | under the minimum edge | `prop|00-0036252|receptions|over|1.5|401873083` |
-| Jonah Coleman under 19.5 Rush Attempts (Pinnacle -116) | Denver Broncos at Pittsburgh Steelers | +1.4% | typical outcome 15 against a line of 19.5; chance over: ours 45%, Pinnacle 49%; out: J.K. Dobbins; role up (67% share last two games vs 45%) (+17% on the projection) | under the minimum edge | `prop|00-0041496|carries|under|19.5|401873083` |
-| Jaylen Warren under 14.5 Rush Attempts (Pinnacle +102) | Denver Broncos at Pittsburgh Steelers | +1.3% | typical outcome 11 against a line of 14.5; chance over: ours 49%, Pinnacle 53%; role down (38% share last two games vs 56%) (-9% on the projection) | under the minimum edge | `prop|00-0037228|carries|under|14.5|401873083` |
-| Tory Horton over 3.5 Receiving Yards (Pinnacle -114) | Seattle Seahawks at San Francisco 49ers | +1.2% | typical outcome 13.8 against a line of 3.5; chance over: ours 54%, Pinnacle 50% | under the minimum edge | `prop|00-0040648|receiving_yards|over|3.5|401873091` |
-| Jack Bech over 1.5 Receptions (Pinnacle +111) | Las Vegas Raiders at Cleveland Browns | +1.0% | typical outcome 2 against a line of 1.5; chance over: ours 48%, Pinnacle 44% | under the minimum edge | `prop|00-0040729|receptions|over|1.5|401873086` |
-| Michael Pittman Jr. over 10.5 Receiving Yards (Pinnacle -121) | Denver Broncos at Pittsburgh Steelers | +0.9% | typical outcome 26.4 against a line of 10.5; chance over: ours 56%, Pinnacle 52% | under the minimum edge | `prop|00-0036252|receiving_yards|over|10.5|401873083` |
+| Jonah Coleman under 19.5 Rush Attempts (Pinnacle -116) | Denver Broncos at Pittsburgh Steelers | +1.3% | typical outcome 15 against a line of 19.5; chance over: ours 45%, Pinnacle 49%; out: J.K. Dobbins; role up (67% share last two games vs 45%) (+17% on the projection) | under the minimum edge | `prop|00-0041496|carries|under|19.5|401873083` |
+| Jaylen Warren under 14.5 Rush Attempts (Pinnacle -101) | Denver Broncos at Pittsburgh Steelers | +1.2% | typical outcome 11 against a line of 14.5; chance over: ours 49%, Pinnacle 52%; role down (38% share last two games vs 56%) (-9% on the projection) | under the minimum edge | `prop|00-0037228|carries|under|14.5|401873083` |
+| Tory Horton over 3.5 Receiving Yards (Pinnacle -114) | Seattle Seahawks at San Francisco 49ers | +1.2% | typical outcome 13.6 against a line of 3.5; chance over: ours 54%, Pinnacle 50% | under the minimum edge | `prop|00-0040648|receiving_yards|over|3.5|401873091` |
+| Michael Pittman Jr. over 10.5 Receiving Yards (Pinnacle -121) | Denver Broncos at Pittsburgh Steelers | +1.0% | typical outcome 26.4 against a line of 10.5; chance over: ours 56%, Pinnacle 52% | under the minimum edge | `prop|00-0036252|receiving_yards|over|10.5|401873083` |
 | Theo Johnson over 6.5 Receiving Yards (Pinnacle -108) | New York Giants at Indianapolis Colts | +0.9% | typical outcome 19.4 against a line of 6.5; chance over: ours 53%, Pinnacle 49% | under the minimum edge | `prop|00-0039847|receiving_yards|over|6.5|401873088` |
 | Justin Jefferson under 85.5 Receiving Yards (Pinnacle -114) | Atlanta Falcons at Minnesota Vikings | +0.9% | typical outcome 52.3 against a line of 85.5; chance over: ours 46%, Pinnacle 50% | under the minimum edge | `prop|00-0036322|receiving_yards|under|85.5|401873084` |
 | Quinshon Judkins over 1.5 Receptions (Pinnacle +116) | Las Vegas Raiders at Cleveland Browns | +0.8% | typical outcome 2 against a line of 1.5; chance over: ours 47%, Pinnacle 43% | under the minimum edge | `prop|00-0040784|receptions|over|1.5|401873086` |
+| Jack Bech over 1.5 Receptions (Pinnacle +105) | Las Vegas Raiders at Cleveland Browns | +0.7% | typical outcome 2 against a line of 1.5; chance over: ours 50%, Pinnacle 46% | under the minimum edge | `prop|00-0040729|receptions|over|1.5|401873086` |
 | Justin Jefferson under 6.5 Receptions (Pinnacle -118) | Atlanta Falcons at Minnesota Vikings | +0.7% | typical outcome 5 against a line of 6.5; chance over: ours 45%, Pinnacle 49% | under the minimum edge | `prop|00-0036322|receptions|under|6.5|401873084` |
 
 ## News on this card (adjustments.yaml)
@@ -51,6 +51,7 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Wagerhouse trailing Pinnacle | Pittsburgh Steelers +3 (Denver Broncos at Pittsburgh Steelers) | -120 | Wagerhouse +3, Pinnacle +2.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Under 37 (Denver Broncos at Pittsburgh Steelers) | -110 | Wagerhouse 37, Pinnacle 36 |
 | Wagerhouse trailing Pinnacle | Denver Broncos -3 (Denver Broncos at Pittsburgh Steelers) | -120 | Wagerhouse +3, Pinnacle +3.5 (home spread) |
+| NFL derivatives (halves, team totals) | Pittsburgh Steelers team total over 16.5 (Denver Broncos at Pittsburgh Steelers) | -103 | Game home team total: ours 18.4 against Pinnacle 16.5 (-103), +7.8% |
 | Wagerhouse trailing Pinnacle | Baltimore Ravens +7 (Baltimore Ravens at Houston Texans) | -120 | Wagerhouse -7, Pinnacle -6.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 40 (New York Jets at Miami Dolphins) | -110 | Wagerhouse 40, Pinnacle 41 |
 | Wagerhouse trailing Pinnacle | Over 49 (Tennessee Titans at Jacksonville Jaguars) | -110 | Wagerhouse 49, Pinnacle 50 |

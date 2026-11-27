@@ -13,7 +13,11 @@ checks:
     source: "https://www.espn.com/nfl/injuries"
   - key: "401873092|side|home"
     verdict: hold
-    why: "Carson Beck (back) was a non-participant Wednesday and Thursday (Darren Urban, ESPN feed Nov 26 13:11 MT), Josh Johnson is preparing to start (LaFleur, ESPN feed Nov 25 12:27 MT) and Minshew is on injured reserve. The model assumes the usual starter; Washington laying 7 on the road already prices a backup. No Friday report yet in the feed or a web search."
+    why: "Friday 11:34 MT: Mike LaFleur ruled Carson Beck (back) out for Sunday and Josh Johnson starts (Josh Weinfuss and Darren Urban, ESPN feed Nov 27 10:36 and 10:40 MT). This confirms what the market has priced since the line opened: Johnson started last Sunday's 34-7 loss and was named the likely starter Nov 25 12:27 MT, and Minshew is on injured reserve. The model assumes the usual starter; Washington around 7 on the road (DraftKings opened 7.5, Pinnacle 6.5 now) already prices Johnson, so nothing says the market is wrong."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873083|team_total|home_over"
+    verdict: hold
+    why: "Mason Rudolph starts for Pittsburgh today and Aaron Rodgers was waived (ESPN feed Nov 25 14:48 MT); the engine shows Pinnacle has moved 2 of the 2.5 points expected for that news. The model's own handicap is built on Rodgers-era play, and a 16.5 team total prices Rudolph. No newer Steelers or Broncos news in the feed Friday; nothing says the market is wrong."
     source: "https://www.espn.com/nfl/injuries"
   - key: "401873090|side|away"
     verdict: clear

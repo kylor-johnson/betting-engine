@@ -10,7 +10,7 @@ Luck range: how far the units could land from zero by chance alone for a bettor 
 |---|---|---|---|---|---|---|
 | NBA | prop | 5 | 3-2 | +0.67 | ±2.51 | -3.0% on 5 |
 | NBA | team_total | 3 | 0-3 | -1.50 | ±1.62 | -5.5% on 3 |
-| NFL | prop | 2 | 2-0 | +1.04 | ±1.52 | -2.1% on 2 |
+| NFL | prop | 4 | 2-2 | +0.04 | ±2.16 | -2.1% on 2 |
 | NFL | team_total | 2 | 1-1 | -0.02 | ±1.43 | +2.5% on 2 |
 | NFL | total | 2 | 1-1 | -0.05 | ±1.35 | +2.4% on 2 |
 
@@ -25,7 +25,7 @@ Luck range: how far the units could land from zero by chance alone for a bettor 
 | NBA | side | 7 | 1.0 | 0.25 | no |
 | NBA | team_total | 15 | 0.0 | 0.4 | no |
 | NBA | total | 16 | 0.0 | 0.35 | no |
-| NFL | prop | 139 | 0.0 | 0.15 | yes |
+| NFL | prop | 227 | 0.157 | 0.15 | yes |
 | NFL | side | 4 | 0.882 | 0.25 | no |
 | NFL | team_total | 5 | 0.0 | 0.4 | no |
 | NFL | total | 3 | 1.0 | 0.35 | no |

@@ -1,6 +1,9 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
+  11:34 MT run for Carson Beck (back) ruled out Sunday by Mike LaFleur (Josh Weinfuss, ESPN feed Nov 27 10:36 MT); Josh Johnson
+  starts, as he did last week and as Arizona said on Nov 25, so the market has priced him since the line opened and no adjustment
+  is added. No side is flagged; Herbert and Purdy have no Friday update in the feed. From the 09:12 MT run:
   Scheduled 09:12 MT Friday run. No side is flagged on the sheet; the only game today is Denver at Pittsburgh, where the line has
   moved from DraftKings' opener of Pittsburgh +3 to +4.5 at Pinnacle for Rudolph, and Wagerhouse is on the same number. The ESPN feed has no quarterback note newer than
   Thursday's practice reports (Herbert and Beck did not practice, Murray limited, Purdy did not practice); Friday's final reports are
@@ -28,6 +31,14 @@ decisions:
     why_pass: >
       Kept; not flagged. Lamar Jackson has been out since Nov 1 and the market has priced Brissett for weeks. It would change
       only with news the market has not priced, such as a Stroud or Brissett injury.
+  - game: "Washington Commanders at Arizona Cardinals"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Not flagged. Beck being ruled out Friday (ESPN feed Nov 27 10:36 MT) confirms the Josh Johnson start the market has priced
+      since the open: Johnson started last week and was named the likely starter Nov 25. Pinnacle has moved toward Arizona, not
+      away, and I found nothing the market is missing.
   - game: "Seattle Seahawks at San Francisco 49ers"
     market: spread
     side: away
