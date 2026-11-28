@@ -8,7 +8,6 @@ How these are made: PLAYBOOK.md. Our team points come from the College game-scri
 
 | Pick | Game | Grade | Stake | Don't bet past | Start (MT) | Why |
 |---|---|---|---|---|---|---|
-| Utah team total under 45 (+100) | West Virginia at Utah | B | $12.5 | Utah team total under 45 | Fri 7:00 PM | our handicap West Virginia 20.2, Utah 42.4 (market West Virginia 20.0, Utah 45.1). Blended at the playbook weight, our team total number is 44.1 against Wagerhouse's 45; win chance 53.1% against 50.0% needed. |
 | Over 38.5 (-110) | Michigan at Ohio St | B | $12.5 | Over 39.5 | Sat 10:00 AM | our handicap Michigan 15.5, Ohio St 29.5 (market Michigan 14.2, Ohio St 24.2). Blended at the playbook weight, our total number is 40.8 against Wagerhouse's 38.5; win chance 56.5% against 52.4% needed. |
 | Boston College +25.5 (-110) | Boston College at Miami Florida | B | $12.5 | Boston College +25 | Sat 10:00 AM | our handicap Boston College 16.9, Miami Florida 38.0 (market Boston College 14.7, Miami Florida 39.3). Blended at the playbook weight, our side number is -23.7 against Wagerhouse's -25.5; win chance 55.6% against 52.4% needed. |
 | Wyoming +3.5 (-110) | Connecticut at Wyoming | B | $12.5 | Wyoming +3.5 | Sat 10:00 AM | our handicap Connecticut 26.7, Wyoming 26.5 (market Connecticut 24.5, Wyoming 21.2). Blended at the playbook weight, our side number is 2.6 against Wagerhouse's 3.5; win chance 57.0% against 52.4% needed. |
@@ -28,7 +27,7 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| North Texas -2.5 (-110) | UAB at North Texas | +9.4% | -5.1 / -2.6 / -12.4 | CHECK held: The market knows what the model cannot see. North Texas starter Tayven Jackson is ruled out, backup Chaston Ditta is not ready, and Chris Jimerson Jr. was hurt at Tulane (Denton Record-Chronicle, Nov 21, updated Nov 23). A model built from games with a real quarterback will make North Texas a bigger favourite than a market that has priced this. This morning's search found nothing newer. | `401862843|side|home` |
+| North Texas -2.5 (-110) | UAB at North Texas | +10.0% | -5.3 / -2.9 / -12.4 | CHECK held: The market knows what the model cannot see. North Texas starter Tayven Jackson is ruled out, backup Chaston Ditta is not ready, and Chris Jimerson Jr. was hurt at Tulane (Denton Record-Chronicle, Nov 21, updated Nov 23). A model built from games with a real quarterback will make North Texas a bigger favourite than a market that has priced this. This morning's search found nothing newer. | `401862843|side|home` |
 | Over 37 (-110) | Michigan at Ohio St | +7.7% | 40.1 / 37.4 / 45.0 | CHECK held: The market knows something the model does not weigh: Ohio State starter Julian Sayin hurt his throwing arm in October and is being held out (Eleven Warriors, October 2026; CBS Sports), so a model built partly on his games sits above a market pricing his backup. Michigan's Bryce Underwood is expected to start despite his hamstring (ESPN's Pete Thamel, Nov 26), which is what the market already assumed. Nothing here says the market is wrong. | `401858540|total|over` |
 | Georgia Tech +36 (-110) | Georgia Tech at Georgia | +6.3% | -32.9 / -35.9 / -23.7 | CHECK held: Searched again at 09:15 MT for Georgia Tech and Georgia quarterback news for this game and found no current injury or availability report for either side. Finding nothing is a hold. | `401856760|side|away` |
 | Over 41 (-110) | Sam Houston St at Florida Intl | +4.6% | 43.6 / 41.2 / 48.2 | CHECK held: Searched again this morning for Sam Houston and FIU quarterback or injury news for this game; every result was from earlier seasons. Finding nothing is a hold. | `401871082|total|over` |
@@ -42,8 +41,6 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
-| Wagerhouse trailing Pinnacle | Over 67.5 (West Virginia at Utah) | -110 | Wagerhouse 67.5, Pinnacle 68.5 |
-| Wagerhouse trailing Pinnacle | West Virginia +26 (West Virginia at Utah) | -110 | Wagerhouse -26, Pinnacle -25 (home spread) |
 | Wagerhouse trailing Pinnacle | Under 54.5 (Louisiana Tech at Georgia Southern) | -110 | Wagerhouse 54.5, Pinnacle 53.5 |
 | Wagerhouse trailing Pinnacle | Over 37.5 (Michigan at Ohio St) | -110 | Wagerhouse 37.5, Pinnacle 38.5 |
 | Wagerhouse trailing Pinnacle | Over 53.5 (Louisville at Kentucky) | -110 | Wagerhouse 53.5, Pinnacle 54.5 |

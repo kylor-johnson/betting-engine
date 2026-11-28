@@ -6,10 +6,10 @@ Pass: average closing-line value above +4 points of chance over 100 graded picks
 
 | Graded | Record | Average closing-line value | Picks with a close | Open | Pinnacle had already moved toward us (average, points) | Verdict |
 |---|---|---|---|---|---|---|
-| 0 | 0-0 | n/a | 0 | 3 | +0.7 on 3 | not enough yet |
+| 3 | 0-3 | +0.8 | 3 | 0 | +0.7 on 3 | not enough yet |
 
 | Logged (UTC) | Prop | Pinnacle price | Edge | Minutes after news | Why | Result | Closing-line value |
 |---|---|---|---|---|---|---|---|
-| Fri Nov 27 22:02 | Tyler Herro over 29.5 pra | -113 | +9.6% | 2 | out: Kasparas Jakucionis; blowout risk (spread 10) | open | n/a |
-| Fri Nov 27 22:02 | Tyler Herro over 20.5 pts | -126 | +5.4% | 2 | out: Kasparas Jakucionis; blowout risk (spread 10) | open | n/a |
-| Fri Nov 27 22:02 | Tyler Herro over 4.5 ast | +119 | +12.5% | 2 | out: Kasparas Jakucionis; blowout risk (spread 10) | open | n/a |
+| Fri Nov 27 22:02 | Tyler Herro over 29.5 pra | -113 | +9.6% | 2 | out: Kasparas Jakucionis; blowout risk (spread 10) | L | +0.0 |
+| Fri Nov 27 22:02 | Tyler Herro over 20.5 pts | -126 | +5.4% | 2 | out: Kasparas Jakucionis; blowout risk (spread 10) | L | +2.1 |
+| Fri Nov 27 22:02 | Tyler Herro over 4.5 ast | +119 | +12.5% | 2 | out: Kasparas Jakucionis; blowout risk (spread 10) | L | +0.4 |

@@ -1,11 +1,12 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Stale-number run at 09:15 MT. Searches this morning found no quarterback news published in the last few hours that
-  explains a Pinnacle move Wagerhouse has missed; nearly every result was from earlier seasons. The newest relevant
-  report is Florida State's long injury list before the Florida game (Florida State On SI via Yahoo, Nov 26 08:00 MT),
-  which is not quarterback news and which the market has already moved toward Florida for. No adjustments were added.
-  Both flagged sides are Passes and every CHECK row stays held.
+  Stale-number run at 20:04 MT. The only new quarterback item is Ohio State's Friday availability report (Detroit
+  Sports Nation, Nov 27 8:18 pm, no timezone printed): Julian Sayin is out for a fifth straight game, which the market
+  has priced for weeks. The same article calls Michigan's Bryce Underwood "a question mark" but gives no status, and
+  that would lower scoring, so it does not explain Pinnacle moving the total up. Vanderbilt's Jared Curtis and
+  Tennessee's George MacIntyre are both off the SEC report and expected to play. No adjustments were added. Both
+  flagged sides stay Passes and every CHECK row stays held.
 decisions:
   - game: "New Mexico State Aggies at Middle Tennessee Blue Raiders"
     market: spread

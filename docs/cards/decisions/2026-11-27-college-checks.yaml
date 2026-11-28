@@ -50,6 +50,15 @@ checks:
       (Wyo4News). A backup quarterback explains a lower total than a model built partly on Hughes's games. No update
       found on Hughes and nothing for UConn.
     source: "https://wyo4news.com/sports-2/cowboys-fall-24-17-in-frigid-laramie-showdown/"
+  - key: "401856765|total|over"
+    verdict: hold
+    why: >
+      Both starting quarterbacks are expected to play, which is what the market already assumes. Vanderbilt's Jared
+      Curtis is not on the SEC report and Clark Lea expects him to play despite the wrist (The Tennessean via Yahoo, Nov
+      26 01:34 UTC). Tennessee's George MacIntyre is off the report after playing through a knee injury and rotating with
+      Faizon Brandon against LSU (News USA Today, Nov 26). Vanderbilt's backup Blaze Berlowitz is out, which is also
+      known. Nothing says the market's total is wrong. Hold.
+    source: "https://news-usa.today/no-5-tennessee-lists-bishop-carter-questionable-vs-vanderbilt-macintyre-off-report/"
   - key: "401862841|total|over"
     verdict: hold
     why: >
