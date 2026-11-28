@@ -30,11 +30,11 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| North Texas -2.5 (-110) | UAB at North Texas | +9.5% | -5.2 / -2.7 / -12.4 | CHECK held: The market knows what the model cannot see. North Texas starter Tayven Jackson is ruled out, backup Chaston Ditta is not ready, and Chris Jimerson Jr. was hurt at Tulane (Denton Record-Chronicle, Nov 21, updated Nov 23). A model built from games with a real quarterback will make North Texas a bigger favourite than a market that has priced this. This morning's search found nothing newer. | `401862843|side|home` |
+| North Texas -2.5 (-110) | UAB at North Texas | +9.4% | -5.1 / -2.6 / -12.4 | CHECK held: The market knows what the model cannot see. North Texas starter Tayven Jackson is ruled out, backup Chaston Ditta is not ready, and Chris Jimerson Jr. was hurt at Tulane (Denton Record-Chronicle, Nov 21, updated Nov 23). A model built from games with a real quarterback will make North Texas a bigger favourite than a market that has priced this. This morning's search found nothing newer. | `401862843|side|home` |
 | Over 37 (-110) | Michigan at Ohio St | +7.7% | 40.1 / 37.4 / 45.0 | CHECK held: The market knows something the model does not weigh: Ohio State starter Julian Sayin hurt his throwing arm in October and is being held out (Eleven Warriors, October 2026; CBS Sports), so a model built partly on his games sits above a market pricing his backup. Michigan's Bryce Underwood is expected to start despite his hamstring (ESPN's Pete Thamel, Nov 26), which is what the market already assumed. Nothing here says the market is wrong. | `401858540|total|over` |
-| Georgia Tech +35.5 (-110) | Georgia Tech at Georgia | +6.6% | -32.3 / -35.2 / -23.7 | CHECK held: Searched again at 09:15 MT for Georgia Tech and Georgia quarterback news for this game and found no current injury or availability report for either side. Finding nothing is a hold. | `401856760|side|away` |
-| Auburn +15.5 (-110) | Auburn at Alabama | +4.8% | -12.6 / -14.4 / -7.5 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401856757|side|away` |
+| Georgia Tech +35.5 (-110) | Georgia Tech at Georgia | +5.8% | -32.8 / -35.9 / -23.7 | CHECK held: Searched again at 09:15 MT for Georgia Tech and Georgia quarterback news for this game and found no current injury or availability report for either side. Finding nothing is a hold. | `401856760|side|away` |
 | Over 41 (-110) | Sam Houston St at Florida Intl | +4.6% | 43.6 / 41.2 / 48.2 | CHECK held: Searched again this morning for Sam Houston and FIU quarterback or injury news for this game; every result was from earlier seasons. Finding nothing is a hold. | `401871082|total|over` |
+| Over 43 (-110) | Tennessee at Vanderbilt | +4.4% | 45.7 / 43.0 / 50.6 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401856765|total|over` |
 
 ## News on this card (adjustments.yaml)
 
@@ -49,18 +49,19 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 | Wagerhouse trailing Pinnacle | Texas -11 (Texas at Texas A&M) | -110 | Wagerhouse +11, Pinnacle +12 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 67.5 (West Virginia at Utah) | -110 | Wagerhouse 67.5, Pinnacle 68.5 |
 | Wagerhouse trailing Pinnacle | West Virginia +26 (West Virginia at Utah) | -110 | Wagerhouse -26, Pinnacle -25 (home spread) |
-| Wagerhouse trailing Pinnacle | Over 53.5 (Louisville at Kentucky) | -110 | Wagerhouse 53.5, Pinnacle 54.5 |
+| Wagerhouse trailing Pinnacle | Miami Florida -24.5 (Boston College at Miami Florida) | -110 | Wagerhouse -24.5, Pinnacle -25.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 37.5 (Michigan at Ohio St) | -110 | Wagerhouse 37.5, Pinnacle 38.5 |
+| Wagerhouse trailing Pinnacle | Over 53.5 (Louisville at Kentucky) | -110 | Wagerhouse 53.5, Pinnacle 54.5 |
 | Wagerhouse trailing Pinnacle | Over 53 (North Carolina St at North Carolina) | -110 | Wagerhouse 53, Pinnacle 54 |
 | Wagerhouse trailing Pinnacle | Under 54.5 (Louisiana Tech at Georgia Southern) | -110 | Wagerhouse 54.5, Pinnacle 53.5 |
 | Wagerhouse trailing Pinnacle | Under 50 (LSU at Arkansas) | -110 | Wagerhouse 50, Pinnacle 49 |
 | Wagerhouse trailing Pinnacle | Under 54 (Kennesaw St at Western Kentucky) | -110 | Wagerhouse 54, Pinnacle 53 |
 | Wagerhouse trailing Pinnacle | Over 49.5 (Southern Miss at Old Dominion) | -110 | Wagerhouse 49.5, Pinnacle 50.5 |
 | Wagerhouse trailing Pinnacle | UL Monroe +6 (Marshall at UL Monroe) | -110 | Wagerhouse +6, Pinnacle +5 (home spread) |
-| Wagerhouse trailing Pinnacle | Over 40.5 (Sam Houston St at Florida Intl) | -110 | Wagerhouse 40.5, Pinnacle 41.5 |
 | Wagerhouse trailing Pinnacle | UL Lafayette -4.5 (UL Lafayette at Georgia St) | -110 | Wagerhouse +4.5, Pinnacle +5.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Missouri St +18.5 (Liberty at Missouri St) | -110 | Wagerhouse +18.5, Pinnacle +17.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 48.5 (Central Florida at Colorado) | -110 | Wagerhouse 48.5, Pinnacle 49.5 |
+| Wagerhouse trailing Pinnacle | Over 40.5 (Sam Houston St at Florida Intl) | -110 | Wagerhouse 40.5, Pinnacle 41.5 |
 | Wagerhouse trailing Pinnacle | Over 50.5 (Virginia at Virginia Tech) | -110 | Wagerhouse 50.5, Pinnacle 52 |
 | Wagerhouse trailing Pinnacle | Cincinnati +15.5 (Cincinnati at BYU) | -110 | Wagerhouse -15.5, Pinnacle -14.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Under 50.5 (UTEP at Northern Illinois) | -110 | Wagerhouse 50.5, Pinnacle 49.5 |
