@@ -9,6 +9,20 @@ checks:
       the quarterback losses and moved from about 4.5 to 7 during the week. South Carolina's LaNorris Sellers has an
       ankle injury but is playing, which is also known. Hold.
     source: "https://www.theclemsoninsider.com/2026/11/22/swinney-updates-status-of-injured-qb/"
+  - key: "401862843|team_total|home_over"
+    verdict: hold
+    why: >
+      Same reason as the North Texas side row: the market knows North Texas is down to a reserve quarterback, with
+      starter Tayven Jackson ruled out and Chris Jimerson Jr. hurt at Tulane (Denton Record-Chronicle, Nov 21, updated
+      Nov 23). The model's scoring number comes from games with a healthy starter. A 10:23 MT search found nothing newer.
+    source: "https://dentonrc.com/sports/colleges/mean_green/unt-falls-in-heartbreaker-at-tulane-after-losing-third-qb-this-season/article_43584c12-0f62-422b-a74d-93de23f88d88.html"
+  - key: "401856765|team_total|home_over"
+    verdict: hold
+    why: >
+      Vanderbilt starter Jared Curtis was left off the SEC availability report despite being banged up, so he is expected
+      to play; backup Blaze Berlowitz is out (SEC reports Nov 26 to Nov 27). The market already assumes Curtis plays.
+      I found nothing that says the Vanderbilt team total is wrong. Hold.
+    source: "https://www.si.com/college/vanderbilt/football/first-vanderbilt-football-injury-report-before-rivalry-game-against-no-5-tennessee"
   - key: "401856875|total|over"
     verdict: hold
     why: >
