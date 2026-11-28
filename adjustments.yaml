@@ -5,27 +5,19 @@
 # `game` and `team` must be written exactly as Wagerhouse names them ("Away at Home"); `uv run engine news` lists any entry that matches
 # no game. Sizes per sport: ops/agent_prompt_<sport>.md. Remove an entry once the game is played.
 adjustments:
-  - game: "Denver Broncos at Pittsburgh Steelers"
-    team: "Pittsburgh Steelers"
+  - game: "New England Patriots at Los Angeles Chargers"
+    team: "Los Angeles Chargers"
     market: spread
     points: -2.5
-    reason: "Mason Rudolph will start Friday against Denver in place of Aaron Rodgers (Tom Pelissero, Rotoworld relay via ESPN feed, Nov 24 21:25 MT); Rodgers was not at the facility Wednesday morning (Jordan Schultz, Nov 25 07:20 MT). Usual starter out, sized at the measured 2.5."
+    reason: "Justin Herbert (concussion) was ruled out for Sunday against the Patriots (ESPN feed, Nov 27 15:24 MT); DJ Uiagalelei starts (Mike Garafolo, NFL Network, ESPN feed Nov 27 15:29 MT). Usual starter out, sized at the measured 2.5. news_at is the earliest sourced report that he was in doubt (did not practice Wednesday or Thursday, Questionable; ESPN feed Nov 26 14:00 MT), because the market moved for that, not only for Friday's ruling."
     source: "https://www.espn.com/nfl/injuries"
-    added: "2026-11-25 08:04 MT"
-    news_at: "2026-11-24 21:25 MT"
-  - game: "Dallas Mavericks at Phoenix Suns"
-    team: "Dallas Mavericks"
+    added: "2026-11-28 08:19 MT"
+    news_at: "2026-11-26 14:00 MT"
+  - game: "Seattle Seahawks at San Francisco 49ers"
+    team: "San Francisco 49ers"
     market: spread
-    points: -3
-    reason: "Kyrie Irving (knee) was ruled out for Friday's game against the Suns (Noah Weber, TheSmokingCuban.com, via ESPN feed, Nov 27 17:30 MT); he had been questionable for knee management since 12:07 MT. Star guard out, sized 3 (not measured, range 2 to 4). Merged with the earlier Dereck Lively II (foot) out entry (official report, Nov 26 16:56 MT), which is a day old and long priced, so it adds nothing here."
-    source: "https://www.espn.com/nba/injuries"
-    added: "2026-11-27 18:30 MT"
-    news_at: "2026-11-27 17:30 MT"
-  - game: "Golden State Warriors at Portland Trail Blazers"
-    team: "Portland Trail Blazers"
-    market: spread
-    points: -2
-    reason: "Damian Lillard (right calf tightness) was ruled out for Friday's game against the Warriors (official report via ESPN feed, Nov 27 11:38 MT); he was not on the report before. Starting guard out, sized 2 (not measured, range 1.5 to 3)."
-    source: "https://www.espn.com/nba/injuries"
-    added: "2026-11-27 15:00 MT"
-    news_at: "2026-11-27 11:38 MT"
+    points: -2.5
+    reason: "Kyle Shanahan ruled Brock Purdy (ankle) out for Sunday against Seattle (Jennifer Lee Chan, NBC Sports Bay Area, ESPN feed Nov 27 15:25 MT); Mac Jones starts (ESPN feed Nov 27 15:40 MT). Usual starter out, sized at the measured 2.5."
+    source: "https://www.espn.com/nfl/injuries"
+    added: "2026-11-28 08:19 MT"
+    news_at: "2026-11-27 15:25 MT"

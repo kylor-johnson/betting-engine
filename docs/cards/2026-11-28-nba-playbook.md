@@ -16,26 +16,26 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Charlotte Hornets -6 (-110) | Brooklyn Nets at Charlotte Hornets | +3.4% | -7.7 / -6.4 / -11.9 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401910047|side|home` |
-| Washington Wizards team total over 107.5 (-115) | Orlando Magic at Washington Wizards | +3.0% | 109.5 / 108.0 / 111.7 | under the minimum edge | `401910046|team_total|home_over` |
-| Over 234 (-110) | Indiana Pacers at Chicago Bulls | +1.9% | 236.0 / 233.6 / 240.4 | under the minimum edge | `401910048|total|over` |
-| Philadelphia 76ers +13 (-110) | Philadelphia 76ers at Houston Rockets | +1.1% | -12.0 / -12.6 / -10.2 | under the minimum edge | `401910050|side|away` |
+| Charlotte Hornets team total over 109.5 (-115) | Brooklyn Nets at Charlotte Hornets | +3.8% | 111.7 / 109.1 / 115.6 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401910047|team_total|home_over` |
+| Over 219.5 (-110) | Orlando Magic at Washington Wizards | +2.0% | 221.7 / 219.4 / 225.8 | under the minimum edge | `401910046|total|over` |
+| Philadelphia 76ers team total over 103.5 (-115) | Philadelphia 76ers at Houston Rockets | +1.9% | 105.0 / 103.7 / 107.0 | under the minimum edge | `401910050|team_total|away_over` |
+| Over 233.5 (-110) | Indiana Pacers at Chicago Bulls | +1.8% | 235.6 / 233.0 / 240.4 | under the minimum edge | `401910048|total|over` |
 | Over 228.5 (-110) | Oklahoma City Thunder at Milwaukee Bucks | -1.5% | 228.8 / 228.6 / 229.2 | under the minimum edge | `401910049|total|over` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
+| Anfernee Simons under 2.5 Threes Made (Pinnacle +104) | Philadelphia 76ers at Houston Rockets | +2.1% | typical outcome 2 against a line of 2.5; chance over: ours 49%, Pinnacle 54%; second night of a back-to-back (-3% on the projection) | under the minimum edge | `prop|4351851|fg3m|under|2.5|401910050` |
+| Anfernee Simons under 14.5 Points (Pinnacle -107) | Philadelphia 76ers at Houston Rockets | +1.9% | typical outcome 11 against a line of 14.5; chance over: ours 46%, Pinnacle 52%; out: Dean Wade, LeBron James, Jaylen Brown; second night of a back-to-back (+10% on the projection) | under the minimum edge | `prop|4351851|pts|under|14.5|401910050` |
+| Pascal Siakam under 34.5 Pts & Rebs & Asts (Pinnacle -114) | Indiana Pacers at Chicago Bulls | +1.9% | typical outcome 29 against a line of 34.5; chance over: ours 45%, Pinnacle 50%; second night of a back-to-back (-3% on the projection) | under the minimum edge | `prop|3149673|pra|under|34.5|401910048` |
+| Tyrese Maxey under 37.5 Pts & Rebs & Asts (Pinnacle -118) | Philadelphia 76ers at Houston Rockets | +1.7% | typical outcome 31.8 against a line of 37.5; chance over: ours 44%, Pinnacle 49%; out: Dean Wade, LeBron James, Jaylen Brown; second night of a back-to-back; blowout risk (spread 12.5) (+5% on the projection) | under the minimum edge | `prop|4431678|pra|under|37.5|401910050` |
+| Tyrese Maxey under 27.5 Points (Pinnacle -115) | Philadelphia 76ers at Houston Rockets | +1.3% | typical outcome 23.8 against a line of 27.5; chance over: ours 45%, Pinnacle 50%; out: Dean Wade, LeBron James, Jaylen Brown; second night of a back-to-back; blowout risk (spread 12.5) (+5% on the projection) | under the minimum edge | `prop|4431678|pts|under|27.5|401910050` |
+| Kentavious Caldwell-Pope under 7.5 Points (Pinnacle +100) | Philadelphia 76ers at Houston Rockets | +1.2% | typical outcome 6 against a line of 7.5; chance over: ours 49%, Pinnacle 53%; out: Dean Wade, LeBron James, Jaylen Brown; second night of a back-to-back (+10% on the projection) | under the minimum edge | `prop|2581018|pts|under|7.5|401910050` |
+| VJ Edgecombe under 17.5 Points (Pinnacle -132) | Philadelphia 76ers at Houston Rockets | +1.1% | typical outcome 13 against a line of 17.5; chance over: ours 42%, Pinnacle 47%; out: Dean Wade, LeBron James, Jaylen Brown; second night of a back-to-back; blowout risk (spread 12.5) (+5% on the projection) | under the minimum edge | `prop|5124612|pts|under|17.5|401910050` |
 | Jalen Suggs under 11.5 Points (Pinnacle -108) | Orlando Magic at Washington Wizards | +1.0% | typical outcome 9 against a line of 11.5; chance over: ours 47%, Pinnacle 51% | under the minimum edge | `prop|4432165|pts|under|11.5|401910046` |
-| Josh Giddey under 12.5 Points (Pinnacle +100) | Indiana Pacers at Chicago Bulls | +0.6% | typical outcome 11 against a line of 12.5; chance over: ours 49%, Pinnacle 53% | under the minimum edge | `prop|4871145|pts|under|12.5|401910048` |
-| Kyshawn George over 15.5 Points (Pinnacle -122) | Orlando Magic at Washington Wizards | +0.3% | typical outcome 18 against a line of 15.5; chance over: ours 55%, Pinnacle 51% | under the minimum edge | `prop|5174563|pts|over|15.5|401910046` |
-| Jared McCain under 2.5 Threes Made (Pinnacle -106) | Oklahoma City Thunder at Milwaukee Bucks | -0.3% | typical outcome 2 against a line of 2.5; chance over: ours 49%, Pinnacle 52%; blowout risk (spread 11.5) (-4% on the projection) | under the minimum edge | `prop|4683778|fg3m|under|2.5|401910049` |
-| Ajay Mitchell under 17.5 Points (Pinnacle +102) | Oklahoma City Thunder at Milwaukee Bucks | -0.3% | typical outcome 15.9 against a line of 17.5; chance over: ours 51%, Pinnacle 54%; blowout risk (spread 11.5) (-4% on the projection) | under the minimum edge | `prop|4900671|pts|under|17.5|401910049` |
-| Kenrich Williams over 1.5 Threes Made (Pinnacle +120) | Oklahoma City Thunder at Milwaukee Bucks | -0.4% | typical outcome 2 against a line of 1.5; chance over: ours 45%, Pinnacle 43% | under the minimum edge | `prop|3133626|fg3m|over|1.5|401910049` |
-| Jalen Smith under 7.5 Rebounds (Pinnacle +111) | Indiana Pacers at Chicago Bulls | -0.5% | typical outcome 7 against a line of 7.5; chance over: ours 53%, Pinnacle 56% | under the minimum edge | `prop|4397189|reb|under|7.5|401910048` |
-| Myles Turner under 8.5 Points (Pinnacle +100) | Oklahoma City Thunder at Milwaukee Bucks | -0.5% | typical outcome 7 against a line of 8.5; chance over: ours 50%, Pinnacle 53%; second night of a back-to-back (-3% on the projection) | under the minimum edge | `prop|3133628|pts|under|8.5|401910049` |
-| Jalen Suggs under 1.5 Threes Made (Pinnacle +108) | Orlando Magic at Washington Wizards | -0.7% | typical outcome 1 against a line of 1.5; chance over: ours 53%, Pinnacle 55% | under the minimum edge | `prop|4432165|fg3m|under|1.5|401910046` |
-| Myles Turner over 5.5 Rebounds (Pinnacle -140) | Oklahoma City Thunder at Milwaukee Bucks | -1.0% | typical outcome 7 against a line of 5.5; chance over: ours 57%, Pinnacle 55% | under the minimum edge | `prop|3133628|reb|over|5.5|401910049` |
+| Grayson Allen over 12.5 Points (Pinnacle -104) | Brooklyn Nets at Charlotte Hornets | +0.9% | typical outcome 14.1 against a line of 12.5; chance over: ours 52%, Pinnacle 48%; listed Questionable (official report); not adjusted | under the minimum edge | `prop|3135045|pts|over|12.5|401910047` |
+| Coby White under 2.5 Threes Made (Pinnacle -148) | Brooklyn Nets at Charlotte Hornets | +0.7% | typical outcome 1 against a line of 2.5; chance over: ours 40%, Pinnacle 44% | under the minimum edge | `prop|4395651|fg3m|under|2.5|401910047` |
 
 ## News on this card (adjustments.yaml)
 

@@ -1,0 +1,81 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  Scheduled 08:19 MT Saturday run. Friday afternoon Justin Herbert (concussion) and Brock Purdy (ankle) were both ruled out
+  (ESPN feed Nov 27 15:24 and 15:25 MT); DJ Uiagalelei and Mac Jones start. I added both to adjustments.yaml, and the engine shows
+  Pinnacle has already moved for both, so they count for nothing. Kyler Murray carries no injury designation for Sunday (Emily
+  Leiker, Star Tribune, ESPN feed Nov 27 14:54 MT), but nobody has said he starts, so there is no entry. The only flagged side is
+  the wind model's Under in Las Vegas at Cleveland, a Conditional. The wind forecast for New Orleans at Cincinnati was unavailable
+  (Open-Meteo unreachable).
+decisions:
+  - game: "Las Vegas Raiders at Cleveland Browns"
+    market: total
+    side: under
+    status: Conditional
+    summary: >
+      The tested wind model's pick: Cleveland's forecast is about 17 mph of wind at kickoff with rain, and the model says that takes
+      points off the total that the current number has only partly removed.
+    condition: "The kickoff wind forecast is still at or above 17 mph two hours before kickoff."
+    reasons:
+      price: >
+        This is the wind model's pick (forecast 17.1 mph, 7.2 mm of rain, Open-Meteo, 34 hours before kickoff). The model went
+        156-104 at a 2+ point edge historically but only 74-62 since 2024, and Unders on day-before forecasts went 94-76: positive,
+        not proven (docs/research/05).
+      matchup: >
+        Context only. Cleveland's offense is 24th in EPA per play, 29th in points per drive and 28th in red-zone touchdown rate
+        (51% against a league 63%). Las Vegas has scored 2.48 points per drive against 2.02 expected from its success rate, with a
+        +3 turnover margin, so its scoring has run hot. The efficiency total is not a reason.
+      situation: >
+        Sunday night game in Cleveland, open air. Deshaun Watson and Fernando Mendoza are both active with no injury note in the
+        feed.
+      priced_in: >
+        The total opened 40.5 at DraftKings and is 39.5 at Pinnacle and 38.5 at DraftKings now, so the market has already taken
+        about a point or more off, probably partly for this weather. The wind model says the full effect is larger than that.
+        That is the model's call, not sourced news.
+      kills_it: >
+        The forecast drops below 17 mph, the rain or wind arrives before or after the game window, or the total falls further
+        before kickoff so the model's edge is gone.
+  - game: "Atlanta Falcons at Minnesota Vikings"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Not flagged. Kyler Murray (hamstring) carries no injury designation for Sunday (Emily Leiker, Star Tribune, ESPN feed Nov 27
+      14:54 MT), and the team was reported targeting this game for his return, but I found no report naming him the starter over
+      Kirk Cousins. Pinnacle has moved from DraftKings' opener of Minnesota -6.5 to -7, which fits a likely Murray return.
+  - game: "Baltimore Ravens at Houston Texans"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept; not flagged. The market has priced Jacoby Brissett for weeks. C.J. Stroud is active with no new note in the feed.
+  - game: "Washington Commanders at Arizona Cardinals"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept; not flagged. Carson Beck (back) is out and Josh Johnson starts (Mike LaFleur via Josh Weinfuss, ESPN feed Nov 27 10:36
+      MT), which the market has priced since the open. Nothing newer.
+  - game: "New York Giants at Indianapolis Colts"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept; not flagged this morning. No new Colts or Giants quarterback news in the feed; the move from DraftKings' 6.5 opener
+      toward the Colts has no news behind it that I can find.
+  - game: "Seattle Seahawks at San Francisco 49ers"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Not flagged. Purdy was ruled out Friday 15:25 MT and Mac Jones starts; the line has gone from DraftKings' 49ers -3 opener to
+      49ers +1 at Pinnacle and Wagerhouse, and the engine shows Pinnacle has moved more than the measured size. Nothing is left
+      unpriced.
+  - game: "New England Patriots at Los Angeles Chargers"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Not flagged. Herbert is out and DJ Uiagalelei starts (ESPN feed Nov 27 15:24 and 15:29 MT); the line has gone from DraftKings'
+      Chargers -1.5 opener to Chargers +2.5 at Pinnacle, and the engine shows that move covers the measured size. Nothing is left
+      unpriced.
