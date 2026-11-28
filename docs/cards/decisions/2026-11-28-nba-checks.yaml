@@ -1,5 +1,5 @@
 checks:
   - key: "401910047|team_total|home_over"
     verdict: hold
-    why: "Charlotte is without Kon Knueppel (hamstring, re-evaluated in four weeks from Nov 8) and Dennis Schroder (hamstring, out since Nov 24 15:32 MT). Grayson Allen (concussion) is questionable for tonight (feed, Nov 27 15:17 MT), and Ryan Kalkbrenner (hip) is probable. Our box-score script cannot see a perimeter rotation this thin with Allen in doubt; a lower Charlotte number is what the market should post. A web search found no newer Charlotte status and no source saying the market is wrong."
-    source: "https://www.espn.com/nba/injuries"
+    why: "Re-checked at 10:00 MT. Charlotte is still without Kon Knueppel (hamstring, re-evaluated in four weeks from Nov 8) and Dennis Schroder (hamstring, out since Nov 24 15:32 MT). Grayson Allen (concussion protocol) is still questionable for tonight (NBC Sports and CBS Sports, Nov 27; feed Nov 27 15:17 MT), with no final status found; Ryan Kalkbrenner (hip) is probable. The market is pricing a thin Charlotte backcourt with Allen in doubt, which our box-score script cannot see. I found no source saying the market has this wrong."
+    source: "https://www.nbcsports.com/fantasy/basketball/player-news/2026-11-27/grayson-allen-concussion-questionable-vs-nets"
