@@ -21,3 +21,19 @@ adjustments:
     source: "https://www.espn.com/nfl/injuries"
     added: "2026-11-28 08:19 MT"
     news_at: "2026-11-27 15:25 MT"
+  - game: "Philadelphia 76ers at Houston Rockets"
+    team: "Philadelphia 76ers"
+    market: spread
+    points: -4
+    reason: "Joel Embiid (right foot plantar fasciitis management) and LeBron James (back injury management) were both ruled out for Saturday at Houston (Kris Rhim, ESPN, via the feed, Nov 27 22:46 and 22:48 MT), on top of Jaylen Brown (hamstring, not with the team, Kris Rhim, Nov 27 16:15 MT). Two stars out is more than the engine's NBA limit, so sized at the 4-point cap; the NBA size is not measured."
+    source: "https://www.espn.com/nba/injuries"
+    added: "2026-11-28 08:26 MT"
+    news_at: "2026-11-27 22:46 MT"
+  - game: "Indiana Pacers at Chicago Bulls"
+    team: "Chicago Bulls"
+    market: spread
+    points: -1.5
+    reason: "Norman Powell (hamstring) is out for Saturday against the Pacers (feed, Nov 27 18:54 MT). Rotation scorer and starter, sized at the starter range of 1 to 2 points; not measured."
+    source: "https://www.espn.com/nba/injuries"
+    added: "2026-11-28 08:26 MT"
+    news_at: "2026-11-27 18:54 MT"
