@@ -1,12 +1,20 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Stale-number run at 07:05 MT. I searched for quarterback news from the last few hours for the flagged game
-  (Jacksonville State at Delaware), for UCF at Colorado, and across Saturday's slate. I found nothing timestamped that
-  explains Pinnacle's moves. The only current item is that UCF's Alonza Barnett III is back as the starter (Denver
-  Gazette, Nov 27), which the market already assumes. No adjustments were added, the one flagged side is a Pass, and
-  every CHECK row stays held.
+  Scheduled 08:23 MT run. Saturday's quarterback news is already in the lines: Illinois' Katin Houser was ruled out on
+  Friday's Big Ten report (WCIA via Yahoo, Nov 27 19:27 MT) after being questionable since Wednesday, and Northwestern
+  has moved from about 3 to 5 since the opener; Michigan State's Alessio Milivojevic misses a second straight game and
+  Clemson starts its third-string quarterback, both known all week. No adjustments were added, the one flagged side is
+  a Pass, and every CHECK row is held.
 decisions:
+  - game: "Texas State Bobcats at Utah State Aggies"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      The only edge is Wagerhouse sitting half a point above Pinnacle on Utah State, which is a price gap with no news
+      behind it. I searched for Texas State and Utah State quarterback news for tonight and found nothing current; the
+      latest item is that Utah State has settled on Grady Brosterhous as its starter, which the market already assumes.
   - game: "Jacksonville State Gamecocks at Delaware Blue Hens"
     market: spread
     side: home

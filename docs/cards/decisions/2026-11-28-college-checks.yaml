@@ -1,4 +1,14 @@
 checks:
+  - key: "401856764|side|home"
+    verdict: hold
+    why: >
+      The market knows what the model cannot see. Clemson is down to its third-string quarterback, former walk-on
+      Trent Pearman: Christopher Vizzina is ruled out with a severe concussion and Tait Reynolds is out for the season
+      after knee surgery (Clemson Insider, Nov 22; HEAVY via Yahoo, Nov 23 03:21 UTC; Clemson Insider preview, Nov 28).
+      The model is built from games with a real Clemson starter, so it rates Clemson far above a market that has priced
+      the quarterback losses and moved from about 4.5 to 7 during the week. South Carolina's LaNorris Sellers has an
+      ankle injury but is playing, which is also known. Hold.
+    source: "https://www.theclemsoninsider.com/2026/11/22/swinney-updates-status-of-injured-qb/"
   - key: "401856875|total|over"
     verdict: hold
     why: >
@@ -26,9 +36,16 @@ checks:
   - key: "401856760|side|away"
     verdict: hold
     why: >
-      Searched again for Georgia Tech and Georgia quarterback news for this game and found no current injury or
-      availability report for either team. Finding nothing is a hold.
+      Searched again this morning for Georgia Tech and Georgia quarterback news. The only current item is that Georgia
+      Tech's staff was still choosing between Lincoln Kienholz and Grady Adamson (AJC preview, November). I found no
+      availability report that the market has wrong. Finding nothing is a hold.
     source: "https://www.ajc.com/sports/2026/11/everything-to-know-georgia-tech-louisville/"
+  - key: "401862841|total|over"
+    verdict: hold
+    why: >
+      Searched again this morning for Army and Rice quarterback or injury news for this game. Every result was a game
+      page or story from earlier seasons. Finding nothing is a hold.
+    source: "https://www.espn.com/college-football/game/_/gameId/401114238"
   - key: "401871082|total|over"
     verdict: hold
     why: >
