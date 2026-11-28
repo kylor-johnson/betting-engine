@@ -2,11 +2,13 @@
 
 How these are made: PLAYBOOK.md. Our team points come from the NBA game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4, props 0.25). Full-game picks: staked. Props: staked. Units: $25; A = 1 unit, B = half a unit; a $0 stake is a paper pick: do not bet it. At most one unit a game across picks and teaser legs; a pick Pinnacle has moved against since we first priced it is not issued.
 
-**Record:** 3-6-0, -1.33 units at the grade's size (-1.76 staked), closing-line value -3.8% win chance; 2 open.
+**Record:** 4-6-0, -0.89 units at the grade's size (-1.32 staked), closing-line value -4.0% win chance; 2 open.
 
 ## Issued (frozen at the number shown; $0 = paper)
 
-None open.
+| Pick | Game | Grade | Stake | Don't bet past | Start (MT) | Why |
+|---|---|---|---|---|---|---|
+| Washington Wizards team total over 107.5 (-115) | Orlando Magic at Washington Wizards | B | $12.5 | Washington Wizards team total over 107.5 | Sat 3:00 PM | our handicap Orlando Magic 114.2, Washington Wizards 111.7 (market Orlando Magic 111.7, Washington Wizards 107.8). Blended at the playbook weight, our team total number is 109.5 against Wagerhouse's 107.5; win chance 56.5% against 53.5% needed. |
 
 ## Best of the rest (C: shown, not staked)
 

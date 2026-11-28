@@ -9,10 +9,10 @@ Luck range: how far the units could land from zero by chance alone for a bettor 
 | Sport | Market | Graded picks | W-L | Units | Luck range | Closing-line value (win chance) |
 |---|---|---|---|---|---|---|
 | College | side | 3 | 1-2 | -0.55 | ±1.68 | -0.3% on 3 |
-| College | team_total | 2 | 2-0 | +0.91 | ±1.35 | -2.4% on 2 |
-| College | total | 1 | 1-0 | +0.45 | ±0.95 | +3.6% on 1 |
+| College | team_total | 4 | 2-2 | -0.09 | ±1.94 | -2.3% on 4 |
+| College | total | 2 | 1-1 | -0.05 | ±1.35 | +1.8% on 2 |
 | NBA | prop | 5 | 3-2 | +0.67 | ±2.51 | -3.0% on 5 |
-| NBA | team_total | 3 | 0-3 | -1.50 | ±1.62 | -5.5% on 3 |
+| NBA | team_total | 5 | 1-4 | -1.57 | ±2.09 | -5.4% on 4 |
 | NBA | total | 1 | 0-1 | -0.50 | ±0.95 | -3.0% on 1 |
 | NFL | prop | 4 | 2-2 | +0.04 | ±2.16 | -2.1% on 2 |
 | NFL | team_total | 2 | 1-1 | -0.02 | ±1.43 | +2.5% on 2 |
@@ -22,13 +22,13 @@ Luck range: how far the units could land from zero by chance alone for a bettor 
 
 | Sport | Market | Graded candidates | Fitted weight | Current weight | Enough to apply (40+) |
 |---|---|---|---|---|---|
-| College | side | 13 | 0.0 | 0.25 | no |
-| College | team_total | 11 | 1.0 | 0.4 | no |
-| College | total | 11 | 1.0 | 0.35 | no |
-| NBA | prop | 922 | 0.0 | 0.25 | yes |
-| NBA | side | 7 | 1.0 | 0.25 | no |
-| NBA | team_total | 15 | 0.0 | 0.4 | no |
-| NBA | total | 16 | 0.0 | 0.35 | no |
+| College | side | 16 | 0.0 | 0.25 | no |
+| College | team_total | 13 | 1.0 | 0.4 | no |
+| College | total | 14 | 1.0 | 0.35 | no |
+| NBA | prop | 1373 | 0.0 | 0.25 | yes |
+| NBA | side | 12 | 0.433 | 0.25 | no |
+| NBA | team_total | 24 | 0.0 | 0.4 | no |
+| NBA | total | 27 | 0.0 | 0.35 | no |
 | NFL | prop | 227 | 0.157 | 0.15 | yes |
 | NFL | side | 5 | 1.0 | 0.25 | no |
 | NFL | team_total | 6 | 0.247 | 0.4 | no |

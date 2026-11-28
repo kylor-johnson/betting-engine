@@ -1,0 +1,37 @@
+checks:
+  - key: "401856875|total|over"
+    verdict: hold
+    why: >
+      Searched this morning for UCF and Colorado quarterback news. Previews say UCF starter Alonza Barnett III came back
+      from an injury that cost him a long stretch and is starting again, with four touchdown passes against Iowa State
+      (Denver Gazette, Nov 27). The market already assumes he plays. I found no Colorado quarterback news. Nothing says
+      the total is wrong, so this is a hold.
+    source: "https://www.denvergazette.com/2026/11/27/colorado-hosts-ucf-in-2026-season-finale-5-storylines-to-watch/"
+  - key: "401862843|side|home"
+    verdict: hold
+    why: >
+      The market knows what the model cannot see. North Texas starter Tayven Jackson is ruled out, backup Chaston Ditta
+      is not ready, and Chris Jimerson Jr. was hurt at Tulane (Denton Record-Chronicle, Nov 21, updated Nov 23). The
+      model is built from games with a real quarterback, so it makes North Texas a bigger favourite than a market that
+      has priced the injuries. This morning's search found nothing newer.
+    source: "https://dentonrc.com/sports/colleges/mean_green/unt-falls-in-heartbreaker-at-tulane-after-losing-third-qb-this-season/article_43584c12-0f62-422b-a74d-93de23f88d88.html"
+  - key: "401858540|total|over"
+    verdict: hold
+    why: >
+      The market knows something the model does not weigh. Ohio State starter Julian Sayin is out for a fifth straight
+      game, and the market has priced that for weeks. Michigan's Bryce Underwood is expected to start despite his
+      hamstring (ESPN's Pete Thamel, Nov 26), which is what the market already assumes. Nothing newer was found this
+      morning.
+    source: "https://espn.com/college-football/story/_/id/50606615/sources-michigan-qb-bryce-underwood-play-vs-ohio-state"
+  - key: "401856760|side|away"
+    verdict: hold
+    why: >
+      Searched again for Georgia Tech and Georgia quarterback news for this game and found no current injury or
+      availability report for either team. Finding nothing is a hold.
+    source: "https://www.ajc.com/sports/2026/11/everything-to-know-georgia-tech-louisville/"
+  - key: "401871082|total|over"
+    verdict: hold
+    why: >
+      Searched again for Sam Houston and FIU quarterback or injury news for this game. Every result was from earlier
+      seasons. Finding nothing is a hold.
+    source: "https://www.espn.com/college-football/story/_/id/41952379/sam-houston-beats-florida-international-become-bowl-eligible-following-transition-fbs"

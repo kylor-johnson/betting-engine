@@ -1,0 +1,18 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  Stale-number run at 07:05 MT. I searched for quarterback news from the last few hours for the flagged game
+  (Jacksonville State at Delaware), for UCF at Colorado, and across Saturday's slate. I found nothing timestamped that
+  explains Pinnacle's moves. The only current item is that UCF's Alonza Barnett III is back as the starter (Denver
+  Gazette, Nov 27), which the market already assumes. No adjustments were added, the one flagged side is a Pass, and
+  every CHECK row stays held.
+decisions:
+  - game: "Jacksonville State Gamecocks at Delaware Blue Hens"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      The only edge is that Wagerhouse and DraftKings sit half a point under Pinnacle. DraftKings has not moved from
+      its opener, so this is a price gap with no news behind it. I searched for Delaware or Jacksonville State
+      quarterback or injury news this week, and every result was from earlier seasons. This would change only with a
+      sourced starter change that Wagerhouse has not followed.
