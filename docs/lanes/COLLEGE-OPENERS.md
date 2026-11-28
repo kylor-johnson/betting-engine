@@ -1,6 +1,6 @@
 # College openers on paper
 
-Generated Sat Nov 28, 10:23 AM MT by the hourly read. Research 23 (test T4), decision 0034. $0: never sent, never staked.
+Generated Sat Nov 28, 3:02 PM MT by the hourly read. Research 23 (test T4), decision 0034. $0: never sent, never staked.
 
 Every college game Wagerhouse posts gets our college script's own number against Wagerhouse's first number. Where we differ by 3+ points on the side or 4+ on the total, a paper pick is frozen at that first number. Graded on the move to the close (Pinnacle's last number before kickoff) and on the result at the first number.
 
@@ -57,4 +57,5 @@ Kill rule checked at 150 graded picks (12 so far): off if the average move is un
 | Sacramento St at Hawaii | away +13 | -13 | home by +8.2 | Sat 9:00 PM |
 | Sacramento St at Hawaii | over 39.5 | 39.5 | 44.5 | Sat 9:00 PM |
 | San Diego St at Boise St | away +15.5 | -15.5 | home by +10.5 | Fri 6:00 PM |
+| Texas Tech at Utah | home -2.5 | -2.5 | home by +6.2 | Fri 6:00 PM |
 | Wake Forest at Miami Florida | away +3 | -3 | home by -6.4 | Sat 10:00 AM |

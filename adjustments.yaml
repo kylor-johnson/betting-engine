@@ -37,3 +37,11 @@ adjustments:
     source: "https://www.espn.com/nba/injuries"
     added: "2026-11-28 08:26 MT"
     news_at: "2026-11-27 18:54 MT"
+  - game: "Oklahoma City Thunder at Milwaukee Bucks"
+    team: "Milwaukee Bucks"
+    market: spread
+    points: -4
+    reason: "Kyle Kuzma (left foot soreness), Tyler Herro (foot), Jaime Jaquez Jr. (right ankle impingement) and Kasparas Jakucionis (ankle) were all ruled out for Saturday against the Thunder (feed, Nov 28 12:36 to 12:45 MT; official report). Herro was not on the report before. Two starters and two rotation players out is more than the NBA limit, so sized at the 4-point cap; the NBA size is not measured."
+    source: "https://www.espn.com/nba/injuries"
+    added: "2026-11-28 15:00 MT"
+    news_at: "2026-11-28 12:36 MT"

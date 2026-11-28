@@ -1,5 +1,17 @@
 checks:
   - key: "401910047|team_total|home_over"
     verdict: hold
-    why: "Re-checked at 10:00 MT. Charlotte is still without Kon Knueppel (hamstring, re-evaluated in four weeks from Nov 8) and Dennis Schroder (hamstring, out since Nov 24 15:32 MT). Grayson Allen (concussion protocol) is still questionable for tonight (NBC Sports and CBS Sports, Nov 27; feed Nov 27 15:17 MT), with no final status found; Ryan Kalkbrenner (hip) is probable. The market is pricing a thin Charlotte backcourt with Allen in doubt, which our box-score script cannot see. I found no source saying the market has this wrong."
-    source: "https://www.nbcsports.com/fantasy/basketball/player-news/2026-11-27/grayson-allen-concussion-questionable-vs-nets"
+    why: "Re-checked at 15:00 MT. Grayson Allen (concussion) was upgraded to probable for tonight (feed, Nov 28 11:08 MT) and Brooklyn ruled out Moritz Wagner (knee; Erik Slater, ClutchPoints, feed Nov 28 11:05 MT). Both broke four hours before this read, so the current Charlotte team total already has them. Knueppel and Schroder remain out. Our box-score script does not see the thin Charlotte backcourt; I found no source saying the market has this wrong."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401910048|team_total|home_over"
+    verdict: hold
+    why: "Chicago is without Norman Powell (hamstring, out; feed Nov 27 18:54 MT) and Josh Giddey is questionable with right ankle soreness (Joel Lorenzi, The Athletic, feed Nov 28 11:23 MT). Our script counts both as playing; the market's Chicago total is pricing one starter out and another in doubt. Indiana's outs (Haliburton, Quenton Jackson; McConnell questionable) help Chicago only a little. Nothing says the market is wrong."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401910049|total|over"
+    verdict: hold
+    why: "Milwaukee ruled out Kyle Kuzma, Tyler Herro, Jaime Jaquez Jr. and Kasparas Jakucionis (feed, Nov 28 12:36 to 12:45 MT), and OKC is without Jalen Williams, Holmgren, Mara and Topic. The total has fallen from its opener since this news. Our pace-and-efficiency script does not see who is out, which explains the gap. I found nothing saying the market has this wrong."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "prop|4591725|pra|under|27.5|401910049"
+    verdict: hold
+    why: "Ryan Rollins's line sits high because Milwaukee lost Herro, Kuzma, Jaquez and Jakucionis this afternoon (feed, Nov 28 12:36 to 12:45 MT), which leaves him far more of the ball. The market is pricing that usage jump, which is bigger than our minutes model's +16%. I found no minutes limit or other news saying the market's number is too high."
+    source: "https://www.espn.com/nba/injuries"

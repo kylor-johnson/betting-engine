@@ -1,2 +1,7 @@
-slate_note: "10:00 MT run, started by official-report changes that took RJ Barrett, Nolan Traore, OG Anunoby, Jaylen Brown and Duncan Robinson off the report. Nothing says any of them was cleared: Barrett, Anunoby and Robinson play for teams that are off tonight, Traore is out for 8 to 10 weeks (HoopsHype, Nov 23), and Jaylen Brown did not travel and is still reported out at Houston (Kris Rhim, ESPN, feed Nov 27 16:15 MT). No side is flagged, the earlier news entries for Philadelphia and Chicago stand, and the Charlotte team-total CHECK stays held with Grayson Allen still questionable."
-decisions: []
+slate_note: "15:00 MT run, started by the official report. New outs for tonight: Milwaukee ruled out Kuzma, Herro, Jaquez and Jakucionis (feed, 12:36 to 12:45 MT), now in adjustments.yaml; Philadelphia added Dean Wade and Dominick Barlow (12:17 to 12:23 MT); Indiana listed Tyrese Haliburton out (hamstring, just recalled from the G League) and T.J. McConnell questionable; Anthony Black and Anthony Davis are out for Orlando at Washington, which has already tipped. Grayson Allen was upgraded to probable for Charlotte (11:08 MT) and Josh Giddey is questionable for Chicago (11:23 MT); no CHECK row is cleared."
+decisions:
+  - game: "Oklahoma City Thunder at Milwaukee Bucks"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: "The flag comes only from my own size for Milwaukee's four outs. The NBA size is not measured, Pinnacle has had over two hours since the 12:36 MT report and moved about a point and a half, and Wagerhouse already matches Pinnacle, so there is no lag to take. An edge that exists only because of my estimate is not a reason."
