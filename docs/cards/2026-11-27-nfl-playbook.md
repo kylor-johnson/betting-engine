@@ -36,7 +36,7 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Justin Jefferson under 6.5 Receptions (Pinnacle -118) | Atlanta Falcons at Minnesota Vikings | +0.7% | typical outcome 5 against a line of 6.5; chance over: ours 45%, Pinnacle 49% | under the minimum edge | `prop|00-0036322|receptions|under|6.5|401873084` |
 | Tony Pollard under 2.5 Receptions (Pinnacle +118) | Tennessee Titans at Jacksonville Jaguars | +0.6% | typical outcome 2 against a line of 2.5; chance over: ours 54%, Pinnacle 57% | under the minimum edge | `prop|00-0035261|receptions|under|2.5|401873090` |
 | Devaughn Vele over 3.5 Receptions (Pinnacle +162) | New Orleans Saints at Cincinnati Bengals | +0.5% | typical outcome 4 against a line of 3.5; chance over: ours 39%, Pinnacle 36% | under the minimum edge | `prop|00-0039424|receptions|over|3.5|401873087` |
-| Woody Marks over 28.5 Rushing Yards (Pinnacle -114) | Baltimore Ravens at Houston Texans | +0.5% | typical outcome 50.7 against a line of 28.5; chance over: ours 54%, Pinnacle 50% | under the minimum edge | `prop|00-0040583|rushing_yards|over|28.5|401873085` |
+| Deshaun Watson over 18.5 Pass Completions (Pinnacle +103) | Las Vegas Raiders at Cleveland Browns | +0.5% | typical outcome 22 against a line of 18.5; chance over: ours 50%, Pinnacle 46% | under the minimum edge | `prop|00-0033537|completions|over|18.5|401873086` |
 
 ## News on this card (adjustments.yaml)
 

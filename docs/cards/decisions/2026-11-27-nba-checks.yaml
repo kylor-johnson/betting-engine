@@ -13,5 +13,5 @@ checks:
     source: "https://www.espn.com/nba/injuries"
   - key: "401909332|total|over"
     verdict: hold
-    why: "Dallas has Dereck Lively II (foot, Nov 26 16:56 MT), Tobi Lawal, Tarik Biberovic and Sergio de Larrea out, and Kyrie Irving was listed questionable for knee management at 12:07 MT today; DraftKings opened this total 227.5 and it sits near Pinnacle's 226. A possible Irving absence is a reason the market sits below our script, not a sign it is wrong, and I found no report that Irving will play."
+    why: "Kyrie Irving (knee) was ruled out at 17:30 MT today (Noah Weber, TheSmokingCuban.com, via the feed), on top of Dereck Lively II (foot, Nov 26 16:56 MT), Tobi Lawal, Tarik Biberovic and Sergio de Larrea out. DraftKings opened this total 227.5 and it now sits near Pinnacle's 226. Dallas losing its lead scorer is a reason the market sits below our box-score script, not a sign it is wrong; nothing I found says the market has it wrong."
     source: "https://www.espn.com/nba/injuries"

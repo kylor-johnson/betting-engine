@@ -13,46 +13,14 @@ adjustments:
     source: "https://www.espn.com/nfl/injuries"
     added: "2026-11-25 08:04 MT"
     news_at: "2026-11-24 21:25 MT"
-  - game: "Milwaukee Bucks at Detroit Pistons"
-    team: "Detroit Pistons"
-    market: spread
-    points: -4
-    reason: "Cade Cunningham (knee) and Duncan Robinson (quadriceps) are out for Friday's game against the Bucks (official report via ESPN feed, Nov 26 15:25 and 15:26 MT); neither was on the report before. Star out (3 to 4) plus rotation shooter (0.5 to 1.5), neither measured; held to the engine's NBA cap of 4."
-    source: "https://www.espn.com/nba/injuries"
-    added: "2026-11-26 17:00 MT"
-    news_at: "2026-11-26 15:25 MT"
-  - game: "Philadelphia 76ers at Indiana Pacers"
-    team: "Philadelphia 76ers"
-    market: spread
-    points: -3
-    reason: "Jaylen Brown (hamstring) is out for Friday's game against the Pacers (official report via ESPN feed, Nov 26 15:13 MT); Joel Embiid (illness) is questionable on the same report and is not counted here. Star out, sized 3 (not measured, range 2.5 to 4)."
-    source: "https://www.espn.com/nba/injuries"
-    added: "2026-11-26 17:00 MT"
-    news_at: "2026-11-26 15:13 MT"
-  - game: "Miami Heat at New York Knicks"
-    team: "New York Knicks"
-    market: spread
-    points: -1.5
-    reason: "OG Anunoby (calf) is doubtful for Friday's game against the Heat (official report via ESPN feed, Nov 26 14:57 MT). Starter likely out, sized 1.5 (not measured, range 1 to 2)."
-    source: "https://www.espn.com/nba/injuries"
-    added: "2026-11-26 18:30 MT"
-    news_at: "2026-11-26 14:57 MT"
   - game: "Dallas Mavericks at Phoenix Suns"
     team: "Dallas Mavericks"
     market: spread
-    points: -1.5
-    reason: "Dereck Lively II (foot) is out for Friday's game against the Suns (official report via ESPN feed, Nov 26 16:56 MT). Starting center out, sized 1.5 (not measured, range 1 to 2)."
-    source: "https://www.espn.com/nba/injuries"
-    added: "2026-11-26 18:30 MT"
-    news_at: "2026-11-26 16:56 MT"
-  - game: "Memphis Grizzlies at Minnesota Timberwolves"
-    team: "Minnesota Timberwolves"
-    market: spread
     points: -3
-    reason: "LaMelo Ball (left ankle sprain from Wednesday) moved from questionable to out for Friday's game against the Grizzlies (official report via ESPN feed, Nov 27 11:52 MT). Star guard out, sized 3 (not measured, range 2 to 3.5)."
+    reason: "Kyrie Irving (knee) was ruled out for Friday's game against the Suns (Noah Weber, TheSmokingCuban.com, via ESPN feed, Nov 27 17:30 MT); he had been questionable for knee management since 12:07 MT. Star guard out, sized 3 (not measured, range 2 to 4). Merged with the earlier Dereck Lively II (foot) out entry (official report, Nov 26 16:56 MT), which is a day old and long priced, so it adds nothing here."
     source: "https://www.espn.com/nba/injuries"
-    added: "2026-11-27 15:00 MT"
-    news_at: "2026-11-27 11:52 MT"
+    added: "2026-11-27 18:30 MT"
+    news_at: "2026-11-27 17:30 MT"
   - game: "Golden State Warriors at Portland Trail Blazers"
     team: "Portland Trail Blazers"
     market: spread
