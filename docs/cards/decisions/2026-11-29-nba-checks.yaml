@@ -1,0 +1,13 @@
+checks:
+  - key: "401910059|total|over"
+    verdict: hold
+    why: "Stephen Curry (abdomen/oblique) was ruled out for the Warriors' next three games, including tonight (Anthony Slater, ESPN, feed Nov 27 17:47 MT), and Golden State is also without Butler, Porzingis and Moody; Gui Santos and the Clippers' Niederhauser are questionable. The total was posted after the Curry news, so it already assumes he sits; our box-score script likely counts his scoring. I found nothing saying the market has this wrong."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401910053|total|over"
+    verdict: hold
+    why: "Utah is without Lauri Markkanen (hand, out since Nov 11) and Jaren Jackson Jr. (knee), and Mo Bamba and Svi Mykhailiuk are questionable (feed Nov 28 about 17:00 MT); Phoenix is without Mark Williams. These are long-known absences the market has had for weeks. I found no fresh news, minutes limit or return that the market has missed, so the gap looks like our script, not the market."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401910055|total|over"
+    verdict: hold
+    why: "Cade Cunningham (knee) was ruled out for tonight (Eric Vincent, ClutchPoints, feed Nov 28 17:27 MT) and Duncan Robinson is doubtful; Orlando is on the second night of a back-to-back without Banchero and Isaac, and Anthony Black and Kevin Porter Jr. sat Saturday. The total of 207 is low because the market has these. Our pace-and-efficiency script does not see who is out; I found nothing saying the market is wrong."
+    source: "https://www.espn.com/nba/injuries"
