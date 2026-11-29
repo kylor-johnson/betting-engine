@@ -33,10 +33,10 @@ adjustments:
     team: "Chicago Bulls"
     market: spread
     points: -1.5
-    reason: "Norman Powell (hamstring) is out for Saturday against the Pacers (feed, Nov 27 18:54 MT). Rotation scorer and starter, sized at the starter range of 1 to 2 points; not measured."
+    reason: "Josh Giddey (ankle) won't play Saturday against the Pacers (feed, Nov 28 16:21 MT; official report moved him from Questionable to Out). Starter, sized at the starter range of 1 to 2 points; not measured. news_at is the first report he was in doubt (questionable with right ankle soreness, Joel Lorenzi, The Athletic, feed Nov 28 11:23 MT), because the market moved for that, not only for the ruling. Norman Powell (hamstring, out; feed Nov 27 18:54 MT) is not counted here: that news came before any stored Pinnacle line and is already in it, so the size covers only Giddey."
     source: "https://www.espn.com/nba/injuries"
-    added: "2026-11-28 08:26 MT"
-    news_at: "2026-11-27 18:54 MT"
+    added: "2026-11-28 17:00 MT"
+    news_at: "2026-11-28 11:23 MT"
   - game: "Oklahoma City Thunder at Milwaukee Bucks"
     team: "Milwaukee Bucks"
     market: spread

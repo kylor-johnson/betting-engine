@@ -5,7 +5,7 @@ checks:
     source: "https://www.espn.com/nba/injuries"
   - key: "401910048|team_total|home_over"
     verdict: hold
-    why: "Chicago is without Norman Powell (hamstring, out; feed Nov 27 18:54 MT) and Josh Giddey is questionable with right ankle soreness (Joel Lorenzi, The Athletic, feed Nov 28 11:23 MT). Our script counts both as playing; the market's Chicago total is pricing one starter out and another in doubt. Indiana's outs (Haliburton, Quenton Jackson; McConnell questionable) help Chicago only a little. Nothing says the market is wrong."
+    why: "Re-checked at 17:00 MT. Josh Giddey (ankle) is now ruled out (feed, Nov 28 16:21 MT; official report Questionable to Out), on top of Norman Powell (hamstring, out; feed Nov 27 18:54 MT). Our script counts both as playing; Pinnacle's spread has moved four and a half points toward Indiana since Giddey was first listed, so the market has the news and our number does not. Indiana's outs (Haliburton, Quenton Jackson) help Chicago only a little. Nothing says the market is wrong."
     source: "https://www.espn.com/nba/injuries"
   - key: "401910049|total|over"
     verdict: hold
