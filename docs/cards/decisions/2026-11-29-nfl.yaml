@@ -1,38 +1,27 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Scheduled 08:18 MT Sunday run. No new quarterback news for today's games since Friday: Herbert and Purdy are out and already
-  priced (engine shows Pinnacle moved more than the measured size for both), Beck is out for Arizona and Willis is on injured
-  reserve for Miami, both priced. The only flagged side is the wind model's Under in Seattle at San Francisco, a Conditional;
-  yesterday's wind Under in Las Vegas at Cleveland is now a Pass because the forecast fell from about 17 to about 11 mph.
+  Stale-number run at 12:57 MT. The only news in the last few hours is the official inactive lists: Herbert (12:37 MT) and Maye
+  (12:42 MT) are inactive as expected, and the Chargers also sit LBs Akheem Mesidor and Daiyan Henley and CB Tarheeb Still while New
+  England sits CB Carlton Davis (Patriots.com Week 12 inactives); none of that is new quarterback news, so I found nothing that
+  makes Pinnacle's Chargers +3.5 against Wagerhouse's +3 a news gap. The Seattle at San Francisco wind Under is now a Pass: the
+  forecast fell to 12 mph, below the 14 mph condition.
 decisions:
+  - game: "New England Patriots at Los Angeles Chargers"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Flagged only on price: Wagerhouse has the Chargers +3 at even money against Pinnacle's +3.5 at -125. I looked for news in the
+      last few hours and found only the inactive lists, where Herbert and Maye were already out and priced; the defensive inactives
+      are not a measured-size reason. A price gap with no news behind it is not a Bet.
   - game: "Seattle Seahawks at San Francisco 49ers"
     market: total
     side: under
-    status: Conditional
-    summary: >
-      The tested wind model's pick: the Santa Clara forecast is about 14 mph of wind at kickoff, and the model says that takes
-      about a point off a total that has so far moved only for Purdy being out.
-    condition: "The kickoff wind forecast is still at or above 14 mph two hours before kickoff."
-    reasons:
-      price: >
-        This is the wind model's pick (Open-Meteo forecast 14.4 mph, no rain, about 6 hours before kickoff; the model takes 1.2
-        points off). The model went 156-104 at a 2+ point edge historically but only 74-62 since 2024, and Unders on day-before
-        forecasts went 94-76: positive, not proven (docs/research/05).
-      matchup: >
-        Context only. San Francisco's offense ranks first in EPA per play, success rate and red-zone touchdown rate (83% against a
-        league 63%), but that was built with Purdy, who is out. Seattle has a -7 turnover margin and 2.06 points per drive. The
-        efficiency total of 45.3 is not a reason.
-      situation: >
-        Open-air game at Levi's Stadium. Mac Jones starts for San Francisco in place of Brock Purdy (Shanahan, ESPN feed Nov 27
-        15:40 MT); Sam Darnold carries no designation for Seattle (Gregg Bell, KJR, ESPN feed Nov 27 15:00 MT).
-      priced_in: >
-        The total opened 47.5 at DraftKings and is 41 at Pinnacle and Wagerhouse now. That fall is for Purdy being ruled out
-        Friday, not for weather; I found no sign the number has moved for wind. The wind model says it has not, but that is the
-        model's call, not sourced news.
-      kills_it: >
-        The forecast drops below 14 mph, the wind arrives outside the game window, or the total falls further before kickoff so
-        the model's edge is gone.
+    status: Pass
+    why_pass: >
+      Changed from this morning's Conditional. The Open-Meteo forecast on the sheet fell to 12 mph about 90 minutes before kickoff,
+      below the 14 mph condition, and the sheet no longer flags the Under. No news reason either.
   - game: "Las Vegas Raiders at Cleveland Browns"
     market: total
     side: under
