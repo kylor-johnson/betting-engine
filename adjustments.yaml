@@ -29,14 +29,6 @@ adjustments:
     source: "https://www.espn.com/nba/injuries"
     added: "2026-11-29 08:21 MT"
     news_at: "2026-11-28 17:27 MT"
-  - game: "Orlando Magic at Detroit Pistons"
-    team: "Orlando Magic"
-    market: spread
-    points: 2.5
-    reason: "Paolo Banchero (right high ankle sprain, out since late October) and Anthony Black (back soreness, sat Saturday at Washington) came off the official NBA injury report for Sunday at Detroit (Out to Available, official report Nov 29). Star returning from five weeks out, likely on limited minutes, plus a starting guard; sized at 2.5 inside the star range of 3 to 4 because of the likely minutes limit; the NBA size is not measured. news_at is the earliest sourced report that Banchero might return Sunday (Yahoo Sports, Nov 29 12:00 UTC); the exact time of the official report change could not be read."
-    source: "https://www.nba.com/players/injury-report"
-    added: "2026-11-29 10:00 MT"
-    news_at: "2026-11-29 05:00 MT"
   - game: "Los Angeles Clippers at Golden St Warriors"
     team: "Golden St Warriors"
     market: spread
@@ -61,6 +53,22 @@ adjustments:
     source: "https://www.espn.com/nba/injuries"
     added: "2026-11-29 08:21 MT"
     news_at: "2026-11-28 18:13 MT"
+  - game: "Minnesota Timberwolves at Sacramento Kings"
+    team: "Sacramento Kings"
+    market: spread
+    points: -1.5
+    reason: "Zach LaVine (knee), questionable earlier, was ruled out for Sunday against Minnesota (ESPN feed Nov 29 12:50 MT; Questionable to Out on the official report). Starter and a lead scorer, sized at 1.5 inside the starter range of 1 to 2 points; not measured."
+    source: "https://www.espn.com/nba/injuries"
+    added: "2026-11-29 15:00 MT"
+    news_at: "2026-11-29 12:50 MT"
+  - game: "New Orleans Pelicans at Portland Trail Blazers"
+    team: "New Orleans Pelicans"
+    market: spread
+    points: -1.5
+    reason: "Bennedict Mathurin (foot) was ruled out for Sunday against Portland (ESPN feed Nov 29 10:21 MT). Starting wing, sized at 1.5 inside the starter range of 1 to 2 points; not measured. Zion Williamson was downgraded to questionable (feed Nov 29 14:07 MT) and is not counted."
+    source: "https://www.espn.com/nba/injuries"
+    added: "2026-11-29 15:00 MT"
+    news_at: "2026-11-29 10:21 MT"
   - game: "Atlanta Hawks at New York Knicks"
     team: "Atlanta Hawks"
     market: spread

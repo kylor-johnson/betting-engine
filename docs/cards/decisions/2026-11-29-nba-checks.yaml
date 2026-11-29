@@ -1,17 +1,21 @@
 checks:
   - key: "401910059|total|over"
     verdict: hold
-    why: "Stephen Curry (abdomen/oblique) was ruled out for the Warriors' next three games, including tonight (Anthony Slater, ESPN, feed Nov 27 17:47 MT), and Golden State is also without Butler, Porzingis and Moody; Gui Santos and the Clippers' Niederhauser are questionable. The total was posted after the Curry news, so it already assumes he sits; our box-score script likely counts his scoring. I found nothing saying the market has this wrong."
+    why: "Stephen Curry (abdomen/oblique) was ruled out for the Warriors' next three games, including tonight (Anthony Slater, ESPN, feed Nov 27 17:47 MT), and Golden State is also without Butler, Porzingis and Moody; Gui Santos is questionable, and the Clippers' Yanic Konan Niederhauser was ruled out (Ohm Youngmisuk, ESPN, feed Nov 29 14:02 MT). The total was posted after the Curry news, so it already assumes he sits; our box-score script likely counts his scoring. I found nothing saying the market has this wrong."
     source: "https://www.espn.com/nba/injuries"
   - key: "401910053|total|over"
     verdict: hold
-    why: "Utah is without Lauri Markkanen (hand, out since Nov 11) and Jaren Jackson Jr. (knee), and Mo Bamba and Svi Mykhailiuk are questionable (feed Nov 28 about 17:00 MT); Phoenix is without Mark Williams. These are long-known absences the market has had for weeks. I found no fresh news, minutes limit or return that the market has missed, so the gap looks like our script, not the market."
+    why: "Utah is without Lauri Markkanen (hand, out since Nov 11) and Jaren Jackson Jr. (knee), and Svi Mykhailiuk was ruled out (feed Nov 29 13:54 MT); Phoenix is without Mark Williams. These are known absences the market has. I found no fresh news, minutes limit or return that the market has missed, so the gap looks like our script, not the market."
     source: "https://www.espn.com/nba/injuries"
   - key: "401910055|total|over"
     verdict: hold
-    why: "Cade Cunningham (knee) was ruled out for tonight (Eric Vincent, ClutchPoints, feed Nov 28 17:27 MT) and Duncan Robinson is doubtful; Orlando is on the second night of a back-to-back without Banchero and Isaac, and Anthony Black and Kevin Porter Jr. sat Saturday. The total of 207 is low because the market has these. Our pace-and-efficiency script does not see who is out; I found nothing saying the market is wrong."
+    why: "Cade Cunningham (knee) was ruled out (Eric Vincent, ClutchPoints, feed Nov 28 17:27 MT) and Duncan Robinson was ruled out (feed Nov 29 11:02 MT); Orlando is on the second night of a back-to-back without Isaac, Penda and Kevin Porter Jr. (feed Nov 29 10:57 to 11:01 MT), and Paolo Banchero is still out (feed Nov 29 11:55 MT), so this morning's report of his return did not happen. The total of 205 is low because the market has these. Our script does not see who is out; I found nothing saying the market is wrong."
     source: "https://www.espn.com/nba/injuries"
   - key: "401910055|team_total|home_over"
     verdict: hold
-    why: "Detroit is without Cade Cunningham (knee, ruled out, Eric Vincent, ClutchPoints, feed Nov 28 17:27 MT), Jalen Duren (hamstring), Ebuka Okorie and Taurean Prince, and Duncan Robinson is doubtful (feed Nov 28 17:31 MT); the market's low Detroit number has all of that, and our box-score script does not see who is out. The only fresh news, Paolo Banchero and Anthony Black coming off Orlando's official report on Nov 29, makes Orlando's defense stronger, which points against this over, not for it. I found nothing saying the market has Detroit's scoring wrong."
+    why: "Detroit is without Cade Cunningham (knee, ruled out, Eric Vincent, ClutchPoints, feed Nov 28 17:27 MT), Duncan Robinson (ruled out, feed Nov 29 11:02 MT), Jalen Duren, Ebuka Okorie and Taurean Prince; the market's low Detroit number has all of that, and our box-score script does not see who is out. Paolo Banchero staying out for Orlando (feed Nov 29 11:55 MT) is his status of the last five weeks, which the market already had before this morning's return report; it is not news the market missed. I found nothing saying the market has Detroit's scoring wrong."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401910060|total|over"
+    verdict: hold
+    why: "Sacramento ruled out Zach LaVine (knee) at 12:50 MT today (ESPN feed), on top of Ben Simmons and Maxime Raynaud; Minnesota is without Anthony Edwards, LaMelo Ball (feed Nov 28 18:13 MT), Donte DiVincenzo and Jaylen Clark, and Rudy Gobert is questionable. Our pace-and-efficiency script does not see that two teams' lead scorers are out, which is why it sits above the market's 220.5. I found nothing saying the market has this total wrong."
     source: "https://www.espn.com/nba/injuries"
