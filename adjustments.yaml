@@ -29,6 +29,14 @@ adjustments:
     source: "https://www.espn.com/nba/injuries"
     added: "2026-11-29 08:21 MT"
     news_at: "2026-11-28 17:27 MT"
+  - game: "Orlando Magic at Detroit Pistons"
+    team: "Orlando Magic"
+    market: spread
+    points: 2.5
+    reason: "Paolo Banchero (right high ankle sprain, out since late October) and Anthony Black (back soreness, sat Saturday at Washington) came off the official NBA injury report for Sunday at Detroit (Out to Available, official report Nov 29). Star returning from five weeks out, likely on limited minutes, plus a starting guard; sized at 2.5 inside the star range of 3 to 4 because of the likely minutes limit; the NBA size is not measured. news_at is the earliest sourced report that Banchero might return Sunday (Yahoo Sports, Nov 29 12:00 UTC); the exact time of the official report change could not be read."
+    source: "https://www.nba.com/players/injury-report"
+    added: "2026-11-29 10:00 MT"
+    news_at: "2026-11-29 05:00 MT"
   - game: "Los Angeles Clippers at Golden St Warriors"
     team: "Golden St Warriors"
     market: spread

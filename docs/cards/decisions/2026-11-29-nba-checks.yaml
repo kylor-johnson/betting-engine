@@ -11,3 +11,7 @@ checks:
     verdict: hold
     why: "Cade Cunningham (knee) was ruled out for tonight (Eric Vincent, ClutchPoints, feed Nov 28 17:27 MT) and Duncan Robinson is doubtful; Orlando is on the second night of a back-to-back without Banchero and Isaac, and Anthony Black and Kevin Porter Jr. sat Saturday. The total of 207 is low because the market has these. Our pace-and-efficiency script does not see who is out; I found nothing saying the market is wrong."
     source: "https://www.espn.com/nba/injuries"
+  - key: "401910055|team_total|home_over"
+    verdict: hold
+    why: "Detroit is without Cade Cunningham (knee, ruled out, Eric Vincent, ClutchPoints, feed Nov 28 17:27 MT), Jalen Duren (hamstring), Ebuka Okorie and Taurean Prince, and Duncan Robinson is doubtful (feed Nov 28 17:31 MT); the market's low Detroit number has all of that, and our box-score script does not see who is out. The only fresh news, Paolo Banchero and Anthony Black coming off Orlando's official report on Nov 29, makes Orlando's defense stronger, which points against this over, not for it. I found nothing saying the market has Detroit's scoring wrong."
+    source: "https://www.espn.com/nba/injuries"
