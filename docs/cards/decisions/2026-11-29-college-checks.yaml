@@ -1,0 +1,11 @@
+checks:
+  - key: "401858318|side|away"
+    verdict: hold
+    why: >
+      The market knows two things the model cannot see, and both work against Wake Forest. Wake's leading rusher Ty Clark III
+      is out for the season, so he misses the ACC title game (Yahoo/Roundtable, Nov 23 19:40 UTC; CBS Sports, Nov 23 2:16 PM ET).
+      Miami receiver Malachi Toney sat against Boston College by choice, and Mario Cristobal said "he's ready to go" for the
+      title game (Canes Warning, Nov 28 6:11 PM ET). The model is built from games with Clark playing and Toney mostly out, which
+      explains why it is closer to Wake than the market. I found no quarterback news for either team: Miami's Darian Mensah threw
+      for over 400 yards against Boston College and Wake's Gio Lopez is not reported hurt. Nothing says the market has Miami -3 wrong. Hold.
+    source: "https://caneswarning.com/mario-cristobal-decided-to-sit-malachi-toney-this-week-but-wake-forest-won-t-be-so-lucky"

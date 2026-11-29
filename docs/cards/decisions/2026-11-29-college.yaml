@@ -1,0 +1,9 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  This sheet covers conference championship week (Dec 4 to 5), and no side on it is flagged. Sunday-morning searches found
+  no quarterback change I could source for any of the eight games. The only availability news is Wake Forest running back
+  Ty Clark III out for the season (Nov 23) and Miami receiver Malachi Toney expected back (Nov 28), and the market has had
+  both for days. Texas Tech's starter could not be confirmed from a current page, so check it again on Thursday's Big 12 report.
+  No adjustments were added, and the one CHECK row (Wake Forest +3) is held.
+decisions: []
