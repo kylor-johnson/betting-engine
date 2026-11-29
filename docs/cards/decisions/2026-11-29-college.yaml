@@ -1,9 +1,10 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  This sheet covers conference championship week (Dec 4 to 5), and no side on it is flagged. Sunday-morning searches found
-  no quarterback change I could source for any of the eight games. The only availability news is Wake Forest running back
-  Ty Clark III out for the season (Nov 23) and Miami receiver Malachi Toney expected back (Nov 28), and the market has had
-  both for days. Texas Tech's starter could not be confirmed from a current page, so check it again on Thursday's Big 12 report.
-  No adjustments were added, and the one CHECK row (Wake Forest +3) is held.
+  This sheet covers conference championship week (Dec 4 to 5), and no side on it is flagged. The 12:33 stale-number run found
+  no new quarterback news from the last few hours that would explain a Pinnacle move. The one big quarterback story is North
+  Texas: Tayven Jackson (collarbone, Nov 14) and both backups are hurt, and receiver James Tyre started at quarterback on Nov 28
+  (ESPN, Nov 28 9:39 PM ET). The North Texas at UTSA line opened after that, so it is priced, and the new CHECK row (Over) is held
+  along with Wake Forest +3. UCLA's Ty Dieffenbach (questionable for USC on Nov 28) and Texas Tech's starter could not be
+  confirmed from a current page, so check both on this week's availability reports. No adjustments were added.
 decisions: []

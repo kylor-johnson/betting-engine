@@ -9,3 +9,15 @@ checks:
       explains why it is closer to Wake than the market. I found no quarterback news for either team: Miami's Darian Mensah threw
       for over 400 yards against Boston College and Wake's Gio Lopez is not reported hurt. Nothing says the market has Miami -3 wrong. Hold.
     source: "https://caneswarning.com/mario-cristobal-decided-to-sit-malachi-toney-this-week-but-wake-forest-won-t-be-so-lucky"
+  - key: "401869532|total|over"
+    verdict: hold
+    why: >
+      The market knows North Texas has no healthy quarterback, and the model does not. Starter Tayven Jackson reportedly broke
+      his collarbone in the Nov 14 loss to UTSA; he dressed but did not play against UAB. Chris Jimerson Jr. (knee) and Chaston
+      Ditta were also ruled out, so receiver James Tyre started at quarterback in the 23-8 win over UAB (ESPN, Nov 28 9:39 PM ET;
+      Yahoo, Nov 29 04:43 UTC). Neal Brown said Jackson's status for the title game is up to the medical staff and his family.
+      North Texas's offense ranks 7th per play for the season but 67th over its last four games, which fits the quarterback
+      losses. The title-game line opened Nov 28 evening (UTSA -7.5, total 53.5 at DraftKings, SportsBettingDime 7:23 PM ET),
+      after all of this was known, so the low total already prices it. The model's high total is built mostly on Jackson's games.
+      Nothing says the market is wrong. Hold.
+    source: "https://www.espn.com/college-football/story/_/id/50628522/emergency-qb-james-tyre-propels-north-texas-american-title-game"

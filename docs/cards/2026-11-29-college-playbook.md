@@ -20,8 +20,8 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 53 (-110) | North Texas at UTSA | +7.1% | 56.2 / 53.0 / 62.3 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401869532|total|over` |
-| Georgia Southern team total over 27.5 (-105) | Louisiana Tech at Georgia Southern | +2.0% | 28.3 / 27.9 / 28.9 | under the minimum edge | `401869546|team_total|home_over` |
+| Over 52 (-110) | North Texas at UTSA | +7.8% | 55.6 / 52.0 / 62.3 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401869532|total|over` |
+| Georgia Southern team total over 27.5 (-105) | Louisiana Tech at Georgia Southern | +1.3% | 28.2 / 27.7 / 28.9 | under the minimum edge | `401869546|team_total|home_over` |
 | Over 52 (-110) | Jacksonville St at Liberty | -1.4% | 52.4 / 51.9 / 53.3 | under the minimum edge | `401869535|total|over` |
 | San Diego St +16 (-110) | San Diego St at Boise St | -1.7% | -15.5 / -16.4 / -13.1 | under the minimum edge | `401869542|side|away` |
 
