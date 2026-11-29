@@ -1,0 +1,15 @@
+checks:
+  - key: "401873089|team_total|home_over"
+    verdict: hold
+    why: "The market knows what the model does not: Malik Willis is on injured reserve (Hafley via Joe Schad, ESPN feed Nov 23 10:19 MT) and the backup starts for Miami. The model's 23.9 assumes the usual starter; the spread has moved from DraftKings' Miami +3.5 opener to +6 at Pinnacle and Wagerhouse. No newer Jets or Dolphins quarterback news in the feed Sunday morning, so nothing says the market is wrong."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873092|team_total|home_over"
+    verdict: hold
+    why: "The market knows what the model does not: Carson Beck (back) is out and Josh Johnson starts (Mike LaFleur via Josh Weinfuss and Darren Urban, ESPN feed Nov 27 10:36 and 10:40 MT). The model assumes the usual starter; a 17.5 team total prices the backup. Nothing newer in the feed Sunday morning."
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873090|side|away"
+    verdict: clear
+    because: "Cleared on Nov 23 and since issued; kept so the record shows it. Cam Ward and Trevor Lawrence are both active and no Tennessee starter absence explains the gap (ESPN feed Nov 22 to 23)."
+    market_assumes: "Both usual starting quarterbacks play; Tennessee's Tyjae Spears and Jaylen Harrell moves to injured reserve are known."
+    why: "Rechecked Sunday morning: no new Tennessee or Jacksonville quarterback note in the ESPN feed."
+    source: "https://www.espn.com/nfl/injuries"

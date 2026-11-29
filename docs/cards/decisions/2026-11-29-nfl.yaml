@@ -1,0 +1,84 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  Scheduled 08:18 MT Sunday run. No new quarterback news for today's games since Friday: Herbert and Purdy are out and already
+  priced (engine shows Pinnacle moved more than the measured size for both), Beck is out for Arizona and Willis is on injured
+  reserve for Miami, both priced. The only flagged side is the wind model's Under in Seattle at San Francisco, a Conditional;
+  yesterday's wind Under in Las Vegas at Cleveland is now a Pass because the forecast fell from about 17 to about 11 mph.
+decisions:
+  - game: "Seattle Seahawks at San Francisco 49ers"
+    market: total
+    side: under
+    status: Conditional
+    summary: >
+      The tested wind model's pick: the Santa Clara forecast is about 14 mph of wind at kickoff, and the model says that takes
+      about a point off a total that has so far moved only for Purdy being out.
+    condition: "The kickoff wind forecast is still at or above 14 mph two hours before kickoff."
+    reasons:
+      price: >
+        This is the wind model's pick (Open-Meteo forecast 14.4 mph, no rain, about 6 hours before kickoff; the model takes 1.2
+        points off). The model went 156-104 at a 2+ point edge historically but only 74-62 since 2024, and Unders on day-before
+        forecasts went 94-76: positive, not proven (docs/research/05).
+      matchup: >
+        Context only. San Francisco's offense ranks first in EPA per play, success rate and red-zone touchdown rate (83% against a
+        league 63%), but that was built with Purdy, who is out. Seattle has a -7 turnover margin and 2.06 points per drive. The
+        efficiency total of 45.3 is not a reason.
+      situation: >
+        Open-air game at Levi's Stadium. Mac Jones starts for San Francisco in place of Brock Purdy (Shanahan, ESPN feed Nov 27
+        15:40 MT); Sam Darnold carries no designation for Seattle (Gregg Bell, KJR, ESPN feed Nov 27 15:00 MT).
+      priced_in: >
+        The total opened 47.5 at DraftKings and is 41 at Pinnacle and Wagerhouse now. That fall is for Purdy being ruled out
+        Friday, not for weather; I found no sign the number has moved for wind. The wind model says it has not, but that is the
+        model's call, not sourced news.
+      kills_it: >
+        The forecast drops below 14 mph, the wind arrives outside the game window, or the total falls further before kickoff so
+        the model's edge is gone.
+  - game: "Las Vegas Raiders at Cleveland Browns"
+    market: total
+    side: under
+    status: Pass
+    why_pass: >
+      Changed from yesterday's Conditional. The Cleveland forecast has fallen from about 17 mph to 10.8 mph (Open-Meteo, on the
+      sheet) and the sheet no longer flags the Under. The condition I set (17 mph or more) is not met, and there is no news reason.
+  - game: "Atlanta Falcons at Minnesota Vikings"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept; not flagged. Kyler Murray (hamstring) carries no injury designation (Emily Leiker, Star Tribune, ESPN feed Nov 27 14:54
+      MT), but I found no report naming him the starter over Kirk Cousins. Pinnacle at Minnesota -7 against a -6.5 opener fits a
+      likely Murray return.
+  - game: "Baltimore Ravens at Houston Texans"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept; not flagged. C.J. Stroud is active with no new note in the feed; nothing unpriced found.
+  - game: "Washington Commanders at Arizona Cardinals"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept; not flagged. Carson Beck (back) is out and Josh Johnson starts (Mike LaFleur via Josh Weinfuss, ESPN feed Nov 27 10:36
+      MT), which the market has priced. Nothing newer.
+  - game: "New York Giants at Indianapolis Colts"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept; not flagged. No new Colts or Giants quarterback news in the feed; the move from DraftKings' 6.5 opener to 5 at
+      Pinnacle has no news behind it that I can find.
+  - game: "Seattle Seahawks at San Francisco 49ers"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept; not flagged. Purdy was ruled out Friday and Mac Jones starts; the line has gone from DraftKings' 49ers -3 opener to
+      49ers +1 at Pinnacle, and the engine shows Pinnacle has moved more than the measured size. Nothing is left unpriced.
+  - game: "New England Patriots at Los Angeles Chargers"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept; not flagged. Herbert is out and DJ Uiagalelei starts (ESPN feed Nov 27 15:24 and 15:29 MT); the line has gone from
+      DraftKings' Chargers -1.5 opener to Chargers +3.5 at Pinnacle, and the engine shows that move covers the measured size.
