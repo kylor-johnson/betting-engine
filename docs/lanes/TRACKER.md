@@ -1,6 +1,6 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Sun Nov 29, 9:33 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Mon Nov 30, 7:03 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
@@ -14,7 +14,7 @@ From 2026-11-23 (Mountain). Updated Sun Nov 29, 9:33 PM MT. Your wagers come fro
 
 ## Money rules
 
-- This week (Monday to Sunday MT): 36.5 units ($1,087.50) recommended (no weekly cap).
+- This week (Monday to Sunday MT): 0 units ($0.00) recommended (no weekly cap).
 - NFL (with teasers): -0.14 units staked result; the stop is at -10 (9.9 units left).
 - NBA: -2.43 units staked result; the stop is at -10 (7.6 units left).
 - College: -0.62 units staked result; the stop is at -10 (9.4 units left).
