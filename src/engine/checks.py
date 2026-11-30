@@ -131,6 +131,42 @@ def run(con, cfg: dict, now: datetime | None = None) -> list[tuple[str, bool, st
     # 10. sport parity
     pp = lanes.parity_problems(cfg)
     out.append(("Every sport has every component (parity)", not pp, "complete" if not pp else "; ".join(pp[:5])))
+
+    # 11. a staked lane is not quietly issuing $0 picks (decision 0044; the teaser cap bug hid for five days, research 28)
+    z = zero_stake_lanes(con, cfg)
+    out.append(("No staked lane issuing only $0 picks", not isinstance(z, Exception) and not z,
+                f"could not read: {z}" if isinstance(z, Exception) else "none" if not z else "; ".join(z)))
+    return out
+
+
+# Decision 0044: picks and tickets from before the teaser cap fix (84e2e95, Nov 30 21:57 UTC) are not counted, or the fixed bug would
+# keep this check failing until the next two tickets.
+ZERO_STAKE_SINCE = datetime(2026, 11, 30, 21, 57)
+# A $0 pick for one of these reasons is the lane working as decided, not a fault: a tracked lane or market, or a stop (check 6 says so).
+EXPECTED_ZERO = ("not staked", "tracked, not sent", "playbook picks are down")
+
+
+def zero_stake_lanes(con, cfg: dict, since: datetime | None = None) -> list[str] | Exception:
+    """Lanes marked staked whose last two picks (or teaser tickets) were both $0 for a reason other than the lane being tracked or a stop.
+    No picks at all is not a failure (an NBA off night, a bye week); staked-lane picks coming out at $0 is."""
+    from engine.picks import playbook, teasers
+    since = since or ZERO_STAKE_SINCE
+    out = []
+    try:
+        for sport in ((cfg.get("playbook") or {}).get("sports") or playbook.SPORT_DEFAULTS):
+            for label, cond in (("full-game", "market <> 'prop'"), ("props", "market = 'prop'")):
+                rows = con.execute(f"""SELECT coalesce(dollars, 0), coalesce(paper_reason, '') FROM playbook_picks WHERE sport = ? AND {cond}
+                                       AND first_seen_utc >= ? ORDER BY first_seen_utc DESC LIMIT 2""", [sport, since]).fetchall()
+                rows = [r for r in rows if not any(x in r[1] for x in EXPECTED_ZERO)]
+                if len(rows) == 2 and all(d <= 0 for d, _ in rows):
+                    out.append(f"{sport} {label}: last 2 picks $0 ({rows[0][1] or 'no reason saved'})")
+        if teasers.settings(cfg).get("real_money"):
+            rows = con.execute("SELECT coalesce(dollars, 0) FROM teaser_tickets WHERE sent_utc >= ? ORDER BY sent_utc DESC LIMIT 2",
+                               [since]).fetchall()
+            if len(rows) == 2 and all(d <= 0 for (d,) in rows):
+                out.append("NFL teasers: last 2 tickets $0 although teasers are real money")
+    except Exception as e:
+        return e
     return out
 
 

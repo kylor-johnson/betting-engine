@@ -36,10 +36,11 @@ def test_parity_is_complete_in_config_and_a_gap_fails():
 def test_parity_money_cells_come_from_switches():
     from engine import lanes
     rows = dict(lanes.parity_rows(_cfg()))
-    assert rows["Full-game picks (money)"]["NFL"] == "staked"
-    assert rows["Full-game picks (money)"]["College"] == "staked"     # decision 0035
-    assert rows["Full-game picks (money)"]["NBA"] == "staked"        # decision 0040 (was shown under 0036)
+    assert rows["Full-game picks (money)"]["NFL"] == "paper (news picks staked)"                       # decision 0044
+    assert rows["Full-game picks (money)"]["College"] == "staked (team totals paper; news picks staked)"  # decisions 0035, 0044
+    assert rows["Full-game picks (money)"]["NBA"] == "paper"                                          # decision 0044
     assert rows["News into our number (decision 0029)"]["College"].startswith("staked lane")
+    assert rows["News into our number (decision 0029)"]["NFL"] == "on: news picks staked"
 
 
 def test_undelivered_staked_pick_and_zero_dollar_bet_fail():

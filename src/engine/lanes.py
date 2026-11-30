@@ -18,7 +18,7 @@ STATUS_WORDS = {
     "failed": "tested, failed, switched off",
     "overridden": "staked by Kylor's choice (decisions 0019, 0026, 0035); judged on its graded record",
     "shown": "picks shown on the card, not staked; its walk-forward test lost",
-    "paper": "paper: issued and graded at $0, not staked, until its closing-line value clears the bar (decision 0025, research 18)",
+    "paper": "tracked, not sent: issued and graded at $0 until its test in research 29 section 4 says otherwise (decisions 0025, 0044)",
 }
 
 
@@ -71,8 +71,11 @@ def can_produce(cfg: dict, lane: dict) -> str:
     # decision 0029: sourced news in adjustments.yaml moves the playbook number by the part Pinnacle has not priced.
     from engine.picks import playbook as _pb
     _st = _pb.settings(cfg, lane["sport"])
-    if _st.get("full_game") == "show" and _st.get("news_picks"):
-        parts.append("news picks (B, half a unit; real money): sourced news Pinnacle has not priced is what clears the bar")
+    if _st.get("news_picks") and (_st.get("full_game") != "stake" or _st.get("paper_markets")):
+        where = "" if _st.get("full_game") != "stake" else " in " + ", ".join(m.replace("_", " ") + "s" for m in _st["paper_markets"])
+        parts.append(f"news picks{where} (B, half a unit; real money): sourced news Pinnacle has not priced is what clears the bar (decision 0044)")
+    if _st.get("full_game") == "stake" and _st.get("paper_markets"):
+        parts.append(", ".join(m.replace("_", " ") + "s" for m in _st["paper_markets"]) + " tracked, not sent ($0, graded; decision 0044)")
     for name, m in (lane.get("models") or {}).items():
         if model_on(cfg, m) and m["status"] in ("passed", "passed_weak"):
             parts.append(f"{name.replace('_', ' ')} (an input to the playbook number; its own Conditionals are a $0 record, decision 0027)")
@@ -198,7 +201,10 @@ def lane_state(cfg: dict, lane: dict) -> str:
             return "off"
         return "staked" if st.get("props_stake", True) else "paper"
     state = {"stake": "staked", "paper": "paper", "show": "shown"}.get(st.get("full_game"), "shown")
-    return state + (" (news picks staked)" if state == "shown" and st.get("news_picks") else "")
+    if state == "staked" and st.get("paper_markets"):
+        state += " (" + ", ".join(m.replace("_", " ") + "s" for m in st["paper_markets"]) + " paper" + \
+            ("; news picks staked" if st.get("news_picks") else "") + ")"
+    return state + (" (news picks staked)" if state in ("shown", "paper") and st.get("news_picks") else "")
 
 
 def structure(cfg: dict) -> dict:
@@ -360,8 +366,9 @@ def parity_rows(cfg: dict) -> list[tuple[str, dict[str, str]]]:
         gl, pl = lane_for(cfg, sp, "game"), lane_for(cfg, sp, "props")
         full[sp] = lane_state(cfg, gl) if gl else "no lane"
         props[sp] = lane_state(cfg, pl) if pl else "no lane (see Props model)"
-        news[sp] = ("staked lane: news moves staked picks" if st.get("full_game") == "stake" else
-                    "on: news picks staked" if st.get("news_picks") else "OFF: news only shown")
+        news[sp] = ("staked lane: news moves staked picks" + ("; news picks staked in the tracked markets" if st.get("paper_markets") and st.get("news_picks") else "")
+                    if st.get("full_game") == "stake" else
+                    "on: news picks staked" if st.get("news_picks") else "OFF: news moves tracked picks only")
     out.append(("Full-game picks (money)", full))
     out.append(("Props picks (money)", props))
     out.append(("News into our number (decision 0029)", news))

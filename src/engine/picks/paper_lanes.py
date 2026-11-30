@@ -9,6 +9,12 @@
   (0.62 and 0.47 of it, research 04 test E) and into game team totals (our blended team points), priced on bell curves (first-half margin
   9.88, first-half total 8.62, team points 9.0; 2022-2025); a paper pick at 4%+ of win chance, frozen at Pinnacle's line and price.
 
+- **T1, college team totals with the level corrected** (decision 0044, research 29): the college script's team points moved by this season's
+  average (market - ours) over team totals already played, blended at the playbook's team-total weight, priced at Wagerhouse's line and
+  price (team points 11.0 around the number); a paper pick at the playbook's 3% minimum edge, held when the corrected number is more than
+  the college CHECK distance (6 points) from the market. It runs beside the live rule's college team totals, which are tracked too; the
+  two are compared at 60 graded with a Pinnacle team-total close (research 29 section 4). News is not in it.
+
 Every pick is frozen at first sight and graded after the game on closing-line value against Pinnacle's last read before the start (win
 chance at the frozen line, minus the chance its price needed) and on the result. `docs/lanes/PAPER-LANES.md` shows each lane's record,
 average closing-line value with its 95% range, the luck range and the kill rule (150 graded: off unless closing-line value is above zero).
@@ -32,7 +38,8 @@ CREATE TABLE IF NOT EXISTS paper_lane_grades (
   key VARCHAR PRIMARY KEY, close_line DOUBLE, clv DOUBLE, result VARCHAR, graded_utc TIMESTAMP);
 """
 REPORT = config.ROOT / "docs" / "lanes" / "PAPER-LANES.md"
-LANES = {"L1": "Wagerhouse trailing Pinnacle", "F1": "Early-week NFL against public ratings", "D1b": "NFL derivatives (halves, team totals)"}
+LANES = {"L1": "Wagerhouse trailing Pinnacle", "F1": "Early-week NFL against public ratings", "D1b": "NFL derivatives (halves, team totals)",
+         "T1": "College team totals, level corrected"}
 SD = {("spread", "1st Half"): 9.88, ("total", "1st Half"): 8.62, ("team_total", "Game"): 9.0}
 FRESH = timedelta(minutes=75)          # both books' numbers must come from the last read
 # L1 label (research 26 point 5, research 27): "fresh" when our reads saw Pinnacle move to its current number within this long before the
@@ -45,7 +52,8 @@ def settings(cfg: dict) -> dict:
     c = ((cfg.get("models") or {}).get("paper_lanes") or {})
     return {"enabled": bool(c.get("enabled", False)), "l1": bool(c.get("l1", True)), "f1": bool(c.get("f1", True)), "d1b": bool(c.get("d1b", True)),
             "l1_points": float(c.get("l1_points", 1.0)), "l1_key_points": float(c.get("l1_key_points", 0.5)),
-            "f1_gap": float(c.get("f1_gap", 1.5)), "d1b_edge": float(c.get("d1b_edge", 0.04)), "kill_after": int(c.get("kill_after", 150))}
+            "f1_gap": float(c.get("f1_gap", 1.5)), "d1b_edge": float(c.get("d1b_edge", 0.04)), "kill_after": int(c.get("kill_after", 150)),
+            "t1": bool(c.get("t1", True))}
 
 
 def need(price: float) -> float:
@@ -292,6 +300,58 @@ def log_d1b(con, cfg: dict, now: datetime, st: dict) -> int:
     return n
 
 
+T1_SD = 11.0                # college team points around the number (research 18, 24: measured 10.98)
+
+
+def t1_level(con, now: datetime) -> tuple[float, int]:
+    """(average market - ours, team-games) over this season's college team totals already started: one row per game and team, at the
+    numbers of the last read before the start. Only games already played: no look-ahead (research 29, variant `level`)."""
+    naive = now.astimezone(timezone.utc).replace(tzinfo=None)
+    season_start = datetime(naive.year if naive.month >= 7 else naive.year - 1, 7, 1)
+    rows = con.execute("""SELECT avg(m - o), count(*) FROM (
+                            SELECT event_id, split_part(side, '_', 1) who, arg_max(last_market_value, last_seen_utc) m, arg_max(last_own_value, last_seen_utc) o
+                            FROM playbook_candidates WHERE sport = 'College' AND market = 'team_total' AND kickoff_utc < ? AND kickoff_utc >= ?
+                              AND last_own_value IS NOT NULL AND last_market_value IS NOT NULL GROUP BY 1, 2)""", [naive, season_start]).fetchone()
+    return (rows[0] or 0.0, int(rows[1] or 0))
+
+
+def t1_picks(cands: list[tuple], level: float, w: float, check: float, min_edge: float) -> list[dict]:
+    """`cands`: (event_id, game, side, line, price, own, market, kick) for college team totals priced in the last read. Pure."""
+    out = []
+    for eid, game, side, line, price, own, mkt, kick in cands:
+        if None in (line, price, own, mkt):
+            continue
+        fixed = own + level
+        if abs(fixed - mkt) > check:
+            continue
+        ours = mkt + w * (fixed - mkt)
+        who, ou = side.split("_")
+        e = chance(ours, line, T1_SD, ou, "total") - need(price)
+        if e >= min_edge:
+            out.append({"key": f"T1|College|{eid}|team_total|Game|{who}|{ou}", "lane": "T1", "sport": "College", "event_id": eid, "game": game,
+                        "market": "team_total", "period": "Game", "side": side, "line": line, "price": price, "ref_line": mkt, "ours": ours,
+                        "edge": e, "kick": kick,
+                        "note": f"ours {ours:.1f} (script {own:.1f} {level:+.1f} level) against the market {mkt:.1f}, {100 * e:+.1f}%"})
+    return out
+
+
+def log_t1(con, cfg: dict, now: datetime, st: dict) -> int:
+    from engine.picks import playbook
+    pst = playbook.settings(cfg, "College")
+    naive = now.astimezone(timezone.utc).replace(tzinfo=None)
+    con.execute(playbook.SCHEMA)
+    level, n_games = t1_level(con, now)
+    if n_games < 100:            # too few team-games this season to set a level (research 29 scored after 400; the live season has more)
+        return 0
+    cands = con.execute("""SELECT event_id, game, side, line, price, last_own_value, last_market_value, kickoff_utc FROM playbook_candidates
+                           WHERE sport = 'College' AND market = 'team_total' AND kickoff_utc > ? AND last_seen_utc > ?""",
+                        [naive, naive - FRESH]).fetchall()
+    n = 0
+    for p in t1_picks(cands, level, pst["weights"]["team_total"], pst["check_points"]["team_total"], pst["min_edge"]["team_total"]):
+        n += _freeze(con, p, now)
+    return n
+
+
 # ---------- grading ----------
 # this game only, not an earlier meeting of the same two teams (tuning check, research 25)
 from engine.picks.playbook import SAME_GAME_LOOSE  # noqa: E402
@@ -320,7 +380,7 @@ def clv_of(p: dict, close: tuple | None, cfg: dict) -> float | None:
         from engine import clv as clv_mod
         c = clv_mod.chance(cfg, p["sport"], m, side, p["line"], close[0])
         return None if c is None else round(c + 0.5 - need(p["price"]), 4)
-    sd = SD[(p["market"], p["period"])]
+    sd = T1_SD if (p["sport"] == "College" and p["market"] == "team_total") else SD[(p["market"], p["period"])]
     mean = fair_mean(close[0], close[1], close[2], sd, m)
     return round(chance(mean, p["line"], sd, side, m) - need(p["price"]), 4)
 
@@ -411,16 +471,17 @@ def report(con, cfg: dict, now: datetime) -> str:
              f"{st['kill_after']} graded picks a lane (per sport for L1) is turned off with a decision note unless its average closing-line value "
              "is above zero with its 95% range above zero.", "",
              "| Lane | Sport | Issued | Graded W-L-P | A coin flip lands in | Closing-line value (95% range) | Kill rule |", "|---|---|---|---|---|---|---|"]
-    for lane, sports in (("L1", ("NFL", "College", "NBA")), ("F1", ("NFL",)), ("D1b", ("NFL",))):
+    for lane, sports in (("L1", ("NFL", "College", "NBA")), ("F1", ("NFL",)), ("D1b", ("NFL",)), ("T1", ("College",))):
         for sport in sports:
             s = lane_summary(con, lane, sport)
             n = s["w"] + s["l"]
             luck = f"{100 * (0.5 - 1.96 * math.sqrt(0.25 / n)):.0f}-{100 * (0.5 + 1.96 * math.sqrt(0.25 / n)):.0f}%" if n else "n/a"
             clv = "n/a" if s["clv"] is None else (f"{100 * s['clv']:+.1f}%" + ("" if s["lo"] is None else f" ({100 * s['lo']:+.1f} to {100 * s['hi']:+.1f})"))
-            if s["n_clv"] >= st["kill_after"]:
+            ka = 60 if lane == "T1" else st["kill_after"]      # T1: research 29 section 4, judged at 60 graded with a Pinnacle close
+            if s["n_clv"] >= ka:
                 kill = "**off: turn it off**" if s["lo"] is None or s["lo"] <= 0 else "passes: Kylor decides"
             else:
-                kill = f"checked at {st['kill_after']} ({s['n_clv']} so far)"
+                kill = f"checked at {ka} ({s['n_clv']} so far)"
             lines.append(f"| {LANES[lane]} | {sport} | {s['issued']} | {s['w']}-{s['l']}-{s['p']} | {luck} | {clv} | {kill} |")
             if lane == "L1":
                 for kind, label in GAP_KINDS.items():
@@ -483,7 +544,7 @@ def run(con, cfg: dict, now: datetime) -> list[str]:
         backfill_gap_kind(con)
     except Exception as e:
         return [f"Paper lanes failed: {type(e).__name__}: {e}"]
-    for name, on, fn in (("L1", st["l1"], log_l1), ("F1", st["f1"], log_f1), ("D1b", st["d1b"], log_d1b)):
+    for name, on, fn in (("L1", st["l1"], log_l1), ("F1", st["f1"], log_f1), ("D1b", st["d1b"], log_d1b), ("T1", st["t1"], log_t1)):
         if not on:
             continue
         try:

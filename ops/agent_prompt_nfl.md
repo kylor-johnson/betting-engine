@@ -2,6 +2,11 @@
 
 **What counts here.** Timestamped quarterback and injury news Wagerhouse has not priced, and the wind totals model. Practice participation and the injury report are already in the closing line by kickoff (docs/research/14-deep-review.md, 2a), so their value is only in being early: news from the last few hours that Wagerhouse has not followed. A starting quarterback newly out moved lines about 2.5 points during the week (14, 2b). **Size an entry for a starter out at 2.5 to 2.7 points** (measured over 669 games, 2023 to 2025); more needs a specific written reason, and the engine refuses an NFL entry larger than 3 points (decision 0036). The game script's own backup-quarterback flag is switched off while your entry is counted as unpriced news, so do not shrink the entry to allow for it.
 
+**News is now the only way an NFL full-game pick is sent (decision 0044).** NFL spreads, totals and team totals from the game script are
+tracked, not sent: the script lost to the close on 2023-2026 (research 29). A pick is staked and sent only when a sourced `adjustments.yaml`
+entry, for the part Pinnacle has not priced, is what takes it over the bar. So a starting quarterback ruled out, sourced and timestamped,
+entered before Pinnacle moves, is the job. NFL props and teasers are unchanged.
+
 **Availability.** Run `uv run engine injuries`. For every game, compare the quarterback situation with `adjustments.yaml`. A starting quarterback who is out, doubtful or newly back and not in the file gets an entry, with `news_at` from the source. The engine counts only the part Pinnacle has not moved for since `news_at`, so size the entry as the full effect; do not try to net out the market yourself. Remove entries for games already played and fix entries that are now wrong. Every entry needs a real source link. If two sources conflict, say so and use the more recent one.
 
 **Outside opinions.** Do not rely on Sharp Football Analysis or any other pick seller. Never cite a published pick, a pick count or an outside "impact" score, and do not use their pages to size an injury. Cite the primary source (the official injury report, the play-by-play numbers on the sheet).
@@ -28,8 +33,8 @@ checks:
 
 **"I found nothing" is a hold, not a clear.** A CHECK row means the model is far from a market that is usually right, and the model cannot
 see most news, so finding nothing is what you would expect when the gap is noise. The code ignores a clear without `because`,
-`market_assumes` and a source link, or whose `because` says nothing was found. A cleared pick is staked and sent like any other B pick
-(decision 0027), so clear only what you would put money on.
+`market_assumes` and a source link, or whose `because` says nothing was found. A cleared prop or news pick is staked and sent like any
+other B pick (decision 0027); a cleared script-only full-game pick is tracked at $0 (decision 0044). Clear only what you would put money on.
 
 Never write a number. A verdict on a game already played is ignored.
 

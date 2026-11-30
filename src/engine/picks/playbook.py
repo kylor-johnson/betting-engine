@@ -221,13 +221,54 @@ def is_news_pick(c: dict, st: dict) -> bool:
     return ne > 0 and c["edge"] >= st["min_edge"][c["market"]] and c["edge"] - ne < st["min_edge"][c["market"]]
 
 
+def tracked_market(st: dict, market: str) -> bool:
+    """True when this sport's full-game picks in `market` are not staked on the script alone: the lane is shown or paper, or the market is
+    in `paper_markets` (decision 0044: college team totals). Such a pick is staked only as a news pick, when `news_picks` is on."""
+    return st.get("full_game") != "stake" or market in (st.get("paper_markets") or [])
+
+
 # The largest news adjustment the playbook accepts, in points (decision 0036). Above it the entry counts for nothing and the card says so:
 # the agent sizes news, code owns the number, and one typed entry must not be able to make a pick by itself. NFL starter out is 2.5 to
 # 2.7 (research 14); a college starter about 4, a weak passer about 5 (research 21, 22); an NBA star roughly 3 to 6 (agent guide, untested).
 MAX_NEWS_POINTS = {"NFL": 3.0, "College": 5.5, "NBA": 4.0}
 
 
-def apply_news(con, games: list[dict], sport: str, now: datetime) -> list[str]:
+DECISIONS_DIR = config.ROOT / "docs" / "cards" / "decisions"
+NEWS_MARKET = {"spread": "spread", "side": "spread", "total": "total"}
+
+
+def agent_verdicts(sport: str, folder=None) -> dict[tuple[str, str], list[tuple[str, str]]]:
+    """(normalised game, spread|total) -> [(file day, status), ...] oldest first, from the research agent's decisions files
+    (docs/cards/decisions/<day>-<sport>.yaml; the checks files are separate). Unreadable files are skipped here: the card reports them."""
+    import yaml
+    from engine.odds import espn
+    out: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    for p in sorted((folder or DECISIONS_DIR).glob(f"*-{sport.lower()}.yaml")):
+        day = p.name[:10]
+        try:
+            rows = (yaml.safe_load(p.read_text()) or {}).get("decisions") or []
+        except Exception:
+            continue
+        for r in rows:
+            m = NEWS_MARKET.get(str(r.get("market", "")).lower())
+            if r.get("game") and m:
+                out.setdefault((espn.norm(str(r["game"])), m), []).append((day, str(r.get("status", ""))))
+    return out
+
+
+def agent_passed(entry: dict, verdicts: dict) -> bool:
+    """Decision 0044 (research 28 §1, Oklahoma City -13): a news entry counts for nothing when the research agent's latest verdict on the
+    same game and market, in a decisions file dated on or after the day the entry was added, is Pass. The agent may not add a number it
+    would not stand behind and have that number make a staked pick."""
+    from engine.odds import espn
+    m = NEWS_MARKET.get(str(entry.get("market", "")).lower())
+    rows = verdicts.get((espn.norm(str(entry.get("game", ""))), m)) or []
+    added = str(entry.get("added") or "")[:10]
+    later = [st for day, st in rows if day >= added]
+    return bool(later) and later[-1].strip().lower() == "pass"
+
+
+def apply_news(con, games: list[dict], sport: str, now: datetime, verdicts: dict | None = None) -> list[str]:
     """Sourced news from `adjustments.yaml` moves our number, but only the part Pinnacle has not moved for since the news broke
     (`slate.unpriced_part`; decision 0029). Each game gets `adj_margin` (home margin, points), `adj_total` and `news` lines. Pure apart from
     reading the file and Pinnacle's stored lines. Returns problems to log; a bad file is reported, never half-applied."""
@@ -242,6 +283,11 @@ def apply_news(con, games: list[dict], sport: str, now: datetime) -> list[str]:
     by_game = {}
     for a in adjs:
         by_game.setdefault(espn.norm(str(a["game"])), []).append(a)
+    if verdicts is None:
+        try:
+            verdicts = agent_verdicts(sport)
+        except Exception as e:
+            return [f"playbook {sport}: research agent decisions unreadable, news not applied ({type(e).__name__})"]
     try:
         hist = _pin_history(con, sport)
     except Exception as e:
@@ -252,6 +298,11 @@ def apply_news(con, games: list[dict], sport: str, now: datetime) -> list[str]:
         now_sp = rows[-1][1] if rows else None
         now_tot = rows[-1][2] if rows else None
         for a in mine:
+            if agent_passed(a, verdicts):
+                g.setdefault("news", []).append(
+                    f"News, {a.get('team') or a['market']} {a.get('points')} (not applied: the research agent marked this game Pass, decision 0044): "
+                    f"{' '.join(str(a['reason']).split())} [{a['source']}]")
+                continue
             cap = MAX_NEWS_POINTS.get(sport)
             try:
                 pts = float(a["points"])
@@ -334,6 +385,12 @@ def grade_all(cands: list[dict], st: dict, passed: set[str] = frozenset(), check
                     "CHECK: our number is far from the market; held until the research agent finds what the market knows"
         else:
             c["note"] = ("CHECK cleared: " + str(verdict.get("because", "")).strip()) if cleared else ""
+        if c["grade"] in ("A", "B") and c["market"] != "prop" and tracked_market(st, c["market"]) and st.get("full_game") != "show" \
+                and st.get("news_picks") and is_news_pick(c, st):
+            # a tracked lane or market (decision 0044): the pick is issued either way; a news pick is staked, the rest are tracked at $0
+            c["news_pick"] = True
+            c["note"] = (c["note"] + " " if c["note"] else "") + \
+                "News pick: sourced news Pinnacle has not priced is what clears the bar (decisions 0029, 0044)."
         if st.get("full_game") == "show" and c["grade"] in ("A", "B"):
             # decided per candidate, BEFORE one pick per game: a bigger script-only pick that cannot be staked must not hide the news
             # pick on the same game (research 22, finding 3; Kylor 2026-11-24)
@@ -349,7 +406,9 @@ def grade_all(cands: list[dict], st: dict, passed: set[str] = frozenset(), check
             if moved:
                 c["grade"], c["note"] = "C", (c["note"] + " " if c["note"] else "") + moved
         k = c["event_id"]
-        if k not in best or (c["grade"] < best[k]["grade"]) or (c["grade"] == best[k]["grade"] and c["edge"] > best[k]["edge"]):
+        # one position per game: best grade, then a news pick (the one that can be staked in a tracked lane, decision 0044), then edge
+        rank = (c["grade"], not c.get("news_pick"), -c["edge"])
+        if k not in best or rank < (best[k]["grade"], not best[k].get("news_pick"), -best[k]["edge"]):
             best[k] = c
     return sorted(best.values(), key=lambda c: (c["grade"], -c["edge"]))
 
@@ -931,12 +990,18 @@ def record_markdown(con, cfg: dict) -> str:
            "Units are at the grade's size, paper picks included (decision 0025). Closing-line value: sides and totals, win chance gained on the line; "
            "props and team totals, Pinnacle's no-vig closing chance of the bet minus the chance its price needed (above 0 = beat the close after the margin).", "",
            "Luck range: how far the units could land from zero by chance alone for a bettor with no edge (two standard deviations).", "",
-           "| Sport | Market | Graded picks | W-L | Units | Luck range | Closing-line value (win chance) |", "|---|---|---|---|---|---|---|"]
+           "The last column puts every market on one scale (decision 0044): Pinnacle's closing chance of the bet minus the chance the price "
+           "taken needed, so above 0 means the bet was worth money at the close after Wagerhouse's price. Every path back for a tracked lane "
+           "uses it (docs/research/29-proposal-review.md §4).", "",
+           "| Sport | Market | Graded picks | W-L | Units | Luck range | Closing-line value (as stored) | Closing-line value after the price (one scale) |",
+           "|---|---|---|---|---|---|---|---|"]
     for sport, market, n, w, l, units, clv, cn in rows:
         lk = luck_units(con, "p.sport = ? AND p.market = ?", [sport, market])
-        out.append(f"| {sport} | {market} | {n} | {w}-{l} | {units:+.2f} | ±{lk:.2f} | {'n/a' if clv is None else f'{100 * clv:+.1f}% on {cn}'} |")
+        one, on, ol = clv_one_scale(con, "p.sport = ? AND p.market = ?", [sport, market])
+        one_txt = "n/a" if one is None else f"{100 * one:+.1f}% on {on}" + ("" if ol is None else f" (±{100 * ol:.1f})")
+        out.append(f"| {sport} | {market} | {n} | {w}-{l} | {units:+.2f} | ±{lk:.2f} | {'n/a' if clv is None else f'{100 * clv:+.1f}% on {cn}'} | {one_txt} |")
     if not rows:
-        out.append("| none graded yet | | | | | | |")
+        out.append("| none graded yet | | | | | | | |")
     out += ["", "## Weight re-fit from graded candidates", "", "| Sport | Market | Graded candidates | Fitted weight | Current weight | Enough to apply (40+) |",
             "|---|---|---|---|---|---|"]
     rf = refit(con, cfg)
@@ -1029,11 +1094,15 @@ def _paper_or_staked(con, st: dict, c: dict, units: float, dollars: float, note:
     """(units, dollars, note, nominal units). Paper when the lane is paper, the game already carries a unit, or the week's staked total would
     pass the weekly cap (decision 0027). A CHECK-cleared pick is staked like any other (decision 0027; it was paper under 0025)."""
     nominal = units if units else st["units"].get(c["grade"], 0.0)       # the grade's size, also when the stop-loss made it paper
-    staked_lane = (st["full_game"] == "stake" or (bool(c.get("news_pick")) and bool(st.get("news_picks")))) if full_game \
+    staked_lane = (not tracked_market(st, c.get("market", "side")) or (bool(c.get("news_pick")) and bool(st.get("news_picks")))) if full_game \
         else bool(st.get("props_stake", True))
     why_paper = None
     if not staked_lane:
-        why_paper = f"paper: this lane is not staked (decision 0025; config playbook.sports.{st['sport']})"
+        if full_game and st["full_game"] == "stake":
+            why_paper = (f"paper: {st['sport']} {c.get('market', 'side').replace('_', ' ')}s are tracked, not sent (decision 0044; config "
+                         f"playbook.sports.{st['sport']}.paper_markets)")
+        else:
+            why_paper = f"paper: this lane is not staked (decisions 0025, 0044; config playbook.sports.{st['sport']})"
     elif dollars > 0:
         on_game = game_exposure(con, c["event_id"]) if st.get("game_cap_units") else 0.0     # 0 = no per-game cap (decision 0041)
         if st.get("game_cap_units") and on_game + dollars > st["game_cap_units"] * unit + 1e-9:
@@ -1431,9 +1500,12 @@ def card(con, cfg: dict, graded: list[dict], st: dict, now: datetime, props_grad
     issued = con.execute("SELECT pick, game, grade, price, dollars, dont_bet_past, kickoff_utc, why FROM playbook_picks WHERE sport=? AND kickoff_utc > ? "
                          "ORDER BY kickoff_utc", [sport, now.replace(tzinfo=None)]).fetchall()
     w = st["weights"]
-    staked = {"stake": "staked", "paper": "paper (issued and graded, not staked; decision 0025)"}.get(
-        st["full_game"], f"shown only, not staked ({shown_reason(st)})" +
-        ("; except news picks, where sourced news Pinnacle has not priced is what clears the bar (staked, decision 0029)" if st.get("news_picks") else ""))
+    staked = {"stake": "staked", "paper": "tracked, not sent (issued and graded at $0; decision 0044)"}.get(
+        st["full_game"], f"shown only, not staked ({shown_reason(st)})")
+    if st["full_game"] == "stake" and st.get("paper_markets"):
+        staked += ", except " + ", ".join(m.replace("_", " ") + "s" for m in st["paper_markets"]) + ", tracked, not sent (decision 0044)"
+    if st.get("news_picks") and tracked_market(st, "side" if st["full_game"] != "stake" else (st.get("paper_markets") or ["side"])[0]):
+        staked += "; news picks staked: sourced news Pinnacle has not priced is what clears the bar (decisions 0029, 0044)"
     props_mode = "off" if not (st["props"] and props_graded is not None) else ("staked" if st.get("props_stake", True) else "paper (issued and graded, not staked; decision 0025)")
     out = [f"# {sport} playbook picks", "",
            f"How these are made: PLAYBOOK.md. Our team points come from the {sport} game-script model; our number is pulled toward the market at the "
@@ -1452,7 +1524,9 @@ def card(con, cfg: dict, graded: list[dict], st: dict, now: datetime, props_grad
     out += ["", "## Best of the rest (C: shown, not staked)", "",
             f"CHECK rows clear the edge but our number is far from the market. The research agent writes a verdict for each one in "
             f"`docs/cards/decisions/<date>-{sport.lower()}-checks.yaml` (`key`, `verdict: clear` or `hold`, `why`, `source`; a clear also needs `because`, a positive "
-            f"reason the market is wrong, and `market_assumes`, what the current number already prices); a cleared one is issued and staked like any other B pick on the next read (decision 0027).", ""]
+            f"reason the market is wrong, and `market_assumes`, what the current number already prices); a cleared one is issued on the next read like any other B pick: "
+            + ("staked (decision 0027)." if not tracked_market(st, "side") and not st.get("paper_markets") else
+               "tracked at $0 in a tracked lane or market, staked otherwise (decisions 0027, 0044)."), ""]
     if rest:
         out += ["| Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |", "|---|---|---|---|---|---|"]
         for c in rest:
@@ -1540,6 +1614,31 @@ def lane_events(con, cfg: dict) -> list[tuple[str, str]]:
                             f"REVIEW (not a bet): {sport} {what} average {100 * clv:+.1f}% closing-line value on {cn} staked picks, below the "
                             f"{100 * floor:+.1f}% review line. Still staked; a session should look at this lane (docs/lanes/PLAYBOOK-RECORD.md)."))
     return out
+
+
+def clv_after_price(market: str, clv_chance: float | None, price: float | None) -> float | None:
+    """Closing-line value on ONE scale for every market (decision 0044, research 28 §1): Pinnacle's closing chance of the bet minus the
+    chance the price taken needed. Team totals and props are stored that way already; sides and totals are stored as win chance on the
+    number with the price left out (clv.py), so they become 0.5 + stored - the chance the price needed."""
+    if clv_chance is None:
+        return None
+    if market in ("side", "total"):
+        return 0.5 + clv_chance - chance_needed(price or -110)
+    return clv_chance
+
+
+def clv_one_scale(con, where: str = "TRUE", args: list | None = None) -> tuple[float | None, int, float | None]:
+    """(average closing-line value after the price, picks with a close, its luck range = 2 standard errors) over graded picks
+    matching `where` (on playbook_picks p)."""
+    import math
+    rows = con.execute(f"""SELECT p.market, g.clv_chance, p.price FROM playbook_grades g JOIN playbook_picks p USING (pick_key)
+                           WHERE g.clv_chance IS NOT NULL AND {where}""", args or []).fetchall()
+    xs = [clv_after_price(m, c, pr) for m, c, pr in rows]
+    if not xs:
+        return None, 0, None
+    mean = sum(xs) / len(xs)
+    sd = math.sqrt(sum((x - mean) ** 2 for x in xs) / (len(xs) - 1)) if len(xs) > 1 else None
+    return mean, len(xs), (2 * sd / math.sqrt(len(xs)) if sd is not None else None)
 
 
 def luck_units(con, where: str, args: list) -> float:

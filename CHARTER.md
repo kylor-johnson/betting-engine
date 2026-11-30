@@ -38,10 +38,17 @@ settings.
 6. NFL Wong teasers
 
 Each lane is in one of three states, set in `config.yaml` and shown in `docs/lanes/STATUS.md`: **staked** (sent to Telegram), **paper**
-(issued and graded at $0, not sent), or **shown** (on the card only). Today all six lanes are staked (decision 0040): every pick the model makes is a real bet on Telegram, and I am not tuning it until we
-see how it does. NBA spreads and totals are staked although the NBA script cannot see who is injured. College spreads and totals are staked by my choice
-(decision 0035), on the same unproven footing as the NFL's full-game picks (decision 0019). Three paper lanes run at $0 beside them
-(Wagerhouse trailing Pinnacle, early-week NFL against public ratings, NFL derivatives; `docs/lanes/PAPER-LANES.md`, decision 0036).
+(issued and graded at $0, not sent; "tracked, not sent"), or **shown** (on the card only). Since decision 0044 (Nov 30, research 29):
+- **Staked:** NFL Wong teasers, NFL props, NBA props, college spreads and totals (my choice, decision 0035).
+- **Tracked, not sent, except news picks:** NFL spreads, totals and team totals. An NFL full-game pick is sent only when sourced news
+  Pinnacle has not priced is what clears the bar. Their script lost to the close in every variant tried on 2023-2026.
+- **Tracked, not sent:** NBA spreads, totals and team totals (the script runs high this season and has no edge once that is corrected),
+  and college team totals (break-even at Wagerhouse's price; a college team-total news pick is still sent).
+- Each tracked lane comes back only on its written test (decision 0044, research 29 §4) and my yes. Expect NBA to send little: its props
+  are mostly held by CHECK.
+
+Four paper lanes run at $0 beside them (Wagerhouse trailing Pinnacle, early-week NFL against public ratings, NFL derivatives, college team
+totals with the level corrected; `docs/lanes/PAPER-LANES.md`, decisions 0036, 0044). I am not tuning weights or thresholds (decision 0041).
 
 Each sport has its own research-agent guide (`ops/agent_prompt_<sport>.md`) and its own record by market (`docs/lanes/PLAYBOOK-RECORD.md`),
 so no sport hides behind another's progress. A lane is never allowed to hide inside another lane's "no bets" message.
@@ -92,6 +99,8 @@ fails; `docs/lanes/CHECKS.md`):
    its own Telegram line from the hourly read).
 8. No session lock is older than 4 hours.
 9. Every sport has every component in the parity table, each with a status and a reason.
+10. No lane marked staked has issued only $0 picks: its last 2 picks (or teaser tickets) were not both $0 for a reason other than the
+    lane being tracked or a stop (decision 0044; the teaser cap bug hid for five days).
 
 ## The drift guard
 

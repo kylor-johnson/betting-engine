@@ -342,6 +342,7 @@ def report(con, cfg: dict, now: datetime | None = None) -> str:
            f"{'+' if all_net >= 0 else '−'}${abs(all_net):,.2f} | the account's own grading |", ""]
     out += money_lines(con, cfg, now)
     out += edge_split_lines(con, since)
+    out += clv_lines(con, since)
     out += ["## Every pick sent, and what you did", "",
             "| Sent (MT) | Sport | Pick | Price sent | Don't bet past | Stake sent | Model result | You | Your result |", "|---|---|---|---|---|---|---|---|---|"]
     for r in recs:
@@ -418,6 +419,31 @@ def edge_split_lines(con, since: datetime) -> list[str]:
            "| Kind | Picks | Average edge | From the price | From our handicap |", "|---|---|---|---|---|"]
     for full, n, e, pe in rows:
         out.append(f"| {'Full-game' if full else 'Props'} | {n} | {100 * e:+.1f}% | {100 * pe:+.1f}% | {100 * (e - pe):+.1f}% |")
+    return out + [""]
+
+
+def clv_lines(con, since: datetime) -> list[str]:
+    """Closing-line value after the price, on one scale for every market (decision 0044): sent picks and tracked ($0) picks per sport
+    and market. Every tracked lane comes back on this number (docs/research/29-proposal-review.md §4)."""
+    from engine.picks import playbook
+    try:
+        groups = con.execute("""SELECT DISTINCT p.sport, p.market FROM playbook_picks p JOIN playbook_grades g USING (pick_key)
+                                WHERE g.clv_chance IS NOT NULL AND p.first_seen_utc >= ? ORDER BY 1, 2""", [since.replace(tzinfo=None)]).fetchall()
+    except Exception:
+        return []
+    if not groups:
+        return []
+    out = ["## Closing-line value after the price (one scale)", "",
+           "Was each pick worth money at Pinnacle's last number before the start, after the price you were given? Above 0 = yes. Sides, totals, "
+           "team totals and props on the same scale (decision 0044). The range is two standard errors: a number inside it can be chance.", "",
+           "| Sport | Market | Sent: value after the price | Tracked, not sent: value after the price |", "|---|---|---|---|"]
+    for sport, market in groups:
+        cells = []
+        for cond in ("p.units > 0", "coalesce(p.units, 0) = 0"):
+            m, n, rng = playbook.clv_one_scale(con, f"p.sport = ? AND p.market = ? AND p.first_seen_utc >= ? AND {cond}",
+                                               [sport, market, since.replace(tzinfo=None)])
+            cells.append("—" if m is None else f"{100 * m:+.1f}% on {n}" + ("" if rng is None else f" (±{100 * rng:.1f})"))
+        out.append(f"| {sport} | {market.replace('_', ' ')} | {cells[0]} | {cells[1]} |")
     return out + [""]
 
 

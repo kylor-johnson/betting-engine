@@ -165,18 +165,25 @@ def test_shown_only_reason_comes_from_config():
     assert "cannot see who is injured" in pb.shown_reason(st)
 
 
-# Decision 0040 (replacing 0038 and 0036 item 2): every pick the model makes is staked and sent.
-def test_every_model_pick_is_staked_decision_0040():
+# Decision 0044 (replacing 0040 for these lanes): NFL full-game tracked except news picks, NBA full-game tracked, college team totals
+# tracked; college spreads and totals and both props lanes still staked.
+def test_lane_states_decision_0044():
     from engine.picks import playbook as pb
     cfg = _cfg()
-    for sport in ("NFL", "NBA", "College"):
-        st = pb.settings(cfg, sport)
-        assert st["full_game"] == "stake"
-        c = {"grade": "B", "event_id": "e", "market": "side"}
-        assert pb._paper_or_staked(_con(), st, c, 0.5, 12.5, "B pick", 25.0, full_game=True)[1] == 12.5
-        if sport != "College":
-            assert st["props"] and st["props_stake"] is True
-            assert pb._paper_or_staked(_con(), st, {**c, "market": "prop"}, 0.5, 12.5, "B pick", 25.0, full_game=False)[1] == 12.5
+    c = {"grade": "B", "event_id": "e", "market": "side"}
+    staked = lambda st, cc, fg=True: pb._paper_or_staked(_con(), st, cc, 0.5, 12.5, "B pick", 25.0, full_game=fg)[1]
+    nfl, nba, cfb = (pb.settings(cfg, s) for s in ("NFL", "NBA", "College"))
+    assert nfl["full_game"] == "paper" and nfl["news_picks"] is True
+    assert staked(nfl, c) == 0 and staked(nfl, {**c, "news_pick": True}) == 12.5
+    assert nba["full_game"] == "paper" and not nba["news_picks"]
+    assert staked(nba, c) == 0 and staked(nba, {**c, "news_pick": True}) == 0
+    assert cfb["full_game"] == "stake" and cfb["paper_markets"] == ["team_total"]
+    assert staked(cfb, c) == 12.5 and staked(cfb, {**c, "market": "total"}) == 12.5
+    assert staked(cfb, {**c, "market": "team_total"}) == 0 and staked(cfb, {**c, "market": "team_total", "news_pick": True}) == 12.5
+    why = pb._paper_or_staked(_con(), cfb, {**c, "market": "team_total"}, 0.5, 12.5, "B pick", 25.0, full_game=True)[2]
+    assert "tracked, not sent" in why and "0044" in why
+    for st in (nfl, nba):
+        assert st["props"] and st["props_stake"] is True and staked(st, {**c, "market": "prop"}, False) == 12.5
 
 
 # Decision 0039: one full read 8-25 minutes before each NFL and college kickoff.
