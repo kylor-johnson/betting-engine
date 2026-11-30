@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS line_snapshots (
   ts_utc TIMESTAMP, source VARCHAR, sport VARCHAR, event_id VARCHAR, away VARCHAR, home VARCHAR,
   start_utc TIMESTAMP, home_spread DOUBLE, home_spread_price DOUBLE, away_spread_price DOUBLE,
   home_ml DOUBLE, away_ml DOUBLE, total DOUBLE, over_price DOUBLE, under_price DOUBLE);
+CREATE TABLE IF NOT EXISTS pinnacle_copies (ts_utc TIMESTAMP, sport VARCHAR, copy_utc TIMESTAMP);
 CREATE TABLE IF NOT EXISTS polls (ts_utc TIMESTAMP, ok BOOLEAN, wagerhouse_games INTEGER, market_games INTEGER, error VARCHAR);
 CREATE TABLE IF NOT EXISTS alerts_sent (key VARCHAR PRIMARY KEY, ts_utc TIMESTAMP, kind VARCHAR, text VARCHAR, delivered BOOLEAN);
 CREATE TABLE IF NOT EXISTS watchlist (
@@ -65,6 +66,7 @@ class Snap:
     total: float | None
     over_price: float | None
     under_price: float | None
+    copy_utc: datetime | None = None      # Pinnacle only: when its cached copy was made (research 27); stored in pinnacle_copies
 
     def row(self):
         n = lambda d: d.replace(tzinfo=None) if d else None
@@ -112,7 +114,7 @@ def collect(wh: Wagerhouse, sports: list[str], now: datetime) -> tuple[list[Snap
             if sl is not None:
                 snaps.append(Snap(now, SHARP, sport, ev.event_id, l.away, l.home, ev.start, sl.home_spread,
                                   sl.home_spread_price, sl.away_spread_price, sl.home_ml, sl.away_ml, sl.total,
-                                  sl.over_price, sl.under_price))
+                                  sl.over_price, sl.under_price, sl.copy_utc))
             try:        # DraftKings is history only (CLAUDE.md): one failure is a problem line, not a lost read (audit 24)
                 odds = espn.event_odds(ev, None)
             except espn.SourceError as e:
@@ -130,6 +132,10 @@ def collect(wh: Wagerhouse, sports: list[str], now: datetime) -> tuple[list[Snap
 def save(con, snaps: list[Snap]) -> None:
     if snaps:
         con.executemany("INSERT INTO line_snapshots VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [s.row() for s in snaps])
+        n = lambda d: d.astimezone(timezone.utc).replace(tzinfo=None) if d and d.tzinfo else d
+        copies = {(n(s.ts), s.sport): n(s.copy_utc) for s in snaps if s.source == SHARP and s.copy_utc is not None}
+        if copies:
+            con.executemany("INSERT INTO pinnacle_copies VALUES (?,?,?)", [(ts, sp, c) for (ts, sp), c in copies.items()])
 
 
 COLS = ("ts_utc, source, sport, event_id, away, home, start_utc, home_spread, home_spread_price, "

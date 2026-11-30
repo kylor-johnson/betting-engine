@@ -151,7 +151,7 @@ We copy methods, never picks. Warren Sharp's write-ups are one example; Walters,
 | Never into a move, one unit a game (off since decision 0041), CHECK clears with a reason, closing grades for props and team totals | Live (decision 0025, kept by 0026) | `picks/playbook.py` |
 | NFL stop with teasers, review line, edge split (price against handicap); weekly dollar cap built but off | Live (decisions 0027, 0028) | `picks/playbook.py`, `bets/tracker.py` |
 | NBA news-timed props | Paper test (decision 0025) | `picks/news_props.py`, `docs/lanes/NEWS-PROPS.md` |
-| Paper lanes: Wagerhouse trailing Pinnacle (all sports), early-week NFL against public ratings, NFL first halves and team totals | Paper, $0, never sent; off at 150 graded unless closing-line value is above zero (decision 0036, research 24 tests L1, F1, D1b) | `picks/paper_lanes.py`, `docs/lanes/PAPER-LANES.md` |
+| Paper lanes: Wagerhouse trailing Pinnacle (all sports), early-week NFL against public ratings, NFL first halves and team totals | Paper, $0, never sent; off at 150 graded unless closing-line value is above zero (decision 0036, research 24 tests L1, F1, D1b); L1 picks are labelled fresh or standing gap and shown both ways, a label only (decision 0043) | `picks/paper_lanes.py`, `docs/lanes/PAPER-LANES.md` |
 | Voids, props at the limit price, units-first messages, reads to 9pm | Live (decision 0036) | `picks/playbook.py`, `bets/tracker.py`, `config.yaml` |
 | Full reads every 30 minutes in the 3 hours before an NBA tip | Live (decision 0037) | `poll.py`, `config.yaml` `read_pregame_hours` |
 | A closing read 8-25 minutes before each NFL and college kickoff, any hour | Live (decision 0039) | `poll.closing_due`, `burst.closing`, `config.yaml` `closing_read` |

@@ -106,21 +106,26 @@ STALE_MINUTES = 20        # Wagerhouse still on the old number this long after w
 KEEP_SHARE, KILL_SHARE, NEED_MOVES = 0.30, 0.80, 60     # keep if 30%+ of moves stay stale 20+ minutes; kill if 80%+ caught within one fast read
 
 
-def lag_minutes(series: list[tuple[datetime, float, float]], kick: datetime, now: datetime, min_move: float = 0.5) -> list[dict]:
+def lag_minutes(series: list[tuple[datetime, float, float]], kick: datetime, now: datetime, min_move: float = 0.5,
+                copy_age: dict | None = None) -> list[dict]:
     """Minute-level speed for full-game lines (fast reads every ten minutes plus the hourly reads).
     For each Pinnacle move: `stale_min` = minutes from the read where we first saw Pinnacle's new number until the first read where Wagerhouse
     showed the same move (0 = it already had). `gap_min` = minutes since the read before, i.e. how precisely the move is timed.
-    `status`: caught (Wagerhouse moved), never (kickoff came first), open (game not started, Wagerhouse still behind)."""
+    `status`: caught (Wagerhouse moved), never (kickoff came first), open (game not started, Wagerhouse still behind).
+    `copy_age` maps a read time to how old Pinnacle's cached copy was then, in minutes (research 27: up to 15). Pinnacle had the new
+    number at least that much earlier than the read that saw it, so it is added to the minutes Wagerhouse stayed behind."""
     out = []
+    copy_age = copy_age or {}
     for m, (t, w, p) in zip(lags(series, min_move), [x for i, x in enumerate(series) if i and abs(x[2] - series[i - 1][2]) >= min_move]):
         prev = max(x[0] for x in series if x[0] < t)
         gap = (t - prev).total_seconds() / 60
         if m["kind"] in ("already there", "same read"):
             out.append({"status": "caught", "stale_min": 0.0, "gap_min": gap})
         elif m["kind"] == "followed":
-            out.append({"status": "caught", "stale_min": m["hours"] * 60, "gap_min": gap})
+            out.append({"status": "caught", "stale_min": m["hours"] * 60 + copy_age.get(t, 0.0), "gap_min": gap})
         else:
-            out.append({"status": "never" if kick <= now else "open", "stale_min": ((min(kick, now) - t).total_seconds() / 60), "gap_min": gap})
+            out.append({"status": "never" if kick <= now else "open",
+                        "stale_min": ((min(kick, now) - t).total_seconds() / 60) + copy_age.get(t, 0.0), "gap_min": gap})
     return out
 
 
@@ -216,8 +221,20 @@ def group_name(market: str, period: str) -> str:
     return base if period == "Game" else f"{period.lower()} {base}"
 
 
-def analyse(paired: dict, pin: dict, margin_sd: dict, now: datetime | None = None) -> dict:
+def copy_ages(con) -> dict:
+    """(sport, read time) -> minutes Pinnacle's cached copy was old at that read; empty before Nov 30, 2026 (research 27)."""
+    try:
+        rows = _read(con, "SELECT sport, ts_utc, copy_utc FROM pinnacle_copies")
+    except Exception:
+        return {}
+    return {(sp, ts): max(0.0, (ts - c).total_seconds() / 60) for sp, ts, c in rows if ts and c}
+
+
+def analyse(paired: dict, pin: dict, margin_sd: dict, now: datetime | None = None, ages: dict | None = None) -> dict:
     now = (now or datetime.now(timezone.utc)).replace(tzinfo=None)
+    by_sport: dict = defaultdict(dict)
+    for (sp, ts), a in (ages or {}).items():
+        by_sport[sp][ts] = a
     groups: dict = defaultdict(lambda: {"reads": 0, "games": set(), "gap": [], "hold_w": [], "hold_p": [], "ev": [], "flag_games": set(),
                                         "flag_reads": 0, "clv_all": [], "clv_flag": [], "clv_games": set(), "lag": [], "minutes": []})
     for (sport, gk, market, period, desc), d in paired.items():
@@ -246,7 +263,7 @@ def analyse(paired: dict, pin: dict, margin_sd: dict, now: datetime | None = Non
                     g["clv_flag"].append(c)
         g["lag"].extend(lags(series, min_move=MIN_MOVE.get(sport, 0.5)))
         if period == "Game" and market in ("spread", "total"):
-            g["minutes"].extend(lag_minutes(series, d["kick"], now, min_move=MIN_MOVE.get(sport, 0.5)))
+            g["minutes"].extend(lag_minutes(series, d["kick"], now, min_move=MIN_MOVE.get(sport, 0.5), copy_age=by_sport[sport]))
     return groups
 
 
@@ -256,7 +273,7 @@ def pct(x, n):
 
 def report(con, cfg: dict, now: datetime | None = None) -> str:
     paired, pin = load(con)
-    groups = analyse(paired, pin, cfg["margin_sd"], now)
+    groups = analyse(paired, pin, cfg["margin_sd"], now, ages=copy_ages(con))
     reads = sum(g["reads"] for g in groups.values())
     first = con.execute("SELECT min(ts_utc), max(ts_utc) FROM derivative_snapshots").fetchone()
     out = ["# 12. Where is Wagerhouse soft against Pinnacle, and how fast does it follow?", "",

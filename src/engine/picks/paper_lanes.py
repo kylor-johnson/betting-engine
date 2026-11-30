@@ -26,7 +26,8 @@ from engine.odds.math import american_to_decimal, no_vig, touches_key
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS paper_lane_picks (
   key VARCHAR PRIMARY KEY, lane VARCHAR, sport VARCHAR, event_id VARCHAR, game VARCHAR, market VARCHAR, period VARCHAR, side VARCHAR,
-  line DOUBLE, price DOUBLE, ref_line DOUBLE, ours DOUBLE, edge DOUBLE, issued_utc TIMESTAMP, kick_utc TIMESTAMP, note VARCHAR);
+  line DOUBLE, price DOUBLE, ref_line DOUBLE, ours DOUBLE, edge DOUBLE, issued_utc TIMESTAMP, kick_utc TIMESTAMP, note VARCHAR,
+  gap_kind VARCHAR);
 CREATE TABLE IF NOT EXISTS paper_lane_grades (
   key VARCHAR PRIMARY KEY, close_line DOUBLE, clv DOUBLE, result VARCHAR, graded_utc TIMESTAMP);
 """
@@ -34,6 +35,10 @@ REPORT = config.ROOT / "docs" / "lanes" / "PAPER-LANES.md"
 LANES = {"L1": "Wagerhouse trailing Pinnacle", "F1": "Early-week NFL against public ratings", "D1b": "NFL derivatives (halves, team totals)"}
 SD = {("spread", "1st Half"): 9.88, ("total", "1st Half"): 8.62, ("team_total", "Game"): 9.0}
 FRESH = timedelta(minutes=75)          # both books' numbers must come from the last read
+# L1 label (research 26 point 5, research 27): "fresh" when our reads saw Pinnacle move to its current number within this long before the
+# pick; "standing" when Pinnacle had held it longer or we never saw it move. A label only: it changes no pick, grade or kill rule.
+FRESH_GAP = timedelta(minutes=90)
+GAP_KINDS = {"fresh": "fresh gap: Pinnacle just moved", "standing": "standing gap"}
 
 
 def settings(cfg: dict) -> dict:
@@ -81,9 +86,11 @@ def _latest(con, sport: str, source: str, now: datetime) -> dict:
 def _freeze(con, p: dict, now: datetime) -> bool:
     if con.execute("SELECT 1 FROM paper_lane_picks WHERE key = ?", [p["key"]]).fetchone():
         return False
-    con.execute("INSERT INTO paper_lane_picks VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+    con.execute("""INSERT INTO paper_lane_picks (key, lane, sport, event_id, game, market, period, side, line, price, ref_line, ours, edge,
+                                                 issued_utc, kick_utc, note, gap_kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 [p["key"], p["lane"], p["sport"], p["event_id"], p["game"], p["market"], p["period"], p["side"], p["line"], p["price"],
-                 p.get("ref_line"), p.get("ours"), p.get("edge"), now.astimezone(timezone.utc).replace(tzinfo=None), p["kick"], p.get("note", "")])
+                 p.get("ref_line"), p.get("ours"), p.get("edge"), now.astimezone(timezone.utc).replace(tzinfo=None), p["kick"], p.get("note", ""),
+                 p.get("gap_kind")])
     return True
 
 
@@ -114,6 +121,29 @@ def l1_picks(wh, pin, sport: str, st: dict) -> list[dict]:
     return out
 
 
+def gap_kind(con, event_id: str, market: str, at: datetime) -> str:
+    """'fresh' or 'standing' for an L1 pick on this game and market at `at` (UTC), from Pinnacle reads at or before `at` only."""
+    col = "home_spread" if market == "spread" else "total"
+    at = at.astimezone(timezone.utc).replace(tzinfo=None) if at.tzinfo else at
+    rows = con.execute(f"SELECT ts_utc, {col} FROM line_snapshots WHERE source = ? AND event_id = ? AND ts_utc <= ? AND {col} IS NOT NULL "
+                       "ORDER BY ts_utc DESC", [snap.SHARP, event_id, at]).fetchall()
+    if not rows:
+        return "standing"
+    now_line = rows[0][1]
+    for ts, line in rows[1:]:
+        if line != now_line:            # the newest read on a different number: Pinnacle moved after it
+            return "fresh" if at - ts <= FRESH_GAP else "standing"
+    return "standing"                   # never seen on another number
+
+
+def backfill_gap_kind(con) -> int:
+    """Label L1 picks frozen before the label existed, from the reads before each pick was issued (no look-ahead)."""
+    rows = con.execute("SELECT key, event_id, market, issued_utc FROM paper_lane_picks WHERE lane = 'L1' AND gap_kind IS NULL").fetchall()
+    for key, eid, market, issued in rows:
+        con.execute("UPDATE paper_lane_picks SET gap_kind = ? WHERE key = ?", [gap_kind(con, eid, market, issued), key])
+    return len(rows)
+
+
 def log_l1(con, cfg: dict, now: datetime, st: dict) -> int:
     n = 0
     for sport in ("NFL", "College", "NBA"):
@@ -124,6 +154,7 @@ def log_l1(con, cfg: dict, now: datetime, st: dict) -> int:
             if p is None or w[1] < cutoff or p[1] < cutoff:
                 continue
             for pk in l1_picks(w, p, sport, st):
+                pk["gap_kind"] = gap_kind(con, eid, pk["market"], now)
                 n += _freeze(con, pk, now)
     return n
 
@@ -355,16 +386,16 @@ def grade(con, cfg: dict, now: datetime, scorer=None) -> list[str]:
 
 
 # ---------- report, card ----------
-def lane_summary(con, lane: str, sport: str | None = None) -> dict:
-    q = "SELECT g.result, g.clv FROM paper_lane_picks p JOIN paper_lane_grades g USING (key) WHERE p.lane = ?" + (" AND p.sport = ?" if sport else "")
-    rows = con.execute(q, [lane] + ([sport] if sport else [])).fetchall()
+def lane_summary(con, lane: str, sport: str | None = None, kind: str | None = None) -> dict:
+    extra = (" AND p.sport = ?" if sport else "") + (" AND p.gap_kind = ?" if kind else "")
+    args = [lane] + ([sport] if sport else []) + ([kind] if kind else [])
+    rows = con.execute("SELECT g.result, g.clv FROM paper_lane_picks p JOIN paper_lane_grades g USING (key) WHERE p.lane = ?" + extra, args).fetchall()
     w, l, pu = (sum(1 for r in rows if r[0] == x) for x in "WLP")
     cl = [r[1] for r in rows if r[1] is not None]
     n = len(cl)
     mean = sum(cl) / n if n else None
     sd = math.sqrt(sum((c - mean) ** 2 for c in cl) / (n - 1)) if n > 1 else None
-    issued = con.execute("SELECT count(*) FROM paper_lane_picks WHERE lane = ?" + (" AND sport = ?" if sport else ""),
-                         [lane] + ([sport] if sport else [])).fetchone()[0]
+    issued = con.execute("SELECT count(*) FROM paper_lane_picks p WHERE lane = ?" + extra, args).fetchone()[0]
     return {"issued": issued, "w": w, "l": l, "p": pu, "n_clv": n, "clv": mean,
             "lo": None if sd is None else mean - 1.96 * sd / math.sqrt(n), "hi": None if sd is None else mean + 1.96 * sd / math.sqrt(n)}
 
@@ -391,6 +422,13 @@ def report(con, cfg: dict, now: datetime) -> str:
             else:
                 kill = f"checked at {st['kill_after']} ({s['n_clv']} so far)"
             lines.append(f"| {LANES[lane]} | {sport} | {s['issued']} | {s['w']}-{s['l']}-{s['p']} | {luck} | {clv} | {kill} |")
+            if lane == "L1":
+                for kind, label in GAP_KINDS.items():
+                    k = lane_summary(con, lane, sport, kind)
+                    kn = k["w"] + k["l"]
+                    kclv = "n/a" if k["clv"] is None else (f"{100 * k['clv']:+.1f}%" + ("" if k["lo"] is None else f" ({100 * k['lo']:+.1f} to {100 * k['hi']:+.1f})"))
+                    kluck = f"{max(0, 100 * (0.5 - 1.96 * math.sqrt(0.25 / kn))):.0f}-{min(100, 100 * (0.5 + 1.96 * math.sqrt(0.25 / kn))):.0f}%" if kn else "n/a"
+                    lines.append(f"| &nbsp;&nbsp;of which {label} | {sport} | {k['issued']} | {k['w']}-{k['l']}-{k['p']} | {kluck} | {kclv} | label only |")
     lines += ["", "## Open", ""]
     open_ = con.execute("""SELECT p.lane, p.sport, p.game, p.market, p.period, p.side, p.line, p.price, p.note, p.kick_utc FROM paper_lane_picks p
                            LEFT JOIN paper_lane_grades g USING (key) WHERE g.key IS NULL ORDER BY p.kick_utc LIMIT 60""").fetchall()
@@ -441,6 +479,8 @@ def run(con, cfg: dict, now: datetime) -> list[str]:
     out = []
     try:
         con.execute(SCHEMA)
+        con.execute("ALTER TABLE paper_lane_picks ADD COLUMN IF NOT EXISTS gap_kind VARCHAR")
+        backfill_gap_kind(con)
     except Exception as e:
         return [f"Paper lanes failed: {type(e).__name__}: {e}"]
     for name, on, fn in (("L1", st["l1"], log_l1), ("F1", st["f1"], log_f1), ("D1b", st["d1b"], log_d1b)):

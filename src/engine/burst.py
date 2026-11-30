@@ -72,7 +72,7 @@ def collect_light(wh: Wagerhouse, sport: str, now: datetime) -> tuple[list[snap.
         sl = sharp.get(ev.event_id)
         if sl is not None:
             snaps.append(snap.Snap(now, snap.SHARP, sport, ev.event_id, l.away, l.home, ev.start, sl.home_spread, sl.home_spread_price,
-                                   sl.away_spread_price, sl.home_ml, sl.away_ml, sl.total, sl.over_price, sl.under_price))
+                                   sl.away_spread_price, sl.home_ml, sl.away_ml, sl.total, sl.over_price, sl.under_price, sl.copy_utc))
     return snaps, problems
 
 

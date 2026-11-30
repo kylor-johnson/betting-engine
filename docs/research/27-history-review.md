@@ -131,18 +131,30 @@ No. What holds picks back today and what the data says:
 The data points the other way: three stops (NFL team totals, college team totals, CHECK-cleared NBA full-game) and one stop on your
 call (NFL sides and totals).
 
-## 5. Your yes/no (nothing changes until you answer)
+## 5. Done without asking (they change no bet), and what is left for Kylor
 
-1. NFL team totals: tracked, not sent.
-2. College team totals: tracked, not sent.
-3. NBA sides and totals: a cleared CHECK no longer makes it a bet (tracked, not sent).
-4. NFL sides and totals: tracked, not sent, as the replay says. Or keep staking them by your earlier choice (0026), knowing the replay.
-5. Label L1 paper picks as fresh gap (inside a fast-read window after a Pinnacle move) or standing gap, graded separately. No rule change.
-6. Store Pinnacle's `Last-Modified` time with each read and use it for lag and closing times. Plumbing, not a rule.
-7. Optional: add a free Odds API key to `.env`, so the next feed check has a second route to Pinnacle.
+Done the same day (decision 0043), because neither changes what is bet or sent:
+- **Pinnacle's copy time is now saved with every read** (`pinnacle_copies`), and `engine wh-edge` adds the copy's age to the minutes
+  Wagerhouse stayed behind.
+- **Every "Wagerhouse trailing Pinnacle" tracked pick is labelled fresh or standing** (fresh = our reads saw Pinnacle move to its
+  number in the 90 minutes before the pick). Older picks were labelled from the reads before each one. `PAPER-LANES.md` shows both
+  groups under each sport.
+- Kylor, Nov 30: "if it's publicly available, use that info." Pinnacle's own website route needs a key taken from the site's code; Claude
+  Code's permission check refused that, so it was not used. The Odds API needs a sign-up, so it is not public in that sense either.
 
-Each yes on 1–4 becomes a decision note with its kill or restart number, and the same commit updates CHARTER, PLAYBOOK, config comments
-and the agent prompts.
+Left for Kylor (asked in plain English in the session): whether to stop sending four kinds of bets the history test says do not win,
+namely NFL team totals, college team totals, NBA spreads and totals that only qualify after the research agent overrides the "too far
+from the market" warning, and NFL spreads and game totals.
+
+## Addendum: an hour of Pinnacle samples (Nov 30, 20:02 to 21:03 UTC, 26 reads)
+
+| League | A new copy every | Age of the copy we read (min / average / max) | Two routes disagreed on the line |
+|---|---|---|---|
+| NBA | 14 to 16 minutes | 2.6 / 8.7 / 14.0 minutes | 9 of 182 game reads (prices differed on 45) |
+| NFL | 15 to 16 minutes | 1.1 / 6.5 / 12.5 minutes | 0 of 26 |
+| College | 13 to 17 minutes | 2.3 / 8.4 / 13.7 minutes | no games that day |
+
+So the reference is behind by about 8 minutes on average and never more than about 15. It does not change any verdict above.
 
 Method: `uv run python scripts/research27/replay.py [NFL|College|NBA] [--json out.json]` (about 15 seconds, cached data); the feed split
 was a scratch query on a copy of `engine.duckdb` taken Nov 30 about 1pm MT, using `engine.reports.wagerhouse_edge.load`.
