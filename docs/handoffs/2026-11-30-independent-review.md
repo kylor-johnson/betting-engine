@@ -12,6 +12,12 @@ changes, he wants an independent session to grade every live pick against **all 
 data **within reason**, because the game changes: NFL teams go for it on fourth down far more than they used to, NBA stars sit
 (load management), and so on. An old season may teach the wrong lesson.
 
+**Kylor's line: "we cannot be losing at an 8%+ clip already."** Staked playbook picks graded by Nov 30 afternoon (teasers not included):
+31-34, −2.2 units on 32.5 staked, **−6.8% of what was staked**. College 19-19 (−3.3%), NFL 7-5 (+14.3%), **NBA 5-10 (−32.4%, closing-line
+value −3.5%)**. By market: sides −15.2% (but closing-line value +2.7%), team totals −9.2% (closing-line value −2.0%), totals +6.1%,
+props +7.0% (closing-line value −2.6%). The first job is to explain this: how much is a week of coin flips, how much is the method, and
+which lane, if any, shows both a loss and a bad closing-line value (the two agreeing is the signal that matters). Recount from the tables.
+
 **Be an outside reviewer.** You are not here to confirm research 27. Form your own view from the data first. Then read research 27 and say
 where you agree, where you disagree and why. If the right answer is "it's too early to stop anything", say so with the numbers. If it is
 "stop now", say that.
