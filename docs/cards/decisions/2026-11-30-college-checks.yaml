@@ -1,0 +1,11 @@
+checks:
+  - key: "401869532|total|over"
+    verdict: hold
+    why: >
+      Same finding as yesterday, and I found nothing newer. North Texas has no healthy quarterback. Starter Tayven Jackson
+      broke his collarbone against UTSA on Nov 14 and was only an emergency quarterback against UAB. Chaston Ditta and
+      Chris Jimerson Jr. are also out, so receiver James Tyre started at quarterback in the 23-8 win over UAB (ESPN,
+      Nov 28 9:39 PM ET; Underdog Dynasty). The title-game line opened Nov 28 evening, after all of this was known, so the
+      total already prices it. The model's high total is built mostly on games Jackson played. I found no report that
+      Jackson is cleared, and nothing that says the market is wrong. Hold.
+    source: "https://www.espn.com/college-football/story/_/id/50628522/emergency-qb-james-tyre-propels-north-texas-american-title-game"
