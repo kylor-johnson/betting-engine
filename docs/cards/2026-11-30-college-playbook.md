@@ -21,11 +21,17 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 54.5 (-110) | North Texas at UTSA | +5.8% | 57.2 / 54.5 / 62.3 | CHECK held: The market knows North Texas has no healthy quarterback, and the model does not. Starter Tayven Jackson reportedly broke his collarbone in the Nov 14 loss to UTSA; he dressed but did not play against UAB. Chris Jimerson Jr. (knee) and Chaston Ditta were also ruled out, so receiver James Tyre started at quarterback in the 23-8 win over UAB (ESPN, Nov 28 9:39 PM ET; Yahoo, Nov 29 04:43 UTC). Neal Brown said Jackson's status for the title game is up to the medical staff and his family. North Texas's offense ranks 7th per play for the season but 67th over its last four games, which fits the quarterback losses. The title-game line opened Nov 28 evening (UTSA -7.5, total 53.5 at DraftKings, SportsBettingDime 7:23 PM ET), after all of this was known, so the low total already prices it. The model's high total is built mostly on Jackson's games. Nothing says the market is wrong. Hold. | `401869532|total|over` |
-| Buffalo +7.5 (-110) | Toledo at Buffalo | +2.0% | 6.8 / 7.7 / 4.2 | under the minimum edge | `401869536|side|home` |
-| San Diego St +16 (-110) | San Diego St at Boise St | -1.0% | -14.8 / -15.4 / -13.1 | under the minimum edge | `401869542|side|away` |
+| Over 54.5 (-110) | North Texas at UTSA | +5.8% | 57.2 / 54.5 / 62.3 | CHECK held: Same finding as yesterday, and I found nothing newer. North Texas has no healthy quarterback. Starter Tayven Jackson broke his collarbone against UTSA on Nov 14 and was only an emergency quarterback against UAB. Chaston Ditta and Chris Jimerson Jr. are also out, so receiver James Tyre started at quarterback in the 23-8 win over UAB (ESPN, Nov 28 9:39 PM ET; Underdog Dynasty). The title-game line opened Nov 28 evening, after all of this was known, so the total already prices it. The model's high total is built mostly on games Jackson played. I found no report that Jackson is cleared, and nothing that says the market is wrong. Hold. | `401869532|total|over` |
+| Over 40 (-110) | North Dakota St at New Mexico | +4.1% | 42.1 / 40.4 / 45.2 | Not issued: Pinnacle moved 1 against this side since we first priced it (40.5 to 39.5). | `401874049|total|over` |
+| San Diego St +17 (-110) | San Diego St at Boise St | +0.1% | -16.0 / -17.0 / -13.1 | under the minimum edge | `401869542|side|away` |
 | Over 52 (-110) | Jacksonville St at Liberty | -1.7% | 52.2 / 51.7 / 53.3 | under the minimum edge | `401869535|total|over` |
 
 ## News on this card (adjustments.yaml)
 
 No sourced news entries match games on this card. News is how a shown-only lane gets a staked pick, so an empty section in a busy news week is worth a look.
+
+## Paper lanes ($0, not sent; decision 0036; record in docs/lanes/PAPER-LANES.md)
+
+| Lane | Bet | Price | Why |
+|---|---|---|---|
+| Wagerhouse trailing Pinnacle | San Diego St +17 (San Diego St at Boise St) | -110 | Wagerhouse -17, Pinnacle -16 (home spread) |

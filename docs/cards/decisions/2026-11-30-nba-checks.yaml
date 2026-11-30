@@ -1,9 +1,9 @@
 checks:
   - key: "401910061|total|over"
     verdict: hold
-    why: "Charlotte's listed absences are Kon Knueppel (hamstring, re-evaluation in four weeks from the feed's Nov 8 14:31 MT note) and Dennis Schroder (hamstring, last listed out on the feed Nov 24 15:32 MT); Washington's are long-term (Watkins, Champagnie, Beekman, Vukcevic). None of this is new today, the total has dipped only from DraftKings' opener as these were known, and a web search found no Monday report, return or minutes limit the market has missed. Finding nothing is a hold."
+    why: "Charlotte's listed absences are Kon Knueppel (hamstring, re-evaluation in four weeks from the feed's Nov 8 14:31 MT note) and Dennis Schroder (hamstring, last listed out on the feed Nov 24 15:32 MT); Washington's are long-term (Watkins, Champagnie, Beekman, Vukcevic). None of this is new today, the total has dipped only from DraftKings' opener as these were known, and a web search found no Monday report, return or minutes limit the market has missed. The 10:00 MT news run turned up nothing new for either team. Finding nothing is a hold."
     source: "https://www.espn.com/nba/injuries"
   - key: "401910062|total|over"
     verdict: hold
-    why: "Both teams are on the second night of a back-to-back, which Pinnacle prices. Detroit had Cade Cunningham (knee) and Duncan Robinson ruled out Sunday (feed Nov 28 17:27 and Nov 29 11:02 MT), with Duren, Okorie and Prince also out; Denver's Spencer Jones left Sunday's game with a thumb injury (Bennett Durando, Denver Post, feed Nov 29 20:39 MT). I could not find Cunningham's status for tonight; the total sits at DraftKings' opener, so the market is pricing uncertainty about who plays, and I found nothing saying it has that wrong."
+    why: "Both teams are on the second night of a back-to-back, which Pinnacle prices. The engine read Duncan Robinson as dropping off the official report this morning, but Detroit, San Antonio and New Orleans all play the second night of a back-to-back, and those teams file game-day reports late. Off the report may only mean Detroit had not submitted yet. I could not open the official PDF (timed out) to confirm. Robinson is a role shooter and Cunningham's status for tonight is still unpublished in the feed. Nothing sourced says the market is wrong."
     source: "https://www.espn.com/nba/injuries"
