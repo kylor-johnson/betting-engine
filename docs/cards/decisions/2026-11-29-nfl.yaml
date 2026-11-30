@@ -1,9 +1,11 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Evening run at 18:46 MT. Sunday's games are done, and the only game left on the sheet is Monday night's Carolina at Tampa Bay;
-  the playbook has no CHECK rows for it. The injury feed shows Bryce Young active with no new note since Nov 23 and no Tampa Bay
-  quarterback news, so there is nothing unpriced to act on.
+  Run at 21:36 MT, started by Deshaun Watson moving to Questionable: he was carted off in the fourth quarter of Sunday night's
+  Browns-Raiders game, injury undisclosed (Daniel Oyefusi, ESPN.com, ESPN feed Nov 29 21:23 MT). Cleveland's next game is not on the
+  sheet yet and his status is unknown, so no adjustment was written; the next run should check it once Week 13 lines post. The only
+  game left on the sheet is Monday night's Carolina at Tampa Bay: no side is flagged, there are no CHECK rows, and Bryce Young is still
+  active with no new note since Nov 23.
 decisions:
   - game: "Carolina Panthers at Tampa Bay Buccaneers"
     market: spread

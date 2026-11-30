@@ -2,12 +2,13 @@
 
 How these are made: PLAYBOOK.md. Our team points come from the College game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4). Full-game picks: staked. Props: off. Units: $25; A = 1 unit, B = half a unit; a $0 stake is a paper pick: do not bet it. At most one unit a game across picks and teaser legs; a pick Pinnacle has moved against since we first priced it is not issued.
 
-**Record:** 19-19-0, -0.62 units at the grade's size (-0.62 staked), closing-line value +0.6% win chance; 5 open.
+**Record:** 19-19-0, -0.62 units at the grade's size (-0.62 staked), closing-line value +0.6% win chance; 6 open.
 
 ## Issued (frozen at the number shown; $0 = paper)
 
 | Pick | Game | Grade | Stake | Don't bet past | Start (MT) | Why |
 |---|---|---|---|---|---|---|
+| Georgia Southern -3 (-110) | Louisiana Tech at Georgia Southern | B | $12.5 | Georgia Southern -3 | Fri 5:00 PM | our handicap Louisiana Tech 22.5, Georgia Southern 28.9 (market Louisiana Tech 24.2, Georgia Southern 27.3). Blended at the playbook weight, our side number is -3.9 against Wagerhouse's -3; win chance 56.0% against 52.4% needed. |
 | Utah -2.5 (-110) | Texas Tech at Utah | B | $12.5 | Utah -3 | Fri 6:00 PM | our handicap Texas Tech 26.4, Utah 32.6 (market Texas Tech 29.0, Utah 31.5). Blended at the playbook weight, our side number is -3.4 against Wagerhouse's -2.5; win chance 57.8% against 52.4% needed. |
 | Buffalo +8 (-110) | Toledo at Buffalo | B | $12.5 | Buffalo +7.5 | Sat 10:00 AM | our handicap Toledo 25.3, Buffalo 21.2 (market Toledo 28.6, Buffalo 21.2). Blended at the playbook weight, our side number is 6.6 against Wagerhouse's 8; win chance 57.0% against 52.4% needed. |
 | Wake Forest +3 (-110) | Wake Forest at Miami Florida | B | $12.5 | Wake Forest +3 | Sat 10:00 AM | our handicap Wake Forest 29.9, Miami Florida 27.2 (market Wake Forest 27.6, Miami Florida 30.8). Blended at the playbook weight, our side number is -1.7 against Wagerhouse's -3; win chance 55.5% against 52.4% needed. |
@@ -22,7 +23,6 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 |---|---|---|---|---|---|
 | Over 53 (-110) | North Texas at UTSA | +7.1% | 56.2 / 53.0 / 62.3 | CHECK held: The market knows North Texas has no healthy quarterback, and the model does not. Starter Tayven Jackson reportedly broke his collarbone in the Nov 14 loss to UTSA; he dressed but did not play against UAB. Chris Jimerson Jr. (knee) and Chaston Ditta were also ruled out, so receiver James Tyre started at quarterback in the 23-8 win over UAB (ESPN, Nov 28 9:39 PM ET; Yahoo, Nov 29 04:43 UTC). Neal Brown said Jackson's status for the title game is up to the medical staff and his family. North Texas's offense ranks 7th per play for the season but 67th over its last four games, which fits the quarterback losses. The title-game line opened Nov 28 evening (UTSA -7.5, total 53.5 at DraftKings, SportsBettingDime 7:23 PM ET), after all of this was known, so the low total already prices it. The model's high total is built mostly on Jackson's games. Nothing says the market is wrong. Hold. | `401869532|total|over` |
 | Buffalo +7.5 (-110) | Toledo at Buffalo | +1.8% | 6.8 / 7.7 / 4.2 | under the minimum edge | `401869536|side|home` |
-| Georgia Southern team total over 27.5 (-105) | Louisiana Tech at Georgia Southern | +1.3% | 28.2 / 27.7 / 28.9 | under the minimum edge | `401869546|team_total|home_over` |
 | San Diego St +16 (-110) | San Diego St at Boise St | -1.7% | -15.5 / -16.4 / -13.1 | under the minimum edge | `401869542|side|away` |
 | Over 52 (-110) | Jacksonville St at Liberty | -1.7% | 52.2 / 51.7 / 53.3 | under the minimum edge | `401869535|total|over` |
 

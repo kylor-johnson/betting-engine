@@ -20,16 +20,16 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| John Metchie III over 10.5 Receiving Yards (Pinnacle +121) | Carolina Panthers at Tampa Bay Buccaneers | +0.8% | typical outcome 15.7 against a line of 10.5; chance over: ours 46%, Pinnacle 43% | under the minimum edge | `prop|00-0037614|receiving_yards|over|10.5|401873094` |
+| John Metchie III over 10.5 Receiving Yards (Pinnacle +121) | Carolina Panthers at Tampa Bay Buccaneers | +0.9% | typical outcome 15.8 against a line of 10.5; chance over: ours 46%, Pinnacle 43% | under the minimum edge | `prop|00-0037614|receiving_yards|over|10.5|401873094` |
 | John Metchie III over 1.5 Receptions (Pinnacle +135) | Carolina Panthers at Tampa Bay Buccaneers | +0.5% | typical outcome 2 against a line of 1.5; chance over: ours 43%, Pinnacle 40% | under the minimum edge | `prop|00-0037614|receptions|over|1.5|401873094` |
 | Bucky Irving under 3.5 Receptions (Pinnacle -185) | Carolina Panthers at Tampa Bay Buccaneers | -0.7% | typical outcome 2 against a line of 3.5; chance over: ours 36%, Pinnacle 39% | under the minimum edge | `prop|00-0039361|receptions|under|3.5|401873094` |
-| Jalen Coker over 0.5 Touchdowns (Pinnacle +280) | Carolina Panthers at Tampa Bay Buccaneers | -0.8% | typical outcome 0 against a line of 0.5; chance over: ours 25%, Pinnacle 25% | under the minimum edge | `prop|00-0039491|tds|over|0.5|401873094` |
-| Cade Otton under 24.5 Receiving Yards (Pinnacle -110) | Carolina Panthers at Tampa Bay Buccaneers | -0.9% | typical outcome 18.9 against a line of 24.5; chance over: ours 49%, Pinnacle 50% | under the minimum edge | `prop|00-0038129|receiving_yards|under|24.5|401873094` |
-| Bucky Irving under 16.5 Receiving Yards (Pinnacle -112) | Carolina Panthers at Tampa Bay Buccaneers | -1.0% | typical outcome 11 against a line of 16.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0039361|receiving_yards|under|16.5|401873094` |
-| Baker Mayfield under 1.5 Touchdown Passes (Pinnacle -125) | Carolina Panthers at Tampa Bay Buccaneers | -1.0% | typical outcome 1 against a line of 1.5; chance over: ours 45%, Pinnacle 47% | under the minimum edge | `prop|00-0034855|passing_tds|under|1.5|401873094` |
+| Cade Otton under 24.5 Receiving Yards (Pinnacle -110) | Carolina Panthers at Tampa Bay Buccaneers | -0.8% | typical outcome 18.8 against a line of 24.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0038129|receiving_yards|under|24.5|401873094` |
+| Jalen Coker over 0.5 Touchdowns (Pinnacle +280) | Carolina Panthers at Tampa Bay Buccaneers | -0.8% | typical outcome 0 against a line of 0.5; chance over: ours 26%, Pinnacle 25% | under the minimum edge | `prop|00-0039491|tds|over|0.5|401873094` |
+| Bucky Irving under 16.5 Receiving Yards (Pinnacle -112) | Carolina Panthers at Tampa Bay Buccaneers | -1.0% | typical outcome 11.1 against a line of 16.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0039361|receiving_yards|under|16.5|401873094` |
 | Ted Hurst under 1.5 Receptions (Pinnacle +136) | Carolina Panthers at Tampa Bay Buccaneers | -1.1% | typical outcome 2 against a line of 1.5; chance over: ours 59%, Pinnacle 60% | under the minimum edge | `prop|00-0041048|receptions|under|1.5|401873094` |
 | Baker Mayfield under 18.5 Pass Completions (Pinnacle +101) | Carolina Panthers at Tampa Bay Buccaneers | -1.2% | typical outcome 17 against a line of 18.5; chance over: ours 51%, Pinnacle 53% | under the minimum edge | `prop|00-0034855|completions|under|18.5|401873094` |
-| Chuba Hubbard under 2.5 Receptions (Pinnacle +124) | Carolina Panthers at Tampa Bay Buccaneers | -1.2% | typical outcome 2 against a line of 2.5; chance over: ours 57%, Pinnacle 58% | under the minimum edge | `prop|00-0036555|receptions|under|2.5|401873094` |
+| Ted Hurst under 23.5 Receiving Yards (Pinnacle -111) | Carolina Panthers at Tampa Bay Buccaneers | -1.2% | typical outcome 19.5 against a line of 23.5; chance over: ours 49%, Pinnacle 50% | under the minimum edge | `prop|00-0041048|receiving_yards|under|23.5|401873094` |
+| Emeka Egbuka under 38.5 Receiving Yards (Pinnacle -112) | Carolina Panthers at Tampa Bay Buccaneers | -1.3% | typical outcome 31.1 against a line of 38.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0040129|receiving_yards|under|38.5|401873094` |
 
 ## News on this card (adjustments.yaml)
 
