@@ -21,14 +21,6 @@ adjustments:
     source: "https://www.espn.com/nfl/injuries"
     added: "2026-11-28 08:19 MT"
     news_at: "2026-11-27 15:25 MT"
-  - game: "Los Angeles Clippers at Golden St Warriors"
-    team: "Golden St Warriors"
-    market: spread
-    points: -3.5
-    reason: "Stephen Curry (abdomen/oblique) was ruled out for each of the Warriors' next three games (Anthony Slater, ESPN, feed Nov 27 17:47 MT); Sunday against the Clippers is one of them. Star out, sized at the star range of 3 to 4 points; the NBA size is not measured."
-    source: "https://www.espn.com/nba/injuries"
-    added: "2026-11-29 08:21 MT"
-    news_at: "2026-11-27 17:47 MT"
   - game: "New Orleans Pelicans at Portland Trail Blazers"
     team: "Portland Trail Blazers"
     market: spread

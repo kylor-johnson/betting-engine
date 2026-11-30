@@ -17,5 +17,5 @@ checks:
     source: "https://www.espn.com/nba/injuries"
   - key: "401910060|total|over"
     verdict: hold
-    why: "Sacramento ruled out Zach LaVine (knee) at 12:50 MT today (ESPN feed), on top of Ben Simmons and Maxime Raynaud; Minnesota is without Anthony Edwards, LaMelo Ball (feed Nov 28 18:13 MT), Donte DiVincenzo and Jaylen Clark, and Rudy Gobert is questionable. Our pace-and-efficiency script does not see that two teams' lead scorers are out, which is why it sits above the market's 220.5. I found nothing saying the market has this total wrong."
+    why: "Sacramento is without Zach LaVine (knee, ruled out, ESPN feed Nov 29 12:50 MT), Ben Simmons and Maxime Raynaud; Minnesota is without Anthony Edwards, LaMelo Ball (feed Nov 28 18:13 MT), Donte DiVincenzo and Jaylen Clark (re-evaluation in 10 days, feed Nov 29 12:07 MT). Rudy Gobert no longer appears on the feed's injury list. The total has fallen from DraftKings' opening number as these absences came in, so the market has them; our pace-and-efficiency script does not see who is out, which is why it sits above the market. I found nothing saying the market has this total wrong."
     source: "https://www.espn.com/nba/injuries"
