@@ -1,10 +1,9 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Conference championship week (Dec 4 to 5); no side on the 15:03 sheet is flagged. This run was started by a stale number:
-  Wagerhouse sits a half point off Pinnacle on Texas Tech at Utah, Wake Forest at Miami and the Toledo at Buffalo total. I
-  searched for quarterback or availability news from the last few hours for those games and found none: no Big 12, ACC or MAC
-  availability report for the title games is out yet, and the only injury pages found were from earlier games. With no news
-  behind the moves, the gaps are not a reason to bet. North Texas (no healthy quarterback, receiver James Tyre started on Nov 28;
-  ESPN, Nov 28 9:39 PM ET) is already priced, and both CHECK rows stay held. No adjustments were added.
+  Conference championship week (Dec 4 to 5); no side on the 18:47 sheet is flagged, and Pinnacle has no price yet for
+  Indiana at UCLA or North Texas at UTSA. I searched again for quarterback and availability news on the title games and
+  found nothing new I could confirm from a dated page: no Big 12, ACC, SEC or Big Ten availability report is out yet, and
+  search results were mostly from past seasons. North Texas (no healthy quarterback; receiver James Tyre started Nov 28,
+  ESPN, Nov 28 9:39 PM ET) is already priced, so its CHECK row stays held. No adjustments were added.
 decisions: []
