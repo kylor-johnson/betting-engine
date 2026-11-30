@@ -21,14 +21,6 @@ adjustments:
     source: "https://www.espn.com/nfl/injuries"
     added: "2026-11-28 08:19 MT"
     news_at: "2026-11-27 15:25 MT"
-  - game: "Orlando Magic at Detroit Pistons"
-    team: "Detroit Pistons"
-    market: spread
-    points: -3.5
-    reason: "Cade Cunningham (knee) was ruled out for Sunday against Orlando (Eric Vincent, ClutchPoints, feed Nov 28 17:27 MT); Duncan Robinson (quadriceps) is doubtful (feed Nov 28 17:31 MT). Star out, sized at the star range of 3 to 4 points; the NBA size is not measured."
-    source: "https://www.espn.com/nba/injuries"
-    added: "2026-11-29 08:21 MT"
-    news_at: "2026-11-28 17:27 MT"
   - game: "Los Angeles Clippers at Golden St Warriors"
     team: "Golden St Warriors"
     market: spread
@@ -64,16 +56,8 @@ adjustments:
   - game: "New Orleans Pelicans at Portland Trail Blazers"
     team: "New Orleans Pelicans"
     market: spread
-    points: -1.5
-    reason: "Bennedict Mathurin (foot) was ruled out for Sunday against Portland (ESPN feed Nov 29 10:21 MT). Starting wing, sized at 1.5 inside the starter range of 1 to 2 points; not measured. Zion Williamson was downgraded to questionable (feed Nov 29 14:07 MT) and is not counted."
+    points: -4
+    reason: "Bennedict Mathurin (foot) was ruled out for Sunday against Portland (ESPN feed Nov 29 10:21 MT), sized at 1.5; Zion Williamson (thigh), questionable earlier, is now out (ESPN feed Nov 29 15:07 MT; Questionable to Out on the official report), sized at 2.5. Two starters out, 4 in total; not measured. news_at is the first of the two, so Pinnacle's move since then nets out both."
     source: "https://www.espn.com/nba/injuries"
-    added: "2026-11-29 15:00 MT"
+    added: "2026-11-29 17:00 MT"
     news_at: "2026-11-29 10:21 MT"
-  - game: "Atlanta Hawks at New York Knicks"
-    team: "Atlanta Hawks"
-    market: spread
-    points: -1
-    reason: "Jock Landale (toe) was ruled out for Sunday against the Knicks (feed Nov 28 19:13 MT). Starting-caliber big, sized at the bottom of the starter range; not measured."
-    source: "https://www.espn.com/nba/injuries"
-    added: "2026-11-29 08:21 MT"
-    news_at: "2026-11-28 19:13 MT"

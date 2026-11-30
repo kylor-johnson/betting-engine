@@ -14,23 +14,23 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 38 (-110) | Las Vegas Raiders at Cleveland Browns | +5.0% | 40.3 / 38.4 / 44.0 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401873086|total|over` |
+| Over 37 (-110) | Las Vegas Raiders at Cleveland Browns | +5.1% | 39.4 / 37.0 / 44.0 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401873086|total|over` |
 | Over 43.5 (-110) | Carolina Panthers at Tampa Bay Buccaneers | +1.4% | 44.7 / 43.9 / 46.2 | under the minimum edge | `401873094|total|over` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Quinshon Judkins over 1.5 Receptions (Pinnacle +118) | Las Vegas Raiders at Cleveland Browns | +1.7% | typical outcome 2 against a line of 1.5; chance over: ours 48%, Pinnacle 44% | under the minimum edge | `prop|00-0040784|receptions|over|1.5|401873086` |
-| Quinshon Judkins under 15.5 Rush Attempts (Pinnacle +114) | Las Vegas Raiders at Cleveland Browns | +1.6% | typical outcome 13 against a line of 15.5; chance over: ours 52%, Pinnacle 55%; role down (44% share last two games vs 57%) (-6% on the projection) | under the minimum edge | `prop|00-0040784|carries|under|15.5|401873086` |
-| Deshaun Watson over 18.5 Pass Completions (Pinnacle +104) | Las Vegas Raiders at Cleveland Browns | +1.4% | typical outcome 22 against a line of 18.5; chance over: ours 50%, Pinnacle 47% | under the minimum edge | `prop|00-0033537|completions|over|18.5|401873086` |
-| Brock Bowers over 0.5 Touchdowns (Pinnacle +278) | Las Vegas Raiders at Cleveland Browns | +1.1% | typical outcome 0 against a line of 0.5; chance over: ours 28%, Pinnacle 25% | under the minimum edge | `prop|00-0039338|tds|over|0.5|401873086` |
-| Deshaun Watson over 206.5 Passing Yards (Pinnacle -108) | Las Vegas Raiders at Cleveland Browns | +0.9% | typical outcome 252.3 against a line of 206.5; chance over: ours 53%, Pinnacle 50% | under the minimum edge | `prop|00-0033537|passing_yards|over|206.5|401873086` |
+| Deshaun Watson over 18.5 Pass Completions (Pinnacle +120) | Las Vegas Raiders at Cleveland Browns | +2.1% | typical outcome 22 against a line of 18.5; chance over: ours 48%, Pinnacle 43% | under the minimum edge | `prop|00-0033537|completions|over|18.5|401873086` |
+| Dylan Sampson over 0.5 Touchdowns (Pinnacle +458) | Las Vegas Raiders at Cleveland Browns | +1.6% | typical outcome 0 against a line of 0.5; chance over: ours 20%, Pinnacle 17% | under the minimum edge | `prop|00-0040162|tds|over|0.5|401873086` |
+| Quinshon Judkins under 15.5 Rush Attempts (Pinnacle +114) | Las Vegas Raiders at Cleveland Browns | +1.5% | typical outcome 13 against a line of 15.5; chance over: ours 52%, Pinnacle 55%; role down (44% share last two games vs 57%) (-6% on the projection) | under the minimum edge | `prop|00-0040784|carries|under|15.5|401873086` |
+| Tre Tucker over 0.5 Touchdowns (Pinnacle +513) | Las Vegas Raiders at Cleveland Browns | +1.5% | typical outcome 0 against a line of 0.5; chance over: ours 18%, Pinnacle 16% | under the minimum edge | `prop|00-0038563|tds|over|0.5|401873086` |
+| Quinshon Judkins over 1.5 Receptions (Pinnacle +113) | Las Vegas Raiders at Cleveland Browns | +1.5% | typical outcome 2 against a line of 1.5; chance over: ours 48%, Pinnacle 45% | under the minimum edge | `prop|00-0040784|receptions|over|1.5|401873086` |
+| Deshaun Watson over 203.5 Passing Yards (Pinnacle -110) | Las Vegas Raiders at Cleveland Browns | +0.9% | typical outcome 252.3 against a line of 203.5; chance over: ours 53%, Pinnacle 50% | under the minimum edge | `prop|00-0033537|passing_yards|over|203.5|401873086` |
 | Ashton Jeanty under 11.5 Rush Attempts (Pinnacle +105) | Las Vegas Raiders at Cleveland Browns | +0.8% | typical outcome 9 against a line of 11.5; chance over: ours 50%, Pinnacle 53%; role down (42% share last two games vs 51%) (-5% on the projection) | under the minimum edge | `prop|00-0040122|carries|under|11.5|401873086` |
 | John Metchie III over 10.5 Receiving Yards (Pinnacle +121) | Carolina Panthers at Tampa Bay Buccaneers | +0.7% | typical outcome 15.7 against a line of 10.5; chance over: ours 46%, Pinnacle 43% | under the minimum edge | `prop|00-0037614|receiving_yards|over|10.5|401873094` |
 | John Metchie III over 1.5 Receptions (Pinnacle +135) | Carolina Panthers at Tampa Bay Buccaneers | +0.5% | typical outcome 2 against a line of 1.5; chance over: ours 43%, Pinnacle 40% | under the minimum edge | `prop|00-0037614|receptions|over|1.5|401873094` |
-| Quinshon Judkins over 7.5 Receiving Yards (Pinnacle -110) | Las Vegas Raiders at Cleveland Browns | +0.2% | typical outcome 14.6 against a line of 7.5; chance over: ours 53%, Pinnacle 50% | under the minimum edge | `prop|00-0040784|receiving_yards|over|7.5|401873086` |
-| Quinshon Judkins under 60.5 Rushing Yards (Pinnacle -106) | Las Vegas Raiders at Cleveland Browns | -0.2% | typical outcome 47.1 against a line of 60.5; chance over: ours 49%, Pinnacle 51%; role down (44% share last two games vs 57%) (-6% on the projection) | under the minimum edge | `prop|00-0040784|rushing_yards|under|60.5|401873086` |
+| Mike Washington over 0.5 Touchdowns (Pinnacle +564) | Las Vegas Raiders at Cleveland Browns | +0.4% | typical outcome 0 against a line of 0.5; chance over: ours 15%, Pinnacle 14% | under the minimum edge | `prop|00-0040878|tds|over|0.5|401873086` |
 
 ## News on this card (adjustments.yaml)
 
@@ -42,3 +42,4 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 |---|---|---|---|
 | Wagerhouse trailing Pinnacle | Over 40.5 (Las Vegas Raiders at Cleveland Browns) | -110 | Wagerhouse 40.5, Pinnacle 41.5 |
 | Wagerhouse trailing Pinnacle | Under 38.5 (Las Vegas Raiders at Cleveland Browns) | -110 | Wagerhouse 38.5, Pinnacle 37.5 |
+| NFL derivatives (halves, team totals) | 1st Half Over 18.5 (Las Vegas Raiders at Cleveland Browns) | -101 | 1st Half total: ours 19.4 against Pinnacle 18.5 (-101), +4.0% |

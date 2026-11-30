@@ -1,22 +1,22 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Sun Nov 29, 3:03 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Sun Nov 29, 5:03 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
-| **Model** (every staked pick, at the stake and number sent) | 73 sent, 63 graded | 29-34-0 | -3.59u (−$93.26) | 36 units ($1,075.00) recommended in all; luck range ±8.01u (±$264.24) |
+| **Model** (every staked pick, at the stake and number sent) | 73 sent, 64 graded | 30-34-0 | -3.13u (−$81.90) | 36 units ($1,075.00) recommended in all; luck range ±8.06u (±$265.31) |
 | **Model, paper picks** (not sent; graded at the stake they would carry) | 1 issued, 1 graded | 1-0-0 | +0.43u (+$10.78) | not sent: paper lanes, the one-unit-a-game cap, the weekly cap, a stop |
-| **You, on the model's picks** | 74 | 26-30 | −$186.66 | followed 51 of 73 picks |
-| **You, your own bets** | 51 | 28-21 | −$119.59 | not on the model's list |
-| **You, everything** | 129 (24 open) | 54-51 | −$306.25 | the account's own grading |
+| **You, on the model's picks** | 77 | 30-31 | −$130.85 | followed 54 of 73 picks |
+| **You, your own bets** | 67 | 40-24 | +$47.16 | not on the model's list |
+| **You, everything** | 148 (22 open) | 70-55 | −$83.69 | the account's own grading |
 
 ## Money rules
 
 - This week (Monday to Sunday MT): 36 units ($1,075.00) recommended (no weekly cap).
 - NFL (with teasers): -0.14 units staked result; the stop is at -10 (9.9 units left).
-- NBA: -2.82 units staked result; the stop is at -10 (7.2 units left).
+- NBA: -2.37 units staked result; the stop is at -10 (7.6 units left).
 - College: -0.62 units staked result; the stop is at -10 (9.4 units left).
 
 ## Where the edge came from (staked picks)
@@ -38,49 +38,49 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Mon 4:16 PM | NBA | Donovan Mitchell under 36.5 Pts & Rebs & Asts | -108 | under 36.5 at -117 or better (a higher line is fine) | ½ unit ($12.50) | W (+0.43 units, +$10.68) | bet: same number, price -110 vs -108 sent, stake $54.5 vs $12.5 sent, 2 wagers on it | W +$25.00; open, $27 at risk |
 | Mon 4:16 PM | NBA | Coby White under 1.5 Threes Made | +146 | under 1.5 at +134 or better (a higher line is fine) | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: as sent | L −$13.00 |
 | Mon 5:02 PM | NBA | Brook Lopez over 12.5 Points | +118 | over 12.5 at +101 or better (a lower line is fine) | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: as sent | L −$13.00 |
-| Mon 5:02 PM | NFL | Under 42.5 | -110 | Under 41.5 | ½ unit ($25) | W (+0.45 units, +$22.73) | bet: same number | open, $25 at risk |
 | Mon 5:02 PM | NFL | Josh Allen over 244.5 Passing Yards | +148 | over 244.5 at +136 or better (a lower line is fine) | ½ unit ($25) | L (-0.50 units, −$25.00) | bet: as sent | L −$25.00 |
-| Mon 5:33 PM | NFL | Tennessee Titans +15 | -110 | Tennessee Titans +14.5 | ½ unit ($25) | L (-0.50 units, −$25.00) | bet: same number | open, $25 at risk |
+| Mon 5:02 PM | NFL | Under 42.5 | -110 | Under 41.5 | ½ unit ($25) | W (+0.45 units, +$22.73) | bet: same number | W +$22.72 |
 | Mon 5:33 PM | NFL | Stefon Diggs under 4.5 Receptions | +109 | under 4.5 at -104 or better (a higher line is fine) | ½ unit ($25) | W (+0.48 units, +$24.04) | bet: same number, price +105 vs +109 sent | W +$26.25 |
+| Mon 5:33 PM | NFL | Tennessee Titans +15 | -110 | Tennessee Titans +14.5 | ½ unit ($25) | L (-0.50 units, −$25.00) | bet: same number | L −$25.00 |
 | Tue 7:02 AM | NBA | John Collins over 1.5 Threes Made | +182 | over 1.5 at +163 or better (a lower line is fine) | ½ unit ($12.50) | W (+0.81 units, +$20.38) | bet: as sent | W +$20.80 |
 | Tue 7:02 AM | NFL | Under 48 | -110 | Under 47.5 | ½ unit ($25) | W (+0.45 units, +$22.73) | bet: same number, stake $10 vs $25 sent | W +$9.09 |
-| Tue 11:32 AM | College | Over 38.5 | -110 | Over 39.5 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $36.6 vs $12.5 sent, 3 wagers on it | open, $12 at risk; W +$11.36; W +$11.00 |
-| Tue 11:32 AM | College | Akron +7.5 | -110 | Akron +7 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; L −$12.50 |
-| Tue 11:32 AM | College | Washington St -2.5 | -110 | Washington St -3 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; W +$11.36 |
 | Tue 11:32 AM | College | Over 37 | -110 | Over 37.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $48 vs $12.5 sent, 4 wagers on it | open, $12 at risk; L −$12.50; L −$12.50; L −$11.00 |
+| Tue 11:32 AM | College | Washington St -2.5 | -110 | Washington St -3 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; W +$11.36 |
+| Tue 11:32 AM | College | Akron +7.5 | -110 | Akron +7 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; L −$12.50 |
+| Tue 11:32 AM | College | Over 38.5 | -110 | Over 39.5 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $36.6 vs $12.5 sent, 3 wagers on it | open, $12 at risk; W +$11.36; W +$11.00 |
 | Tue 11:32 AM | College | South Florida -6.5 | -110 | South Florida -7 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; W +$11.36 |
 | Tue 12:32 PM | NBA | Orlando Magic team total over 105 | -115 | Orlando Magic team total over 105.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
 | Wed 8:02 AM | NBA | Los Angeles Clippers team total over 111 | -115 | Los Angeles Clippers team total over 111 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $50 vs $12.5 sent, 2 wagers on it | L −$25.00; open, $25 at risk |
 | Wed 8:02 AM | NFL | Under 55.5 | -110 | Under 55 | ½ unit ($25) | L (-0.50 units, −$25.00) | bet: same number | L −$25.00 |
 | Wed 9:02 AM | NBA | Charlotte Hornets team total over 112.5 | -115 | Charlotte Hornets team total over 113 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $50 vs $12.5 sent, 2 wagers on it | L −$25.00; open, $25 at risk |
-| Wed 9:14 AM | College | Over 39.5 | -110 | Over 40 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; L −$12.50 |
+| Wed 9:14 AM | College | Virginia +3 | -110 | Virginia +3 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; W +$11.36 |
+| Wed 9:14 AM | College | Boston College +25.5 | -110 | Boston College +25 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
 | Wed 9:14 AM | College | Over 40 | -110 | Over 40 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; W +$11.36 |
+| Wed 9:14 AM | College | Over 39.5 | -110 | Over 40 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; L −$12.50 |
+| Wed 9:14 AM | College | Middle Tennessee St -3 | -110 | Middle Tennessee St -3 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; W +$11.36 |
 | Wed 9:14 AM | College | Rutgers +3 | -110 | Rutgers +3 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; L −$12.50 |
 | Wed 9:14 AM | College | Stanford +7.5 | -110 | Stanford +7.5 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; W +$11.36 |
-| Wed 9:14 AM | College | Virginia +3 | -110 | Virginia +3 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; W +$11.36 |
-| Wed 9:14 AM | College | Middle Tennessee St -3 | -110 | Middle Tennessee St -3 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; W +$11.36 |
-| Wed 9:14 AM | College | Boston College +25.5 | -110 | Boston College +25 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
 | Wed 10:02 AM | College | Bowling Green -3 | -110 | Bowling Green -3 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
 | Wed 6:32 PM | College | Northwestern -2.5 | -110 | Northwestern -2.5 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number | W +$11.36 |
 | Thu 10:38 AM | NFL | Dallas Cowboys team total under 29.5 | +110 | Dallas Cowboys team total under 28.5 | ½ unit ($25) | L (-0.50 units, −$25.00) | bet: same number | L −$25.00 |
-| Fri 9:12 AM | College | Iowa team total over 22.5 | -115 | Iowa team total over 23 | ½ unit ($12.50) | W (+0.43 units, +$10.87) | bet: same number | W +$10.87 |
 | Fri 9:12 AM | NBA | Memphis Grizzlies team total over 109 | -115 | Memphis Grizzlies team total over 109.5 | ½ unit ($12.50) | W (+0.43 units, +$10.87) | bet: same number, stake $24 vs $12.5 sent, 2 wagers on it | W +$10.87; W +$10.00 |
 | Fri 9:12 AM | College | Wyoming +3.5 | -110 | Wyoming +3.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.50 |
-| Fri 9:38 AM | College | Ohio +3.5 | -110 | Ohio +3.5 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number | W +$11.36 |
+| Fri 9:12 AM | College | Iowa team total over 22.5 | -115 | Iowa team total over 23 | ½ unit ($12.50) | W (+0.43 units, +$10.87) | bet: same number | W +$10.87 |
 | Fri 9:38 AM | College | Memphis team total under 42.5 | -105 | Memphis team total under 42 | ½ unit ($12.50) | W (+0.48 units, +$11.90) | bet: same number | W +$12.00 |
-| Fri 11:32 AM | College | Air Force +7 | +100 | Air Force +7 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.50 |
+| Fri 9:38 AM | College | Ohio +3.5 | -110 | Ohio +3.5 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number | W +$11.36 |
 | Fri 11:32 AM | College | Texas A&M team total over 14.5 | -105 | Texas A&M team total over 15 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $25.1 vs $12.5 sent, 2 wagers on it | L −$12.60; L −$12.50 |
+| Fri 11:32 AM | College | Air Force +7 | +100 | Air Force +7 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.50 |
 | Fri 12:32 PM | College | Utah team total under 45 | +100 | Utah team total under 45 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $30.25 vs $12.5 sent, 3 wagers on it | L −$12.50; L −$12.50; L −$5.25 |
 | Fri 4:32 PM | NBA | Over 222 | -110 | Over 222.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: 0.5 points better | L −$12.50 |
 | Fri 7:02 PM | NBA | Golden St Warriors team total over 104 | -115 | Golden St Warriors team total over 104.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: 10.5 points better, price -123 vs -115 sent | open, $12.5 at risk |
 | Fri 9:02 PM | NBA | Washington Wizards team total over 107.5 | -115 | Washington Wizards team total over 107.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
-| Sat 8:02 AM | College | UCLA +4.5 | -110 | UCLA +3.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $62.7 vs $12.5 sent | L −$62.70 |
 | Sat 8:02 AM | College | Kentucky team total under 26.5 | -115 | Kentucky team total under 25.5 | ½ unit ($12.50) | W (+0.43 units, +$10.87) | bet: same number | W +$11.00 |
-| Sat 9:02 AM | College | Georgia Tech team total over 9.5 | -120 | Georgia Tech team total over 10.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.00 |
-| Sat 9:02 AM | College | Maryland team total over 21.5 | +130 | Maryland team total over 23 | ½ unit ($12.50) | W (+0.65 units, +$16.25) | bet: same number | W +$15.60 |
-| Sat 9:02 AM | College | Arkansas team total over 16.5 | -125 | Arkansas team total over 17 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.50 |
-| Sat 9:02 AM | College | South Carolina team total under 22.5 | +120 | South Carolina team total under 22 | ½ unit ($12.50) | W (+0.60 units, +$15.00) | bet: 0.5 points better, price -110 vs +120 sent | W +$10.90 |
+| Sat 8:02 AM | College | UCLA +4.5 | -110 | UCLA +3.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $62.7 vs $12.5 sent | L −$62.70 |
 | Sat 9:02 AM | College | Arkansas St team total over 24.5 | -115 | Arkansas St team total over 25 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.00 |
+| Sat 9:02 AM | College | Maryland team total over 21.5 | +130 | Maryland team total over 23 | ½ unit ($12.50) | W (+0.65 units, +$16.25) | bet: same number | W +$15.60 |
+| Sat 9:02 AM | College | Georgia Tech team total over 9.5 | -120 | Georgia Tech team total over 10.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.00 |
+| Sat 9:02 AM | College | South Carolina team total under 22.5 | +120 | South Carolina team total under 22 | ½ unit ($12.50) | W (+0.60 units, +$15.00) | bet: 0.5 points better, price -110 vs +120 sent | W +$10.90 |
+| Sat 9:02 AM | College | Arkansas team total over 16.5 | -125 | Arkansas team total over 17 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.50 |
 | Sat 9:02 AM | College | Sam Houston St team total over 14.5 | -110 | Sam Houston St team total over 15 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | not bet | — |
 | Sat 9:02 AM | College | Central Florida team total over 21.5 | -120 | Central Florida team total over 22.5 | ½ unit ($12.50) | W (+0.42 units, +$10.42) | bet: same number | W +$10.00 |
 | Sat 9:02 AM | College | Liberty team total under 33.5 | +125 | Liberty team total under 32.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.00 |
@@ -93,14 +93,14 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Sat 11:32 AM | College | Over 47 | -110 | Over 47.5 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: 0.5 points worse | W +$11.36 |
 | Sat 3:32 PM | NBA | Oklahoma City Thunder -13 | -110 | Oklahoma City Thunder -13 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.50 |
 | Sat 7:07 PM | College | Oregon St team total under 27.5 | +120 | Oregon St team total under 27 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
-| Sun 8:02 AM | NFL | Indianapolis Colts team total over 17.5 | -115 | Indianapolis Colts team total over 18.5 | ½ unit ($25) | W (+0.43 units, +$21.74) | not bet | — |
-| Sun 9:02 AM | NFL | Cincinnati Bengals team total under 30 | +100 | Cincinnati Bengals team total under 30 | ½ unit ($25) | W (+0.50 units, +$25.00) | not bet | — |
+| Sun 8:02 AM | NFL | Indianapolis Colts team total over 17.5 | -115 | Indianapolis Colts team total over 18.5 | ½ unit ($25) | W (+0.43 units, +$21.74) | bet: same number | W +$21.73 |
+| Sun 9:02 AM | NFL | Cincinnati Bengals team total under 30 | +100 | Cincinnati Bengals team total under 30 | ½ unit ($25) | W (+0.50 units, +$25.00) | bet: same number | W +$25.00 |
 | Sun 9:02 AM | College | Buffalo +8 | -110 | Buffalo +7.5 | ½ unit ($12.50) | open | not bet | — |
 | Sun 9:02 AM | NBA | Toronto Raptors team total over 110.5 | -115 | Toronto Raptors team total over 111 | ½ unit ($12.50) | open | not bet | — |
 | Sun 9:02 AM | College | Wake Forest +3 | -110 | Wake Forest +3 | ½ unit ($12.50) | open | not bet | — |
 | Sun 9:02 AM | College | Georgia -9.5 | -110 | Georgia -9.5 | ½ unit ($12.50) | open | not bet | — |
 | Sun 9:02 AM | College | Over 39.5 | -110 | Over 40 | ½ unit ($12.50) | open | not bet | — |
-| Sun 10:32 AM | NBA | Miami Heat +1 | -110 | Miami Heat +0.5 | ½ unit ($12.50) | open | not bet | — |
+| Sun 10:32 AM | NBA | Miami Heat +1 | -110 | Miami Heat +0.5 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number | W +$11.36 |
 | Sun 11:32 AM | NBA | Phoenix Suns team total over 113 | -115 | Phoenix Suns team total over 113 | ½ unit ($12.50) | open | not bet | — |
 | Mon 3:51 PM | NFL | Teaser Green Bay Packers +8 / Pittsburgh Steelers +8.5 | -110 |  | 1 unit ($50) | L (-1.00 units, −$50.00) | bet: 2 wagers on it | L −$25.00; L −$25.00 |
 | Wed 2:02 PM | NFL | Teaser Washington Commanders -1.5 / Seattle Seahawks +8.5 | -110 |  | 0 units ($0) | open | not bet | — |
@@ -116,6 +116,9 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Mon 6:45 PM | G323218065  Football - Washington Commanders vs Cincinnati Bengals / Game / Total / Under 44.5 -144 | live | $42.08 | W +$29.22 |
 | Tue 12:02 PM | Tennessee Titans/Jacksonville Jaguars O 47.5 -120 | straight | $24 | open |
 | Tue 12:02 PM | Baltimore Ravens/Houston Texans O 47 -110 | straight | $19 | open |
+| Tue 12:02 PM | Football #263 Ravens/Texans O 47 -110 - For Game | L | $19.99 | W +$18.17 |
+| Tue 12:02 PM | Football #273 Titans/Jaguars O 47½ -120 - buying -½ For Game | L | $24.99 | W +$20.82 |
+| Tue 12:06 PM | G15974731  Football - Green Bay Packers vs Los Angeles Rams / 1st Quarter / Point spread / Green Bay Packers + | same-game builder | $20 | W +$13.69 |
 | Tue 12:37 PM | Basketball #501 Pistons U 107½ -115 - For Game | E | $12.5 | W +$10.87 |
 | Tue 2:47 PM | G15980930  Football - Denver Broncos vs Pittsburgh Steelers / Game / Total Player Receptions / Jonah Coleman O | same-game builder | $38 | W +$23.46 |
 | Tue 2:47 PM | G15980950  Football - Denver Broncos vs Pittsburgh Steelers / Game / Total Player Receiving Yds / Jonah Colema | same-game builder | $35 | W +$17.68 |
@@ -145,8 +148,11 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Thu 9:23 PM | G323750606  Football - Buffalo Bills vs Kansas City Chiefs / Game / Winner (2 way) / Buffalo Bills -148 | live | $30 | W +$20.27 |
 | Fri 8:50 AM | Football #1115062 Bo Nix/Rushing Yards U 10½ -115 - For Game | L | $25 | W +$21.73 |
 | Fri 8:52 AM | Football #1115069 Jonah Coleman/Receptions O 3½ -105 - For Game | L | $35 | W +$33.33 |
+| Fri 11:32 AM | G16210255  Football - Tennessee Titans vs Jacksonville Jaguars / Game / Total Player Receiving Yds / Jakobi Me | same-game builder | $35 | L −$35.00 |
+| Fri 11:33 AM | G16210299  Football - Tennessee Titans vs Jacksonville Jaguars / Game / Total Player Receptions / Josh Cameron | same-game builder | $30 | W +$22.56 |
 | Fri 1:41 PM | G323829645  Football - San Jose State vs North Dakota State / Game / Total / Under 45.5 -120 | live | $12 | L −$12.00 |
 | Fri 1:43 PM | G323830454  Football - San Jose State vs North Dakota State / Game / Total / Over 39.5 -275 | live | $33 | W +$12.00 |
+| Fri 1:46 PM | G16226310  Football - New Orleans Saints vs Cincinnati Bengals / Game / Total Player Receptions / Tee Higgins  | same-game builder | $35 | X +$0.00 |
 | Fri 2:09 PM | G323840319  Football - Pittsburgh Steelers vs Denver Broncos / Game / Total / Under 44.5 -170 | live | $17 | W +$10.00 |
 | Fri 4:06 PM | Football #264 Houston Texans PK  - For Game Football #142 Texas A&M +17½  - For Game Football #143 Minnesota + | teaser | $12.5 | L −$12.50 |
 | Fri 5:25 PM | G323884519  Basketball - New York Knicks vs Miami Heat / Game / Total / Over 216.5 -115 | live | $12 | L −$12.00 |
@@ -161,6 +167,16 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Sat 3:59 PM | Football #237 Nevada  5½ -140 - buying 1½ For Game | straight | $14 | L −$14.00 |
 | Sat 3:59 PM | Football #240 Hawaii U 26½ -130 - For Game | E | $12.5 | W +$9.61 |
 | Sat 4:00 PM | Football #247 Oregon St/Fresno St O 58 -140 - buying -1½ For Game | L | $14 | L −$14.00 |
+| Sun 8:44 AM | Football #1267068 Travis Etienne/Rushing Yards U 49½ -115 - For Game | L | $25 | W +$21.73 |
+| Sun 8:45 AM | Football #1261149 Anthony Richardson/Rushing Yards O 39½ -120 - For Game | L | $24 | W +$20.00 |
+| Sun 9:06 AM | Football #1267132 Joe Burrow/Completions U 25½ -115 - For Game | L | $37.5 | W +$32.60 |
+| Sun 9:06 AM | G16328206  Football - Baltimore Ravens vs Houston Texans / Game / Total Player Receiving Yds / Justice Hill Ov | same-game builder | $30 | W +$27.03 |
+| Sun 9:07 AM | Football #1273077 Elic Ayomanor/Receiving Yards O 28½ -115 - For Game | L | $25 | L −$25.00 |
+| Sun 9:07 AM | Football #1267138 Joe Burrow/Passing Yards U 280½ -115 - For Game | L | $23 | W +$20.00 |
+| Sun 9:08 AM | G16328532  Football - New York Jets vs Miami Dolphins / Game / total player rushing attempts / Braelon Allen O | same-game builder | $25 | W +$20.83 |
+| Sun 9:09 AM | G16328642  Football - New York Jets vs Miami Dolphins / Game / Total Player Receiving Yds / Mason Taylor Over  | same-game builder | $25 | W +$22.32 |
+| Sun 9:09 AM | Football #1261071 Cam Skattebo/Rushing Yards O 76½ -115 - For Game | L | $25 | L −$25.00 |
+| Sun 10:45 AM | Football #1271081 Mason Taylor/Receiving Yards O 16½ -125 - For Game | L | $15 | W +$12.00 |
 
 Left out of the model comparison (still counted in your account total): Donovan Mitchell/3pt Shots Made U 2½ +105 ($12): placed by mistake instead of the Mitchell points+rebounds+assists under (Kylor, Nov 23); Los Angeles Clippers U 111 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Charlotte Hornets U 112.5 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Boston College/Miami Florida O 53.5 -110 ($12): placed by mistake: the pick was Boston College +25.5 (Kylor, Nov 25)
 

@@ -12,7 +12,7 @@ Luck range: how far the units could land from zero by chance alone for a bettor 
 | College | team_total | 18 | 9-9 | -0.16 | ±4.19 | -1.8% on 11 |
 | College | total | 5 | 3-2 | +0.36 | ±2.13 | -0.5% on 5 |
 | NBA | prop | 5 | 3-2 | +0.67 | ±2.51 | -3.0% on 5 |
-| NBA | side | 1 | 0-1 | -0.50 | ±0.95 | +0.0% on 1 |
+| NBA | side | 2 | 1-1 | -0.05 | ±1.35 | +0.0% on 2 |
 | NBA | team_total | 6 | 1-5 | -2.07 | ±2.28 | -5.7% on 5 |
 | NBA | total | 1 | 0-1 | -0.50 | ±0.95 | -3.0% on 1 |
 | NFL | prop | 4 | 2-2 | +0.04 | ±2.16 | -2.1% on 2 |
