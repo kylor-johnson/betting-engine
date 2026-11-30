@@ -3,7 +3,15 @@ checks:
     verdict: hold
     why: "Charlotte's listed absences are Kon Knueppel (hamstring, re-evaluation in four weeks from the feed's Nov 8 14:31 MT note) and Dennis Schroder (hamstring, last listed out on the feed Nov 24 15:32 MT); Washington's are long-term (Watkins, Champagnie, Beekman, Vukcevic). None of this is new today, the total has dipped only from DraftKings' opener as these were known, and a web search found no Monday report, return or minutes limit the market has missed. The 10:00 MT news run turned up nothing new for either team. Finding nothing is a hold."
     source: "https://www.espn.com/nba/injuries"
+  - key: "401910061|team_total|home_over"
+    verdict: hold
+    why: "Checked the 15:00 MT feed for both teams: Charlotte is still without Kon Knueppel (hamstring, out since Nov 8) and Dennis Schroder (hamstring, out since Nov 24), and Washington's absences (Watkins, Champagnie, Vukcevic) are long-term. Nothing new was published today for either team, so the market's Charlotte number already carries all of it. Finding nothing is a hold."
+    source: "https://www.espn.com/nba/injuries"
   - key: "401910062|total|over"
     verdict: hold
-    why: "Both teams are on the second night of a back-to-back, which Pinnacle prices. The engine read Duncan Robinson as dropping off the official report this morning, but Detroit, San Antonio and New Orleans all play the second night of a back-to-back, and those teams file game-day reports late. Off the report may only mean Detroit had not submitted yet. I could not open the official PDF (timed out) to confirm. Robinson is a role shooter and Cunningham's status for tonight is still unpublished in the feed. Nothing sourced says the market is wrong."
+    why: "The market knows more than the model here. Cade Cunningham (knee) was ruled out on the feed at 11:20 MT and Jalen Duren (hamstring, out since the Oct 23 strain) at 11:25 MT. Duncan Robinson, Kevin Huerter and Paul Reed are questionable for Detroit. Denver lists Jamal Murray, Aaron Gordon, Christian Braun and DeMar DeRozan as questionable (11:29 to 11:32 MT), and Spencer Jones is out. Pinnacle's total moved only half a point after the Cunningham news, so it was already expected. With this many creators out or in doubt on a back-to-back, nothing supports an over above the market."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "prop|4066259|pts|under|15.5|401910066"
+    verdict: hold
+    why: "Victor Wembanyama (back) and Dylan Harper (hip management) were ruled out at 12:27 MT and Pinnacle's spread has moved 4.5 points since. Without them, Fox's usage goes up, which is why Pinnacle puts his over at 55%. Keldon Johnson is also questionable. The model's typical outcome of 10 is the outlier, not the market. Nothing sourced points to a minutes limit or a reduced role for Fox."
     source: "https://www.espn.com/nba/injuries"

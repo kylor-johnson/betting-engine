@@ -1,2 +1,7 @@
-slate_note: "Seven NBA games tonight and no side clears the numbers. This run was started by the official report showing Zion Williamson, Dejounte Murray, Tobias Harris and Duncan Robinson dropping off it, but all four play for teams on the second night of a back-to-back, whose game-day reports are filed late, and Kevin Porter Jr.'s Orlando does not play tonight. So off the report likely means not yet submitted rather than cleared. I could not open the official PDF to confirm and the feed has no clearance for any of them, so no news entry was added."
-decisions: []
+slate_note: "This run was started by the official report moving Cunningham, Duren, George, Harper, Harris and Murray to Out. Detroit's two were already expected (Duren has been out with a hamstring strain since Oct 23, and Pinnacle moved only half a point after Cunningham's 11:20 MT ruling), so no Detroit entry was kept; the issued Detroit team-total over is frozen and now rests on a team without both. Wembanyama and Harper (12:27 MT) are fully priced, and the one flagged side, Dallas +2.5, comes only from my own estimate for Paul George's rest (12:22 MT), so it is a Pass."
+decisions:
+  - game: "Boston Celtics at Dallas Mavericks"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: "The flag exists only because of my own unmeasured size for Paul George's rest day (ruled out 12:22 MT, WEEI via the ESPN feed). Pinnacle has already moved half a point for it, Mitchell Robinson is questionable for Boston, and Dallas is missing Dereck Lively II, Caleb Martin and Tobi Lawal. An edge built only on my own adjustment is not a reason to bet."

@@ -6,10 +6,22 @@ Pass: average closing-line value above +4 points of chance over 100 graded picks
 
 | Graded | Record | Average closing-line value | Picks with a close | Open | Pinnacle had already moved toward us (average, points) | Verdict |
 |---|---|---|---|---|---|---|
-| 3 | 0-3 | +0.8 | 3 | 0 | +0.7 on 3 | not enough yet |
+| 3 | 0-3 | +0.8 | 3 | 12 | -0.3 on 15 | not enough yet |
 
 | Logged (UTC) | Prop | Pinnacle price | Edge | Minutes after news | Why | Result | Closing-line value |
 |---|---|---|---|---|---|---|---|
+| Mon Nov 30 22:02 | Derrick White under 14.5 pts | -110 | +18.6% | 80 | out: Paul George; second night of a back-to-back (+2% on the projection) | open | n/a |
+| Mon Nov 30 22:02 | Stephon Castle under 22.5 pts | -115 | +12.5% | 2 | out: Dylan Harper, Victor Wembanyama; second night of a back-to-back; blowout risk (spread 8.5) (+7% on the projection) | open | n/a |
+| Mon Nov 30 22:02 | Devin Vassell under 16.5 pts | -118 | +22.3% | 2 | out: Dylan Harper, Victor Wembanyama; second night of a back-to-back; blowout risk (spread 8.5) (+7% on the projection) | open | n/a |
+| Mon Nov 30 22:02 | Jeremiah Fears over 31.5 pra | -103 | +9.2% | 49 | out: Yves Missi, Zion Williamson, Trey Murphy III, Herbert Jones; second night of a back-to-back (+19% on the projection) | open | n/a |
+| Mon Nov 30 22:02 | De'Aaron Fox under 15.5 pts | +108 | +29.8% | 2 | out: Dylan Harper, Victor Wembanyama; second night of a back-to-back; blowout risk (spread 8.5) (+7% on the projection) | open | n/a |
+| Mon Nov 30 22:02 | Derrick White under 4.5 ast | +118 | +4.3% | 80 | out: Paul George; second night of a back-to-back (+3% on the projection) | open | n/a |
+| Mon Nov 30 22:02 | Jayson Tatum under 27.5 pts | -112 | +5.9% | 80 | out: Paul George; second night of a back-to-back (+2% on the projection) | open | n/a |
+| Mon Nov 30 22:02 | Payton Pritchard under 14.5 pts | -113 | +5.1% | 80 | out: Paul George; second night of a back-to-back (+2% on the projection) | open | n/a |
+| Mon Nov 30 22:02 | Jayson Tatum under 42.5 pra | -118 | +4.7% | 80 | out: Paul George; second night of a back-to-back (+2% on the projection) | open | n/a |
+| Mon Nov 30 22:02 | Jeremiah Fears over 18.5 pts | -134 | +5.2% | 49 | out: Yves Missi, Zion Williamson, Trey Murphy III, Herbert Jones; second night of a back-to-back (+19% on the projection) | open | n/a |
+| Mon Nov 30 22:02 | Stephon Castle under 36.5 pra | -116 | +6.6% | 2 | out: Dylan Harper, Victor Wembanyama; second night of a back-to-back; blowout risk (spread 8.5) (+7% on the projection) | open | n/a |
+| Mon Nov 30 22:02 | Jeremiah Fears over 5.5 ast | -153 | +8.0% | 49 | out: Yves Missi, Zion Williamson, Trey Murphy III, Herbert Jones; second night of a back-to-back (+15% on the projection) | open | n/a |
 | Fri Nov 27 22:02 | Tyler Herro over 29.5 pra | -113 | +9.6% | 2 | out: Kasparas Jakucionis; blowout risk (spread 10) | L | +0.0 |
 | Fri Nov 27 22:02 | Tyler Herro over 20.5 pts | -126 | +5.4% | 2 | out: Kasparas Jakucionis; blowout risk (spread 10) | L | +2.1 |
 | Fri Nov 27 22:02 | Tyler Herro over 4.5 ast | +119 | +12.5% | 2 | out: Kasparas Jakucionis; blowout risk (spread 10) | L | +0.4 |
