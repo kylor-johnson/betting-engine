@@ -119,7 +119,8 @@ def tickets_to_send(cfg: dict, con, now: datetime, send: bool = True, sender=Non
         unit = config.unit_for(cfg, "NFL")
         units, dollars, note = playbook.stake(playbook.settings(cfg), "A", now, down, unit)
         cap = playbook.settings(cfg)["game_cap_units"] * unit
-        if dollars > 0 and any(playbook.game_exposure(con, ev) + dollars > cap + 1e-9 for ev in (a[1], b[1])):
+        # 0 = no per-game cap (decision 0041), as in playbook.py; reading 0 as a $0 cap made every ticket paper from Nov 25 (research 28)
+        if dollars > 0 and cap > 0 and any(playbook.game_exposure(con, ev) + dollars > cap + 1e-9 for ev in (a[1], b[1])):
             units, dollars, note = 0.0, 0.0, f"paper: a game in this ticket already carries money; the cap is one unit (${cap:g}) a game (decision 0025)"
         elif dollars > 0:
             weekly = playbook.over_weekly_cap(con, cfg, dollars, now)
