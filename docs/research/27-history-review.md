@@ -158,3 +158,19 @@ So the reference is behind by about 8 minutes on average and never more than abo
 
 Method: `uv run python scripts/research27/replay.py [NFL|College|NBA] [--json out.json]` (about 15 seconds, cached data); the feed split
 was a scratch query on a copy of `engine.duckdb` taken Nov 30 about 1pm MT, using `engine.reports.wagerhouse_edge.load`.
+
+## Correction after the independent review (research 28, same day)
+
+Research 28 (`docs/research/28-independent-review.md`) re-checked this note; I re-ran its scripts and its numbers reproduce. Where it is
+right and this note was wrong:
+- **Missed a live bug.** "No blocker should be lifted" missed that every NFL teaser ticket from Nov 25 went out unstaked
+  (`teasers.py` read `game_cap_units: 0` as a $0 cap). Fixed in 84e2e95.
+- **Sides' closing-line value is not "the price part".** The price part of the sides at issue was −1.0% (Wagerhouse worse than Pinnacle);
+  the line moved our way afterwards. After the price, college sides are about +0.5%.
+- **Two scales mixed.** The −2.0% (team totals) and −3.5% (NBA) quoted above are partly after the price, while sides and totals are before
+  it. On one scale, after the price, the whole book is −1.3% (±0.9, 55 picks).
+- **NBA.** The live NBA sides did not come through CHECK clears, so "stop CHECK-cleared NBA picks" would not have stopped them. The NBA
+  script sits about 2 points a team above the market this season (53-81 at gaps of 4+), which the pooled replay above hid. Verdict changed:
+  NBA team totals move from "needs more live weeks" to "stop" (track, don't send), as research 28 says.
+- **Era.** Split by era, the NFL script's weight is −0.35 on 2023-26 (+0.02 on 2018-22). That makes the NFL "stop" stronger. Its ±0.11
+  treats the two teams of a game as independent, so the true range is wider (about ±0.16); still below zero.
