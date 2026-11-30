@@ -16,24 +16,24 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 |---|---|---|---|---|---|
 | Over 214 (-110) | Washington Wizards at Charlotte Hornets | +4.8% | 217.3 / 213.6 / 224.1 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401910061|total|over` |
 | Over 218.5 (-110) | Denver Nuggets at Detroit Pistons | +4.1% | 221.5 / 218.8 / 226.5 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401910062|total|over` |
+| Over 225 (-110) | Oklahoma City Thunder at Brooklyn Nets | +1.6% | 226.7 / 225.7 / 228.4 | under the minimum edge | `401910063|total|over` |
 | Over 228 (-110) | New Orleans Pelicans at Sacramento Kings | +1.5% | 229.8 / 228.1 / 233.0 | under the minimum edge | `401910067|total|over` |
-| Houston Rockets -7 (-110) | Los Angeles Lakers at Houston Rockets | +0.4% | -7.8 / -7.0 / -10.4 | under the minimum edge | `401910064|side|home` |
-| Milwaukee Bucks +13 (-110) | San Antonio Spurs at Milwaukee Bucks | +0.2% | 12.2 / 13.3 / 9.1 | under the minimum edge | `401910066|side|home` |
+| Over 218 (-110) | Boston Celtics at Dallas Mavericks | +0.4% | 219.2 / 218.0 / 221.4 | under the minimum edge | `401910065|total|over` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Julius Randle over 19.5 Points (Pinnacle -137) | Oklahoma City Thunder at Brooklyn Nets | -0.0% | typical outcome 22.2 against a line of 19.5; chance over: ours 58%, Pinnacle 54%; out: Moritz Wagner (+2% on the projection) | under the minimum edge | `prop|3064514|pts|over|19.5|401910063` |
 | Isaiah Hartenstein under 9.5 Points (Pinnacle +106) | Oklahoma City Thunder at Brooklyn Nets | -0.4% | typical outcome 8 against a line of 9.5; chance over: ours 52%, Pinnacle 55% | under the minimum edge | `prop|4222252|pts|under|9.5|401910063` |
-| Anthony Davis over 22.5 Points (Pinnacle -115) | Washington Wizards at Charlotte Hornets | -0.8% | typical outcome 25.1 against a line of 22.5; chance over: ours 53%, Pinnacle 50% | under the minimum edge | `prop|6583|pts|over|22.5|401910061` |
-| Bennett Stirtz over 7.5 Points (Pinnacle -103) | Oklahoma City Thunder at Brooklyn Nets | -1.1% | typical outcome 8 against a line of 7.5; chance over: ours 50%, Pinnacle 47% | under the minimum edge | `prop|5241364|pts|over|7.5|401910063` |
-| Alex Sarr over 8.5 Points (Pinnacle -130) | Washington Wizards at Charlotte Hornets | -1.3% | typical outcome 10 against a line of 8.5; chance over: ours 55%, Pinnacle 53% | under the minimum edge | `prop|5160992|pts|over|8.5|401910061` |
-| Mikel Brown under 13.5 Points (Pinnacle -114) | Oklahoma City Thunder at Brooklyn Nets | -1.3% | typical outcome 12 against a line of 13.5; chance over: ours 48%, Pinnacle 50%; out: Moritz Wagner (+2% on the projection) | under the minimum edge | `prop|5101761|pts|under|13.5|401910063` |
-| Kenrich Williams over 7.5 Points (Pinnacle -157) | Oklahoma City Thunder at Brooklyn Nets | -1.4% | typical outcome 9 against a line of 7.5; chance over: ours 60%, Pinnacle 57% | under the minimum edge | `prop|3133626|pts|over|7.5|401910063` |
+| Anthony Davis over 22.5 Points (Pinnacle -115) | Washington Wizards at Charlotte Hornets | -0.5% | typical outcome 25.2 against a line of 22.5; chance over: ours 53%, Pinnacle 50% | under the minimum edge | `prop|6583|pts|over|22.5|401910061` |
+| Alex Sarr over 8.5 Points (Pinnacle -130) | Washington Wizards at Charlotte Hornets | -0.8% | typical outcome 10 against a line of 8.5; chance over: ours 56%, Pinnacle 53% | under the minimum edge | `prop|5160992|pts|over|8.5|401910061` |
+| Julius Randle over 19.5 Points (Pinnacle -137) | Oklahoma City Thunder at Brooklyn Nets | -1.0% | typical outcome 21.9 against a line of 19.5; chance over: ours 57%, Pinnacle 54%; out: Moritz Wagner; blowout risk (spread 8.5) (+1% on the projection) | under the minimum edge | `prop|3064514|pts|over|19.5|401910063` |
+| Mikel Brown under 13.5 Points (Pinnacle -114) | Oklahoma City Thunder at Brooklyn Nets | -1.6% | typical outcome 12 against a line of 13.5; chance over: ours 48%, Pinnacle 50%; out: Moritz Wagner (+2% on the projection) | under the minimum edge | `prop|5101761|pts|under|13.5|401910063` |
 | Day'Ron Sharpe over 9.5 Points (Pinnacle -112) | Oklahoma City Thunder at Brooklyn Nets | -1.7% | typical outcome 10 against a line of 9.5; chance over: ours 51%, Pinnacle 49%; out: Moritz Wagner (+2% on the projection) | under the minimum edge | `prop|4432194|pts|over|9.5|401910063` |
-| Kyshawn George over 15.5 Points (Pinnacle -122) | Washington Wizards at Charlotte Hornets | -1.8% | typical outcome 16.9 against a line of 15.5; chance over: ours 53%, Pinnacle 51% | under the minimum edge | `prop|5174563|pts|over|15.5|401910061` |
-| Michael Porter Jr. over 18.5 Points (Pinnacle -111) | Oklahoma City Thunder at Brooklyn Nets | -2.1% | typical outcome 18.9 against a line of 18.5; chance over: ours 50%, Pinnacle 49%; out: Moritz Wagner (+2% on the projection) | under the minimum edge | `prop|4278104|pts|over|18.5|401910063` |
+| Ajay Mitchell over 18.5 Points (Pinnacle +108) | Oklahoma City Thunder at Brooklyn Nets | -2.3% | typical outcome 17.9 against a line of 18.5; chance over: ours 46%, Pinnacle 45%; blowout risk (spread 8.5) (-1% on the projection) | under the minimum edge | `prop|4900671|pts|over|18.5|401910063` |
+| Michael Porter Jr. over 18.5 Points (Pinnacle -111) | Oklahoma City Thunder at Brooklyn Nets | -2.3% | typical outcome 18.9 against a line of 18.5; chance over: ours 50%, Pinnacle 49%; out: Moritz Wagner; blowout risk (spread 8.5) (+1% on the projection) | under the minimum edge | `prop|4278104|pts|over|18.5|401910063` |
+| Bilal Coulibaly over 6.5 Points (Pinnacle -111) | Washington Wizards at Charlotte Hornets | -2.3% | typical outcome 7 against a line of 6.5; chance over: ours 50%, Pinnacle 49% | under the minimum edge | `prop|5104155|pts|over|6.5|401910061` |
+| Jared McCain over 13.5 Points (Pinnacle -126) | Oklahoma City Thunder at Brooklyn Nets | -2.7% | typical outcome 14 against a line of 13.5; chance over: ours 53%, Pinnacle 53%; blowout risk (spread 8.5) | under the minimum edge | `prop|4683778|pts|over|13.5|401910063` |
 
 ## News on this card (adjustments.yaml)
 

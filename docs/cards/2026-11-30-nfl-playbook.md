@@ -14,8 +14,11 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 43.5 (-110) | Carolina Panthers at Tampa Bay Buccaneers | +0.7% | 44.4 / 43.5 / 46.2 | under the minimum edge | `401873094|total|over` |
-| Over 43.5 (-110) | Kansas City Chiefs at Los Angeles Rams | +0.0% | 44.2 / 43.3 / 45.9 | under the minimum edge | `401873096|total|over` |
+| Arizona Cardinals +3.5 (-110) | Philadelphia Eagles at Arizona Cardinals | +7.0% | 2.5 / 3.4 / -0.2 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401873104|side|home` |
+| New England Patriots +10.5 (-110) | Buffalo Bills at New England Patriots | +5.3% | 7.8 / 9.8 / 1.5 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401873105|side|home` |
+| Pittsburgh Steelers +3 (-110) | Houston Texans at Pittsburgh Steelers | +4.7% | 1.9 / 2.8 / -0.5 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401873107|side|home` |
+| Over 46 (-110) | San Francisco 49ers at New York Giants | +4.2% | 48.0 / 46.0 / 51.7 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401873095|total|over` |
+| Jacksonville Jaguars +3.5 (-110) | Jacksonville Jaguars at Chicago Bears | +3.9% | -2.8 / -3.6 / -0.3 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401873100|side|away` |
 
 ## Props: best of the rest (C: shown, not staked)
 
@@ -25,12 +28,12 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | John Metchie III over 1.5 Receptions (Pinnacle +135) | Carolina Panthers at Tampa Bay Buccaneers | +0.5% | typical outcome 2 against a line of 1.5; chance over: ours 43%, Pinnacle 40% | under the minimum edge | `prop|00-0037614|receptions|over|1.5|401873094` |
 | Cade Otton under 24.5 Receiving Yards (Pinnacle -110) | Carolina Panthers at Tampa Bay Buccaneers | -0.7% | typical outcome 18.6 against a line of 24.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0038129|receiving_yards|under|24.5|401873094` |
 | Jalen Coker over 0.5 Touchdowns (Pinnacle +277) | Carolina Panthers at Tampa Bay Buccaneers | -0.7% | typical outcome 0 against a line of 0.5; chance over: ours 26%, Pinnacle 25% | under the minimum edge | `prop|00-0039491|tds|over|0.5|401873094` |
-| Bucky Irving under 3.5 Receptions (Pinnacle -185) | Carolina Panthers at Tampa Bay Buccaneers | -0.7% | typical outcome 2 against a line of 3.5; chance over: ours 36%, Pinnacle 39% | under the minimum edge | `prop|00-0039361|receptions|under|3.5|401873094` |
+| Bucky Irving under 3.5 Receptions (Pinnacle -188) | Carolina Panthers at Tampa Bay Buccaneers | -0.8% | typical outcome 2 against a line of 3.5; chance over: ours 36%, Pinnacle 38% | under the minimum edge | `prop|00-0039361|receptions|under|3.5|401873094` |
 | Bucky Irving under 16.5 Receiving Yards (Pinnacle -112) | Carolina Panthers at Tampa Bay Buccaneers | -1.0% | typical outcome 11.1 against a line of 16.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0039361|receiving_yards|under|16.5|401873094` |
 | Emeka Egbuka under 38.5 Receiving Yards (Pinnacle -112) | Carolina Panthers at Tampa Bay Buccaneers | -1.1% | typical outcome 29.9 against a line of 38.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0040129|receiving_yards|under|38.5|401873094` |
 | Ted Hurst under 1.5 Receptions (Pinnacle +136) | Carolina Panthers at Tampa Bay Buccaneers | -1.1% | typical outcome 2 against a line of 1.5; chance over: ours 59%, Pinnacle 60% | under the minimum edge | `prop|00-0041048|receptions|under|1.5|401873094` |
 | Ted Hurst under 23.5 Receiving Yards (Pinnacle -111) | Carolina Panthers at Tampa Bay Buccaneers | -1.2% | typical outcome 19 against a line of 23.5; chance over: ours 49%, Pinnacle 50% | under the minimum edge | `prop|00-0041048|receiving_yards|under|23.5|401873094` |
-| Baker Mayfield under 18.5 Pass Completions (Pinnacle +100) | Carolina Panthers at Tampa Bay Buccaneers | -1.3% | typical outcome 17 against a line of 18.5; chance over: ours 51%, Pinnacle 53% | under the minimum edge | `prop|00-0034855|completions|under|18.5|401873094` |
+| Bryce Young over 1.5 Touchdown Passes (Pinnacle +132) | Carolina Panthers at Tampa Bay Buccaneers | -1.3% | typical outcome 1 against a line of 1.5; chance over: ours 42%, Pinnacle 41% | under the minimum edge | `prop|00-0039150|passing_tds|over|1.5|401873094` |
 
 ## News on this card (adjustments.yaml)
 

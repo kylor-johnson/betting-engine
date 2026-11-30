@@ -1,0 +1,37 @@
+# CHECK verdicts for the NFL playbook, 2026-11-30 08:15 MT run. Status and reasons only.
+checks:
+  - key: "401873104|side|home"
+    verdict: hold
+    why: >
+      The market knows Arizona's quarterback situation and the model does not: Carson Beck was inactive on Sunday (ESPN feed Nov 29 13:01 MT;
+      ESPN has reported a Beck rib injury) and Josh Johnson started, going 7 for 16 with three interceptions in the 27-17 loss to Washington
+      (ESPN feed Nov 29 19:13 MT). The model prices Arizona with its usual starter; +3.5 against the Eagles reflects who is actually playing.
+    source: "https://www.espn.com/nfl/story/_/id/49602122/source-cardinals-beck-rib-derailing-rematch-vs-mendoza"
+  - key: "401873105|side|home"
+    verdict: hold
+    why: >
+      Drake Maye has an ankle injury that an AP source said will keep him out indefinitely (reported Nov 17), he was inactive again on
+      Sunday (ESPN feed Nov 29 12:42 MT) and Tommy DeVito started. The model leans on Maye-era play-by-play; Pinnacle's +10.5 against Buffalo
+      already prices DeVito.
+    source: "https://www.wbur.org/news/2026/11/17/patriots-drake-maye-ankle-injury-germany"
+  - key: "401873107|side|home"
+    verdict: hold
+    why: >
+      Mason Rudolph has been starting for Pittsburgh (9 of 15 for 142 yards in Friday's 27-5 win over Denver, ESPN feed Nov 27 17:12 MT) and
+      I could not confirm the usual starter's status for Dec 6. I found no news that says Pinnacle's +3 is wrong, and a quarterback question
+      the model cannot see is the likely gap. Nothing found is a hold.
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873095|total|over"
+    verdict: hold
+    why: >
+      Brock Purdy (ankle) is "not guaranteed to make it back" for this game (Adam Schefter on ESPN, feed Nov 29 08:14 MT) and Mac Jones
+      started Sunday. The model's high total assumes the usual 49ers offense; the market's 46 prices a real chance Jones starts again. The
+      status is unresolved, so there is nothing to say the market is wrong.
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873100|side|away"
+    verdict: hold
+    why: >
+      Caleb Williams is listed Questionable with an abdomen bruise but said he is "fine" (Jason Lieser, Chicago Sun-Times, ESPN feed Nov 26
+      15:41 MT), and Trevor Lawrence is healthy. Pinnacle has Chicago -4, a little past the -3.5 opener; I found no news that explains a
+      Jacksonville edge or says the market is wrong. Nothing found is a hold.
+    source: "https://www.espn.com/nfl/injuries"

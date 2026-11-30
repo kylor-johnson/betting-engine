@@ -1,17 +1,16 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Run at 07:06 MT, started by Deshaun Watson moving from Questionable to Doubtful: Todd Monken called his knee injury "significant" and he
-  was admitted to University Hospitals (ESPN feed Nov 30 05:29 MT; first reported carted off Nov 29 21:23 MT). A -2.5 Cleveland entry is in
-  adjustments.yaml, but Pinnacle has not posted Bengals at Browns and the DraftKings opener came after the injury, so it counts for nothing
-  yet. Week 13 lines are up at Wagerhouse but the playbook skips those games until Pinnacle posts; no side is flagged and there are no CHECK
-  rows. Also worth watching: Brock Purdy is "not guaranteed" for Dec 6 at the Giants (Adam Schefter via ESPN feed Nov 29 08:14 MT) and Joe
-  Burrow has ankle soreness (Zac Taylor via Jay Morrison, SI.com, ESPN feed Nov 29 14:33 MT); both are unresolved, so no entry.
+  Run at 08:15 MT. Pinnacle has now posted most Week 13 games; the numbers flag no side, and all five playbook CHECK rows are held because
+  each game has a quarterback situation the market already prices and the model cannot see (Beck out and Josh Johnson starting for
+  Arizona, Maye out indefinitely for New England, Purdy unresolved for San Francisco, Rudolph starting for Pittsburgh, Caleb Williams
+  questionable but saying he is fine). The Cleveland -2.5 entry for Watson stays; Bengals at Browns is still not posted at Pinnacle, so it
+  counts for nothing yet. Played NBA entries were removed from adjustments.yaml.
 decisions:
   - game: "Carolina Panthers at Tampa Bay Buccaneers"
     market: spread
     side: home
     status: Pass
     why_pass: >
-      No longer flagged by the numbers this morning, and nothing changed since Sunday night: Bryce Young is active with no note since
-      Nov 23 and there is no Tampa Bay quarterback news in the ESPN feed. A small price gap with no news behind it is not a Bet.
+      Not flagged by the numbers this morning, and nothing changed since Sunday night: Bryce Young is active with no note since Nov 23 and
+      there is no Tampa Bay quarterback news in the ESPN feed. A small price gap with no news behind it is not a Bet.
