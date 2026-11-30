@@ -13,7 +13,9 @@ checks:
     why: >
       The market knows Arizona's quarterback situation and the model does not: Carson Beck was inactive on Sunday (ESPN feed Nov 29 13:01 MT;
       ESPN has reported a Beck rib injury) and Josh Johnson started, going 7 for 16 with three interceptions in the 27-17 loss to Washington
-      (ESPN feed Nov 29 19:13 MT). The model prices Arizona with its usual starter; +3.5 against the Eagles reflects who is actually playing.
+      (ESPN feed Nov 29 19:13 MT). Mike LaFleur said Monday Beck (back) starts against the Eagles if healthy, with Kedon Slovis next if not
+      (Josh Weinfuss, ESPN.com, ESPN feed Nov 30 15:06 and 15:44 MT). Unresolved; Pinnacle's +4.5, a point past the +3.5 opener, prices that
+      doubt, and the model does not see it.
     source: "https://www.espn.com/nfl/story/_/id/49602122/source-cardinals-beck-rib-derailing-rematch-vs-mendoza"
   - key: "401873105|side|home"
     verdict: hold
@@ -33,7 +35,8 @@ checks:
     verdict: hold
     why: >
       Brock Purdy (ankle) is "not guaranteed to make it back" for this game (Adam Schefter on ESPN, feed Nov 29 08:14 MT), Mac Jones
-      started Sunday, and the ESPN feed now lists Purdy Out (Nov 30 09:36 MT, no note given). The model's high total assumes the usual
+      started Sunday, and the ESPN feed lists Purdy Out; Kyle Shanahan said Monday Purdy "had a good weekend" of rehab and the team will
+      decide Wednesday on practice (Matt Barrows, The Athletic, ESPN feed Nov 30 14:19 MT). The model's high total assumes the usual
       49ers offense; the market's 46 prices Jones at quarterback. Nothing says the market is wrong.
     source: "https://www.espn.com/nfl/injuries"
   - key: "401873100|side|away"

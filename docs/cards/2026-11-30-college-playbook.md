@@ -2,7 +2,7 @@
 
 How these are made: PLAYBOOK.md. Our team points come from the College game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4). Full-game picks: staked. Props: off. Units: $25; A = 1 unit, B = half a unit; a $0 stake is a paper pick: do not bet it. At most one unit a game across picks and teaser legs; a pick Pinnacle has moved against since we first priced it is not issued.
 
-**Record:** 19-19-0, -0.62 units at the grade's size (-0.62 staked), closing-line value +0.6% win chance; 6 open.
+**Record:** 19-19-0, -0.62 units at the grade's size (-0.62 staked), closing-line value +0.6% win chance; 7 open.
 
 ## Issued (frozen at the number shown; $0 = paper)
 
@@ -10,6 +10,7 @@ How these are made: PLAYBOOK.md. Our team points come from the College game-scri
 |---|---|---|---|---|---|---|
 | Georgia Southern -3 (-110) | Louisiana Tech at Georgia Southern | B | $12.5 | Georgia Southern -3 | Fri 5:00 PM | our handicap Louisiana Tech 22.5, Georgia Southern 28.9 (market Louisiana Tech 24.2, Georgia Southern 27.3). Blended at the playbook weight, our side number is -3.9 against Wagerhouse's -3; win chance 56.0% against 52.4% needed. |
 | Utah -2.5 (-110) | Texas Tech at Utah | B | $12.5 | Utah -3 | Fri 6:00 PM | our handicap Texas Tech 26.4, Utah 32.6 (market Texas Tech 29.0, Utah 31.5). Blended at the playbook weight, our side number is -3.4 against Wagerhouse's -2.5; win chance 57.8% against 52.4% needed. |
+| Over 40 (-110) | North Dakota St at New Mexico | B | $12.5 | Over 40.5 | Fri 7:00 PM | our handicap North Dakota St 21.7, New Mexico 23.4 (market North Dakota St 16.4, New Mexico 23.9). Blended at the playbook weight, our total number is 42.0 against Wagerhouse's 40; win chance 56.2% against 52.4% needed. |
 | Buffalo +8 (-110) | Toledo at Buffalo | B | $12.5 | Buffalo +7.5 | Sat 10:00 AM | our handicap Toledo 25.3, Buffalo 21.2 (market Toledo 28.6, Buffalo 21.2). Blended at the playbook weight, our side number is 6.6 against Wagerhouse's 8; win chance 57.0% against 52.4% needed. |
 | Wake Forest +3 (-110) | Wake Forest at Miami Florida | B | $12.5 | Wake Forest +3 | Sat 10:00 AM | our handicap Wake Forest 29.9, Miami Florida 27.2 (market Wake Forest 27.6, Miami Florida 30.8). Blended at the playbook weight, our side number is -1.7 against Wagerhouse's -3; win chance 55.5% against 52.4% needed. |
 | Georgia -9.5 (-110) | Texas at Georgia | B | $12.5 | Georgia -9.5 | Sat 2:00 PM | our handicap Texas 16.9, Georgia 31.9 (market Texas 17.5, Georgia 27.0). Blended at the playbook weight, our side number is -10.9 against Wagerhouse's -9.5; win chance 55.6% against 52.4% needed. |
@@ -22,7 +23,6 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
 | Over 54.5 (-110) | North Texas at UTSA | +5.8% | 57.2 / 54.5 / 62.3 | CHECK held: Same finding as yesterday, and I found nothing newer. North Texas has no healthy quarterback. Starter Tayven Jackson broke his collarbone against UTSA on Nov 14 and was only an emergency quarterback against UAB. Chaston Ditta and Chris Jimerson Jr. are also out, so receiver James Tyre started at quarterback in the 23-8 win over UAB (ESPN, Nov 28 9:39 PM ET; Underdog Dynasty). The title-game line opened Nov 28 evening, after all of this was known, so the total already prices it. The model's high total is built mostly on games Jackson played. I found no report that Jackson is cleared, and nothing that says the market is wrong. Hold. | `401869532|total|over` |
-| Over 40 (-110) | North Dakota St at New Mexico | +4.1% | 42.1 / 40.4 / 45.2 | Not issued: Pinnacle moved 1 against this side since we first priced it (40.5 to 39.5). | `401874049|total|over` |
 | San Diego St +16.5 (-110) | San Diego St at Boise St | -1.6% | -16.0 / -17.0 / -13.1 | under the minimum edge | `401869542|side|away` |
 | Jacksonville St +13.5 (-110) | Jacksonville St at Liberty | -2.1% | -13.1 / -13.3 / -12.5 | under the minimum edge | `401869535|side|away` |
 

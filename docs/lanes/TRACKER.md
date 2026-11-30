@@ -1,20 +1,20 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Mon Nov 30, 3:03 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Mon Nov 30, 4:03 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
-| **Model** (every staked pick, at the stake and number sent) | 77 sent, 68 graded | 32-36-0 | -3.20u (−$83.53) | 37.5 units ($1,112.50) recommended in all; luck range ±8.17u (±$267.35) |
+| **Model** (every staked pick, at the stake and number sent) | 78 sent, 68 graded | 32-36-0 | -3.20u (−$83.53) | 38 units ($1,125.00) recommended in all; luck range ±8.17u (±$267.35) |
 | **Model, paper picks** (not sent; graded at the stake they would carry) | 1 issued, 1 graded | 1-0-0 | +0.43u (+$10.78) | not sent: paper lanes, the one-unit-a-game cap, the weekly cap, a stop |
-| **You, on the model's picks** | 81 | 32-33 | −$132.05 | followed 56 of 77 picks |
+| **You, on the model's picks** | 81 | 32-33 | −$132.05 | followed 56 of 78 picks |
 | **You, your own bets** | 85 | 49-32 | +$147.66 | not on the model's list |
 | **You, everything** | 170 (22 open) | 81-65 | +$15.61 | the account's own grading |
 
 ## Money rules
 
-- This week (Monday to Sunday MT): 1 units ($25.00) recommended (no weekly cap).
+- This week (Monday to Sunday MT): 1.5 units ($37.50) recommended (no weekly cap).
 - NFL (with teasers): -0.14 units staked result; the stop is at -10 (9.9 units left).
 - NBA: -2.43 units staked result; the stop is at -10 (7.6 units left).
 - College: -0.62 units staked result; the stop is at -10 (9.4 units left).
@@ -26,7 +26,7 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Kind | Picks | Average edge | From the price | From our handicap |
 |---|---|---|---|---|
 | Props | 1 | +4.6% | -2.3% | +6.8% |
-| Full-game | 62 | +4.1% | -1.2% | +5.3% |
+| Full-game | 63 | +4.1% | -1.2% | +5.3% |
 
 ## Every pick sent, and what you did
 
@@ -105,6 +105,7 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Sun 8:32 PM | College | Georgia Southern -3 | -110 | Georgia Southern -3 | ½ unit ($12.50) | open | not bet | — |
 | Mon 1:02 PM | NBA | Detroit Pistons team total over 110.5 | -115 | Detroit Pistons team total over 111 | ½ unit ($12.50) | open | not bet | — |
 | Mon 2:02 PM | NBA | Sacramento Kings team total over 113 | -115 | Sacramento Kings team total over 113.5 | ½ unit ($12.50) | open | not bet | — |
+| Mon 4:02 PM | College | Over 40 | -110 | Over 40.5 | ½ unit ($12.50) | open | not bet | — |
 | Mon 3:51 PM | NFL | Teaser Green Bay Packers +8 / Pittsburgh Steelers +8.5 | -110 |  | 1 unit ($50) | L (-1.00 units, −$50.00) | bet: 2 wagers on it | L −$25.00; L −$25.00 |
 | Wed 2:02 PM | NFL | Teaser Washington Commanders -1.5 / Seattle Seahawks +8.5 | -110 |  | 0 units ($0) | W (+0.00 units, +$0.00) | not bet | — |
 | Fri 6:40 PM | NFL | Teaser Los Angeles Chargers +8 / San Francisco 49ers +7.5 | -110 |  | 0 units ($0) | L (+0.00 units, +$0.00) | not bet | — |
