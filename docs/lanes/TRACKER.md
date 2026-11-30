@@ -1,20 +1,20 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Mon Nov 30, 8:03 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Mon Nov 30, 1:03 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
-| **Model** (every staked pick, at the stake and number sent) | 74 sent, 68 graded | 32-36-0 | -3.20u (−$83.53) | 36.5 units ($1,087.50) recommended in all; luck range ±8.17u (±$267.35) |
+| **Model** (every staked pick, at the stake and number sent) | 76 sent, 68 graded | 32-36-0 | -3.20u (−$83.53) | 37 units ($1,100.00) recommended in all; luck range ±8.17u (±$267.35) |
 | **Model, paper picks** (not sent; graded at the stake they would carry) | 1 issued, 1 graded | 1-0-0 | +0.43u (+$10.78) | not sent: paper lanes, the one-unit-a-game cap, the weekly cap, a stop |
-| **You, on the model's picks** | 77 | 30-31 | −$130.85 | followed 54 of 74 picks |
-| **You, your own bets** | 67 | 40-24 | +$47.16 | not on the model's list |
-| **You, everything** | 148 (22 open) | 70-55 | −$83.69 | the account's own grading |
+| **You, on the model's picks** | 81 | 32-33 | −$132.05 | followed 56 of 76 picks |
+| **You, your own bets** | 85 | 49-32 | +$147.66 | not on the model's list |
+| **You, everything** | 170 (22 open) | 81-65 | +$15.61 | the account's own grading |
 
 ## Money rules
 
-- This week (Monday to Sunday MT): 0 units ($0.00) recommended (no weekly cap).
+- This week (Monday to Sunday MT): 0.5 units ($12.50) recommended (no weekly cap).
 - NFL (with teasers): -0.14 units staked result; the stop is at -10 (9.9 units left).
 - NBA: -2.43 units staked result; the stop is at -10 (7.6 units left).
 - College: -0.62 units staked result; the stop is at -10 (9.4 units left).
@@ -26,7 +26,7 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Kind | Picks | Average edge | From the price | From our handicap |
 |---|---|---|---|---|
 | Props | 1 | +4.6% | -2.3% | +6.8% |
-| Full-game | 60 | +4.2% | -1.2% | +5.3% |
+| Full-game | 61 | +4.1% | -1.2% | +5.3% |
 
 ## Every pick sent, and what you did
 
@@ -95,17 +95,19 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Sat 7:07 PM | College | Oregon St team total under 27.5 | +120 | Oregon St team total under 27 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
 | Sun 8:02 AM | NFL | Indianapolis Colts team total over 17.5 | -115 | Indianapolis Colts team total over 18.5 | ½ unit ($25) | W (+0.43 units, +$21.74) | bet: same number | W +$21.73 |
 | Sun 9:02 AM | NFL | Cincinnati Bengals team total under 30 | +100 | Cincinnati Bengals team total under 30 | ½ unit ($25) | W (+0.50 units, +$25.00) | bet: same number | W +$25.00 |
-| Sun 9:02 AM | NBA | Toronto Raptors team total over 110.5 | -115 | Toronto Raptors team total over 111 | ½ unit ($12.50) | W (+0.43 units, +$10.87) | not bet | — |
+| Sun 9:02 AM | NBA | Toronto Raptors team total over 110.5 | -115 | Toronto Raptors team total over 111 | ½ unit ($12.50) | W (+0.43 units, +$10.87) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | W +$10.87; W +$10.43 |
 | Sun 9:02 AM | College | Buffalo +8 | -110 | Buffalo +7.5 | ½ unit ($12.50) | open | not bet | — |
 | Sun 9:02 AM | College | Wake Forest +3 | -110 | Wake Forest +3 | ½ unit ($12.50) | open | not bet | — |
 | Sun 9:02 AM | College | Georgia -9.5 | -110 | Georgia -9.5 | ½ unit ($12.50) | open | not bet | — |
 | Sun 9:02 AM | College | Over 39.5 | -110 | Over 40 | ½ unit ($12.50) | open | not bet | — |
 | Sun 10:32 AM | NBA | Miami Heat +1 | -110 | Miami Heat +0.5 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number | W +$11.36 |
-| Sun 11:32 AM | NBA | Phoenix Suns team total over 113 | -115 | Phoenix Suns team total over 113 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
+| Sun 11:32 AM | NBA | Phoenix Suns team total over 113 | -115 | Phoenix Suns team total over 113 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: 0.5 points worse, PAST THE LIMIT, stake $22.5 vs $12.5 sent, 2 wagers on it | L −$11.00; L −$11.50 |
 | Sun 8:32 PM | College | Georgia Southern -3 | -110 | Georgia Southern -3 | ½ unit ($12.50) | open | not bet | — |
+| Mon 1:02 PM | NBA | Detroit Pistons team total over 110.5 | -115 | Detroit Pistons team total over 111 | ½ unit ($12.50) | open | not bet | — |
 | Mon 3:51 PM | NFL | Teaser Green Bay Packers +8 / Pittsburgh Steelers +8.5 | -110 |  | 1 unit ($50) | L (-1.00 units, −$50.00) | bet: 2 wagers on it | L −$25.00; L −$25.00 |
 | Wed 2:02 PM | NFL | Teaser Washington Commanders -1.5 / Seattle Seahawks +8.5 | -110 |  | 0 units ($0) | W (+0.00 units, +$0.00) | not bet | — |
 | Fri 6:40 PM | NFL | Teaser Los Angeles Chargers +8 / San Francisco 49ers +7.5 | -110 |  | 0 units ($0) | L (+0.00 units, +$0.00) | not bet | — |
+| Mon 12:02 PM | NFL | Teaser Los Angeles Rams +7.5 / Cincinnati Bengals -1.5 | -110 |  | 0 units ($0) | open | not bet | — |
 
 ## Your bets that were not on the model's list
 
@@ -117,8 +119,8 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Mon 6:45 PM | G323218065  Football - Washington Commanders vs Cincinnati Bengals / Game / Total / Under 44.5 -144 | live | $42.08 | W +$29.22 |
 | Tue 12:02 PM | Tennessee Titans/Jacksonville Jaguars O 47.5 -120 | straight | $24 | open |
 | Tue 12:02 PM | Baltimore Ravens/Houston Texans O 47 -110 | straight | $19 | open |
-| Tue 12:02 PM | Football #263 Ravens/Texans O 47 -110 - For Game | L | $19.99 | W +$18.17 |
 | Tue 12:02 PM | Football #273 Titans/Jaguars O 47½ -120 - buying -½ For Game | L | $24.99 | W +$20.82 |
+| Tue 12:02 PM | Football #263 Ravens/Texans O 47 -110 - For Game | L | $19.99 | W +$18.17 |
 | Tue 12:06 PM | G15974731  Football - Green Bay Packers vs Los Angeles Rams / 1st Quarter / Point spread / Green Bay Packers + | same-game builder | $20 | W +$13.69 |
 | Tue 12:37 PM | Basketball #501 Pistons U 107½ -115 - For Game | E | $12.5 | W +$10.87 |
 | Tue 2:47 PM | G15980930  Football - Denver Broncos vs Pittsburgh Steelers / Game / Total Player Receptions / Jonah Coleman O | same-game builder | $38 | W +$23.46 |
@@ -146,6 +148,7 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Thu 9:43 AM | FOOTBALL - #NFL Thanksgiving Special Futures - #Thanksgiving Team With Highest Total Points - #Odds to win Tea | prop | $12.5 | L −$12.50 |
 | Thu 10:51 AM | Football #1107145 Jared Goff/Longest Completion O 38½ -110 - For Game | L | $25 | W +$22.72 |
 | Thu 10:51 AM | Football #1109090 Makai Lemon/Receptions U 3½ -145 - For Game | L | $25 | L −$25.00 |
+| Thu 11:56 AM | Football #279 Patriots -115 - For Game | M | $50 | W +$43.47 |
 | Thu 9:23 PM | G323750606  Football - Buffalo Bills vs Kansas City Chiefs / Game / Winner (2 way) / Buffalo Bills -148 | live | $30 | W +$20.27 |
 | Fri 8:50 AM | Football #1115062 Bo Nix/Rushing Yards U 10½ -115 - For Game | L | $25 | W +$21.73 |
 | Fri 8:52 AM | Football #1115069 Jonah Coleman/Receptions O 3½ -105 - For Game | L | $35 | W +$33.33 |
@@ -168,6 +171,8 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Sat 3:59 PM | Football #237 Nevada  5½ -140 - buying 1½ For Game | straight | $14 | L −$14.00 |
 | Sat 3:59 PM | Football #240 Hawaii U 26½ -130 - For Game | E | $12.5 | W +$9.61 |
 | Sat 4:00 PM | Football #247 Oregon St/Fresno St O 58 -140 - buying -1½ For Game | L | $14 | L −$14.00 |
+| Sun 8:41 AM | G16324537  Football - Seattle Seahawks vs San Francisco 49ers / Game / Total Player Receptions / Christian McC | same-game builder | $50 | W +$25.25 |
+| Sun 8:42 AM | G16324637  Football - Washington Commanders vs Arizona Cardinals / Game / total player rushing attempts / Tyle | same-game builder | $20 | L −$20.00 |
 | Sun 8:44 AM | Football #1267068 Travis Etienne/Rushing Yards U 49½ -115 - For Game | L | $25 | W +$21.73 |
 | Sun 8:45 AM | Football #1261149 Anthony Richardson/Rushing Yards O 39½ -120 - For Game | L | $24 | W +$20.00 |
 | Sun 9:06 AM | Football #1267132 Joe Burrow/Completions U 25½ -115 - For Game | L | $37.5 | W +$32.60 |
@@ -178,6 +183,21 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 | Sun 9:09 AM | G16328642  Football - New York Jets vs Miami Dolphins / Game / Total Player Receiving Yds / Mason Taylor Over  | same-game builder | $25 | W +$22.32 |
 | Sun 9:09 AM | Football #1261071 Cam Skattebo/Rushing Yards O 76½ -115 - For Game | L | $25 | L −$25.00 |
 | Sun 10:45 AM | Football #1271081 Mason Taylor/Receiving Yards O 16½ -125 - For Game | L | $15 | W +$12.00 |
+| Sun 10:47 AM | G16357596  Football - New England Patriots vs Los Angeles Chargers / Game / Total Player Rushing Yds / Corey K | same-game builder | $25 | L −$25.00 |
+| Sun 1:13 PM | Football #1277143 Christian McCaffrey/Receiving Yards O 29½ -125 - For Game | L | $25 | L −$25.00 |
+| Sun 1:30 PM | Football #279 Patriots -185 - For Game Football #275 Commanders -300 - For Game Football #277 Seahawks/49ers O | parlay | $9 | L −$9.00 |
+| Sun 2:30 PM | G324288902  Football - San Francisco 49ers vs Seattle Seahawks / Game / Winner (2 way) / San Francisco 49ers - | live | $20 | W +$14.60 |
+| Sun 3:37 PM | G324313299  Football - San Francisco 49ers vs Seattle Seahawks / Game / Point spread / San Francisco 49ers +17 | live | $50 | W +$38.00 |
+| Sun 4:47 PM | Football #1269061 Fernando Mendoza/Rushing Yards O 17½ -115 - For Game | L | $25 | L −$25.00 |
+| Sun 4:47 PM | Football #1269095 Brock Bowers/Receptions O 4½ -115 - For Game | L | $20 | X +$0.00 |
+| Sun 4:48 PM | Football #1269161 KC Concepcion/Receiving Yards O 42½ -120 - For Game | L | $24 | W +$20.00 |
+| Sun 5:44 PM | Football #1269161 KC Concepcion/Receiving Yards O 42½ -120 - For Game | L | $24 | W +$20.00 |
+| Sun 6:07 PM | G16414884  Football - Las Vegas Raiders vs Cleveland Browns / Game / Total Player Receiving Yds / Jack Bech Ov | same-game builder | $35 | L −$35.00 |
+| Sun 6:09 PM | Football #269 Las Vegas Raiders +12½  - For Game Football #270 Las Vegas Raiders/Cleveland Browns U 43  - For  | teaser | $20 | W +$18.18 |
+| Sun 6:11 PM | G16416550  Football - Las Vegas Raiders vs Cleveland Browns / Game / Total Player Receiving Yds / Jack Bech Ov | same-game builder | $15 | L −$15.00 |
+| Sun 6:37 PM | G324360466  Football - Cleveland Browns vs Las Vegas Raiders / Game / Point spread / Las Vegas Raiders +6.5 -1 | live | $62 | W +$50.00 |
+| Sun 6:51 PM | G324364618  Football - Cleveland Browns vs Las Vegas Raiders / Game / Point spread / Las Vegas Raiders +6.5 -1 | live | $60 | W +$50.00 |
+| Sun 6:55 PM | G324365731  Football - Cleveland Browns vs Las Vegas Raiders / Game / Total Player Passing Yds / Deshaun Watso | live | $25 | L −$25.00 |
 
 Left out of the model comparison (still counted in your account total): Donovan Mitchell/3pt Shots Made U 2½ +105 ($12): placed by mistake instead of the Mitchell points+rebounds+assists under (Kylor, Nov 23); Los Angeles Clippers U 111 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Charlotte Hornets U 112.5 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Boston College/Miami Florida O 53.5 -110 ($12): placed by mistake: the pick was Boston College +25.5 (Kylor, Nov 25)
 

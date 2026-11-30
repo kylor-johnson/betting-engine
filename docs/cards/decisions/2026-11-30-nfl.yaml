@@ -1,11 +1,11 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Run at 08:15 MT. Pinnacle has now posted most Week 13 games; the numbers flag no side, and all five playbook CHECK rows are held because
-  each game has a quarterback situation the market already prices and the model cannot see (Beck out and Josh Johnson starting for
-  Arizona, Maye out indefinitely for New England, Purdy unresolved for San Francisco, Rudolph starting for Pittsburgh, Caleb Williams
-  questionable but saying he is fine). The Cleveland -2.5 entry for Watson stays; Bengals at Browns is still not posted at Pinnacle, so it
-  counts for nothing yet. Played NBA entries were removed from adjustments.yaml.
+  Run at 13:05 MT on quarterback news. Deshaun Watson is now Out and will have season-ending surgery (Browns official site, ESPN feed
+  12:02 MT), with Shedeur Sanders confirmed as the starter (12:09 MT); the Cleveland -2.5 entry stays but counts for nothing, because
+  no Pinnacle line was stored before the cart-off, and Pinnacle has Cincinnati -7.5 against a DraftKings opener of -8.5. Tyler Shough is
+  Questionable with a right shoulder injury (Times-Picayune, 12:53 MT), so the New Orleans +7 CHECK is held. The numbers flag no side,
+  and every CHECK row is held.
 decisions:
   - game: "Carolina Panthers at Tampa Bay Buccaneers"
     market: spread

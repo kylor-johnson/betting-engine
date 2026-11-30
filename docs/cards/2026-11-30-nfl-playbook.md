@@ -14,8 +14,8 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Arizona Cardinals +3.5 (-110) | Philadelphia Eagles at Arizona Cardinals | +5.8% | 2.7 / 3.6 / -0.2 | CHECK held: The market knows Arizona's quarterback situation and the model does not: Carson Beck was inactive on Sunday (ESPN feed Nov 29 13:01 MT; ESPN has reported a Beck rib injury) and Josh Johnson started, going 7 for 16 with three interceptions in the 27-17 loss to Washington (ESPN feed Nov 29 19:13 MT). The model prices Arizona with its usual starter; +3.5 against the Eagles reflects who is actually playing. | `401873104|side|home` |
-| New England Patriots +10 (-110) | Buffalo Bills at New England Patriots | +4.8% | 7.4 / 9.3 / 1.5 | CHECK held: Drake Maye has an ankle injury that an AP source said will keep him out indefinitely (reported Nov 17), he was inactive again on Sunday (ESPN feed Nov 29 12:42 MT) and Tommy DeVito started. The model leans on Maye-era play-by-play; Pinnacle's +10.5 against Buffalo already prices DeVito. | `401873105|side|home` |
+| New England Patriots +10 (-110) | Buffalo Bills at New England Patriots | +6.6% | 7.2 / 9.0 / 1.5 | CHECK held: Drake Maye has an ankle injury that an AP source said will keep him out indefinitely (reported Nov 17), he was inactive again on Sunday (ESPN feed Nov 29 12:42 MT) and Tommy DeVito started. The model leans on Maye-era play-by-play; Pinnacle's +10.5 against Buffalo already prices DeVito. | `401873105|side|home` |
+| New Orleans Saints +7 (-110) | Green Bay Packers at New Orleans Saints | +6.0% | 5.5 / 7.0 / 0.9 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401873099|side|home` |
 | Pittsburgh Steelers +3 (-110) | Houston Texans at Pittsburgh Steelers | +4.7% | 1.9 / 2.8 / -0.5 | CHECK held: Mason Rudolph has been starting for Pittsburgh (9 of 15 for 142 yards in Friday's 27-5 win over Denver, ESPN feed Nov 27 17:12 MT) and I could not confirm the usual starter's status for Dec 6. I found no news that says Pinnacle's +3 is wrong, and a quarterback question the model cannot see is the likely gap. Nothing found is a hold. | `401873107|side|home` |
 | Over 46 (-110) | San Francisco 49ers at New York Giants | +4.2% | 48.0 / 46.0 / 51.7 | CHECK held: Brock Purdy (ankle) is "not guaranteed to make it back" for this game (Adam Schefter on ESPN, feed Nov 29 08:14 MT) and Mac Jones started Sunday. The model's high total assumes the usual 49ers offense; the market's 46 prices a real chance Jones starts again. The status is unresolved, so there is nothing to say the market is wrong. | `401873095|total|over` |
 | Jacksonville Jaguars +3.5 (-110) | Jacksonville Jaguars at Chicago Bears | +3.9% | -2.8 / -3.6 / -0.3 | CHECK held: Caleb Williams is listed Questionable with an abdomen bruise but said he is "fine" (Jason Lieser, Chicago Sun-Times, ESPN feed Nov 26 15:41 MT), and Trevor Lawrence is healthy. Pinnacle has Chicago -4, a little past the -3.5 opener; I found no news that explains a Jacksonville edge or says the market is wrong. Nothing found is a hold. | `401873100|side|away` |
@@ -24,23 +24,29 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| John Metchie III over 1.5 Receptions (Pinnacle +155) | Carolina Panthers at Tampa Bay Buccaneers | +1.5% | typical outcome 2 against a line of 1.5; chance over: ours 41%, Pinnacle 37% | under the minimum edge | `prop|00-0037614|receptions|over|1.5|401873094` |
-| John Metchie III over 7.5 Receiving Yards (Pinnacle -110) | Carolina Panthers at Tampa Bay Buccaneers | +0.9% | typical outcome 15.9 against a line of 7.5; chance over: ours 53%, Pinnacle 50% | under the minimum edge | `prop|00-0037614|receiving_yards|over|7.5|401873094` |
-| Cade Otton under 24.5 Receiving Yards (Pinnacle -108) | Carolina Panthers at Tampa Bay Buccaneers | -0.2% | typical outcome 18.7 against a line of 24.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0038129|receiving_yards|under|24.5|401873094` |
-| Jalen Coker over 0.5 Touchdowns (Pinnacle +280) | Carolina Panthers at Tampa Bay Buccaneers | -0.5% | typical outcome 0 against a line of 0.5; chance over: ours 26%, Pinnacle 25% | under the minimum edge | `prop|00-0039491|tds|over|0.5|401873094` |
-| Bucky Irving under 16.5 Receiving Yards (Pinnacle -110) | Carolina Panthers at Tampa Bay Buccaneers | -0.6% | typical outcome 11.1 against a line of 16.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0039361|receiving_yards|under|16.5|401873094` |
-| Emeka Egbuka under 38.5 Receiving Yards (Pinnacle -110) | Carolina Panthers at Tampa Bay Buccaneers | -0.6% | typical outcome 29.9 against a line of 38.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0040129|receiving_yards|under|38.5|401873094` |
-| Bucky Irving under 3.5 Receptions (Pinnacle -206) | Carolina Panthers at Tampa Bay Buccaneers | -0.7% | typical outcome 2 against a line of 3.5; chance over: ours 33%, Pinnacle 36% | under the minimum edge | `prop|00-0039361|receptions|under|3.5|401873094` |
+| John Metchie III over 1.5 Receptions (Pinnacle +165) | Carolina Panthers at Tampa Bay Buccaneers | +1.7% | typical outcome 2 against a line of 1.5; chance over: ours 39%, Pinnacle 36% | under the minimum edge | `prop|00-0037614|receptions|over|1.5|401873094` |
+| John Metchie III over 7.5 Receiving Yards (Pinnacle -113) | Carolina Panthers at Tampa Bay Buccaneers | +0.7% | typical outcome 15.9 against a line of 7.5; chance over: ours 54%, Pinnacle 51% | under the minimum edge | `prop|00-0037614|receiving_yards|over|7.5|401873094` |
+| Cade Otton under 24.5 Receiving Yards (Pinnacle -108) | Carolina Panthers at Tampa Bay Buccaneers | -0.2% | typical outcome 18.6 against a line of 24.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0038129|receiving_yards|under|24.5|401873094` |
+| Bucky Irving under 3.5 Receptions (Pinnacle -193) | Carolina Panthers at Tampa Bay Buccaneers | -0.4% | typical outcome 2 against a line of 3.5; chance over: ours 35%, Pinnacle 37% | under the minimum edge | `prop|00-0039361|receptions|under|3.5|401873094` |
+| Jalen Coker over 0.5 Touchdowns (Pinnacle +281) | Carolina Panthers at Tampa Bay Buccaneers | -0.5% | typical outcome 0 against a line of 0.5; chance over: ours 26%, Pinnacle 25% | under the minimum edge | `prop|00-0039491|tds|over|0.5|401873094` |
+| Emeka Egbuka under 38.5 Receiving Yards (Pinnacle -110) | Carolina Panthers at Tampa Bay Buccaneers | -0.7% | typical outcome 30.2 against a line of 38.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0040129|receiving_yards|under|38.5|401873094` |
 | Ted Hurst under 23.5 Receiving Yards (Pinnacle -109) | Carolina Panthers at Tampa Bay Buccaneers | -0.7% | typical outcome 19 against a line of 23.5; chance over: ours 49%, Pinnacle 50% | under the minimum edge | `prop|00-0041048|receiving_yards|under|23.5|401873094` |
-| Ted Hurst under 1.5 Receptions (Pinnacle +138) | Carolina Panthers at Tampa Bay Buccaneers | -0.8% | typical outcome 2 against a line of 1.5; chance over: ours 59%, Pinnacle 60% | under the minimum edge | `prop|00-0041048|receptions|under|1.5|401873094` |
 | Baker Mayfield under 18.5 Pass Completions (Pinnacle +102) | Carolina Panthers at Tampa Bay Buccaneers | -0.8% | typical outcome 17 against a line of 18.5; chance over: ours 51%, Pinnacle 53% | under the minimum edge | `prop|00-0034855|completions|under|18.5|401873094` |
+| Chuba Hubbard under 2.5 Receptions (Pinnacle +122) | Carolina Panthers at Tampa Bay Buccaneers | -1.0% | typical outcome 2 against a line of 2.5; chance over: ours 56%, Pinnacle 57% | under the minimum edge | `prop|00-0036555|receptions|under|2.5|401873094` |
+| Cade Otton under 2.5 Receptions (Pinnacle +107) | Carolina Panthers at Tampa Bay Buccaneers | -1.0% | typical outcome 2 against a line of 2.5; chance over: ours 53%, Pinnacle 54% | under the minimum edge | `prop|00-0038129|receptions|under|2.5|401873094` |
 
 ## News on this card (adjustments.yaml)
 
-No sourced news entries match games on this card. News is how a shown-only lane gets a staked pick, so an empty section in a busy news week is worth a look.
+| Game | Entry | Counted? |
+|---|---|---|
+| Cincinnati Bengals at Cleveland Browns | Cleveland Browns -2.5: Deshaun Watson was carted off in the fourth quarter of Sunday night's loss to the Raiders (Daniel Oyefusi, ESPN.com, ESPN feed Nov 29 21:23 MT); Todd Monken cal | NO: not applied: no Pinnacle line stored from before the news, so it cannot be shown unpriced |
 
 ## Paper lanes ($0, not sent; decision 0036; record in docs/lanes/PAPER-LANES.md)
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
 | Wagerhouse trailing Pinnacle | Tampa Bay Buccaneers -3 (Carolina Panthers at Tampa Bay Buccaneers) | -125 | Wagerhouse -3, Pinnacle -3.5 (home spread) |
+| Wagerhouse trailing Pinnacle | Los Angeles Rams +2.5 (Kansas City Chiefs at Los Angeles Rams) | -110 | Wagerhouse +2.5, Pinnacle +1.5 (home spread) |
+| Wagerhouse trailing Pinnacle | Cleveland Browns +7.5 (Cincinnati Bengals at Cleveland Browns) | -110 | Wagerhouse +7.5, Pinnacle +7 (home spread) |
+| Wagerhouse trailing Pinnacle | Over 47 (Jacksonville Jaguars at Chicago Bears) | -110 | Wagerhouse 47, Pinnacle 48 |
+| Wagerhouse trailing Pinnacle | Cincinnati Bengals -7 (Cincinnati Bengals at Cleveland Browns) | -110 | Wagerhouse +7, Pinnacle +7.5 (home spread) |
