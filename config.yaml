@@ -76,7 +76,7 @@ models:
     f1_gap: 1.5
     d1b: true                  # NFL first-half spread and total, game team totals: our script's disagreement carried into Pinnacle's line
     d1b_edge: 0.04
-    t1: true                   # college team totals with this season's level corrected, beside the tracked live rule (decision 0044, research 29)
+    t1: true                   # college team totals with this season's level corrected, beside the tracked live rule (decision 0044, research 29); every team total, run inside the College playbook pass (decision 0045)
     kill_after: 150            # graded picks (per sport for L1): off unless average closing-line value is above zero, 95% range above zero
   college_openers:             # research 23 (test T4), decision 0034: our college number against Wagerhouse's first number, on paper ($0, never sent)
     enabled: true

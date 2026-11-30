@@ -463,7 +463,37 @@ def not_sent_line(con, now: datetime) -> str:
         k = (m.group(2).strip() if m else "paper").split(" (decision")[0]
         k = re.sub(r"\$[\d.,]+ (is )?already", "already", k)
         why[k] = why.get(k, 0) + 1
-    return f"Not sent in the last 24 hours: {len(rows)} paper pick(s): " + "; ".join(f"{n} {k}" for k, n in sorted(why.items(), key=lambda x: -x[1])) + "."
+    head = f"Not sent in the last 24 hours: {len(rows)} tracked pick(s), not bets: " + \
+        "; ".join(f"{n} {k}" for k, n in sorted(why.items(), key=lambda x: -x[1])) + "."
+    # decision 0045 (research 30): name them, so "tracked" is something Kylor can see, not a count
+    names = []
+    for (t,) in rows[:TRACKED_NAMED]:
+        ls = (t or "").splitlines()
+        if len(ls) >= 2:
+            names.append(f"Tracked: {ls[0].split(' · ')[0]} {ls[1]}")
+    more = [f"…and {len(rows) - TRACKED_NAMED} more on the board."] if len(rows) > TRACKED_NAMED else []
+    return "\n".join([head] + names + more + tracked_results_line(con, now))
+
+
+TRACKED_NAMED = 10
+
+
+def tracked_results_line(con, now: datetime) -> list[str]:
+    """Tracked ($0) playbook picks graded in the last 24 hours: record, units at the grade's size, closing-line value after the price
+    (decision 0045). Empty when none were graded."""
+    from engine.picks import playbook
+    try:
+        rows = con.execute("""SELECT g.result, g.nominal_profit FROM playbook_grades g JOIN playbook_picks p USING (pick_key)
+                              WHERE coalesce(p.units, 0) = 0 AND g.graded_utc >= ?""", [(now - timedelta(hours=24)).replace(tzinfo=None)]).fetchall()
+        if not rows:
+            return []
+        m, n, rng = playbook.clv_one_scale(con, "coalesce(p.units, 0) = 0 AND g.graded_utc >= ?", [(now - timedelta(hours=24)).replace(tzinfo=None)])
+    except Exception:
+        return []
+    w, l = sum(r == "W" for r, _ in rows), sum(r == "L" for r, _ in rows)
+    u = sum(x or 0 for _, x in rows)
+    clv = "" if m is None else f", closing-line value after the price {100 * m:+.1f}% on {n}"
+    return [f"Tracked picks graded yesterday: {w}-{l}, {u:+.2f} units at their grade's size{clv} (not bets)."]
 
 
 def recap(con, cfg: dict) -> str:

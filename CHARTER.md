@@ -16,7 +16,7 @@ past" number, and I place them from there. Telegram carries only three things:
   handicap (no CANCELLED message when Pinnacle later moves a sent pick: I place picks when they arrive, so it is saved and shows as
   closing-line value on the tracker, not sent; decision 0042); a message that failed
   to send is sent again on the next read, marked SENT LATE (decision 0033);
-- **the 9am recap**: the record since Nov 23, the paper picks of the last 24 hours and why they were paper, and the money rules (this week's total, units left
+- **the 9am recap**: the record since Nov 23, each tracked (not sent) pick of the last 24 hours by name with why, yesterday's tracked results (decision 0045), and the money rules (this week's total, units left
   before each stop);
 - **system lines**: the engine is broken, or a lane changed (a model or lane switched, a stop tripped, a lane fell below its review line).
 

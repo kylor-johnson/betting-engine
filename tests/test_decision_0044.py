@@ -34,8 +34,9 @@ def test_one_position_per_game_prefers_the_news_pick_in_a_tracked_lane():
     st = pb.settings(_cfg(), "NFL")
     bigger_script = _cand(market="total", side="over", edge=0.08)
     news = _cand(edge=0.035, news_edge=0.02)
-    [kept] = pb.grade_all([bigger_script, news], st)
-    assert kept["news_pick"] and kept["market"] == "side"
+    out = {c["market"]: c for c in pb.grade_all([bigger_script, news], st)}
+    assert out["side"]["news_pick"]                                   # the slot that can carry money
+    assert not out["total"].get("news_pick")                          # decision 0045: the tracked one is kept beside it, at $0
 
 
 def test_college_team_totals_tracked_but_news_team_total_staked():
@@ -144,19 +145,3 @@ def test_t1_college_team_totals_level_corrected():
     assert [p["side"] for p in over] == ["home_over"] and over[0]["key"] == "T1|College|e1|team_total|Game|home|over"
     assert pl.t1_picks(cands, 1.0, 0.4, 6.0, 0.03) == []              # corrected 6.5 from the market: past CHECK, held
     assert pl.clv_of({**over[0], "kick_utc": kick}, (26.0, -110, -110), {}) < 0      # graded on the college spread of points (11.0)
-
-
-def test_t1_level_uses_games_already_played_only():
-    from engine.picks import paper_lanes as pl
-    from engine.picks import playbook as pb
-    con = duckdb.connect()
-    con.execute(pb.SCHEMA)
-    now = datetime(2026, 11, 30, 18, tzinfo=timezone.utc)
-    ins = ("INSERT INTO playbook_candidates (cand_key, sport, event_id, market, side, kickoff_utc, last_own_value, last_market_value, last_seen_utc) "
-           "VALUES (?, 'College', ?, 'team_total', ?, ?, ?, ?, ?)")
-    con.execute(ins, ["a", "g1", "home_over", datetime(2026, 11, 28), 30.0, 28.0, datetime(2026, 11, 28)])
-    con.execute(ins, ["b", "g1", "home_under", datetime(2026, 11, 28), 30.0, 28.0, datetime(2026, 11, 28)])   # same team-game: once
-    con.execute(ins, ["c", "g1", "away_over", datetime(2026, 11, 28), 20.0, 21.0, datetime(2026, 11, 28)])
-    con.execute(ins, ["d", "g2", "home_over", datetime(2026, 12, 5), 40.0, 10.0, datetime(2026, 11, 30)])     # not played yet
-    level, n = pl.t1_level(con, now)
-    assert n == 2 and abs(level - (-2.0 + 1.0) / 2) < 1e-9

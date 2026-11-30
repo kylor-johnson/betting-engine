@@ -9,8 +9,8 @@
   (0.62 and 0.47 of it, research 04 test E) and into game team totals (our blended team points), priced on bell curves (first-half margin
   9.88, first-half total 8.62, team points 9.0; 2022-2025); a paper pick at 4%+ of win chance, frozen at Pinnacle's line and price.
 
-- **T1, college team totals with the level corrected** (decision 0044, research 29): the college script's team points moved by this season's
-  average (market - ours) over team totals already played, blended at the playbook's team-total weight, priced at Wagerhouse's line and
+- **T1, college team totals with the level corrected** (decisions 0044, 0045, research 29): the college script fitted on earlier seasons,
+  moved by this season's average (market - that script) over every team-game already played (from 400 on), blended at the playbook's team-total weight, priced at Wagerhouse's line and
   price (team points 11.0 around the number); a paper pick at the playbook's 3% minimum edge, held when the corrected number is more than
   the college CHECK distance (6 points) from the market. It runs beside the live rule's college team totals, which are tracked too; the
   two are compared at 60 graded with a Pinnacle team-total close (research 29 section 4). News is not in it.
@@ -303,16 +303,46 @@ def log_d1b(con, cfg: dict, now: datetime, st: dict) -> int:
 T1_SD = 11.0                # college team points around the number (research 18, 24: measured 10.98)
 
 
-def t1_level(con, now: datetime) -> tuple[float, int]:
-    """(average market - ours, team-games) over this season's college team totals already started: one row per game and team, at the
-    numbers of the last read before the start. Only games already played: no look-ahead (research 29, variant `level`)."""
-    naive = now.astimezone(timezone.utc).replace(tzinfo=None)
-    season_start = datetime(naive.year if naive.month >= 7 else naive.year - 1, 7, 1)
-    rows = con.execute("""SELECT avg(m - o), count(*) FROM (
-                            SELECT event_id, split_part(side, '_', 1) who, arg_max(last_market_value, last_seen_utc) m, arg_max(last_own_value, last_seen_utc) o
-                            FROM playbook_candidates WHERE sport = 'College' AND market = 'team_total' AND kickoff_utc < ? AND kickoff_utc >= ?
-                              AND last_own_value IS NOT NULL AND last_market_value IS NOT NULL GROUP BY 1, 2)""", [naive, season_start]).fetchone()
-    return (rows[0] or 0.0, int(rows[1] or 0))
+T1_WARM = 400              # team-games of the season played before T1 starts: research 29's warm-up for college (decision 0045)
+
+
+def t1_cands(games: list[dict]) -> list[tuple]:
+    """Every college team total Wagerhouse posts in this read, from the playbook's game dicts: (event_id, game, side, line, price,
+    T1's own number, market, kick). The market is Pinnacle's fair team total, else Wagerhouse's line, as in the live rule. Pure."""
+    out = []
+    for g in games:
+        t1 = g.get("t1") or {}
+        for who in ("home", "away"):
+            tt, own = g.get(f"wh_tt_{who}"), t1.get(f"own_{who}")
+            if not tt or own is None or tt.get("line") is None:
+                continue
+            mkt = g.get(f"mkt_tt_{who}") or tt["line"]
+            for ou in ("over", "under"):
+                out.append((g["event_id"], f"{g['away']} at {g['home']}", f"{who}_{ou}", tt["line"], tt.get(ou), own, mkt, g["kick"]))
+    return out
+
+
+def log_t1_games(con, cfg: dict, now: datetime, games: list[dict]) -> list[str]:
+    """Paper lane T1 (decisions 0044, 0045): every college team total in this read, our number from the script fitted on earlier seasons
+    moved by this season's level, blended at the playbook's team-total weight. Never sent. Returns problems for the log."""
+    st = settings(cfg)
+    if not (st["enabled"] and st["t1"]):
+        return []
+    from engine.picks import playbook
+    try:
+        con.execute(SCHEMA)
+        lv = next((g["t1"] for g in games if g.get("t1")), None)
+        if lv is None or lv["n"] < T1_WARM:
+            return []
+        pst = playbook.settings(cfg, "College")
+        n = 0
+        for p in t1_picks(t1_cands(games), lv["level"], pst["weights"]["team_total"], pst["check_points"]["team_total"],
+                          pst["min_edge"]["team_total"]):
+            p["kick"] = p["kick"].astimezone(timezone.utc).replace(tzinfo=None) if p["kick"].tzinfo else p["kick"]
+            n += _freeze(con, p, now)
+        return []
+    except Exception as e:
+        return [f"Paper lane T1 failed: {type(e).__name__}: {e}"]
 
 
 def t1_picks(cands: list[tuple], level: float, w: float, check: float, min_edge: float) -> list[dict]:
@@ -333,23 +363,6 @@ def t1_picks(cands: list[tuple], level: float, w: float, check: float, min_edge:
                         "edge": e, "kick": kick,
                         "note": f"ours {ours:.1f} (script {own:.1f} {level:+.1f} level) against the market {mkt:.1f}, {100 * e:+.1f}%"})
     return out
-
-
-def log_t1(con, cfg: dict, now: datetime, st: dict) -> int:
-    from engine.picks import playbook
-    pst = playbook.settings(cfg, "College")
-    naive = now.astimezone(timezone.utc).replace(tzinfo=None)
-    con.execute(playbook.SCHEMA)
-    level, n_games = t1_level(con, now)
-    if n_games < 100:            # too few team-games this season to set a level (research 29 scored after 400; the live season has more)
-        return 0
-    cands = con.execute("""SELECT event_id, game, side, line, price, last_own_value, last_market_value, kickoff_utc FROM playbook_candidates
-                           WHERE sport = 'College' AND market = 'team_total' AND kickoff_utc > ? AND last_seen_utc > ?""",
-                        [naive, naive - FRESH]).fetchall()
-    n = 0
-    for p in t1_picks(cands, level, pst["weights"]["team_total"], pst["check_points"]["team_total"], pst["min_edge"]["team_total"]):
-        n += _freeze(con, p, now)
-    return n
 
 
 # ---------- grading ----------
@@ -544,7 +557,8 @@ def run(con, cfg: dict, now: datetime) -> list[str]:
         backfill_gap_kind(con)
     except Exception as e:
         return [f"Paper lanes failed: {type(e).__name__}: {e}"]
-    for name, on, fn in (("L1", st["l1"], log_l1), ("F1", st["f1"], log_f1), ("D1b", st["d1b"], log_d1b), ("T1", st["t1"], log_t1)):
+    # T1 runs inside the College playbook pass, where every team total is priced (decision 0045: playbook.run -> log_t1_games)
+    for name, on, fn in (("L1", st["l1"], log_l1), ("F1", st["f1"], log_f1), ("D1b", st["d1b"], log_d1b)):
         if not on:
             continue
         try:

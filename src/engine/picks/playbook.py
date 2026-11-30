@@ -371,6 +371,7 @@ def grade_all(cands: list[dict], st: dict, passed: set[str] = frozenset(), check
     the market moved past does not hide a good pick on another market of the same game (decision 0036). Pure apart from `mover`."""
     checks = checks or {}
     best: dict[str, dict] = {}
+    tracked: dict[str, dict] = {}
     for c in cands:
         clears = c["edge"] >= st["min_edge"][c["market"]]
         verdict = checks.get(key_of(c)) or {}
@@ -405,12 +406,39 @@ def grade_all(cands: list[dict], st: dict, passed: set[str] = frozenset(), check
             moved = mover(c)
             if moved:
                 c["grade"], c["note"] = "C", (c["note"] + " " if c["note"] else "") + moved
+        # one position per game: an A or B first, then a pick that can be staked (a staked market, or a news pick in a tracked one), then
+        # grade, then a news pick, then edge (decisions 0044, 0045). A $0 tracked pick never takes the slot from a stakeable one.
         k = c["event_id"]
-        # one position per game: best grade, then a news pick (the one that can be staked in a tracked lane, decision 0044), then edge
-        rank = (c["grade"], not c.get("news_pick"), -c["edge"])
-        if k not in best or rank < (best[k]["grade"], not best[k].get("news_pick"), -best[k]["edge"]):
+        if k not in best or _slot_rank(c, st) < _slot_rank(best[k], st):
             best[k] = c
-    return sorted(best.values(), key=lambda c: (c["grade"], -c["edge"]))
+        # decision 0045: a game also keeps its best tracked A or B pick beside a stakeable one, so tracked lanes are still graded
+        if c["grade"] in ("A", "B") and c["market"] != "prop" and not stakeable(c, st):
+            if k not in tracked or _slot_rank(c, st) < _slot_rank(tracked[k], st):
+                tracked[k] = c
+    out = list(best.values())
+    for k, c in tracked.items():
+        if best[k] is not c and best[k]["grade"] in ("A", "B") and stakeable(best[k], st):
+            out.append(c)
+    return sorted(out, key=lambda c: (c["grade"], -c["edge"]))
+
+
+def stakeable(c: dict, st: dict) -> bool:
+    """True when this full-game pick can carry money: its market is staked, or it is a news pick in a tracked market with news picks on
+    (decisions 0029, 0044). A stop or a cap can still make it $0; it keeps the staked slot all the same."""
+    return not tracked_market(st, c["market"]) or (bool(c.get("news_pick")) and bool(st.get("news_picks")))
+
+
+def _slot_rank(c: dict, st: dict) -> tuple:
+    ab = c["grade"] in ("A", "B")
+    return (not ab, not (ab and stakeable(c, st)), c["grade"], not c.get("news_pick"), -c["edge"])
+
+
+# paper_reason words that mean "tracked, not sent" (decision 0044): such a $0 row holds only the tracked slot of its game (decision 0045)
+TRACKED_REASONS = ("are tracked, not sent", "this lane is not staked")
+
+
+def is_tracked_row(paper_reason: str | None) -> bool:
+    return any(x in (paper_reason or "") for x in TRACKED_REASONS)
 
 
 def load_checks(now: datetime, cfg: dict, sport: str = "NFL") -> dict:
@@ -736,6 +764,7 @@ def _live_college(con, now: datetime) -> tuple[list[dict], list[str]]:
     rows = college_script.build(state=state)
     model = college_script.fit_live(rows)
     season = max(r["season"] for r in rows)
+    t1 = _t1_prior(rows, season)
     names = college_script.event_teams()
     wh, pin = _latest(con, snap.WH, now, "College"), _latest(con, snap.SHARP, now, "College")
     tt_wh, tt_pin = _team_totals(con, "Wagerhouse", "College"), _team_totals(con, "Pinnacle", "College")
@@ -753,8 +782,31 @@ def _live_college(con, now: datetime) -> tuple[list[dict], list[str]]:
         if None in own.values():
             problems.append(f"playbook College: no form for {w[4]} at {w[5]}")
             continue
-        games.append(_game_dict(eid, w, pin.get(eid), own[1], own[0], tt_wh, tt_pin, sport="College"))
+        g = _game_dict(eid, w, pin.get(eid), own[1], own[0], tt_wh, tt_pin, sport="College")
+        if t1 is not None:      # paper lane T1 (decisions 0044, 0045): the script fitted on earlier seasons, plus this season's level
+            prior, level, n_played = t1
+            t1_own = {}
+            for team, opp, is_home, imp in ((home_id, away_id, 1, mi[2]), (away_id, home_id, 0, mi[3])):
+                v = college_script.vector(college_script.live_row(state, season, team, opp, is_home, neutral, imp))
+                t1_own["home" if is_home else "away"] = predict(prior, v) if v else None
+            g["t1"] = {"level": level, "n": n_played, **{f"own_{k}": v for k, v in t1_own.items()}}
+        games.append(g)
     return games, problems
+
+
+def _t1_prior(rows: list[dict], season: int):
+    """(model fitted on seasons before this one, this season's average (market - that model) over games already played, team-games),
+    research 29's `level` variant. `rows` holds finished games only, so nothing from a game not yet played is used. None if too few."""
+    from engine.models import college_script
+    from engine.models.script import predict, ridge
+    use = college_script._usable(rows)
+    tr = [r for r in use if r["season"] < season]
+    cur = [r for r in use if r["season"] == season]
+    if len(tr) < 500 or not cur:
+        return None
+    prior = ridge([college_script.vector(r) for r in tr], [r["points"] for r in tr], 50.0)
+    level = sum(r["implied"] - predict(prior, college_script.vector(r)) for r in cur) / len(cur)
+    return prior, level, len(cur)
 
 
 def _live_nfl(con, now: datetime) -> tuple[list[dict], list[str]]:
@@ -863,8 +915,14 @@ def run(cfg: dict, env: dict, con, now: datetime, send: bool = True, props_ctx: 
             if c["grade"] not in ("A", "B"):
                 continue
             key = f"{c['event_id']}|{c['market']}|{c['side']}"
-            if con.execute("SELECT 1 FROM playbook_picks WHERE event_id=? AND market <> 'prop'", [c["event_id"]]).fetchone():
-                continue        # one full-game position per game, frozen at first qualification
+            # one full-game position per game, frozen at first qualification. Decision 0045: a $0 tracked pick holds only the game's
+            # tracked slot, so a later news pick or staked-market pick on the same game is still issued (research 30, bug 1)
+            held = con.execute("SELECT pick_key, paper_reason FROM playbook_picks WHERE event_id=? AND market <> 'prop'", [c["event_id"]]).fetchall()
+            want_staked = stakeable(c, st)
+            if any(is_tracked_row(r) != want_staked for _, r in held):
+                continue        # this game's slot of the same kind (staked or tracked) is already taken
+            if any(k == key for k, _ in held):
+                key += "|staked"     # the same market and side was tracked earlier at another number: a second, staked row
             per = period_key(st, c["kick"], cfg)
             units, dollars, note = stake(st, c["grade"], now, down, unit)
             if st.get("max_per_period") and con.execute(f"SELECT count(*) FROM playbook_picks WHERE sport=? AND market <> 'prop' AND nfl_week=? AND {COUNTS_FOR_CAP}",
@@ -890,6 +948,9 @@ def run(cfg: dict, env: dict, con, now: datetime, send: bool = True, props_ctx: 
             if fail:
                 out.append(fail)
         out += _issue_props(con, cfg, env, props_graded, st, now, down, unit, rv, tz, send)
+        if sport == "College":
+            from engine.picks import paper_lanes
+            out += paper_lanes.log_t1_games(con, cfg, now, games)
         return out, card(con, cfg, graded, st, now, props_graded if st["props"] else None, games)
     except Exception as e:
         return out + [f"playbook {sport} failed: {type(e).__name__}: {e}"], ""

@@ -87,7 +87,7 @@ def test_wording_changes_are_not_lane_changes_and_money_state_is():
     c3 = copy.deepcopy(c)
     c3.setdefault("playbook", {}).setdefault("sports", {})["NBA"] = {"props": True, "props_stake": False}   # staked since decision 0040
     msg = L.check_changed(con, c3, now)
-    assert msg and "NBA player props: now PAPER (was staked)." in msg
+    assert msg and "NBA player props: now TRACKED, NOT SENT (was sent)." in msg
 
 
 def test_card_lane_block_comes_from_config():

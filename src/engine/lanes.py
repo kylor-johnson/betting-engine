@@ -225,7 +225,16 @@ def structure_hash(cfg: dict) -> str:
 
 
 SHORT_STATUS = {"passed": "passed its test", "passed_weak": "passed, weaker lately", "testing": "being tested", "failed": "failed its test",
-                "overridden": "staked by choice", "shown": "shown only", "paper": "paper"}
+                "overridden": "staked by choice", "shown": "shown only", "paper": "tracked, not sent"}
+
+
+def say_state(state: str) -> str:
+    """A lane state in Kylor's words for Telegram (decision 0045; research 30): "sent" for staked, "tracked, not sent" for paper. The
+    stored structure keeps the config words, so wording never counts as a lane change."""
+    import re
+    s = re.sub(r"\bpaper\b", "tracked, not sent", state)
+    s = re.sub(r"\bstaked\b", "sent", s)
+    return re.sub(r"\bshown\b", "shown only, not sent", s)
 
 
 def diff_text(old: dict, new: dict) -> list[str]:
@@ -238,7 +247,10 @@ def diff_text(old: dict, new: dict) -> list[str]:
             continue
         t = b["title"]
         if a["state"] != b["state"]:
-            out.append(f"{t}: now {b['state'].upper()} (was {a['state']}).")
+            why = ""
+            if "paper" in b["state"]:
+                why = " Tracked picks are still made and graded at $0 and named in the 9am recap."
+            out.append(f"{t}: now {say_state(b['state']).upper()} (was {say_state(a['state'])}).{why}")
         for k in sorted(set(a["inputs_on"]) ^ set(b["inputs_on"])):
             out.append(f"{t}: input {k.replace('_', ' ')} switched {'on' if k in b['inputs_on'] else 'off'}.")
         for m in sorted(set(a["models"]) | set(b["models"])):
@@ -276,7 +288,8 @@ def check_changed(con, cfg: dict, now) -> str | None:
     changes = diff_text(old, st)
     if not changes:
         return None
-    return "LANE CHANGED (not a bet)\n" + "\n".join(f"- {c}" for c in changes) + "\nTable: docs/lanes/STATUS.md and the board."
+    return "LANE CHANGED (not a bet)\n" + "\n".join(f"- {c}" for c in changes) + \
+        "\nWhy and how each lane comes back: the newest note in docs/decisions/. Table: docs/lanes/STATUS.md and the board."
 
 
 def lane_for(cfg: dict, sport: str, kind: str = "game") -> dict | None:

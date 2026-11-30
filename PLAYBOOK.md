@@ -67,7 +67,7 @@ For each market, **edge = our chance of winning − the chance Wagerhouse's pric
 
 ### Step 5: always produce picks
 
-**Every slate gets a pick list.** For each lane, it shows the top picks by edge with a grade. No caps on the number of bets (decision 0041; Kylor, Nov 25: "there should be no cap on the number of bets"): no weekly or daily count, no props-per-game count and no one-unit-a-game limit. Every A or B pick in a staked lane is sent with its stake. The config switches stay (`max_per_period`, `props_per_period`, `props_per_game`, `game_cap_units`; 0 = off). Still in force: one full-game position per game, frozen at first qualification; a pick Pinnacle has moved against is set aside before that pick is chosen (decision 0036); the 10-unit stop per sport.
+**Every slate gets a pick list.** For each lane, it shows the top picks by edge with a grade. No caps on the number of bets (decision 0041; Kylor, Nov 25: "there should be no cap on the number of bets"): no weekly or daily count, no props-per-game count and no one-unit-a-game limit. Every A or B pick in a staked lane is sent with its stake. The config switches stay (`max_per_period`, `props_per_period`, `props_per_game`, `game_cap_units`; 0 = off). Still in force: one full-game position per game, frozen at first qualification (since decision 0045 a $0 tracked pick holds only the game's tracked slot: a news pick or a staked-market pick on the same game is still issued and staked, and the tracked pick stays beside it at $0); a pick Pinnacle has moved against is set aside before that pick is chosen (decision 0036); the 10-unit stop per sport.
 
 - **A**: clears the minimum edge, no CHECK flag, and the principle behind it has passed a test.
 - **B**: clears the minimum edge; the principle is untested or the pick is CHECK-cleared.
@@ -158,6 +158,7 @@ We copy methods, never picks. Warren Sharp's write-ups are one example; Walters,
 | The research agent's Pass vetoes its own news entry for that game and market | Live (decision 0044) | `playbook.agent_passed` |
 | Closing-line value after the price, one scale for every market | Live on the tracker and the record (decision 0044) | `playbook.clv_after_price`, `bets/tracker.py` |
 | Daily check: a staked lane issuing only $0 picks | Live, check 11 (decision 0044) | `checks.zero_stake_lanes` |
-| College team totals with the season's level corrected (T1) | Paper, $0, never sent; judged with the tracked live rule at 60 graded with a Pinnacle close (decision 0044) | `picks/paper_lanes.py` |
+| College team totals with the season's level corrected (T1) | Paper, $0, never sent; every college team total, priced from the script fitted on earlier seasons plus this season's level (research 29's test), from 400 team-games played; judged with the tracked live rule at 60 graded with a Pinnacle close (decisions 0044, 0045) | `picks/paper_lanes.py` (`log_t1_games`), `playbook._t1_prior` |
+| A $0 tracked pick never blocks a stakeable pick on the same game; the 9am recap names each tracked pick and yesterday's tracked results; lane lines say "sent" and "tracked, not sent" | Live (decision 0045, research 30) | `playbook.grade_all`, `playbook.run`, `bets/tracker.not_sent_line`, `lanes.say_state` |
 
 Commands: `engine playbook --dry-run [--sport NFL|NBA|College]` shows the current lists without sending or writing; `engine playbook-record`.
