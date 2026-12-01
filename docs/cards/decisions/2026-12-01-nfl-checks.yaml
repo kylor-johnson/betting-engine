@@ -24,6 +24,13 @@ checks:
       Nov 17), and Tommy DeVito started and won Sunday (ESPN feed Nov 29 19:15 MT). The model leans on Maye-era play-by-play; Pinnacle's
       number against Buffalo already prices DeVito.
     source: "https://www.wbur.org/news/2026/11/17/patriots-drake-maye-ankle-injury-germany"
+  - key: "401873105|total|over"
+    verdict: hold
+    why: >
+      New CHECK row at the 08:15 run. The market knows what the model does not: Drake Maye is listed Out (ESPN feed Nov 30 09:30 MT) after
+      the ankle injury an AP source said will keep him out indefinitely (reported Nov 17), and Tommy DeVito starts. The model's high total
+      leans on Maye-era Patriots play-by-play; the market's 43 prices DeVito. Josh Allen is active with no note. Nothing says the market is wrong.
+    source: "https://www.wbur.org/news/2026/11/17/patriots-drake-maye-ankle-injury-germany"
   - key: "401873095|total|over"
     verdict: hold
     why: >

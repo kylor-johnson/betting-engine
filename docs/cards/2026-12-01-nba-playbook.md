@@ -16,26 +16,26 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 216.5 (-110) | Utah Jazz at Golden St Warriors | +5.8% | 220.2 / 216.1 / 227.7 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401910075|total|over` |
-| Over 215.5 (-110) | Minnesota Timberwolves at Portland Trail Blazers | +5.1% | 218.7 / 215.3 / 225.0 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401910074|total|over` |
-| Over 222 (-110) | Los Angeles Clippers at Phoenix Suns | +2.2% | 224.1 / 222.4 / 227.2 | under the minimum edge | `401910073|total|over` |
-| Under 237.5 (-110) | Indiana Pacers at Cleveland Cavaliers | +2.0% | 235.6 / 237.6 / 231.8 | under the minimum edge | `401910068|total|under` |
-| Memphis Grizzlies +5.5 (-110) | Memphis Grizzlies at Philadelphia 76ers | +1.2% | -4.3 / -5.4 / -1.1 | under the minimum edge | `401910069|side|away` |
+| Over 215.5 (-110) | Utah Jazz at Golden St Warriors | +6.5% | 219.7 / 215.3 / 227.7 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401910075|total|over` |
+| Over 215.5 (-110) | Minnesota Timberwolves at Portland Trail Blazers | +5.4% | 219.0 / 215.7 / 225.0 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401910074|total|over` |
+| Over 222.5 (-110) | New York Knicks at Chicago Bulls | +2.6% | 224.7 / 222.7 / 228.4 | under the minimum edge | `401910071|total|over` |
+| Under 237.5 (-110) | Indiana Pacers at Cleveland Cavaliers | +1.8% | 235.6 / 237.7 / 231.8 | under the minimum edge | `401910068|total|under` |
+| Over 215 (-110) | Toronto Raptors at Houston Rockets | +1.8% | 216.9 / 215.2 / 220.1 | under the minimum edge | `401910072|total|over` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| VJ Edgecombe over 4.5 Assists (Pinnacle +122) | Memphis Grizzlies at Philadelphia 76ers | +1.6% | typical outcome 5 against a line of 4.5; chance over: ours 47%, Pinnacle 42%; out: Jaylen Brown, Dean Wade (+6% on the projection) | under the minimum edge | `prop|5124612|ast|over|4.5|401910069` |
-| Brook Lopez over 11.5 Points (Pinnacle -115) | Los Angeles Clippers at Phoenix Suns | +1.2% | typical outcome 14 against a line of 11.5; chance over: ours 55%, Pinnacle 50% | under the minimum edge | `prop|3448|pts|over|11.5|401910073` |
-| Joel Embiid under 24.5 Points (Pinnacle -121) | Memphis Grizzlies at Philadelphia 76ers | +1.0% | typical outcome 20.9 against a line of 24.5; chance over: ours 44%, Pinnacle 49%; out: Jaylen Brown, Dean Wade (+7% on the projection) | under the minimum edge | `prop|3059318|pts|under|24.5|401910069` |
-| Tre Jones over 9.5 Points (Pinnacle -123) | New York Knicks at Chicago Bulls | +0.9% | typical outcome 12.1 against a line of 9.5; chance over: ours 56%, Pinnacle 52% | under the minimum edge | `prop|4395626|pts|over|9.5|401910071` |
-| Brandon Ingram under 18.5 Points (Pinnacle -120) | Los Angeles Clippers at Phoenix Suns | +0.8% | typical outcome 14.9 against a line of 18.5; chance over: ours 45%, Pinnacle 49% | under the minimum edge | `prop|3913176|pts|under|18.5|401910073` |
-| Josh Hart under 9.5 Points (Pinnacle -112) | New York Knicks at Chicago Bulls | +0.5% | typical outcome 7 against a line of 9.5; chance over: ours 47%, Pinnacle 51%; listed Questionable (official report); not adjusted | under the minimum edge | `prop|3062679|pts|under|9.5|401910071` |
-| Brandon Ingram under 1.5 Threes Made (Pinnacle -129) | Los Angeles Clippers at Phoenix Suns | +0.2% | typical outcome 1 against a line of 1.5; chance over: ours 43%, Pinnacle 47% | under the minimum edge | `prop|3913176|fg3m|under|1.5|401910073` |
-| Josh Giddey over 7.5 Assists (Pinnacle -136) | New York Knicks at Chicago Bulls | +0.1% | typical outcome 9 against a line of 7.5; chance over: ours 58%, Pinnacle 54% | under the minimum edge | `prop|4871145|ast|over|7.5|401910071` |
-| Jordan Goodwin over 1.5 Threes Made (Pinnacle -102) | Los Angeles Clippers at Phoenix Suns | -0.8% | typical outcome 2 against a line of 1.5; chance over: ours 50%, Pinnacle 47% | under the minimum edge | `prop|4278402|fg3m|over|1.5|401910073` |
-| Tyrese Maxey over 5.5 Assists (Pinnacle +114) | Memphis Grizzlies at Philadelphia 76ers | -0.8% | typical outcome 5 against a line of 5.5; chance over: ours 46%, Pinnacle 44%; out: Jaylen Brown, Dean Wade (+6% on the projection) | under the minimum edge | `prop|4431678|ast|over|5.5|401910069` |
+| Tyrese Haliburton over 14.5 Points (Pinnacle +102) | Indiana Pacers at Cleveland Cavaliers | +5.7% | typical outcome 20.9 against a line of 14.5; chance over: ours 55%, Pinnacle 46% | CHECK: the model and Pinnacle disagree by 15+ points of chance; held until researched | `prop|4396993|pts|over|14.5|401910068` |
+| Tyrese Haliburton over 2.5 Rebounds (Pinnacle -116) | Indiana Pacers at Cleveland Cavaliers | +3.7% | typical outcome 4 against a line of 2.5; chance over: ours 57%, Pinnacle 50% | under the minimum edge | `prop|4396993|reb|over|2.5|401910068` |
+| Amen Thompson under 4.5 Assists (Pinnacle -122) | Toronto Raptors at Houston Rockets | +3.1% | typical outcome 3 against a line of 4.5; chance over: ours 42%, Pinnacle 49%; second night of a back-to-back (-3% on the projection) | under the minimum edge | `prop|4684740|ast|under|4.5|401910072` |
+| Reed Sheppard under 11.5 Points (Pinnacle -122) | Toronto Raptors at Houston Rockets | +2.9% | typical outcome 7 against a line of 11.5; chance over: ours 42%, Pinnacle 49%; second night of a back-to-back (-3% on the projection) | under the minimum edge | `prop|4711272|pts|under|11.5|401910072` |
+| Tyrese Haliburton over 6.5 Assists (Pinnacle -132) | Indiana Pacers at Cleveland Cavaliers | +2.5% | typical outcome 8 against a line of 6.5; chance over: ours 59%, Pinnacle 53% | under the minimum edge | `prop|4396993|ast|over|6.5|401910068` |
+| Jaylon Tyson under 10.5 Points (Pinnacle -118) | Indiana Pacers at Cleveland Cavaliers | +1.9% | typical outcome 7 against a line of 10.5; chance over: ours 44%, Pinnacle 49% | under the minimum edge | `prop|4683747|pts|under|10.5|401910068` |
+| Andrew Nembhard over 6.5 Assists (Pinnacle +116) | Indiana Pacers at Cleveland Cavaliers | +1.8% | typical outcome 7 against a line of 6.5; chance over: ours 48%, Pinnacle 43% | under the minimum edge | `prop|4395712|ast|over|6.5|401910068` |
+| Joel Embiid under 24.5 Points (Pinnacle -121) | Memphis Grizzlies at Philadelphia 76ers | +1.5% | typical outcome 20.1 against a line of 24.5; chance over: ours 44%, Pinnacle 49%; out: Dean Wade, Jaylen Brown (+7% on the projection) | under the minimum edge | `prop|3059318|pts|under|24.5|401910069` |
+| VJ Edgecombe over 4.5 Assists (Pinnacle +122) | Memphis Grizzlies at Philadelphia 76ers | +1.2% | typical outcome 5 against a line of 4.5; chance over: ours 46%, Pinnacle 42%; out: Dean Wade, Jaylen Brown (+6% on the projection) | under the minimum edge | `prop|5124612|ast|over|4.5|401910069` |
+| Tari Eason under 5.5 Rebounds (Pinnacle +104) | Toronto Raptors at Houston Rockets | +1.2% | typical outcome 4 against a line of 5.5; chance over: ours 50%, Pinnacle 54% | under the minimum edge | `prop|4433192|reb|under|5.5|401910072` |
 
 ## News on this card (adjustments.yaml)
 
