@@ -1,9 +1,10 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  A stale number started this run, but no side on the 07:03 sheet is flagged, and Pinnacle still has no price for
-  Indiana at UCLA or North Texas at UTSA. I found no quarterback news from the last few hours that explains a Pinnacle
-  move. NDSU's Nathan Hayes (oblique) is still unconfirmed for Friday: Tim Polasek said he could return to practice by
-  Monday, and no update since says otherwise (InForum). Toledo's John Alan Richter started and won the Ohio game on
-  Nov 27 (UToledo, Nov 30). The North Texas quarterback situation is unchanged. I added no adjustments.
+  Scheduled 08:16 run. No side on the 08:16 sheet is flagged, and Pinnacle still has no price for Indiana at UCLA or
+  North Texas at UTSA. Searches this morning found no new quarterback news for any game on the slate. The North Texas
+  situation (Tayven Jackson out with a collarbone injury, James Tyre starting) and NDSU's unconfirmed Nathan Hayes
+  are unchanged from the 07:05 run, so the North Texas at UTSA over CHECK stays on hold. Two sheet oddities for Kylor:
+  an NFL game (Cincinnati at Cleveland) appears on the College sheet, and the sheet lists "Indiana at UCLA" while the
+  playbook card lists "UCLA at Indiana". I added no adjustments.
 decisions: []
