@@ -1,0 +1,13 @@
+checks:
+  - key: "401910075|total|over"
+    verdict: hold
+    why: "The market knows about absences the model underweights. Golden State is without Stephen Curry (feed Nov 30 20:31 UTC: could return next Monday at the earliest), Jimmy Butler, Moses Moody and Kristaps Porzingis, and has Podziemski, Melton and Santos questionable (feed Nov 30 22:32 to 22:39 UTC). Utah is without Markkanen and Jaren Jackson Jr. long-term, and Svi Mykhailiuk was ruled out at Dec 1 01:11 UTC. Pinnacle's 215.5 matches DraftKings' opener, so these were known when the line was set. Nothing sourced points to an over above the market."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401910074|total|over"
+    verdict: hold
+    why: "Both teams are missing scorers the market has had for hours. Minnesota is without Anthony Edwards and DiVincenzo (long-term), and LaMelo Ball was ruled out at Nov 30 22:49 UTC. Portland ruled out Damian Lillard (Dec 1 00:21 UTC) and Yang Hansen, is still without Sharpe and Krejci, and lists Avdija, Robert Williams III and Youngblood as questionable. The total dropped from DraftKings' 216.5 opener to 215.5, which fits this news. The model's 225 alone is the outlier, and nothing I found says the market is wrong."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "prop|4396993|pts|over|14.5|401910068"
+    verdict: hold
+    why: "Haliburton missed all of 2025-26 with a torn Achilles. He had a mild left hamstring strain in October 2026 (NBA.com), and the feed lists him as probable for tonight with a hamstring issue (Nov 30 22:02 UTC). A 14.5 points line for a player the model projects at about 21 most likely prices a minutes limit or a reduced role while the hamstring and the return play out. I found no report since Nov 30 that settles his minutes either way. Finding nothing is a hold."
+    source: "https://www.nba.com/news/haliburton-to-miss-time-with-hamstring-strain"
