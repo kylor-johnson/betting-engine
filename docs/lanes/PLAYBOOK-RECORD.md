@@ -6,19 +6,21 @@ Units are at the grade's size, paper picks included (decision 0025). Closing-lin
 
 Luck range: how far the units could land from zero by chance alone for a bettor with no edge (two standard deviations).
 
-| Sport | Market | Graded picks | W-L | Units | Luck range | Closing-line value (win chance) |
-|---|---|---|---|---|---|---|
-| College | side | 15 | 7-8 | -0.82 | ±3.71 | +2.8% on 15 |
-| College | team_total | 18 | 9-9 | -0.16 | ±4.19 | -1.8% on 11 |
-| College | total | 5 | 3-2 | +0.36 | ±2.13 | -0.5% on 5 |
-| NBA | prop | 5 | 3-2 | +0.67 | ±2.51 | -3.0% on 5 |
-| NBA | side | 2 | 1-1 | -0.05 | ±1.35 | +0.0% on 2 |
-| NBA | team_total | 8 | 2-6 | -2.13 | ±2.64 | -4.9% on 7 |
-| NBA | total | 1 | 0-1 | -0.50 | ±0.95 | -3.0% on 1 |
-| NFL | prop | 4 | 2-2 | +0.04 | ±2.16 | -2.1% on 2 |
-| NFL | side | 1 | 0-1 | -0.50 | ±0.95 | +6.6% on 1 |
-| NFL | team_total | 4 | 3-1 | +0.91 | ±1.98 | +2.6% on 4 |
-| NFL | total | 3 | 2-1 | +0.41 | ±1.65 | +2.4% on 3 |
+The last column puts every market on one scale (decision 0044): Pinnacle's closing chance of the bet minus the chance the price taken needed, so above 0 means the bet was worth money at the close after Wagerhouse's price. Every path back for a tracked lane uses it (docs/research/29-proposal-review.md §4).
+
+| Sport | Market | Graded picks | W-L | Units | Luck range | Closing-line value (as stored) | Closing-line value after the price (one scale) |
+|---|---|---|---|---|---|---|---|
+| College | side | 15 | 7-8 | -0.82 | ±3.71 | +2.8% on 15 | +0.5% on 15 (±1.8) |
+| College | team_total | 18 | 9-9 | -0.16 | ±4.19 | -1.8% on 11 | -1.8% on 11 (±1.5) |
+| College | total | 5 | 3-2 | +0.36 | ±2.13 | -0.5% on 5 | -2.9% on 5 (±2.4) |
+| NBA | prop | 5 | 3-2 | +0.67 | ±2.51 | -3.0% on 5 | -3.0% on 5 (±0.4) |
+| NBA | side | 2 | 1-1 | -0.05 | ±1.35 | +0.0% on 2 | -2.4% on 2 (±0.0) |
+| NBA | team_total | 8 | 2-6 | -2.13 | ±2.64 | -4.9% on 7 | -4.9% on 7 (±1.7) |
+| NBA | total | 1 | 0-1 | -0.50 | ±0.95 | -3.0% on 1 | -5.4% on 1 |
+| NFL | prop | 4 | 2-2 | +0.04 | ±2.16 | -2.1% on 2 | -2.1% on 2 (±0.2) |
+| NFL | side | 1 | 0-1 | -0.50 | ±0.95 | +6.6% on 1 | +4.2% on 1 |
+| NFL | team_total | 4 | 3-1 | +0.91 | ±1.98 | +2.6% on 4 | +2.6% on 4 (±1.5) |
+| NFL | total | 3 | 2-1 | +0.41 | ±1.65 | +2.4% on 3 | +0.0% on 3 (±4.2) |
 
 ## Weight re-fit from graded candidates
 

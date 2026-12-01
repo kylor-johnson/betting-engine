@@ -1,6 +1,6 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Mon Nov 30, 4:03 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Mon Nov 30, 4:33 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
@@ -27,6 +27,24 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 |---|---|---|---|---|
 | Props | 1 | +4.6% | -2.3% | +6.8% |
 | Full-game | 63 | +4.1% | -1.2% | +5.3% |
+
+## Closing-line value after the price (one scale)
+
+Was each pick worth money at Pinnacle's last number before the start, after the price you were given? Above 0 = yes. Sides, totals, team totals and props on the same scale (decision 0044). The range is two standard errors: a number inside it can be chance.
+
+| Sport | Market | Sent: value after the price | Tracked, not sent: value after the price |
+|---|---|---|---|
+| College | side | +0.5% on 15 (±1.8) | — |
+| College | team total | -1.8% on 11 (±1.5) | — |
+| College | total | -2.9% on 5 (±2.4) | — |
+| NBA | prop | -2.8% on 4 (±0.4) | -3.5% on 1 |
+| NBA | side | -2.4% on 2 (±0.0) | — |
+| NBA | team total | -4.9% on 7 (±1.7) | — |
+| NBA | total | -5.4% on 1 | — |
+| NFL | prop | -2.1% on 2 (±0.2) | — |
+| NFL | side | +4.2% on 1 | — |
+| NFL | team total | +2.6% on 4 (±1.5) | — |
+| NFL | total | +0.0% on 3 (±4.2) | — |
 
 ## Every pick sent, and what you did
 

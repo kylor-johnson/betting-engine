@@ -1,6 +1,6 @@
 # College playbook picks
 
-How these are made: PLAYBOOK.md. Our team points come from the College game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4). Full-game picks: staked. Props: off. Units: $25; A = 1 unit, B = half a unit; a $0 stake is a paper pick: do not bet it. At most one unit a game across picks and teaser legs; a pick Pinnacle has moved against since we first priced it is not issued.
+How these are made: PLAYBOOK.md. Our team points come from the College game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4). Full-game picks: staked, except team totals, tracked, not sent (decision 0044); news picks staked: sourced news Pinnacle has not priced is what clears the bar (decisions 0029, 0044). Props: off. Units: $25; A = 1 unit, B = half a unit; a $0 stake is a paper pick: do not bet it. At most one unit a game across picks and teaser legs; a pick Pinnacle has moved against since we first priced it is not issued.
 
 **Record:** 19-19-0, -0.62 units at the grade's size (-0.62 staked), closing-line value +0.6% win chance; 7 open.
 
@@ -18,10 +18,11 @@ How these are made: PLAYBOOK.md. Our team points come from the College game-scri
 
 ## Best of the rest (C: shown, not staked)
 
-CHECK rows clear the edge but our number is far from the market. The research agent writes a verdict for each one in `docs/cards/decisions/<date>-college-checks.yaml` (`key`, `verdict: clear` or `hold`, `why`, `source`; a clear also needs `because`, a positive reason the market is wrong, and `market_assumes`, what the current number already prices); a cleared one is issued and staked like any other B pick on the next read (decision 0027).
+CHECK rows clear the edge but our number is far from the market. The research agent writes a verdict for each one in `docs/cards/decisions/<date>-college-checks.yaml` (`key`, `verdict: clear` or `hold`, `why`, `source`; a clear also needs `because`, a positive reason the market is wrong, and `market_assumes`, what the current number already prices); a cleared one is issued on the next read like any other B pick: tracked at $0 in a tracked lane or market, staked otherwise (decisions 0027, 0044).
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
+| Georgia Southern -2.5 (-110) | Louisiana Tech at Georgia Southern | +6.9% | -3.8 / -2.8 / -6.6 | Not issued: Pinnacle moved 1 against this side since we first priced it (-3.5 to -2.5). | `401869546|side|home` |
 | Over 54.5 (-110) | North Texas at UTSA | +5.8% | 57.2 / 54.5 / 62.3 | CHECK held: Same finding as yesterday, and I found nothing newer. North Texas has no healthy quarterback. Starter Tayven Jackson broke his collarbone against UTSA on Nov 14 and was only an emergency quarterback against UAB. Chaston Ditta and Chris Jimerson Jr. are also out, so receiver James Tyre started at quarterback in the 23-8 win over UAB (ESPN, Nov 28 9:39 PM ET; Underdog Dynasty). The title-game line opened Nov 28 evening, after all of this was known, so the total already prices it. The model's high total is built mostly on games Jackson played. I found no report that Jackson is cleared, and nothing that says the market is wrong. Hold. | `401869532|total|over` |
 | San Diego St +16.5 (-110) | San Diego St at Boise St | -1.6% | -16.0 / -17.0 / -13.1 | under the minimum edge | `401869542|side|away` |
 | Jacksonville St +13.5 (-110) | Jacksonville St at Liberty | -2.1% | -13.1 / -13.3 / -12.5 | under the minimum edge | `401869535|side|away` |
