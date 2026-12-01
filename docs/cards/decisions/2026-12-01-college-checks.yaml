@@ -1,0 +1,9 @@
+checks:
+  - key: "401869532|total|over"
+    verdict: hold
+    why: >
+      Rechecked Dec 1 morning and found nothing newer than yesterday. North Texas starter Tayven Jackson broke his
+      collarbone on Nov 14, and receiver James Tyre started at quarterback in the UAB win (ESPN, Nov 28 9:39 PM ET).
+      The title-game line opened after that was known, so the total already prices it. I found no report that Jackson
+      is cleared and nothing that says the market is wrong. Hold.
+    source: "https://www.espn.com/college-football/story/_/id/50628522/emergency-qb-james-tyre-propels-north-texas-american-title-game"
