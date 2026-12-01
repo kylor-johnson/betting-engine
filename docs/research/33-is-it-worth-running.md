@@ -164,3 +164,31 @@ applies to them as written.
   `data.nosync` aside to `data.nosync.mini-backup-<time>` before restoring, so the restore still works; delete that backup afterwards.
 - Pinnacle reads are a Cloudflare copy up to about 15 minutes old (research 27). That blurs the chase test toward zero, but not by the
   2.4 points that −110 costs.
+
+## Addendum (Dec 1, later): Logan Armstrong's site, read properly
+
+Kylor asked whether I'd actually read the page and its "How it works" tab. The first read only got the page shell: the projections and
+the record load by script. Second pass: the site's own public data feed (`/api/state`, the same JSON the page draws from; saved and
+graded by `scripts/research33/logan_grade.py`, 72 locked, graded games, Weeks 8-12 of 2026).
+
+**What "How it works" says the model is:** the feed's prediction policy is "Single selected baseline with fixed ±0.1-point offsets; no
+averaging". The tab says the team ratings, unit comparisons and form "describe the matchup; they do not produce the projected score", and
+that "Small fixed score adjustments are cosmetic." So the projected score is one outside forecast moved by a tenth of a point. The matchup
+pages are context drawn around it. Every graded game names one source (61 unnamed, 10 "Provisional estimate", 1 with two).
+
+**Graded at the Vegas line locked at kickoff:**
+
+| Test | Record | Luck range | Verdict |
+|---|---|---|---|
+| Straight up | 51-21, 70.8% | ±10.7 | **Worse than the Vegas favourite on the same games: 43-12, 78.2%** |
+| Picks a team by 3+, straight up | 41-7 | — | Same side as Vegas in **40 of 40** with a line; the favourite went 35-5 in them. His "35-5" is the Vegas favourite's record |
+| Against the spread | 28-28, 50.0% | ±13.4 | Below the 52.4% needed |
+| ATS by disagreement with Vegas | <1: 11-10; 1-2: 7-8; 2-3: 4-6; 3+: 6-4 | ±22 to ±31 | Nothing; no trend |
+| Totals | 30-24, 55.6% | ±13.5 | Inside luck; 54 games |
+
+**Answer to "this is where we get to, it just needs validating":** the *page* is where the engine's board should get to: one
+projected score per game, the matchup context beside it, the line, and a record of picks frozen before kickoff. The engine already
+builds all of that: the NFL script's projected team points, the matchup and luck blocks, frozen picks graded against the close. What
+neither has is the part that makes money. His projections don't beat the line (28-28), and the engine's NFL projections lost to the close
+in every variant on 2023-2026 (research 29). This page validates the format. It's no evidence on the method. Nothing to copy into the
+model. The board's look could copy it later; that costs no money and is Kylor's call.

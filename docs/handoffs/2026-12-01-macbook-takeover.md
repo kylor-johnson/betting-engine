@@ -79,8 +79,16 @@ launchctl list | grep betting-engine
 He should see five jobs: poll, burst, agent, nba-watch, weekly. If the build is going to take more than about an hour, tell him to
 load them first. The jobs run fine while you hold the lock; only the auto-commit waits. NFL week 14 starts Thursday Dec 3.
 
-`stop_on_macbook.sh` also stopped his two DFS jobs (`com.dfs.*`). They are a separate project (`~/Documents/dfs`, its own HANDOFF.md).
-Mention that in one line and don't touch them.
+`stop_on_macbook.sh` also stopped his two DFS jobs (`com.dfs.weekly`, `com.dfs.thursday`). They are a separate project
+(`~/Documents/dfs`, its own HANDOFF.md), and Kylor wants them running on the MacBook too. Give him this second command and touch nothing
+else in DFS:
+
+```
+for p in ~/Library/LaunchAgents/com.dfs.*.plist; do launchctl bootstrap gui/$(id -u) "$p"; done
+launchctl list | grep com.dfs
+```
+
+The next DFS run is Wed Dec 2 at 6:00 PM.
 
 ### 4. Check it is running as before
 
