@@ -39,7 +39,8 @@ settings.
 
 Each lane is in one of three states, set in `config.yaml` and shown in `docs/lanes/STATUS.md`: **staked** (sent to Telegram), **paper**
 (issued and graded at $0, not sent; "tracked, not sent"), or **shown** (on the card only). Since decision 0044 (Nov 30, research 29):
-- **Staked:** NFL Wong teasers, NFL props, NBA props, college spreads and totals (my choice, decision 0035).
+- **Staked:** NFL Wong teasers, underdog legs only, decision 0048 (favorite legs are frozen and graded, tracked, not sent); NFL props,
+  NBA props, college spreads and totals (my choice, decision 0035).
 - **Tracked, not sent, except news picks:** NFL spreads, totals and team totals. An NFL full-game pick is sent only when sourced news
   Pinnacle has not priced is what clears the bar. Their script lost to the close in every variant tried on 2023-2026.
 - **Tracked, not sent:** NBA spreads, totals and team totals (the script runs high this season and has no edge once that is corrected),
@@ -48,8 +49,8 @@ Each lane is in one of three states, set in `config.yaml` and shown in `docs/lan
   are mostly held by CHECK.
 
 Four paper lanes run at $0 beside them (Wagerhouse trailing Pinnacle, early-week NFL against public ratings, NFL derivatives, college team
-totals with the level corrected; `docs/lanes/PAPER-LANES.md`, decisions 0036, 0044, 0047). The teaser record also shows, at $0, what
-underdog-only tickets would have done (decision 0047). I am not tuning weights or thresholds (decision 0041).
+totals with the level corrected; `docs/lanes/PAPER-LANES.md`, decisions 0036, 0044, 0047). The teaser record also shows, at $0, how the
+favorite legs would have done (decisions 0047, 0048). I am not tuning weights or thresholds (decision 0041).
 
 Each sport has its own research-agent guide (`ops/agent_prompt_<sport>.md`) and its own record by market (`docs/lanes/PLAYBOOK-RECORD.md`),
 so no sport hides behind another's progress. A lane is never allowed to hide inside another lane's "no bets" message.

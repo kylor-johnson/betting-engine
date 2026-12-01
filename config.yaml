@@ -193,7 +193,7 @@ lanes:
     inputs:
       wagerhouse_spreads: {enabled: true, text: "Wagerhouse's NFL spreads and totals: favorites of -7.5 to -8.5 and underdogs of +1.5 to +2.5 with the total at 49 or lower, frozen at first sight."}
     models:
-      wong_teasers: {status: overridden, switch: teasers.enabled, doc: docs/research/14-deep-review.md, note: "2-team 6-point at -110; 75.8% of legs won in 2023-2026, break-even 72.4%"}
+      wong_teasers: {status: overridden, switch: teasers.enabled, doc: docs/research/14-deep-review.md, note: "2-team 6-point at -110; tickets pair underdog legs only (decision 0048): underdog legs won 266-70 (79.2%) since 2018, break-even 72.4%; favorite legs tracked, not sent"}
     not_evaluating: ["college or NBA teasers (neither clears break-even)", "13-point or 3+ team teasers (leaks)", "legs outside the Wong ranges or with totals over 49"]
   nfl_props:
     title: NFL player props
@@ -231,6 +231,11 @@ teasers:
   max_total: 49.0
   favorite: [-8.5, -7.5]      # this side's own spread
   underdog: [1.5, 2.5]
+  # Decision 0048 (research 33, Kylor Dec 1): tickets pair underdog legs only (both = the old rule). Favorite legs are still frozen and graded,
+  # tracked, not sent. Kill rule: at 100 graded underdog legs first seen since underdog_since, below 72.4% = one Telegram review line.
+  ticket_legs: underdog
+  underdog_since: "2026-12-01"
+  underdog_review_legs: 100
   kill_after_legs: 300        # judged here (decision 0025 and research 18: 300 legs): under the break-even rate (72.4% at -110) means review
 
 # Playbook picks, all three sports and props (src/engine/picks/playbook.py, PLAYBOOK.md, decisions 0018, 0019, 0022, 0035).

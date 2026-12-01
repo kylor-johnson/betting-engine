@@ -78,7 +78,7 @@ For each market, **edge = our chance of winning − the chance Wagerhouse's pric
 ## 4. Staking and grading
 
 - Every pick is frozen at the Wagerhouse number when issued, with a "don't bet past" number, and graded on the result and against the closing number.
-- **Stakes:** A = 1 unit, B = half a unit, C = nothing; units and the stops are in the charter's Money section. Since decision 0044 (research 29): staked are NFL Wong teasers, NFL and NBA props, college spreads and totals (decision 0035: Kylor's choice), and news picks in the NFL full-game lane and college team totals. Tracked, not sent: NFL spreads, totals and team totals (script weight below 0 on 2023-2026), NBA spreads, totals and team totals (level 2 points high this season, no edge once corrected), college team totals (break-even at Wagerhouse's price). Each comes back only on its test in decision 0044. Closing-line value after the price, on one scale for every market, is on the tracker and the record (decision 0044). A prop's profit is graded at the worst Wagerhouse price its message said to take; a prop whose player does not play, or a game with no final score after 72 hours, is void (decision 0036). Research 18's restart numbers are the yardstick for keeping a lane staked.
+- **Stakes:** A = 1 unit, B = half a unit, C = nothing; units and the stops are in the charter's Money section. Since decision 0044 (research 29): staked are NFL Wong teasers (underdog legs only, decision 0048), NFL and NBA props, college spreads and totals (decision 0035: Kylor's choice), and news picks in the NFL full-game lane and college team totals. Tracked, not sent: NFL spreads, totals and team totals (script weight below 0 on 2023-2026), NBA spreads, totals and team totals (level 2 points high this season, no edge once corrected), college team totals (break-even at Wagerhouse's price). Each comes back only on its test in decision 0044. Closing-line value after the price, on one scale for every market, is on the tracker and the record (decision 0044). A prop's profit is graded at the worst Wagerhouse price its message said to take; a prop whose player does not play, or a game with no final score after 72 hours, is void (decision 0036). Research 18's restart numbers are the yardstick for keeping a lane staked.
 - **Every pick shows where its edge came from:** the part it would have if our number were the market's (that is only Wagerhouse's price against Pinnacle) and the rest, which is our handicap (decision 0027). The charter's rule stands: a price gap alone is never a reason.
 - **Every principle keeps its own record.** After 4 weeks and 40 picks, a principle whose picks lose against the closing number is cut to zero weight by a session, with a decision note; the lane-change line then reaches Telegram (charter drift guard). A principle that wins gets more weight. Nothing does this automatically: `engine playbook-record` reports the fitted weight, and the only automatic Telegram line is the review line in the charter.
 - Results alone take thousands of bets to prove anything, so the closing number is the scorecard week to week, and results are shown next to it.
@@ -96,7 +96,27 @@ The script is pace and minutes: the expected margin sets blowout risk (starters 
 
 ## 6. Red team: what we take from published methods, and what we don't
 
-We copy methods, never picks. Warren Sharp's write-ups are one example; Walters, Benter and the academic work are others (research 14 and 14a).
+We copy methods, never picks.
+
+**Primary method sources** (research 14a; every point is [ASSERTED]: none shows an audited record):
+
+| Source | Principle | Where it sits in the engine | What testing found |
+|---|---|---|---|
+| **Billy Walters** (14a §1) | Power ratings give a predicted score to compare to the line; update slowly | Game scripts; market-implied ratings; the early-week NFL paper lane | Ratings, pace, EPA and the scripts lost to the close (research 02-04, 15, 16, 23, 29); early-week lane not graded yet |
+| Walters | Player values: a QB about a touchdown, top non-QBs 2.5-3, most about zero | News path, by what Pinnacle hasn't priced (NFL QB 2.5-2.7, college about 4; research 14, 21, 22) | Live; the NFL path has not fired yet |
+| Walters | Injury clusters | NFL script adjustment | No held-out gain, off (research 17) |
+| Walters | Home field is shrinking | In Pinnacle's line already; never added by hand | Not tested on its own |
+| Walters | Key numbers 3, 6, 7, 14 | Landing tables for every price and grade; Wong teasers cross 3 and 7 | **The one lead above luck: underdog teaser legs** (research 33 §2, decision 0048) |
+| Walters | Bet favorites early, underdogs late | Tracker results by how early a pick was issued | College 2021-26: fails (research 33 addendum 2, test W2); NFL openers not in free history |
+| Walters | Upgrade a team that just lost by 19+ | Not in the engine | Inside luck in the NFL and college (test W1); not adopted |
+| Walters | Follow the market-leading books | Pinnacle is the reference for every pick and grade | Built |
+| Walters | Unit = 1% of bankroll, 3 units at most | A = 1 unit, B = half | Matches |
+| Bill Benter (14a §4) | Fit the market as a feature; judge a model by what it adds over the market, out of sample | The blend toward Pinnacle; every model graded against the close | Built |
+| Bob Voulgaris (14a §3) | Minutes and lineups, then a possession simulation, mostly totals; an edge decays once books notice | NBA script and props | NBA script tracked, not sent (decision 0044) |
+
+Walters' edge also came from information and a betting network, which a free-data engine can't copy (14a).
+
+Data points to red-team, never inputs or reasons: Warren Sharp, ArmchairLogan's site (research 33 addendum), handicapper leaderboards (research 33 §5).
 
 | Claim in the wild | What we do with it |
 |---|---|
@@ -139,7 +159,7 @@ We copy methods, never picks. Warren Sharp's write-ups are one example; Walters,
 | College sides, totals, team totals | Sides and totals **staked** by Kylor's choice (decision 0035); team totals **tracked, not sent**, news picks staked, with paper lane T1 (level corrected) beside them (decision 0044): per-play efficiency and tempo since decision 0034; walk-forward lost (research 16, 23) | `models/college_script.py` |
 | College openers | Paper: our number against Wagerhouse's first number, graded on the move to the close; off at 150 graded if the move is under 0.25 points or the record under 52.4% (decision 0034) | `picks/college_openers.py`, `docs/lanes/COLLEGE-OPENERS.md` |
 | College matchup and luck blocks for the agent | Live, context only (decision 0034) | `models/college_context.py` |
-| NFL Wong teasers | Live, staked (A), 1 NFL unit a ticket; judged at 300 legs. The record splits underdog and favorite legs and shows, at $0, what underdog-only tickets would have done (decision 0047; since 2018 underdog legs 78.6%, favorite legs 68.9%, break-even 72.4%, research 32) | decision 0014, 0019, 0047 |
+| NFL Wong teasers | Live, staked (A), 1 NFL unit a ticket, **underdog legs only** (+1.5 to +2.5, total ≤ 49; decision 0048, Dec 1). Favorite legs (−7.5 to −8.5) are still frozen and graded, tracked, not sent; the record splits the two kinds (decision 0047). Why: underdog legs 266-70 (79.2%) since 2018 and above break-even in every era (2015-17 78.3%, 2018-22 78.7%, 2023-26 79.5%); favorite legs 63.6% in 2023-26; break-even 72.4% (research 33 §2). Kill rule: 100 graded underdog legs since Dec 1 below 72.4% = one Telegram review line; Wagerhouse's 2-team 6-point price worse than −110 = stop sending (each ticket says to check it) | decision 0014, 0019, 0047, 0048 |
 | CHECK clearing by the research agent | Live for all three sports; a cleared pick is staked in a staked lane or market (decision 0027) and tracked in a tracked one (decision 0044) | `docs/cards/decisions/<date>-<sport>-checks.yaml` |
 | Per-principle record and weight re-fit on every candidate | Live | `engine playbook-record`, `docs/lanes/PLAYBOOK-RECORD.md` |
 | Schedule-adjusted form (NFL script) | Live: the one addition that helped (NFL totals, research 17) | `script.ADJUST` |
@@ -163,5 +183,6 @@ We copy methods, never picks. Warren Sharp's write-ups are one example; Walters,
 | Early-week NFL lane (F1) reads the week once the public ratings post (Tuesday or Wednesday), for games 48+ hours out; the old Sunday-to-Tuesday window saw only last week's games and never fired | Paper, $0 (decision 0047 bug fix, research 32) | `paper_lanes.log_f1` |
 | Closing-line value by how early each pick was first issued (under 6 hours, 6-24, 1-3 days, 3+ days), sent and tracked | Live on the tracker (decision 0047, research 32 §3) | `bets/tracker.timing_lines` |
 | Fixes to 0045: a saved pick's slot (staked or tracked) is a stored column, not read from its note; a tracked pick never takes the `|staked` key; the tracker credits a bet to the sent pick before a $0 one on the same market and side; a paper lane T1 failure is a problem line, not a failed College pass; the recap lists tracked picks in issue order with a short reason, and a tracked teaser by its legs | Live (decision 0046, research 31) | `playbook.run`, `playbook.held_slot`, `playbook._live_college`, `bets/tracker.match`, `bets/tracker.not_sent_line` |
+| Teaser tickets pair underdog legs only (`teasers.ticket_legs: underdog`); favorite legs frozen and graded, tracked, not sent; ticket text generated from that switch; kill rule as one review line on the lane-events path | Live (decision 0048, research 33) | `teasers.tickets_to_send`, `teasers.ticket_text`, `teasers.review_events` |
 
 Commands: `engine playbook --dry-run [--sport NFL|NBA|College]` shows the current lists without sending or writing; `engine playbook-record`.

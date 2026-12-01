@@ -1702,6 +1702,11 @@ def lane_events(con, cfg: dict) -> list[tuple[str, str]]:
                 out.append((f"review|{sport}|{what}|{st['live_since']}",
                             f"REVIEW (not a bet): {sport} {what} average {100 * clv:+.1f}% closing-line value on {cn} staked picks, below the "
                             f"{100 * floor:+.1f}% review line. Still staked; a session should look at this lane (docs/lanes/PLAYBOOK-RECORD.md)."))
+    try:   # decision 0048's kill rule for underdog-only teaser tickets, on the same review-line path
+        from engine.picks import teasers
+        out += teasers.review_events(con, cfg)
+    except Exception:
+        pass
     return out
 
 

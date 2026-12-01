@@ -52,6 +52,11 @@ def can_produce(cfg: dict, lane: dict) -> str:
         st = teasers.settings(cfg)
         if not st["enabled"]:
             return "Nothing (switched off)."
+        if st.get("real_money") and teasers.underdog_only(st):
+            dog = st["underdog"]
+            return (f"A 2-team {st['points']:g}-point teaser (A pick, real money) whenever two underdog legs ({dog[0]:+g} to {dog[1]:+g}) are open; "
+                    f"favorite legs are tracked, not sent (decision 0048). Review line at {st['underdog_review_legs']} graded underdog legs since "
+                    f"{st['underdog_since']} below {teasers.breakeven(st['price']):.1%}; judged at {st['kill_after_legs']} graded legs (decisions 0014, 0019, 0048).")
         if st.get("real_money"):
             return (f"A 2-team {st['points']:g}-point teaser (A pick, real money) whenever two qualifying legs are open; judged at "
                     f"{st['kill_after_legs']} graded legs against {teasers.breakeven(st['price']):.1%} (decisions 0014, 0019).")

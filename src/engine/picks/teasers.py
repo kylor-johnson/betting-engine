@@ -15,6 +15,9 @@ What this does:
     ticket is formed and sent to Telegram as an A pick (1 NFL unit; the NFL stop counts teaser tickets, and the weekly cap applies; decision 0027).
     `teasers.real_money: false` turns it back to paper. The kill rule: fewer than 72.4% of legs win after 150 graded, or Wagerhouse's 2-team 6-point
     price is no longer -110 (checked by Kylor, recorded in config as `teasers.price`).
+  * Decision 0048 (research 33, Kylor Dec 1): `teasers.ticket_legs: underdog` pairs only underdog legs (+1.5 to +2.5) into tickets. Favorite
+    legs are still frozen and graded, tracked, not sent. Kill rule: at `underdog_review_legs` graded underdog legs first seen on or after
+    `underdog_since`, below break-even, one Telegram review line (`review_events`, through `playbook.lane_events`).
 """
 from __future__ import annotations
 
@@ -32,7 +35,37 @@ CREATE TABLE IF NOT EXISTS teaser_grades (
   leg_key VARCHAR PRIMARY KEY, team_margin INTEGER, result VARCHAR, pinnacle_close DOUBLE, graded_utc TIMESTAMP);
 """
 DEFAULTS = {"enabled": True, "real_money": True, "points": 6.0, "price": -110, "max_total": 49.0,
-            "favorite": [-8.5, -7.5], "underdog": [1.5, 2.5], "kill_after_legs": 300}
+            "favorite": [-8.5, -7.5], "underdog": [1.5, 2.5], "kill_after_legs": 300,
+            "ticket_legs": "both", "underdog_since": None, "underdog_review_legs": 100}
+
+# The history each ticket's "Why" line quotes, by `ticket_legs` (closing lines, nflverse). Research, not config: it is what was measured.
+WHY = {
+    "both": ("these legs cross 3 and 7; they won 75.8% in 2023-2026", "decision 0014"),
+    "underdog": ("underdog legs teased through 3 and 7 won 266-70 (79.2%) since 2018", "research 33, decision 0048"),
+}
+
+
+def underdog_only(st: dict) -> bool:
+    mode = st.get("ticket_legs", "both")
+    if mode not in WHY:
+        raise ValueError(f"teasers.ticket_legs must be one of {sorted(WHY)}, not {mode!r}")
+    return mode == "underdog"
+
+
+def leg_rule_text(st: dict) -> str:
+    """The 'Only if each leg is still...' range, from config (drift guard rule 4)."""
+    fav, dog = st["favorite"], st["underdog"]
+    if underdog_only(st):
+        return f"an underdog of {dog[0]:+g} to {dog[1]:+g}"
+    return f"an underdog of {dog[0]:+g} to {dog[1]:+g} or a favorite of {fav[0]:g} to {fav[1]:g}"
+
+
+def ticket_text(st: dict, head: str, lines: list[str], stake: str) -> str:
+    why, src = WHY["underdog" if underdog_only(st) else "both"]
+    return (f"NFL · {head}\n2-team {st['points']:g}-point teaser at {st['price']:+d}:\n" + "\n".join(lines) +
+            f"\nStake: {stake}\nOnly if each leg is still {leg_rule_text(st)} "
+            f"at Wagerhouse before teasing, and the 2-team {st['points']:g}-point price is still {st['price']:+d}.\n"
+            f"Why: {why} against {breakeven(st['price']):.1%} needed ({src}).")
 
 
 def settings(cfg: dict) -> dict:
@@ -106,8 +139,10 @@ def tickets_to_send(cfg: dict, con, now: datetime, send: bool = True, sender=Non
     from engine import config
     from engine.picks import playbook
     used = {r[0] for r in con.execute("SELECT leg_a FROM teaser_tickets UNION SELECT leg_b FROM teaser_tickets").fetchall()}
+    dogs_only = underdog_only(st)     # decision 0048: favorite legs stay frozen and graded, tracked, not sent
     legs = [r for r in con.execute("SELECT leg_key, event_id, game, team, line, teased_line, total, kickoff_utc FROM teaser_legs "
-                                   "WHERE kickoff_utc > ? ORDER BY first_seen_utc", [now.replace(tzinfo=None)]).fetchall() if r[0] not in used]
+                                   "WHERE kickoff_utc > ? ORDER BY first_seen_utc", [now.replace(tzinfo=None)]).fetchall()
+            if r[0] not in used and (not dogs_only or (r[4] is not None and r[4] > 0))]
     out, tz = [], config.display_tz(cfg)
     down = playbook.down_units(con, "NFL", cfg)      # NFL picks plus teaser tickets, in NFL units (decision 0027)
     while len(legs) >= 2:
@@ -126,16 +161,12 @@ def tickets_to_send(cfg: dict, con, now: datetime, send: bool = True, sender=Non
             weekly = playbook.over_weekly_cap(con, cfg, dollars, now)
             if weekly:
                 units, dollars, note = 0.0, 0.0, weekly
-        fav, dog = st["favorite"], st["underdog"]
         lines = []
         for leg in (a, b):
             k = leg[7].replace(tzinfo=timezone.utc).astimezone(tz)
             lines.append(f"{leg[3]} {leg[5]:+g} (from {leg[4]:+g}), {leg[2]}, {k:%a %-I:%M %p} MT")
         head = "TEASER BET (A)" if dollars > 0 else "PAPER TEASER (A), DO NOT BET"
-        text = (f"NFL · {head}\n2-team {st['points']:g}-point teaser at {st['price']:+d}:\n" + "\n".join(lines) +
-                f"\nStake: {config.units_text(units, dollars)} ({note})\nOnly if each leg is still an underdog of {dog[0]:+g} to {dog[1]:+g} or a favorite of {fav[0]:g} to {fav[1]:g} "
-                f"at Wagerhouse before teasing, and the 2-team {st['points']:g}-point price is still {st['price']:+d}.\n"
-                f"Why: these legs cross 3 and 7; they won 75.8% in 2023-2026 against {breakeven(st['price']):.1%} needed (decision 0014).")
+        text = ticket_text(st, head, lines, f"{config.units_text(units, dollars)} ({note})")
         con.execute("INSERT INTO teaser_tickets VALUES (?,?,?,?,?,?,?,?)", [f"{a[0]}+{b[0]}", now.replace(tzinfo=None), a[0], b[0], units, dollars, st["price"], text])
         out.append(text)
         delivered = False
@@ -227,12 +258,34 @@ def by_kind(con, st: dict) -> dict:
     return out
 
 
-def by_kind_text(k: dict, be: float) -> str:
+def by_kind_text(k: dict, be: float, dogs_only: bool = False) -> str:
     def leg(x):
         return f"{x['w']}-{x['l']}" + ("" if x["rate"] is None else f" ({x['rate']:.1%}, luck range {x['luck']})")
     t = k["underdog_tickets"]
+    if dogs_only:      # decision 0048: underdog-only tickets are the live ones; the favorite legs are the $0 comparison
+        return (f"Underdog legs {leg(k['underdog'])}, the only legs sent in tickets (decision 0048); "
+                f"favorite legs {leg(k['favorite'])}, tracked, not sent ($0 comparison); needs {be:.1%}. "
+                f"Underdog-only pairing of every leg seen: {t['w']}-{t['l']}, {t['units']:+.2f} units.")
     return (f"Underdog legs {leg(k['underdog'])}; favorite legs {leg(k['favorite'])}; needs {be:.1%}. "
             f"Underdog-only tickets ($0 comparison, decision 0047): {t['w']}-{t['l']}, {t['units']:+.2f} units.")
+
+
+def review_events(con, cfg: dict) -> list[tuple[str, str]]:
+    """Decision 0048's kill rule: at `underdog_review_legs` graded underdog legs first seen on or after `underdog_since`, a win rate below
+    break-even gets one Telegram review line (stable key, so it is sent once). The lane stays staked until Kylor decides."""
+    st = settings(cfg)
+    if not st["enabled"] or not underdog_only(st) or not st.get("underdog_since"):
+        return []
+    con.execute(SCHEMA)
+    since = datetime.fromisoformat(str(st["underdog_since"]))
+    w, l = con.execute("SELECT count(*) FILTER (WHERE g.result='W'), count(*) FILTER (WHERE g.result='L') FROM teaser_legs t "
+                       "JOIN teaser_grades g USING (leg_key) WHERE t.line > 0 AND t.first_seen_utc >= ?", [since]).fetchone()
+    n, be = w + l, breakeven(st["price"])
+    if n < int(st["underdog_review_legs"]) or w / n >= be:
+        return []
+    return [(f"review|NFL|teaser-underdog|{st['underdog_since']}",
+             f"REVIEW (not a bet): NFL underdog teaser legs are {w}-{l} ({w / n:.1%}) on {n} graded since {st['underdog_since']}, below the "
+             f"{be:.1%} break-even (decision 0048's kill rule). Still staked; a session should look at this lane.")]
 
 
 def record(con, cfg: dict) -> dict:
@@ -277,9 +330,10 @@ def record_text(rec: dict, cfg: dict) -> str:
         return f"{head}. No eligible legs seen yet. Needs {rec['breakeven']:.1%} of legs to win at {st['price']:+d}."
     rate = "n/a" if rec["rate"] is None else f"{rec['rate']:.1%}"
     sent = f" Tickets sent: {rec['tickets_sent']} ({rec['real_w']}-{rec['real_l']}, {rec['real_units']:+.2f} units)." if rec.get("tickets_sent") else ""
+    paired = "Both-kind pairing ($0 comparison)" if underdog_only(st) else "Paired tickets"
     return (f"{head}.{sent} {rec['legs']} legs seen, {rec['graded']} graded: {rec['w']}-{rec['l']}-{rec['p']} ({rate}; needs {rec['breakeven']:.1%} at "
-            f"{st['price']:+d}). Paired tickets {rec['tickets_w']}-{rec['tickets_l']}, {rec['units']:+.2f} units. Judged at {st['kill_after_legs']} graded legs."
-            + (" " + by_kind_text(rec["by_kind"], rec["breakeven"]) if rec.get("by_kind") else ""))
+            f"{st['price']:+d}). {paired} {rec['tickets_w']}-{rec['tickets_l']}, {rec['units']:+.2f} units. Judged at {st['kill_after_legs']} graded legs."
+            + (" " + by_kind_text(rec["by_kind"], rec["breakeven"], underdog_only(st)) if rec.get("by_kind") else ""))
 
 
 def card(con, cfg: dict, now: datetime) -> str:
@@ -294,7 +348,8 @@ def card(con, cfg: dict, now: datetime) -> str:
     out = ["# NFL Wong teasers", "",
            f"Rule: a 2-team, {st['points']:g}-point NFL teaser at Wagerhouse's {st['price']:+d}. Each leg is a favorite of {st['favorite'][0]:g} to "
            f"{st['favorite'][1]:g} or an underdog of {st['underdog'][0]:+g} to {st['underdog'][1]:+g}, teased through 3 and 7, total at or under {st['max_total']:g}. "
-           "Legs are frozen at the first Wagerhouse number seen. Why: docs/research/14-deep-review.md (2f) and decision 0014.", "",
+           "Legs are frozen at the first Wagerhouse number seen. Why: docs/research/14-deep-review.md (2f) and decision 0014."
+           + (" Tickets pair underdog legs only; favorite legs are tracked, not sent (decision 0048, research 33)." if underdog_only(st) else ""), "",
            f"**Record:** {record_text(rec, cfg)}", "", "## Open legs", ""]
     if not open_legs:
         out.append("None right now.")
