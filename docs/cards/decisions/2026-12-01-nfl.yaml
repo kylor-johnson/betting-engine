@@ -1,0 +1,15 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  Run at 07:03 MT on quarterback status changes: Carson Beck, Justin Herbert (concussion protocol, Uiagalelei starts if not cleared, ESPN
+  feed Nov 30 17:09 MT) and Brock Purdy are all Questionable with nothing resolved, and Haynes King's change to Active has no note. Chargers
+  at Buccaneers is not posted at Wagerhouse, and no side is flagged by the numbers; no adjustment added, the Cleveland entry stays. Every
+  CHECK row is held.
+decisions:
+  - game: "Kansas City Chiefs at Los Angeles Rams"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept from yesterday and no longer flagged: Wagerhouse has moved to Rams +2.5, the same as Pinnacle. Mahomes and Stafford are both
+      active with no note in the ESPN feed, and I found no news since that says the market is wrong.
