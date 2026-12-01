@@ -139,7 +139,7 @@ We copy methods, never picks. Warren Sharp's write-ups are one example; Walters,
 | College sides, totals, team totals | Sides and totals **staked** by Kylor's choice (decision 0035); team totals **tracked, not sent**, news picks staked, with paper lane T1 (level corrected) beside them (decision 0044): per-play efficiency and tempo since decision 0034; walk-forward lost (research 16, 23) | `models/college_script.py` |
 | College openers | Paper: our number against Wagerhouse's first number, graded on the move to the close; off at 150 graded if the move is under 0.25 points or the record under 52.4% (decision 0034) | `picks/college_openers.py`, `docs/lanes/COLLEGE-OPENERS.md` |
 | College matchup and luck blocks for the agent | Live, context only (decision 0034) | `models/college_context.py` |
-| NFL Wong teasers | Live, staked (A), 1 NFL unit a ticket; judged at 300 legs | decision 0014, 0019 |
+| NFL Wong teasers | Live, staked (A), 1 NFL unit a ticket; judged at 300 legs. The record splits underdog and favorite legs and shows, at $0, what underdog-only tickets would have done (decision 0047; since 2018 underdog legs 78.6%, favorite legs 68.9%, break-even 72.4%, research 32) | decision 0014, 0019, 0047 |
 | CHECK clearing by the research agent | Live for all three sports; a cleared pick is staked in a staked lane or market (decision 0027) and tracked in a tracked one (decision 0044) | `docs/cards/decisions/<date>-<sport>-checks.yaml` |
 | Per-principle record and weight re-fit on every candidate | Live | `engine playbook-record`, `docs/lanes/PLAYBOOK-RECORD.md` |
 | Schedule-adjusted form (NFL script) | Live: the one addition that helped (NFL totals, research 17) | `script.ADJUST` |
@@ -160,5 +160,7 @@ We copy methods, never picks. Warren Sharp's write-ups are one example; Walters,
 | Daily check: a staked lane issuing only $0 picks | Live, check 11 (decision 0044) | `checks.zero_stake_lanes` |
 | College team totals with the season's level corrected (T1) | Paper, $0, never sent; every college team total, priced from the script fitted on earlier seasons plus this season's level (research 29's test), from 400 team-games played; judged with the tracked live rule at 60 graded with a Pinnacle close (decisions 0044, 0045) | `picks/paper_lanes.py` (`log_t1_games`), `playbook._t1_prior` |
 | A $0 tracked pick never blocks a stakeable pick on the same game; the 9am recap names each tracked pick and yesterday's tracked results; lane lines say "sent" and "tracked, not sent" | Live (decision 0045, research 30) | `playbook.grade_all`, `playbook.run`, `bets/tracker.not_sent_line`, `lanes.say_state` |
+| Early-week NFL lane (F1) reads the week once the public ratings post (Tuesday or Wednesday), for games 48+ hours out; the old Sunday-to-Tuesday window saw only last week's games and never fired | Paper, $0 (decision 0047 bug fix, research 32) | `paper_lanes.log_f1` |
+| Closing-line value by how early each pick was first issued (under 6 hours, 6-24, 1-3 days, 3+ days), sent and tracked | Live on the tracker (decision 0047, research 32 §3) | `bets/tracker.timing_lines` |
 
 Commands: `engine playbook --dry-run [--sport NFL|NBA|College]` shows the current lists without sending or writing; `engine playbook-record`.

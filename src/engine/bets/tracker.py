@@ -332,7 +332,7 @@ def report(con, cfg: dict, now: datetime | None = None) -> str:
            f"luck range ±{luck_u:.2f}u (±${luck_dollars(graded):,.2f}) |",
            f"| **Model, paper picks** (not sent; graded at the stake they would carry) | {len(paper)} issued, {len(pg)} graded | "
            f"{sum(r.result == 'W' for r in pg)}-{sum(r.result == 'L' for r in pg)}-{sum(r.result == 'P' for r in pg)} | "
-           f"{p_u:+.2f}u ({'+' if p_net >= 0 else '−'}${abs(p_net):,.2f}) | not sent: paper lanes, the one-unit-a-game cap, the weekly cap, a stop |",
+           f"{p_u:+.2f}u ({'+' if p_net >= 0 else '−'}${abs(p_net):,.2f}) | not sent: tracked lanes, holds, a stop |",
            f"| **You, on the model's picks** | {sum(len(r.matched) for r in followed)} | "
            f"{sum(w.status == 'W' for r in followed for w in r.matched)}-{sum(w.status == 'L' for r in followed for w in r.matched)} | "
            f"{'+' if f_net >= 0 else '−'}${abs(f_net):,.2f} | followed {len(followed)} of {len(recs)} picks |",
@@ -343,6 +343,7 @@ def report(con, cfg: dict, now: datetime | None = None) -> str:
     out += money_lines(con, cfg, now)
     out += edge_split_lines(con, since)
     out += clv_lines(con, since)
+    out += timing_lines(con, since)
     out += ["## Every pick sent, and what you did", "",
             "| Sent (MT) | Sport | Pick | Price sent | Don't bet past | Stake sent | Model result | You | Your result |", "|---|---|---|---|---|---|---|---|---|"]
     for r in recs:
@@ -445,6 +446,33 @@ def clv_lines(con, since: datetime) -> list[str]:
             cells.append("—" if m is None else f"{100 * m:+.1f}% on {n}" + ("" if rng is None else f" (±{100 * rng:.1f})"))
         out.append(f"| {sport} | {market.replace('_', ' ')} | {cells[0]} | {cells[1]} |")
     return out + [""]
+
+
+TIMING_BUCKETS = (("under 6 hours", 0, 6), ("6 to 24 hours", 6, 24), ("1 to 3 days", 24, 72), ("3+ days", 72, 100000))
+
+
+def timing_lines(con, since: datetime) -> list[str]:
+    """Decision 0047 (research 32 §3): closing-line value after the price by how long before the start each pick was first issued, sent
+    and tracked, all full-game markets. The pros bet early; if late picks keep losing here, that is the case for sending only early ones."""
+    from engine.picks import playbook
+    hours = "date_diff('minute', p.first_seen_utc, p.kickoff_utc) / 60.0"
+    rows = []
+    for label, lo, hi in TIMING_BUCKETS:
+        cells = []
+        for cond in ("p.units > 0", "coalesce(p.units, 0) = 0"):
+            try:
+                m, n, rng = playbook.clv_one_scale(con, f"p.market <> 'prop' AND p.first_seen_utc >= ? AND {hours} >= ? AND {hours} < ? AND {cond}",
+                                                   [since.replace(tzinfo=None), lo, hi])
+            except Exception:
+                return []
+            cells.append("—" if m is None else f"{100 * m:+.1f}% on {n}" + ("" if rng is None else f" (±{100 * rng:.1f})"))
+        rows.append(f"| {label} | {cells[0]} | {cells[1]} |")
+    if all(r.endswith("| — | — |") for r in rows):
+        return []
+    return ["## Closing-line value by how early the pick was issued", "",
+            "Spreads, totals and team totals, all sports, after the price (the scale above). The pros bet early; picks first issued close to the "
+            "start face the sharpest number. A lead to watch, not a rule (decision 0047). The range is two standard errors.", "",
+            "| First issued before the start | Sent | Tracked, not sent |", "|---|---|---|"] + rows + [""]
 
 
 def not_sent_line(con, now: datetime) -> str:

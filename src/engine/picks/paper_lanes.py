@@ -2,8 +2,9 @@
 
 - **L1, Wagerhouse trailing Pinnacle** (NFL, college, NBA): on each read, where Wagerhouse's full-game spread or total is 1+ point better
   for one side than Pinnacle's current number (0.5 when it crosses 3 or 7 in the NFL), a paper pick at Wagerhouse's number and price.
-- **F1, early-week NFL numbers against public ratings**: Sunday 5pm to Tuesday 6am Mountain, where The Prediction Tracker's average of
-  public systems and Wagerhouse's NFL spread differ by 1.5+ points, a paper pick on the ratings' side at Wagerhouse's number. Research 24
+- **F1, early-week NFL numbers against public ratings**: once The Prediction Tracker posts the week (Tuesday or Wednesday), for every game
+  still 48+ hours from kickoff where its average of public systems and Wagerhouse's NFL spread differ by 1.5+ points, a paper pick on the
+  ratings' side at Wagerhouse's number (decision 0047; it used to wait Sunday night to Tuesday, before the week was posted, and never fired). Research 24
   test F1: the line moved toward the ratings 69.5% of the time in 2023-2025.
 - **D1b, NFL derivatives**: our script's disagreement with Pinnacle's full-game line, carried into Pinnacle's first-half spread and total
   (0.62 and 0.47 of it, research 04 test E) and into game team totals (our blended team points), priced on bell curves (first-half margin
@@ -23,6 +24,7 @@ from __future__ import annotations
 
 import math
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from statistics import NormalDist
 
 from engine import config
@@ -52,7 +54,7 @@ def settings(cfg: dict) -> dict:
     c = ((cfg.get("models") or {}).get("paper_lanes") or {})
     return {"enabled": bool(c.get("enabled", False)), "l1": bool(c.get("l1", True)), "f1": bool(c.get("f1", True)), "d1b": bool(c.get("d1b", True)),
             "l1_points": float(c.get("l1_points", 1.0)), "l1_key_points": float(c.get("l1_key_points", 0.5)),
-            "f1_gap": float(c.get("f1_gap", 1.5)), "d1b_edge": float(c.get("d1b_edge", 0.04)), "kill_after": int(c.get("kill_after", 150)),
+            "f1_gap": float(c.get("f1_gap", 1.5)), "f1_min_hours": float(c.get("f1_min_hours", 48)), "d1b_edge": float(c.get("d1b_edge", 0.04)), "kill_after": int(c.get("kill_after", 150)),
             "t1": bool(c.get("t1", True))}
 
 
@@ -168,10 +170,18 @@ def log_l1(con, cfg: dict, now: datetime, st: dict) -> int:
 
 
 # ---------- F1 ----------
-def f1_window(cfg: dict, now: datetime) -> bool:
-    """Sunday 5pm to Tuesday 6am Mountain: the early-week numbers, before the week's public ratings are priced in."""
-    loc = now.astimezone(config.display_tz(cfg))
-    return (loc.weekday() == 6 and loc.hour >= 17) or loc.weekday() == 0 or (loc.weekday() == 1 and loc.hour < 6)
+# Decision 0047 (research 32 §3): the lane used to run Sunday 5pm to Tuesday 6am Mountain, but The Prediction Tracker posts the new week's
+# ratings on Tuesday or Wednesday, so that window only ever saw last week's (played) games and the lane issued nothing. It now runs whenever
+# the ratings file lists an upcoming game that is still `f1_min_hours` or more from kickoff: the first number after the ratings post, which
+# is the early-week number research 24's test was about. The saved file is fetched again (at most every `f1_refetch_hours`) while it lists
+# no such game, so the new week is picked up within a few hours of being posted.
+F1_REFETCH = timedelta(hours=3)
+
+
+def f1_early(kick: datetime, now: datetime, min_hours: float) -> bool:
+    """True while the game is at least `min_hours` from kickoff (naive times are UTC)."""
+    k = kick if kick.tzinfo else kick.replace(tzinfo=timezone.utc)
+    return (k - now.astimezone(timezone.utc)).total_seconds() >= min_hours * 3600
 
 
 def f1_pick(avg_home_margin: float, wh_home_spread: float, gap: float) -> str | None:
@@ -182,14 +192,17 @@ def f1_pick(avg_home_margin: float, wh_home_spread: float, gap: float) -> str | 
     return "home" if d > 0 else "away"
 
 
-def _ratings(cfg: dict, now: datetime) -> list[dict]:
-    """Today's Prediction Tracker NFL file: from the dated copy if one was saved today, else fetched (and saved)."""
+def _ratings_path() -> Path:
+    return config.DATA / "raw" / "tracker" / f"NFL_{datetime.now(timezone.utc):%Y-%m-%d}.csv"
+
+
+def _ratings(cfg: dict, now: datetime, refresh: bool = False) -> list[dict]:
+    """Today's Prediction Tracker NFL file: from the dated copy if one was saved today (and no refresh is asked), else fetched (and saved)."""
     import csv
     from engine.picks import sources
-    d = config.DATA / "raw" / "tracker"
-    p = d / f"NFL_{datetime.now(timezone.utc):%Y-%m-%d}.csv"
-    if not p.exists():
-        return sources.tracker("NFL", d)
+    p = _ratings_path()
+    if refresh or not p.exists():
+        return sources.tracker("NFL", p.parent)
     out = []
     for r in csv.DictReader(p.open()):
         try:
@@ -199,25 +212,32 @@ def _ratings(cfg: dict, now: datetime) -> list[dict]:
     return out
 
 
-def log_f1(con, cfg: dict, now: datetime, st: dict) -> int:
-    if not f1_window(cfg, now):
-        return 0
-    from engine.odds import espn
+def f1_matches(ratings: list[dict], events: list, wh: dict, now: datetime, min_hours: float) -> dict:
+    """event_id -> ratings row, for games in the ratings file that Wagerhouse lists and that are still `min_hours`+ from kickoff."""
     from engine.picks import slate
+    out = {}
+    for t in ratings:
+        e = slate._find(events, t["home"], t["road"])
+        if e and e.event_id in wh and wh[e.event_id][4] is not None and f1_early(wh[e.event_id][4], now, min_hours):
+            out[e.event_id] = t
+    return out
+
+
+def log_f1(con, cfg: dict, now: datetime, st: dict) -> int:
+    from engine.odds import espn
     wh = _latest(con, "NFL", snap.WH, now)
     if not wh:
         return 0
     events = espn.upcoming("NFL", now.date(), now.date() + timedelta(days=9))
-    by_eid = {}
-    for t in _ratings(cfg, now):
-        e = slate._find(events, t["home"], t["road"])
-        if e:
-            by_eid[e.event_id] = t
+    by_eid = f1_matches(_ratings(cfg, now), events, wh, now, st["f1_min_hours"])
+    p = _ratings_path()
+    if not by_eid and p.exists() and now.timestamp() - p.stat().st_mtime >= F1_REFETCH.total_seconds():
+        by_eid = f1_matches(_ratings(cfg, now, refresh=True), events, wh, now, st["f1_min_hours"])    # the new week may be posted now
     n = 0
-    for eid, w in wh.items():
-        t = by_eid.get(eid)
+    for eid, t in by_eid.items():
+        w = wh[eid]
         hs = w[5]
-        if t is None or hs is None:
+        if hs is None:
             continue
         side = f1_pick(t["avg_home_margin"], hs, st["f1_gap"])
         if side is None:

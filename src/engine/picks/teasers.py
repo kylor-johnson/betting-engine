@@ -200,6 +200,41 @@ def tickets(rows: list[tuple]) -> list[tuple[str, str]]:
     return out
 
 
+def luck(w: int, n: int) -> str:
+    """Two-standard-error range of a win rate, as text."""
+    if n < 10:
+        return "too few to tell"
+    r = w / n
+    se = (r * (1 - r) / n) ** 0.5
+    return f"{max(0.0, r - 2 * se):.0%}-{min(1.0, r + 2 * se):.0%}"
+
+
+def by_kind(con, st: dict) -> dict:
+    """Decision 0047 (research 32 §2): the same frozen legs split into underdogs (+1.5 to +2.5) and favorites (-7.5 to -8.5), and the
+    tickets an underdog-only rule would have made (the same pairing, underdog legs only). A $0 comparison beside the live tickets: it
+    changes nothing that is sent. Since 2018, underdog legs won 78.6% and favorite legs 68.9% (break-even 72.4%)."""
+    rows = con.execute("SELECT l.leg_key, l.event_id, l.nfl_week, g.result, l.line FROM teaser_legs l LEFT JOIN teaser_grades g USING (leg_key) "
+                       "ORDER BY l.first_seen_utc").fetchall()
+    out = {}
+    for kind, keep in (("underdog", lambda x: x > 0), ("favorite", lambda x: x < 0)):
+        sub = [r for r in rows if r[4] is not None and keep(r[4])]
+        w, l = sum(r[3] == "W" for r in sub), sum(r[3] == "L" for r in sub)
+        out[kind] = {"legs": len(sub), "w": w, "l": l, "rate": w / (w + l) if w + l else None, "luck": luck(w, w + l)}
+    dec = 1 + 100 / abs(st["price"]) if st["price"] < 0 else 1 + st["price"] / 100
+    t = tickets([r[:4] for r in rows if r[4] is not None and r[4] > 0])
+    tw, tl = sum(x[1] == "W" for x in t), sum(x[1] == "L" for x in t)
+    out["underdog_tickets"] = {"w": tw, "l": tl, "units": round(tw * (dec - 1) - tl, 2)}
+    return out
+
+
+def by_kind_text(k: dict, be: float) -> str:
+    def leg(x):
+        return f"{x['w']}-{x['l']}" + ("" if x["rate"] is None else f" ({x['rate']:.1%}, luck range {x['luck']})")
+    t = k["underdog_tickets"]
+    return (f"Underdog legs {leg(k['underdog'])}; favorite legs {leg(k['favorite'])}; needs {be:.1%}. "
+            f"Underdog-only tickets ($0 comparison, decision 0047): {t['w']}-{t['l']}, {t['units']:+.2f} units.")
+
+
 def record(con, cfg: dict) -> dict:
     st = settings(cfg)
     con.execute(SCHEMA)
@@ -231,7 +266,8 @@ def record(con, cfg: dict) -> dict:
     if w + l >= st["kill_after_legs"]:
         status = "passed" if rate >= be else "failed"
     return {"legs": len(rows), "graded": w + l + p, "w": w, "l": l, "p": p, "rate": rate, "breakeven": be, "tickets_w": tw, "tickets_l": tl,
-            "units": round(units, 2), "status": status, "tickets_sent": len(real), "real_w": rw, "real_l": rl, "real_units": round(real_units, 2)}
+            "units": round(units, 2), "status": status, "tickets_sent": len(real), "real_w": rw, "real_l": rl, "real_units": round(real_units, 2),
+            "by_kind": by_kind(con, st)}
 
 
 def record_text(rec: dict, cfg: dict) -> str:
@@ -242,7 +278,8 @@ def record_text(rec: dict, cfg: dict) -> str:
     rate = "n/a" if rec["rate"] is None else f"{rec['rate']:.1%}"
     sent = f" Tickets sent: {rec['tickets_sent']} ({rec['real_w']}-{rec['real_l']}, {rec['real_units']:+.2f} units)." if rec.get("tickets_sent") else ""
     return (f"{head}.{sent} {rec['legs']} legs seen, {rec['graded']} graded: {rec['w']}-{rec['l']}-{rec['p']} ({rate}; needs {rec['breakeven']:.1%} at "
-            f"{st['price']:+d}). Paired tickets {rec['tickets_w']}-{rec['tickets_l']}, {rec['units']:+.2f} units. Judged at {st['kill_after_legs']} graded legs.")
+            f"{st['price']:+d}). Paired tickets {rec['tickets_w']}-{rec['tickets_l']}, {rec['units']:+.2f} units. Judged at {st['kill_after_legs']} graded legs."
+            + (" " + by_kind_text(rec["by_kind"], rec["breakeven"]) if rec.get("by_kind") else ""))
 
 
 def card(con, cfg: dict, now: datetime) -> str:

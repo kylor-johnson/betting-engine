@@ -72,7 +72,7 @@ models:
     l1: true                   # Wagerhouse trailing Pinnacle, all three sports: Wagerhouse 1+ point better than Pinnacle's current number
     l1_points: 1.0
     l1_key_points: 0.5         # NFL: half a point is enough when it crosses 3 or 7
-    f1: true                   # early-week NFL (Sun 5pm to Tue 6am MT): public ratings average 1.5+ points from Wagerhouse's spread
+    f1: true                   # early-week NFL (once the ratings post Tue/Wed, games 48h+ out; decision 0047): public ratings average 1.5+ points from Wagerhouse's spread
     f1_gap: 1.5
     d1b: true                  # NFL first-half spread and total, game team totals: our script's disagreement carried into Pinnacle's line
     d1b_edge: 0.04
@@ -145,7 +145,7 @@ lanes:
       wind_totals: {status: passed_weak, switch: models.wind_totals.enabled, doc: docs/research/05-model-first-picks.md, note: "Unders only, Conditional at most; weaker since 2024"}
       playbook_script: {status: paper, switch: playbook.enabled, doc: docs/decisions/0044-track-lanes-history-rejects.md, note: "game-script team points at the playbook's starting weights, fitted without actual weather plus a forecast-wind term (decision 0036); tracked, not sent: weight below 0 on 2023-2026 in every variant tried (research 28, 29); a pick is sent only when unpriced sourced news is what clears the bar (decision 0044)"}
       wh_lag_paper: {status: testing, switch: models.paper_lanes.l1, doc: docs/research/24-full-audit.md, note: "paper only: Wagerhouse 1+ point better than Pinnacle's current number, graded on closing-line value (decision 0036, test L1)"}
-      early_ratings_paper: {status: testing, switch: models.paper_lanes.f1, doc: docs/research/24-full-audit.md, note: "paper only: Sunday night and Monday, public ratings 1.5+ points from Wagerhouse's spread; the line moved toward the ratings 69.5% in 2023-2025 (decision 0036, test F1)"}
+      early_ratings_paper: {status: testing, switch: models.paper_lanes.f1, doc: docs/research/24-full-audit.md, note: "paper only: from the Tue/Wed ratings post, games 48h+ out (decision 0047; the old Sun-Tue window never fired), public ratings 1.5+ points from Wagerhouse's spread; the line moved toward the ratings 69.5% in 2023-2025 (decision 0036, test F1)"}
       derivatives_paper: {status: testing, switch: models.paper_lanes.d1b, doc: docs/research/24-full-audit.md, note: "paper only: our script's disagreement carried into Pinnacle's first-half and team-total lines, 4%+ (decision 0036, test D1b)"}
       ratings_sides: {status: failed, doc: docs/research/04-evaluation.md, note: "market ratings and public systems did not beat the close (2,663 games)"}
       pbp_ratings_sides: {status: failed, doc: docs/research/03-sharp-style-handicapping.md, note: "play-by-play ratings did not beat the close (918 games)"}
@@ -246,7 +246,7 @@ playbook:
   half_size_weeks: 0          # Kylor 2026-11-23: full units starting now (decision 0020)
   stop_loss_units: 10.0       # per sport, in units
   show_c: 5
-  # Research 18 / decision 0025 (Kylor approved 2026-11-23): one unit a game across picks and teaser legs; never into a Pinnacle move
+  # Research 18 / decision 0025 (Kylor approved 2026-11-23): never into a Pinnacle move (the one-unit-a-game cap it also set is off, decision 0041)
   # against us (1 point, or 10 points of chance on a prop); NBA props re-centred on outcomes before the blend.
   game_cap_units: 0   # 0 = off: no per-game unit cap (decision 0041; Kylor, Nov 25: "there should be no cap on the number of bets")
   move_points: 1.0

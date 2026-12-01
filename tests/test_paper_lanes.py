@@ -25,14 +25,30 @@ def test_l1_needs_a_full_point_or_half_through_a_key_number():
     assert tot and tot[0]["side"] == "under" and tot[0]["line"] == 45.5
 
 
-def test_f1_side_and_window():
+def test_f1_side_and_timing():
     assert pl.f1_pick(5.0, -3.0, 1.5) == "home"       # ratings home by 5, Wagerhouse home by 3: the home side
     assert pl.f1_pick(1.0, -3.0, 1.5) == "away"
     assert pl.f1_pick(3.5, -3.0, 1.5) is None
-    cfg = {"timezone_display": "America/Denver"}
-    assert pl.f1_window(cfg, NOW)                                       # Sunday 6pm MT
-    assert pl.f1_window(cfg, NOW + timedelta(days=1))                   # Monday
-    assert not pl.f1_window(cfg, NOW + timedelta(days=1, hours=19))     # Tuesday 1pm
+    # decision 0047: no weekday window; a game counts while it is 48+ hours from kickoff (naive kickoffs are UTC)
+    kick = datetime(2030, 1, 13, 18)
+    assert pl.f1_early(kick, NOW, 48)                                   # Sunday night, a week out
+    assert pl.f1_early(kick, datetime(2030, 1, 10, 18, tzinfo=timezone.utc), 48)       # Thursday: exactly 72h out
+    assert not pl.f1_early(kick, datetime(2030, 1, 12, 0, tzinfo=timezone.utc), 48)    # Saturday: 42h out, too late
+
+
+def test_f1_matches_only_listed_upcoming_games_far_enough_out():
+    from types import SimpleNamespace
+    events = [SimpleNamespace(event_id="e1", home="Home", away="Away")]
+    wh = {"e1": ("e1", None, "Away", "Home", datetime(2030, 1, 13, 18), -3.0, -110, -110, 44.0, -110, -110)}
+    rows = [{"home": "Home", "road": "Away", "avg_home_margin": 5.0}, {"home": "Old", "road": "Played", "avg_home_margin": 1.0}]
+    import engine.picks.slate as slate
+    orig = slate._find
+    slate._find = lambda evs, h, r: next((e for e in evs if e.home == h and e.away == r), None)
+    try:
+        assert set(pl.f1_matches(rows, events, wh, NOW, 48)) == {"e1"}                 # last week's game matches nothing
+        assert pl.f1_matches(rows, events, wh, datetime(2030, 1, 12, 12, tzinfo=timezone.utc), 48) == {}
+    finally:
+        slate._find = orig
 
 
 def test_d1b_moves_pinnacles_line_by_our_disagreement_only():

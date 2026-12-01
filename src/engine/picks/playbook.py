@@ -1572,7 +1572,9 @@ def card(con, cfg: dict, graded: list[dict], st: dict, now: datetime, props_grad
            f"How these are made: PLAYBOOK.md. Our team points come from the {sport} game-script model; our number is pulled toward the market at the "
            f"playbook's starting weights (side {w['side']}, game total {w['total']}, team total {w['team_total']}{f", props {w['prop']}" if st["props"] else ""}). Full-game picks: {staked}. "
            f"Props: {props_mode}. Units: ${config.unit_for(cfg, sport):g}; A = 1 unit, B = half a unit; a $0 stake is a paper pick: do not bet it. "
-           f"At most one unit a game across picks and teaser legs; a pick Pinnacle has moved against since we first priced it is not issued.", "",
+           + (f"At most {st['game_cap_units']:g} unit(s) a game across picks and teaser legs; " if st.get("game_cap_units") else
+              "No cap per game or on the number of bets (decision 0041); ")
+           + "a pick Pinnacle has moved against since we first priced it is not issued.", "",
            f"**Record:** {record(con, sport)}", "", "## Issued (frozen at the number shown; $0 = paper)", ""]
     if issued:
         out += ["| Pick | Game | Grade | Stake | Don't bet past | Start (MT) | Why |", "|---|---|---|---|---|---|---|"]

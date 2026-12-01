@@ -48,7 +48,8 @@ Each lane is in one of three states, set in `config.yaml` and shown in `docs/lan
   are mostly held by CHECK.
 
 Four paper lanes run at $0 beside them (Wagerhouse trailing Pinnacle, early-week NFL against public ratings, NFL derivatives, college team
-totals with the level corrected; `docs/lanes/PAPER-LANES.md`, decisions 0036, 0044). I am not tuning weights or thresholds (decision 0041).
+totals with the level corrected; `docs/lanes/PAPER-LANES.md`, decisions 0036, 0044, 0047). The teaser record also shows, at $0, what
+underdog-only tickets would have done (decision 0047). I am not tuning weights or thresholds (decision 0041).
 
 Each sport has its own research-agent guide (`ops/agent_prompt_<sport>.md`) and its own record by market (`docs/lanes/PLAYBOOK-RECORD.md`),
 so no sport hides behind another's progress. A lane is never allowed to hide inside another lane's "no bets" message.
@@ -64,8 +65,7 @@ decisions are a $0 record on the card.
 ## Money
 
 - **Units:** NFL $50, NBA $25, college $25 (decision 0020).
-- **Stakes:** A = 1 unit, B = half a unit, C = nothing. A teaser ticket = 1 NFL unit. At most 1 unit on any one game across picks and teaser
-  legs.
+- **Stakes:** A = 1 unit, B = half a unit, C = nothing. A teaser ticket = 1 NFL unit. No cap per game or on the number of bets (decision 0041).
 - **No bankroll figure and no weekly dollar cap for now** (my call, Nov 23): everything is in units. The code keeps a weekly cap switch
   (`playbook.weekly_cap_dollars`, 0 = off) for when I want one.
 - **Stops:** each sport pauses to paper when its staked picks are down 10 units since `live_since`; NFL counts teaser tickets. A stop is a
@@ -119,6 +119,11 @@ This is the rule that stops me finding out a week later that the engine is only 
 6. **One shape for all three sports.** `STATUS.md` has a sport parity table: the same components for NFL, college and NBA. Anything built
    for one sport says in the same commit what the other two get, or updates their cell with the reason they don't (decision 0030). We
    kept drifting to the NFL; this is the rule that stops it.
+7. **A lane's state holds until its review date** (decision 0047, research 32). Between Nov 23 and Nov 30 the lanes flipped between sent
+   and tracked five times, each time on a few days of results. Now a lane moves between staked, paper and shown only: on the date and test
+   in its written path back (decision 0044's table), when a stop trips, or to fix a bug (code that does not do what a decision says). A
+   session may propose a change before then, but it is built only with a decision note I asked for that names this rule and says why the
+   date cannot wait.
 
 What has been tested and its result is in `PLAYBOOK.md` (section 9) and `STATUS.md`. Do not edit the table by hand; change `config.yaml`
 (`lanes:` and the switches it points to).
