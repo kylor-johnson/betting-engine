@@ -192,3 +192,30 @@ builds all of that: the NFL script's projected team points, the matchup and luck
 neither has is the part that makes money. His projections don't beat the line (28-28), and the engine's NFL projections lost to the close
 in every variant on 2023-2026 (research 29). This page validates the format. It's no evidence on the method. Nothing to copy into the
 model. The board's look could copy it later; that costs no money and is Kylor's call.
+
+## Addendum 2 (Dec 1): Billy Walters is a primary method source, and outside pages are data points
+
+Kylor, Dec 1: "do not only use this one source as the model to refer, just another data point along with originals like billy walters
+(which should be referenced in this model as that was a primary source etc)". So Logan's site, the Betfirm leaderboards and Sharp are
+each **one data point to red-team**. The model's primary method sources are the originals: **Billy Walters** first, then Benter and
+Voulgaris (research 00, 01, 14, 14a). Walters' public material is his book's ESPN excerpt, Covers' summary and his own site
+(14a §1). Every point is [ASSERTED]: he shows no audited record, and he claims 57% in the NFL.
+
+Each Walters principle, where it sits in the engine, and what testing found:
+
+| Walters principle | In the engine | Tested? |
+|---|---|---|
+| Power ratings give a predicted score you compare to the line; slow updates (90% old, 10% latest game) | NFL/college/NBA game scripts; market-implied ratings; the early-week NFL lane (public ratings against the opener) | Ratings, pace and EPA models and the scripts lost to the close (research 02-04, 15, 16, 23, 29). The early-week lane was fixed Nov 30 and has no grades yet |
+| Player values: a QB about a touchdown, top non-QBs 2.5-3 points, most players about zero | News path: a starter out moves our number by what Pinnacle hasn't priced; NFL QB 2.5-2.7 points as the market actually moves (research 14), college about 4 (21, 22) | Live; the NFL path has never fired. Walters' 7 is the whole player against a replacement. The 2.5-2.7 is what's left to bet after the news, so the engine uses that |
+| Injury clusters (pass catchers, defensive line, offensive line, secondary) | NFL script adjustment | Tested, no held-out gain, off (research 17) |
+| Home field is shrinking (about 2.5, under 1 lately) | Already in Pinnacle's line; not added by hand (no double counting) | Not tested on its own |
+| Key numbers 3, 6, 7, 14 | Every price and every closing-line value goes through landing tables built from real results; Wong teasers cross 3 and 7 | **The engine's only lead above luck, underdog teaser legs, is a key-number play** (§2) |
+| Bet favorites early, underdogs late | Tracker shows results by how early the pick was issued (decision 0047) | **New test W2, college 2021-26** (`walters_tests.py`, 4,662 games): spreads drift toward the underdog, not the favorite (−0.15 points ±0.08). Favorite at the opener 49.1% (±1.5), underdog at the close 50.1% (±1.5). Fails in college; NFL opening lines aren't in free history |
+| Upgrade a team that just lost by 19+ | Not in the engine | **New test W1:** next game against the close, NFL 2015-26 292-260 (52.9%, ±4.2), college 2021-26 776-726 (51.7%, ±2.6). Inside luck, under break-even in college. Not adopted |
+| Watch the market-leading books (Pinnacle, Circa) | Pinnacle is the reference for every pick and every grade | Built |
+| Unit = 1% of bankroll, 3 units at most | A = 1 unit, B = half | Matches |
+| His edge also came from information and a betting network (14a) | — | Not something a free-data engine can copy |
+
+What this adds to the recommendation: nothing changes it. The one Walters principle the data backs here, key numbers, is the one the
+underdog-teaser lane rests on. The principles that need private information or paid data can't be reproduced. The ones we could test
+(ratings, clusters, the 19-point bounce, favorites early) don't beat the close on free data.

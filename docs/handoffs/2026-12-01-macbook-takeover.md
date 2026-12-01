@@ -64,6 +64,17 @@ What to build (small):
    exists (see README). Commit, then `engine lock release`. The lane-change Telegram line goes out by itself on the next read: that's
    expected.
 
+Also, under the same lock (Kylor, Dec 1: "do not only use this one source as the model to refer, just another data point along with
+originals like billy walters (which should be referenced in this model as that was a primary source etc)"):
+- **PLAYBOOK §6 names its method sources.** Replace the opening line ("Warren Sharp's write-ups are one example; Walters, Benter and the
+  academic work are others") with a short "Primary method sources" table.
+  - **Billy Walters first**, with research 33 addendum 2's principle-by-principle map (where each principle sits in the engine and its
+    test result), cited to research 14a §1.
+  - Then Benter and Voulgaris (14a).
+- Then one line: "Data points to red-team, never inputs or reasons: Warren Sharp, ArmchairLogan's site (research 33 addendum), handicapper
+  leaderboards (research 33 §5)."
+- This is a text change, not a rule change, so it needs no decision note. Mention it in the 0048 commit message.
+
 Change nothing else: no weights, thresholds, read times or other lane states (decisions 0041 and 0047 rule 7). College spreads and totals
 and props stay as they are until their review dates.
 
