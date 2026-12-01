@@ -24,9 +24,9 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 |---|---|---|---|---|---|
 | Georgia Southern -2.5 (-110) | Louisiana Tech at Georgia Southern | +6.9% | -3.8 / -2.8 / -6.6 | Not issued: Pinnacle moved 1 against this side since we first priced it (-3.5 to -2.5). | `401869546|side|home` |
 | Over 54.5 (-110) | North Texas at UTSA | +5.8% | 57.2 / 54.5 / 62.3 | CHECK held: Rechecked Dec 1 morning and found nothing newer than yesterday. North Texas starter Tayven Jackson broke his collarbone on Nov 14, and receiver James Tyre started at quarterback in the UAB win (ESPN, Nov 28 9:39 PM ET). The title-game line opened after that was known, so the total already prices it. I found no report that Jackson is cleared and nothing that says the market is wrong. Hold. | `401869532|total|over` |
-| Over 40 (-110) | North Dakota St at New Mexico | +2.3% | 41.3 / 39.2 / 45.2 | under the minimum edge | `401874049|total|over` |
-| San Diego St +17 (-110) | San Diego St at Boise St | -0.2% | -16.2 / -17.3 / -13.1 | under the minimum edge | `401869542|side|away` |
-| Over 51.5 (-110) | Jacksonville St at Liberty | -1.6% | 51.7 / 50.9 / 53.3 | under the minimum edge | `401869535|total|over` |
+| Georgia -10 (-105) | Texas at Georgia | +2.8% | -11.1 / -9.8 / -15.1 | under the minimum edge | `401869545|side|home` |
+| Over 40 (-110) | North Dakota St at New Mexico | +2.4% | 41.3 / 39.2 / 45.2 | under the minimum edge | `401874049|total|over` |
+| San Diego St +17 (-110) | San Diego St at Boise St | +0.7% | -15.6 / -16.5 / -13.1 | under the minimum edge | `401869542|side|away` |
 
 ## News on this card (adjustments.yaml)
 
@@ -36,6 +36,7 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
+| Wagerhouse trailing Pinnacle | Under 53.5 (Louisiana Tech at Georgia Southern) | -110 | Wagerhouse 53.5, Pinnacle 52.5 |
 | Wagerhouse trailing Pinnacle | San Diego St +17 (San Diego St at Boise St) | -110 | Wagerhouse -17, Pinnacle -16 (home spread) |
 | Wagerhouse trailing Pinnacle | Under 40 (North Dakota St at New Mexico) | -110 | Wagerhouse 40, Pinnacle 39 |
 | Wagerhouse trailing Pinnacle | Over 49 (Toledo at Buffalo) | -110 | Wagerhouse 49, Pinnacle 50 |
