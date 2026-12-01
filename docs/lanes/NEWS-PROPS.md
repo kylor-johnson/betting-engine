@@ -6,10 +6,13 @@ Pass: average closing-line value above +4 points of chance over 100 graded picks
 
 | Graded | Record | Average closing-line value | Picks with a close | Open | Pinnacle had already moved toward us (average, points) | Verdict |
 |---|---|---|---|---|---|---|
-| 3 | 0-3 | +0.8 | 3 | 12 | -0.3 on 15 | not enough yet |
+| 3 | 0-3 | +0.8 | 3 | 15 | -0.0 on 16 | not enough yet |
 
 | Logged (UTC) | Prop | Pinnacle price | Edge | Minutes after news | Why | Result | Closing-line value |
 |---|---|---|---|---|---|---|---|
+| Tue Dec 1 00:02 | Nikola Jokic over 48.5 pra | -106 | +8.1% | 2 | out: Spencer Jones, Jamal Murray, Christian Braun, DeMar DeRozan, Aaron Gordon; second night of a back-to-back (+21% on the projection) | open | n/a |
+| Tue Dec 1 00:02 | Julian Strawther under 13.5 pts | -103 | +24.6% | 2 | out: Spencer Jones, Jamal Murray, Christian Braun, DeMar DeRozan, Aaron Gordon; second night of a back-to-back (+21% on the projection) | open | n/a |
+| Tue Dec 1 00:02 | Nikola Jokic over 8.5 ast | -145 | +8.1% | 2 | out: Spencer Jones, Jamal Murray, Christian Braun, DeMar DeRozan, Aaron Gordon; second night of a back-to-back (+21% on the projection) | open | n/a |
 | Mon Nov 30 22:02 | Derrick White under 14.5 pts | -110 | +18.6% | 80 | out: Paul George; second night of a back-to-back (+2% on the projection) | open | n/a |
 | Mon Nov 30 22:02 | Stephon Castle under 22.5 pts | -115 | +12.5% | 2 | out: Dylan Harper, Victor Wembanyama; second night of a back-to-back; blowout risk (spread 8.5) (+7% on the projection) | open | n/a |
 | Mon Nov 30 22:02 | Devin Vassell under 16.5 pts | -118 | +22.3% | 2 | out: Dylan Harper, Victor Wembanyama; second night of a back-to-back; blowout risk (spread 8.5) (+7% on the projection) | open | n/a |
