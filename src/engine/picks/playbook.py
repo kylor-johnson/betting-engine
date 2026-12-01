@@ -74,6 +74,7 @@ ALTER TABLE playbook_picks ADD COLUMN IF NOT EXISTS blend_weight DOUBLE;
 ALTER TABLE playbook_candidates ADD COLUMN IF NOT EXISTS last_own_value DOUBLE;
 ALTER TABLE playbook_candidates ADD COLUMN IF NOT EXISTS last_market_value DOUBLE;
 ALTER TABLE playbook_candidates ADD COLUMN IF NOT EXISTS last_seen_utc TIMESTAMP;
+ALTER TABLE playbook_picks ADD COLUMN IF NOT EXISTS slot VARCHAR;
 """
 # Picks made paper only because their game already carries a unit do not use up a weekly or daily cap slot (decision 0036).
 COUNTS_FOR_CAP = "NOT (coalesce(dollars, 0) = 0 AND coalesce(paper_reason, '') LIKE '%already on this game%')"
@@ -433,12 +434,19 @@ def _slot_rank(c: dict, st: dict) -> tuple:
     return (not ab, not (ab and stakeable(c, st)), c["grade"], not c.get("news_pick"), -c["edge"])
 
 
-# paper_reason words that mean "tracked, not sent" (decision 0044): such a $0 row holds only the tracked slot of its game (decision 0045)
+# paper_reason words that meant "tracked, not sent" (decision 0044). Since decision 0046 the slot is stored (playbook_picks.slot); these
+# words are read only once, to fill the slot of rows saved before the column existed (_backfill), and never to decide a slot on a read.
 TRACKED_REASONS = ("are tracked, not sent", "this lane is not staked")
 
 
 def is_tracked_row(paper_reason: str | None) -> bool:
     return any(x in (paper_reason or "") for x in TRACKED_REASONS)
+
+
+def held_slot(slot: str | None, paper_reason: str | None) -> str:
+    """Which of its game's two full-game slots a saved row holds (decision 0045): the stored column (decision 0046); a row with none is a
+    row from before the column, read from its note's words as 0045 did."""
+    return slot or ("tracked" if is_tracked_row(paper_reason) else "staked")
 
 
 def load_checks(now: datetime, cfg: dict, sport: str = "NFL") -> dict:
@@ -764,7 +772,11 @@ def _live_college(con, now: datetime) -> tuple[list[dict], list[str]]:
     rows = college_script.build(state=state)
     model = college_script.fit_live(rows)
     season = max(r["season"] for r in rows)
-    t1 = _t1_prior(rows, season)
+    try:        # decision 0046: paper lane T1 is $0 and can never stop the College pass, whose sides and totals are sent
+        t1 = _t1_prior(rows, season)
+    except Exception as e:
+        t1 = None
+        problems.append(f"PROBLEM: paper lane T1 skipped this read ({type(e).__name__}: {e}); college picks are unaffected")
     names = college_script.event_teams()
     wh, pin = _latest(con, snap.WH, now, "College"), _latest(con, snap.SHARP, now, "College")
     tt_wh, tt_pin = _team_totals(con, "Wagerhouse", "College"), _team_totals(con, "Pinnacle", "College")
@@ -784,12 +796,16 @@ def _live_college(con, now: datetime) -> tuple[list[dict], list[str]]:
             continue
         g = _game_dict(eid, w, pin.get(eid), own[1], own[0], tt_wh, tt_pin, sport="College")
         if t1 is not None:      # paper lane T1 (decisions 0044, 0045): the script fitted on earlier seasons, plus this season's level
-            prior, level, n_played = t1
-            t1_own = {}
-            for team, opp, is_home, imp in ((home_id, away_id, 1, mi[2]), (away_id, home_id, 0, mi[3])):
-                v = college_script.vector(college_script.live_row(state, season, team, opp, is_home, neutral, imp))
-                t1_own["home" if is_home else "away"] = predict(prior, v) if v else None
-            g["t1"] = {"level": level, "n": n_played, **{f"own_{k}": v for k, v in t1_own.items()}}
+            try:
+                prior, level, n_played = t1
+                t1_own = {}
+                for team, opp, is_home, imp in ((home_id, away_id, 1, mi[2]), (away_id, home_id, 0, mi[3])):
+                    v = college_script.vector(college_script.live_row(state, season, team, opp, is_home, neutral, imp))
+                    t1_own["home" if is_home else "away"] = predict(prior, v) if v else None
+                g["t1"] = {"level": level, "n": n_played, **{f"own_{k}": v for k, v in t1_own.items()}}
+            except Exception as e:
+                t1 = None
+                problems.append(f"PROBLEM: paper lane T1 skipped this read ({type(e).__name__}: {e}); college picks are unaffected")
         games.append(g)
     return games, problems
 
@@ -917,12 +933,14 @@ def run(cfg: dict, env: dict, con, now: datetime, send: bool = True, props_ctx: 
             key = f"{c['event_id']}|{c['market']}|{c['side']}"
             # one full-game position per game, frozen at first qualification. Decision 0045: a $0 tracked pick holds only the game's
             # tracked slot, so a later news pick or staked-market pick on the same game is still issued (research 30, bug 1)
-            held = con.execute("SELECT pick_key, paper_reason FROM playbook_picks WHERE event_id=? AND market <> 'prop'", [c["event_id"]]).fetchall()
-            want_staked = stakeable(c, st)
-            if any(is_tracked_row(r) != want_staked for _, r in held):
+            # Decision 0046: the slot is a stored column, never read from the note's words, so a wording edit cannot bring bug 1 back
+            held = con.execute("SELECT pick_key, slot, paper_reason FROM playbook_picks WHERE event_id=? AND market <> 'prop'",
+                               [c["event_id"]]).fetchall()
+            slot = "staked" if stakeable(c, st) else "tracked"
+            if any(held_slot(s, r) == slot for _, s, r in held):
                 continue        # this game's slot of the same kind (staked or tracked) is already taken
-            if any(k == key for k, _ in held):
-                key += "|staked"     # the same market and side was tracked earlier at another number: a second, staked row
+            if any(k == key for k, _, _ in held):
+                key += f"|{slot}"    # the same market and side is already saved in the other slot at another number: a second row
             per = period_key(st, c["kick"], cfg)
             units, dollars, note = stake(st, c["grade"], now, down, unit)
             if st.get("max_per_period") and con.execute(f"SELECT count(*) FROM playbook_picks WHERE sport=? AND market <> 'prop' AND nfl_week=? AND {COUNTS_FOR_CAP}",
@@ -938,8 +956,8 @@ def run(cfg: dict, env: dict, con, now: datetime, send: bool = True, props_ctx: 
                                c["grade"], c["edge"], c["our_line"], c["market_line"], c["own_line"], units, dollars, dbp,
                                c["kick"].astimezone(timezone.utc).replace(tzinfo=None), per, why(c), rv, nominal, c.get("price_edge")])
             # the weight in force at issue, so a later weight change can never cancel this pick (the FAIR_SINCE principle)
-            con.execute("UPDATE playbook_picks SET blend_weight = ?, paper_reason = ? WHERE pick_key = ?",
-                        [float(st["weights"][c["market"]]), note if dollars <= 0 else None, key])
+            con.execute("UPDATE playbook_picks SET blend_weight = ?, paper_reason = ?, slot = ? WHERE pick_key = ?",
+                        [float(st["weights"][c["market"]]), note if dollars <= 0 else None, slot, key])
             head = f"PLAYBOOK BET ({c['grade']})" if dollars > 0 else f"PLAYBOOK PAPER PICK ({c['grade']}), DO NOT BET"
             msg = (f"{sport} · {head}\n{c['pick']} ({int(c['price']):+d})\n{c['game']}, {c['kick'].astimezone(tz):%a %-I:%M %p} MT\n"
                    f"Stake: {config.units_text(units, dollars)} ({note})\nDon't bet past {dbp or 'this number'}.\n{edge_split(c)}\nWhy: {why(c)}" + (f"\n{c['note']}" if c.get("note") else ""))
@@ -949,8 +967,11 @@ def run(cfg: dict, env: dict, con, now: datetime, send: bool = True, props_ctx: 
                 out.append(fail)
         out += _issue_props(con, cfg, env, props_graded, st, now, down, unit, rv, tz, send)
         if sport == "College":
-            from engine.picks import paper_lanes
-            out += paper_lanes.log_t1_games(con, cfg, now, games)
+            try:        # decision 0046: a T1 failure is a problem line, not a failed College pass (its picks are already saved and sent)
+                from engine.picks import paper_lanes
+                out += paper_lanes.log_t1_games(con, cfg, now, games)
+            except Exception as e:
+                out.append(f"PROBLEM: paper lane T1 skipped this read ({type(e).__name__}: {e}); college picks are unaffected")
         return out, card(con, cfg, graded, st, now, props_graded if st["props"] else None, games)
     except Exception as e:
         return out + [f"playbook {sport} failed: {type(e).__name__}: {e}"], ""
@@ -1117,6 +1138,11 @@ def _backfill(con) -> None:
         con.execute("""UPDATE playbook_picks SET paper_reason = 'paper: already on this game (backfill)' WHERE paper_reason IS NULL
                        AND coalesce(dollars, 0) = 0 AND pick_key IN (SELECT substr(key, 10) FROM alerts_sent WHERE key LIKE 'playbook|%'
                        AND text LIKE '%already on this game%')""")
+    except Exception:
+        pass
+    try:      # decision 0046: the slot of full-game rows saved before the column, once, from the words 0045 read
+        for key, reason in con.execute("SELECT pick_key, paper_reason FROM playbook_picks WHERE slot IS NULL AND market <> 'prop'").fetchall():
+            con.execute("UPDATE playbook_picks SET slot = ? WHERE pick_key = ?", [held_slot(None, reason), key])
     except Exception:
         pass
     try:

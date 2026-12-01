@@ -199,7 +199,9 @@ def _leg_matches(rec: Rec, leg, w: Wager) -> bool:
 def match(recs: list[Rec], ws: list[Wager]) -> list[Wager]:
     """Attach wagers to the recommendations they follow; return the wagers that follow none."""
     used = {w.key for w in ws if getattr(w, "ignore", False)}
-    for r in recs:
+    # decision 0046 (research 31, R2): a sent pick is offered each bet before a $0 tracked pick on the same market and side, so a bet on
+    # Friday's sent news pick is never credited to Tuesday's tracked pick; within each, issue order as before
+    for r in sorted(recs, key=lambda r: (bool(getattr(r, "paper", False)), r.sent)):
         for w in ws:
             if w.key in used or (w.accepted and w.accepted < r.sent - timedelta(minutes=5)):
                 continue
@@ -479,7 +481,7 @@ def not_sent_line(con, now: datetime) -> str:
     """The recap's line for picks issued in the last 24 hours that were not sent, grouped by reason (decision 0027)."""
     import re
     try:
-        rows = con.execute("SELECT text FROM alerts_sent WHERE kind = 'paper' AND ts_utc >= ?",
+        rows = con.execute("SELECT text FROM alerts_sent WHERE kind = 'paper' AND ts_utc >= ? ORDER BY ts_utc",
                            [(now - timedelta(hours=24)).replace(tzinfo=None)]).fetchall()
     except Exception:
         return ""
@@ -487,23 +489,43 @@ def not_sent_line(con, now: datetime) -> str:
         return "Not sent in the last 24 hours: none."
     why: dict[str, int] = {}
     for (t,) in rows:
-        m = re.search(r"Stake: (?:\$0|0 units \(\$0\)) \((paper: )?([^;)(]*)", t or "")
-        k = (m.group(2).strip() if m else "paper").split(" (decision")[0]
-        k = re.sub(r"\$[\d.,]+ (is )?already", "already", k)
+        k = _paper_why(t)
         why[k] = why.get(k, 0) + 1
     head = f"Not sent in the last 24 hours: {len(rows)} tracked pick(s), not bets: " + \
         "; ".join(f"{n} {k}" for k, n in sorted(why.items(), key=lambda x: -x[1])) + "."
-    # decision 0045 (research 30): name them, so "tracked" is something Kylor can see, not a count
+    # decision 0045 (research 30): name them, so "tracked" is something Kylor can see, not a count. Decision 0046: in the order they were
+    # issued, each with its short reason, and a teaser by its two legs
     names = []
     for (t,) in rows[:TRACKED_NAMED]:
         ls = (t or "").splitlines()
-        if len(ls) >= 2:
-            names.append(f"Tracked: {ls[0].split(' · ')[0]} {ls[1]}")
+        if len(ls) < 2:
+            continue
+        what = ls[1]
+        if "TEASER" in ls[0]:
+            legs = [l.split(" (from")[0] for l in ls[2:] if " (from " in l]
+            what = "teaser " + " + ".join(legs) if legs else ls[1]
+        names.append(f"Tracked: {ls[0].split(' · ')[0]} {what} ({_short_why(_paper_why(t))})")
     more = [f"…and {len(rows) - TRACKED_NAMED} more on the board."] if len(rows) > TRACKED_NAMED else []
     return "\n".join([head] + names + more + tracked_results_line(con, now))
 
 
 TRACKED_NAMED = 10
+
+
+def _paper_why(text: str | None) -> str:
+    """The reason in a $0 message's Stake line, without its decision references or dollar amounts."""
+    m = re.search(r"Stake: (?:\$0|0 units \(\$0\)) \((paper: )?([^;)(]*)", text or "")
+    k = (m.group(2).strip() if m else "paper").split(" (decision")[0]
+    return re.sub(r"\$[\d.,]+ (is )?already", "already", k)
+
+
+def _short_why(k: str) -> str:
+    """A few words for the recap's per-pick line (decision 0046)."""
+    for words, short in (("tracked, not sent", "tracked market"), ("this lane is not staked", "tracked lane"), ("are down", "stop tripped"),
+                         ("recommended this week", "weekly cap"), ("already", "game already has money"), ("past the cap", "past a cap")):
+        if words in k:
+            return short
+    return k[:40]
 
 
 def tracked_results_line(con, now: datetime) -> list[str]:
