@@ -397,6 +397,15 @@ def run(force: bool = False, send_alerts: bool = True) -> tuple[int, list[str]]:
                     rstamp.write_text(local.date().isoformat())
                 except Exception as e:
                     problems.append(f"9am recap failed: {type(e).__name__}: {e}")
+            sstamp = config.DATA / "raw" / ".scorecard"
+            from engine.reports import scorecard as _sc
+            if send_alerts and _sc.due(local, sstamp.read_text().strip() if sstamp.exists() else None):
+                try:     # the Monday scorecard (Kylor, Dec 1): one line per lane against the close; a report, not a bet
+                    from engine.alerts import telegram as _tg
+                    _tg.send(env, _sc.text(con, cfg, now), kind="recap")
+                    sstamp.write_text(local.date().isoformat())
+                except Exception as e:
+                    problems.append(f"Monday scorecard failed: {type(e).__name__}: {e}")
         except Exception as e:
             problems.append(f"Checks or recap failed: {type(e).__name__}: {e}")
         try:

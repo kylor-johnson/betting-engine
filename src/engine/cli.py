@@ -475,6 +475,18 @@ def cmd_check(args) -> int:
     return 1 if any(not ok for _, ok, _ in res) else 0
 
 
+def cmd_scorecard(args) -> int:
+    """The Monday scorecard, printed (it is sent to Telegram by the hourly read on Mondays from 9am)."""
+    from engine.reports import scorecard
+    cfg = config.load_config()
+    con = _db.connect(config.DB, read_only=True)
+    try:
+        print(scorecard.text(con, cfg))
+    finally:
+        con.close()
+    return 0
+
+
 def cmd_lock(args) -> int:
     from engine import session_lock
     if args.action == "take":
@@ -859,6 +871,8 @@ def main(argv=None) -> int:
     a.set_defaults(func=cmd_stale)
     a = sub.add_parser("check", help="the charter's working checks: Telegram, limits, grading, lanes, reads, lock, sport parity (writes docs/lanes/CHECKS.md)")
     a.set_defaults(func=cmd_check)
+    a = sub.add_parser("scorecard", help="the Monday scorecard: each lane against the closing line, its luck range and its verdict date")
+    a.set_defaults(func=cmd_scorecard)
     a = sub.add_parser("news", help="every adjustments.yaml entry for upcoming games and whether it counts in the playbook number now")
     a.add_argument("--sport", choices=["NFL", "College", "NBA"])
     a.set_defaults(func=cmd_news)

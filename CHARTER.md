@@ -17,7 +17,8 @@ past" number, and I place them from there. Telegram carries only three things:
   closing-line value on the tracker, not sent; decision 0042); a message that failed
   to send is sent again on the next read, marked SENT LATE (decision 0033);
 - **the 9am recap**: the record since Nov 23, each tracked (not sent) pick of the last 24 hours by name with why, in the order issued, yesterday's tracked results (decisions 0045, 0046), and the money rules (this week's total, units left
-  before each stop);
+  before each stop); and on Mondays from 9am, **the scorecard**: one line per lane, sent and tracked together, with its record,
+  closing-line value against its luck range, and how far it is from its verdict date (a report, not a bet; `engine scorecard`);
 - **system lines**: the engine is broken, or a lane changed (a model or lane switched, a stop tripped, a lane fell below its review line).
 
 Anything that is not on Telegram is not a bet, and nothing on Telegram is a $0 pick. Config: `telegram.send_kinds: [bet, system, recap]`.
