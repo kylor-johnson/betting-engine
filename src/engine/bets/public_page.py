@@ -107,7 +107,7 @@ def publish(con, cfg: dict, force: bool = False, runner=subprocess.run) -> str:
 
 TEMPLATE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="300">
+<meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="900">
 <title>Model Picks</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--muted:#667085;--line:#e4e7ec;--soft:#f1f3f6;--win:#0f8a4b;--winbg:#e6f6ee;
@@ -173,7 +173,7 @@ const sports=['All',...new Set(D.picks.map(p=>p.sport))];
 document.getElementById('sports').innerHTML=sports.map(s=>`<button data-s="${s}">${s}</button>`).join('');
 document.querySelectorAll('#sports button').forEach(b=>b.onclick=()=>{sport=b.dataset.s;document.querySelectorAll('#sports button').forEach(x=>x.classList.toggle('on',x===b));render()});
 document.querySelector('#sports button').classList.add('on');
-document.getElementById('sub').textContent=`Every pick the model sent to Telegram since ${D.start}, graded at the stake and number sent. Updated ${when(D.updated)}; refreshes every 5 minutes.`;
+document.getElementById('sub').textContent=`Every pick the model sent to Telegram since ${D.start}, graded at the stake and number sent. Updated ${when(D.updated)}; reloads every 15 minutes.`;
 render();
 </script></main></body></html>
 """
