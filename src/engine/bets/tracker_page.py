@@ -170,7 +170,7 @@ function kpis(){const P=rows(),set=P.filter(p=>p.status==='settled'),mNet=set.re
  <div class="kpi"><div class="lab">Model</div>${set.length?`<div class="big ${cls(mNet)}">${fmtU(uOf(set),mNet)}</div>`:big(0,mNet,mOut)}
   <div class="row"><span>${rec(set,'result')} · ${set.length} settled</span><span>${mRisk?((mNet/mRisk)*100).toFixed(1)+'% ROI':''}</span></div>
   <div class="row"><span>${P.length} picks sent</span><span>${clv==null?'':'CLV '+(clv*100).toFixed(1)+'%'}</span></div>
-  ${(()=>{const Q=paperRows(),qs=Q.filter(p=>p.status==='settled'),qn=qs.reduce((a,p)=>a+(p.model_net||0),0);return Q.length?`<div class="row"><span>Paper: ${rec(qs,'result')} · ${Q.length} issued</span><span class="${cls(qn)}">${qs.length?fmt$(qn):''}</span></div>`:''})()}</div>
+  ${(()=>{const Q=paperRows(),qs=Q.filter(p=>p.status==='settled'),qn=qs.reduce((a,p)=>a+(p.model_net||0),0);return Q.length?`<div class="row"><span>Tracked, not sent: ${rec(qs,'result')} · ${Q.length} issued</span><span class="${cls(qn)}">${qs.length?fmt$(qn):''}</span></div>`:''})()}</div>
  <div class="kpi"><div class="lab">You, on its picks</div>${big(bSet.length,yNet,yOut)}
   <div class="row"><span>${rec(youRec,'r')} · ${bSet.length} settled</span><span>${yRisk?((yNet/yRisk)*100).toFixed(1)+'% ROI':''}</span></div>
   <div class="row"><span>Followed ${bet.length} of ${P.length}</span><span>${P.filter(p=>p.flags.includes('past limit')).length} past limit</span></div></div>
@@ -185,7 +185,7 @@ function card(p){const w=p.wagers.map(x=>`${plain$(x.risk)} ${x.line!=null?'at '
  return `<div class="card"><div><div class="pick">${esc(p.pick)}${p.price!=null&&p.kind==='pick'?' <span class="game">('+price(p.price)+')</span>':''}</div>
   <div class="game">${esc(p.game)} · ${tFmt(p.kick)}</div><div class="meta"><span class="tag">${p.sport}</span><span class="tag">${p.market}</span>
   ${p.limit?`<span class="tag">don't bet past: ${esc(p.limit)}</span>`:''}<span class="tag">sent ${tFmt(p.sent)}</span></div></div>
-  <div class="right">${badge(p)}<div class="money">${p.paper?'<span class="tag">paper</span> ':''}Model ${p.model_net==null?stakeU(p)+(p.paper?' would-be':'')+' stake':`<span class="${cls(p.model_net)}">${fmtU(p.model_net/(p.unit||1),p.model_net)}</span>`}</div></div>
+  <div class="right">${badge(p)}<div class="money">${p.paper?'<span class="tag">tracked, not sent</span> ':''}Model ${p.model_net==null?stakeU(p)+(p.paper?' would-have-been':'')+' stake':`<span class="${cls(p.model_net)}">${fmtU(p.model_net/(p.unit||1),p.model_net)}</span>`}</div></div>
   <div class="you"><span>You: ${grade(p)}</span>${p.bet?`<span>${w}</span><span>${esc(p.follow)}</span>`:''}</div></div>`}
 function grouped(list,keyFn,labelFn){const g={};list.forEach(p=>{(g[keyFn(p)]=g[keyFn(p)]||[]).push(p)});return Object.keys(g).sort().map(k=>`<div class="group">${labelFn(k)} · ${g[k].length}</div>`+g[k].map(card).join('')).join('')}
 function summaryTable(key,label){const P=rows(),g={};P.forEach(p=>{(g[p[key]]=g[p[key]]||[]).push(p)});const ks=Object.keys(g).sort().reverse();
@@ -202,13 +202,13 @@ function marketTable(){const P=rows().filter(p=>p.status==='settled'),g={};P.for
 function otherRows(list){if(!list.length)return '<div class="empty">None in this range.</div>';
  return `<table><tr><th>Placed</th><th>Bet</th><th>Type</th><th class="n">Risk</th><th class="n">Result</th></tr>`+list.map(o=>`<tr><td>${tFmt(o.placed)}</td><td>${esc(o.desc)}${o.note?'<div class="sub">'+esc(o.note)+'</div>':''}</td><td>${o.type}</td><td class="n">${plain$(o.risk)}</td><td class="n ${cls(o.net)}">${o.net==null?'<span class="badge open">open</span>':fmt$(o.net)}</td></tr>`).join('')+'</table>'}
 function render(){kpis();const P=rows(),open=P.filter(p=>p.status!=='settled'),done=P.filter(p=>p.status==='settled'),O=others(),Q=paperRows();
- const T=[['open','Pending',open.length],['settled','Settled',done.length],['day','By day',null],['week','By week',null],['market','By market',null],['paper','Paper picks',Q.length],['mine','Your other bets',O.length]];
+ const T=[['open','Pending',open.length],['settled','Settled',done.length],['day','By day',null],['week','By week',null],['market','By market',null],['paper','Tracked, not sent',Q.length],['mine','Your other bets',O.length]];
  $('#tabs').innerHTML=T.map(([k,l,n])=>`<button data-t="${k}" class="${S.tab===k?'on':''}">${l}${n!=null?`<span class="count">${n}</span>`:''}</button>`).join('');
  let h='';
  if(S.tab==='open')h=open.length?grouped(open.sort((a,b)=>a.kick.localeCompare(b.kick)),p=>p.status==='live'?'0':p.day,k=>k==='0'?'In play':dayFmt(k)):'<div class="empty">Nothing pending.</div>';
  if(S.tab==='settled')h=done.length?grouped(done.sort((a,b)=>b.kick.localeCompare(a.kick)),p=>p.day,dayFmt):'<div class="empty">Nothing settled yet. Results land the morning after each game.</div>';
  if(S.tab==='day')h=summaryTable('day','Day');if(S.tab==='week')h=summaryTable('week','Week');if(S.tab==='market')h=marketTable();
- if(S.tab==='paper')h=Q.length?'<p class="sub">Issued and graded at $0 (decision 0025), not sent to Telegram. Graded at the stake they would carry, so you can see whether a lane earns its way back to real money.</p>'+grouped(Q.sort((a,b)=>b.kick.localeCompare(a.kick)),p=>p.day,dayFmt):'<div class="empty">No paper picks yet.</div>';
+ if(S.tab==='paper')h=Q.length?'<p class="sub">Picks the model made but did not send, because that kind of bet is switched off. No money goes on them: each is graded at the stake it would have carried, so you can see whether a switched-off lane earns its way back to real bets.</p>'+grouped(Q.sort((a,b)=>b.kick.localeCompare(a.kick)),p=>p.day,dayFmt):'<div class="empty">No tracked picks yet.</div>';
  if(S.tab==='mine')h=otherRows(O)+(D.ignored.length?'<div class="group">Left out of the model comparison</div>'+otherRows(D.ignored):'');
  $('#view').innerHTML=h;
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render()})}

@@ -559,7 +559,7 @@ def card_block(con, cfg: dict, sport: str, now: datetime) -> str:
         return ""
     if not rows:
         return ""
-    out = ["", "## Paper lanes ($0, not sent; decision 0036; record in docs/lanes/PAPER-LANES.md)", "", "| Lane | Bet | Price | Why |", "|---|---|---|---|"]
+    out = ["", "## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)", "", "| Lane | Bet | Price | Why |", "|---|---|---|---|"]
     for lane, game, market, period, side, line, price, note in rows:
         out.append(f"| {LANES[lane]} | {bet_text(game, market, period, side, line)} ({game}) | {int(price):+d} | {note} |")
     return "\n".join(out) + "\n"

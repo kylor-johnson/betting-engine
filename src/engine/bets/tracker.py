@@ -332,7 +332,7 @@ def report(con, cfg: dict, now: datetime | None = None) -> str:
            f"| **Model** (every staked pick, at the stake and number sent) | {len(recs)} sent, {len(graded)} graded | {mw}-{ml}-{mp} | "
            f"{m_u:+.2f}u ({'+' if m_net >= 0 else '−'}${abs(m_net):,.2f}) | {m_risk_u:g} units (${m_risk:,.2f}) recommended in all; "
            f"luck range ±{luck_u:.2f}u (±${luck_dollars(graded):,.2f}) |",
-           f"| **Model, paper picks** (not sent; graded at the stake they would carry) | {len(paper)} issued, {len(pg)} graded | "
+           f"| **Model, tracked, not sent** (no money; graded at the stake they would carry) | {len(paper)} issued, {len(pg)} graded | "
            f"{sum(r.result == 'W' for r in pg)}-{sum(r.result == 'L' for r in pg)}-{sum(r.result == 'P' for r in pg)} | "
            f"{p_u:+.2f}u ({'+' if p_net >= 0 else '−'}${abs(p_net):,.2f}) | not sent: tracked lanes, holds, a stop |",
            f"| **You, on the model's picks** | {sum(len(r.matched) for r in followed)} | "

@@ -1645,19 +1645,19 @@ def card(con, cfg: dict, graded: list[dict], st: dict, now: datetime, props_grad
         staked += ", except " + ", ".join(m.replace("_", " ") + "s" for m in st["paper_markets"]) + ", tracked, not sent (decision 0044)"
     if st.get("news_picks") and tracked_market(st, "side" if st["full_game"] != "stake" else (st.get("paper_markets") or ["side"])[0]):
         staked += "; news picks staked: sourced news Pinnacle has not priced is what clears the bar (decisions 0029, 0044)"
-    props_mode = "off" if not (st["props"] and props_graded is not None) else ("staked" if st.get("props_stake", True) else "paper (issued and graded, not staked; decision 0025)")
+    props_mode = "off" if not (st["props"] and props_graded is not None) else ("staked" if st.get("props_stake", True) else "tracked, not sent (issued and graded, not staked; decision 0025)")
     out = [f"# {sport} playbook picks", "",
            f"How these are made: PLAYBOOK.md. Our team points come from the {sport} game-script model; our number is pulled toward the market at the "
            f"playbook's starting weights (side {w['side']}, game total {w['total']}, team total {w['team_total']}{f", props {w['prop']}" if st["props"] else ""}). Full-game picks: {staked}. "
-           f"Props: {props_mode}. Units: ${config.unit_for(cfg, sport):g}; A = 1 unit, B = half a unit; a $0 stake is a paper pick: do not bet it. "
+           f"Props: {props_mode}. Units: ${config.unit_for(cfg, sport):g}; A = 1 unit, B = half a unit; a $0 stake is tracked, not sent: do not bet it. "
            + (f"At most {st['game_cap_units']:g} unit(s) a game across picks and teaser legs; " if st.get("game_cap_units") else
               "No cap per game or on the number of bets (decision 0041); ")
            + "a pick Pinnacle has moved against since we first priced it is not issued.", "",
-           f"**Record:** {record(con, sport)}", "", "## Issued (frozen at the number shown; $0 = paper)", ""]
+           f"**Record:** {record(con, sport)}", "", "## Issued (frozen at the number shown; $0 = tracked, not sent)", ""]
     if issued:
         out += ["| Pick | Game | Grade | Stake | Don't bet past | Start (MT) | Why |", "|---|---|---|---|---|---|---|"]
         for pick, game, grade, price, dollars, dbp, kick, wy in issued:
-            out.append(f"| {pick} ({int(price):+d}) | {game} | {grade} | {'$' + format(dollars, 'g') if dollars else 'paper'} | {dbp or ''} | "
+            out.append(f"| {pick} ({int(price):+d}) | {game} | {grade} | {'$' + format(dollars, 'g') if dollars else 'tracked, not sent'} | {dbp or ''} | "
                        f"{kick.replace(tzinfo=timezone.utc).astimezone(tz):%a %-I:%M %p} | {wy} |")
     else:
         out.append("None open.")
