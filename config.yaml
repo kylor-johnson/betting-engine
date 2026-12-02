@@ -217,7 +217,7 @@ lanes:
       wagerhouse_props: {enabled: false, text: "Wagerhouse's own prop lines are not logged yet, so no prop can be compared with the book you bet at."}
     models:
       nba_props: {status: testing, switch: models.props.nba_enabled, doc: docs/research/08-nba-props-model.md, note: "forward test against Pinnacle"}
-      playbook_props: {status: overridden, switch: playbook.enabled, doc: docs/decisions/0040-every-model-pick-staked.md, note: "NBA props model, re-centred on outcomes, fed by the game script, blended with Pinnacle; staked and sent to Telegram (decision 0040)"}
+      playbook_props: {status: paper, switch: playbook.enabled, doc: docs/decisions/0052-nba-props-tracked.md, note: "NBA props model, re-centred on outcomes, fed by the game script, blended with Pinnacle; tracked, not sent since decision 0052 (no information beyond Pinnacle on 2,796 graded props)"}
       news_props: {status: testing, switch: playbook.news_props.enabled, doc: docs/decisions/0025-research-18-paper-and-fixes.md, note: "news-timed props: a teammate ruled out, Pinnacle not moved yet (paper test, decision 0025)"}
     not_evaluating: ["any Wagerhouse prop price (Bet Builder is not readable; each pick says the worst line and price to take)", "props the model and Pinnacle disagree on by 15+ points until the research agent clears them"]
 
@@ -265,7 +265,7 @@ playbook:
   # still staked when sourced news Pinnacle has not priced is what clears the bar (decisions 0029, 0044).
   # props_stake: false = props issued and graded at $0.
   # Decision 0044 (Kylor, Nov 30: "yes to your version", research 29): NFL full-game tracked except news picks; NBA full-game tracked;
-  # college team totals tracked; college spreads and totals, NFL and NBA props, NFL teasers still staked. Each paused lane comes back only
+  # college team totals tracked; college spreads and totals, NFL props, NFL teasers still staked (NBA props tracked since decision 0052). Each paused lane comes back only
   # by its test in docs/research/29-proposal-review.md section 4, with Kylor's yes. Before that: every lane staked (decision 0040).
   sports:
     # weights.prop per sport (decision 0036): the blend weight the forward test supports (research 24: NFL 0.15 on 199 props, NBA 0.25 on 563)
@@ -273,7 +273,9 @@ playbook:
     # (decision 0044). QB-out sizes are measured (research 14).
     NFL: {full_game: stake, paper_markets: [team_total], news_picks: true, props: true, props_stake: true, period: week, max_per_period: 0, props_per_period: 0, props_per_game: 0, weights: {prop: 0.15}}   # 0 = no cap (decision 0041)
     # NBA full-game tracked, not sent (decision 0044); no news picks: NBA news sizes are not measured (research 29 section 1)
-    NBA: {full_game: paper, news_picks: false, props: true, props_stake: true, period: day, max_per_period: 0, props_per_period: 0, props_per_game: 0, weights: {prop: 0.25}}   # 0 = no cap (decision 0041)
+    # NBA props tracked, not sent (decision 0052, Kylor Dec 2): on 2,796 graded NBA props the model adds nothing over Pinnacle (best weight
+    # about 0.05; 0.25 predicts worse than Pinnacle alone), and its 959 tracked disagreements went 485-474, -36.8 units.
+    NBA: {full_game: paper, news_picks: false, props: true, props_stake: false, period: day, max_per_period: 0, props_per_period: 0, props_per_game: 0, weights: {prop: 0.25}}   # 0 = no cap (decision 0041)
     # news_picks (decision 0029): only matters in a shown-only lane, where a pick is staked only when unpriced sourced news is what clears the bar.
     # College spreads and totals staked by Kylor's choice (decision 0035); team totals tracked, news picks in them staked (decision 0044).
     College: {full_game: stake, paper_markets: [team_total], news_picks: true, props: false, period: week, max_per_period: 0}   # 0 = no cap (decision 0041)

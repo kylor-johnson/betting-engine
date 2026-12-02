@@ -194,8 +194,9 @@ def test_lane_states_decision_0044():
     assert staked(cfb, {**c, "market": "team_total"}) == 0 and staked(cfb, {**c, "market": "team_total", "news_pick": True}) == 12.5
     why = pb._paper_or_staked(_con(), cfb, {**c, "market": "team_total"}, 0.5, 12.5, "B pick", 25.0, full_game=True)[2]
     assert "tracked, not sent" in why and "0044" in why
-    for st in (nfl, nba):
-        assert st["props"] and st["props_stake"] is True and staked(st, {**c, "market": "prop"}, False) == 12.5
+    assert nfl["props"] and nfl["props_stake"] is True and staked(nfl, {**c, "market": "prop"}, False) == 12.5
+    # decision 0052 (Kylor, Dec 2): NBA props tracked, not sent; the model adds nothing over Pinnacle on 2,796 graded props
+    assert nba["props"] and nba["props_stake"] is False and staked(nba, {**c, "market": "prop"}, False) == 0
 
 
 # Decision 0039: one full read 8-25 minutes before each NFL and college kickoff.

@@ -41,11 +41,12 @@ settings.
 Each lane is in one of three states, set in `config.yaml` and shown in `docs/lanes/STATUS.md`: **staked** (sent to Telegram), **paper**
 (issued and graded at $0, not sent; "tracked, not sent"), or **shown** (on the card only). Since decision 0044 (Nov 30, research 29):
 - **Staked:** NFL Wong teasers, underdog legs only, decision 0048 (favorite legs are frozen and graded, tracked, not sent); NFL props,
-  NBA props, college spreads and totals (my choice, decision 0035); NFL spreads and totals (my choice, decision 0049, Dec 2, although
+  college spreads and totals (my choice, decision 0035); NFL spreads and totals (my choice, decision 0049, Dec 2, although
   the script lost to the close in every variant tried on 2023-2026).
 - **Tracked, not sent, except news picks:** NFL team totals (an NFL team-total pick is sent only when sourced news Pinnacle has not
   priced is what clears the bar).
-- **Tracked, not sent:** NBA spreads, totals and team totals (the script runs high this season and has no edge once that is corrected),
+- **Tracked, not sent:** NBA props (decision 0052, my choice Dec 2: on 2,796 graded props the model adds nothing over Pinnacle), NBA
+  spreads, totals and team totals (the script runs high this season and has no edge once that is corrected),
   and college team totals (break-even at Wagerhouse's price; a college team-total news pick is still sent).
 - Each tracked lane comes back only on its written test (decision 0044, research 29 §4) and my yes. Expect NBA to send little: its props
   are mostly held by CHECK.
