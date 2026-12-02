@@ -229,9 +229,22 @@ def tracked_market(st: dict, market: str) -> bool:
 
 
 # The largest news adjustment the playbook accepts, in points (decision 0036). Above it the entry counts for nothing and the card says so:
-# the agent sizes news, code owns the number, and one typed entry must not be able to make a pick by itself. NFL starter out is 2.5 to
-# 2.7 (research 14); a college starter about 4, a weak passer about 5 (research 21, 22); an NBA star roughly 3 to 6 (agent guide, untested).
+# the agent sizes news, code owns the number, and one typed entry must not be able to make a pick by itself. NFL starter out is his own
+# value (research 34, `_news_cap`); a college starter about 4, a weak passer about 5 (research 21, 22); an NBA star roughly 3 to 6 (agent guide, untested).
 MAX_NEWS_POINTS = {"NFL": 3.0, "College": 5.5, "NBA": 4.0}
+# Decision 0050 (research 34): an NFL spread entry may go up to the team's starter value (engine.models.nfl_qb, `engine qb-value`) plus
+# this margin, so a star quarterback ruled out can be sized at what the market charges for him (4 to 6 points), not 3.
+NFL_QB_MARGIN = 1.5
+
+
+def _news_cap(sport: str, a: dict, qb_table: dict | None) -> float | None:
+    cap = MAX_NEWS_POINTS.get(sport)
+    if sport == "NFL" and a.get("market") == "spread" and qb_table:
+        from engine.models.props import TEAM_NAMES
+        v = qb_table.get(TEAM_NAMES.get(str(a.get("team")), ""))
+        if v:
+            cap = max(cap or 0.0, float(v["points"]) + NFL_QB_MARGIN)
+    return cap
 
 
 DECISIONS_DIR = config.ROOT / "docs" / "cards" / "decisions"
@@ -279,6 +292,15 @@ def apply_news(con, games: list[dict], sport: str, now: datetime, verdicts: dict
         adjs = slate.load_adjustments()
     except Exception as e:
         return [f"playbook {sport}: adjustments.yaml not used ({type(e).__name__}: {e})"]
+    qb_table = None
+    from engine.models import nfl_qb
+    if sport == "NFL":      # quarterback news priced by the engine itself (decision 0050); a typed entry for the same team wins
+        try:
+            qb_table = nfl_qb.table()
+        except Exception:
+            qb_table = None
+        auto, _ = nfl_qb.auto_entries(con, [(g["home"], g["away"], g["kick"]) for g in games], now, typed=adjs)
+        adjs = adjs + auto
     if not adjs:
         return []
     by_game = {}
@@ -299,12 +321,18 @@ def apply_news(con, games: list[dict], sport: str, now: datetime, verdicts: dict
         now_sp = rows[-1][1] if rows else None
         now_tot = rows[-1][2] if rows else None
         for a in mine:
-            if agent_passed(a, verdicts):
+            if not a.get("auto") and agent_passed(a, verdicts):
                 g.setdefault("news", []).append(
                     f"News, {a.get('team') or a['market']} {a.get('points')} (not applied: the research agent marked this game Pass, decision 0044): "
                     f"{' '.join(str(a['reason']).split())} [{a['source']}]")
                 continue
-            cap = MAX_NEWS_POINTS.get(sport)
+            if a.get("auto") and not a.get("fresh"):
+                g.setdefault("news", []).append(
+                    f"News, {a.get('team')} {float(a['points']):+g} (priced: the news broke {a.get('first_news')}, more than "
+                    f"{nfl_qb.FRESH_HOURS} hours ago, so the market has it; the model counts the starter out instead, decision 0050): "
+                    f"{' '.join(str(a['reason']).split())} [{a['source']}]")
+                continue
+            cap = _news_cap(sport, a, qb_table)
             try:
                 pts = float(a["points"])
             except (TypeError, ValueError):
@@ -312,7 +340,7 @@ def apply_news(con, games: list[dict], sport: str, now: datetime, verdicts: dict
             if pts is None or (cap is not None and abs(pts) > cap):
                 g.setdefault("news", []).append(
                     f"News, {a.get('team') or a['market']} {a.get('points')} (not applied: larger than the {cap:g}-point limit for {sport}, "
-                    f"decision 0036; split it or size it down with a reason): {' '.join(str(a['reason']).split())} [{a['source']}]")
+                    f"decisions 0036 and 0050; size it down with a reason): {' '.join(str(a['reason']).split())} [{a['source']}]")
                 continue
             if a["market"] == "spread":
                 t = espn.norm(str(a["team"]))
@@ -615,6 +643,14 @@ def _team_totals(con, source: str, sport: str = "NFL") -> dict[tuple[str, str, s
     return {(h, a, desc): {"line": line, "over": o, "under": u} for h, a, desc, line, o, u in rows}
 
 
+def slate_adjustments() -> list[dict]:
+    from engine.picks import slate
+    try:
+        return slate.load_adjustments()
+    except Exception:
+        return []
+
+
 def _qb_entries() -> list[dict]:
     """adjustments.yaml entries saying a team's quarterback is out (an NFL spread entry of 2.5+ points naming a quarterback change)."""
     try:
@@ -839,6 +875,14 @@ def _live_nfl(con, now: datetime) -> tuple[list[dict], list[str]]:
     except Exception:
         wind = {}
     qb_entries = _qb_entries()
+    try:   # the engine's own quarterback-news entries count for the backup flag too (decision 0050)
+        from engine.models import nfl_qb
+        qb_table = nfl_qb.table()
+        typed = slate_adjustments()
+        auto, _ = nfl_qb.auto_entries(con, [(w[5], w[4], w[6].replace(tzinfo=timezone.utc)) for w in wh.values()], now, typed=typed)
+        qb_entries += [a for a in auto if abs(float(a["points"])) >= 2.5]
+    except Exception:
+        qb_table = {}
     try:
         pin_hist = _pin_history(con, "NFL") if qb_entries else {}
     except Exception:
@@ -857,8 +901,10 @@ def _live_nfl(con, now: datetime) -> tuple[list[dict], list[str]]:
         wd, rn = wind.get(eid, (None, None))
         own = {}
         for team, opp, is_home, imp in ((ha, aa, 1, imp_h), (aa, ha, 0, imp_a)):
-            r = script.live_row(state, season, team, opp, is_home, imp, -m_spread, m_total,
-                                backup_qb=int(qb_out(qb_entries, pin_hist.get(eid, []), home, away, home if is_home else away)), wind=wd, rain=rn, dome=0 if wd is not None else 1)
+            out_ = qb_out(qb_entries, pin_hist.get(eid, []), home, away, home if is_home else away)
+            qv = (qb_table.get(team) or {}).get("points")
+            r = script.live_row(state, season, team, opp, is_home, imp, -m_spread, m_total, backup_qb=int(out_),
+                                qb_pts=(float(qv) if qv is not None else script.QB_FLAT) if out_ else 0.0, wind=wd, rain=rn, dome=0 if wd is not None else 1)
             v = script.vector(r)
             own[is_home] = script.predict(model, v) if v else None
         if None in own.values():

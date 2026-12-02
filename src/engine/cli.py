@@ -487,6 +487,30 @@ def cmd_scorecard(args) -> int:
     return 0
 
 
+def cmd_qb_value(args) -> int:
+    """What each NFL team's current starter is worth to the spread (research 34, decision 0050), and any quarterback news the engine is pricing."""
+    from datetime import datetime, timezone
+    from engine.models import nfl_qb
+    tab = nfl_qb.table()
+    con = _db.connect(config.DB, read_only=True)
+    try:
+        unavailable = nfl_qb.unavailable(con)
+        status = nfl_qb.starter_status(con, tab, datetime.now(timezone.utc))
+    finally:
+        con.close()
+    print(f"NFL quarterback values ({nfl_qb.A} + {nfl_qb.B} x EPA-a-dropback gap x dropbacks a game; research 34). Points = how much the "
+          "spread moves against the team if the starter sits. Size an adjustments.yaml entry at this number.")
+    rows = []
+    for team, v in tab.items():
+        b = nfl_qb._with_backup(v["starter_epa"], v["dropbacks"], v.get("others") or [], unavailable)
+        s = status.get(team)
+        news = f"{s['status']} ({s['sits']:.0%} chance he sits)" if s else ""
+        rows.append((b["points"], team, v["starter"], v["starter_epa"], b["backup"], b["backup_epa"], news))
+    for p, team, st, se, bk, be, news in sorted(rows, reverse=True):
+        print(f"{team:4} {st:22} {se:+.3f}  backup {bk:22} {be:+.3f}  {p:4.1f} points  {news}")
+    return 0
+
+
 def cmd_lock(args) -> int:
     from engine import session_lock
     if args.action == "take":
@@ -871,6 +895,8 @@ def main(argv=None) -> int:
     a.set_defaults(func=cmd_stale)
     a = sub.add_parser("check", help="the charter's working checks: Telegram, limits, grading, lanes, reads, lock, sport parity (writes docs/lanes/CHECKS.md)")
     a.set_defaults(func=cmd_check)
+    a = sub.add_parser("qb-value", help="what each NFL starter is worth to the spread, and quarterback news the engine is pricing (decision 0050)")
+    a.set_defaults(func=cmd_qb_value)
     a = sub.add_parser("scorecard", help="the Monday scorecard: each lane against the closing line, its luck range and its verdict date")
     a.set_defaults(func=cmd_scorecard)
     a = sub.add_parser("news", help="every adjustments.yaml entry for upcoming games and whether it counts in the playbook number now")

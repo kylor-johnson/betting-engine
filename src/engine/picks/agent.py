@@ -82,7 +82,7 @@ def find_claude(cfg) -> str:
 
 # Read-only engine commands only (research 22, finding 9; Kylor 2026-11-24): the agent can no longer issue or send picks (`engine playbook`
 # without --dry-run), send status, log bets or take the lock. `engine card` writes only the card file; `slate` only the sheet.
-AGENT_ENGINE_COMMANDS = ("slate", "news", "injuries", "matchup", "card", "playbook --dry-run", "reporters")
+AGENT_ENGINE_COMMANDS = ("slate", "news", "injuries", "matchup", "card", "playbook --dry-run", "reporters", "qb-value")
 AGENT_TOOLS = ["Read", "Write(docs/cards/decisions/**)", "Edit(docs/cards/decisions/**)", "Write(docs/leans/decisions/**)",
                "Edit(docs/leans/decisions/**)", "Edit(adjustments.yaml)", "Glob", "Grep", "WebSearch", "WebFetch",
                *[f"Bash(uv run engine {c}:*)" for c in AGENT_ENGINE_COMMANDS], "Bash(uv run engine status)"]

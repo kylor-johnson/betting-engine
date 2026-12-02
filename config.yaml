@@ -288,7 +288,7 @@ parity:
     College: {status: live, note: "per-play efficiency and tempo; lost walk-forward; spreads and totals staked, team totals tracked (decisions 0035, 0044); openers on paper (research 23)"}
     NBA: {status: live, note: "pace and efficiency; lost walk-forward, about 2 points a team high this season, no fix found (research 16, 29): tracked, not sent (decision 0044)"}
   player_value:
-    NFL: {status: live, note: "starting QB news moves lines 2.5 to 2.7 points (research 14, 2b)"}
+    NFL: {status: live, note: "each starter valued from his EPA gap to his backup, 0.9 to 5.4 points; engine prices fresh QB news (research 34, decision 0050)"}
     College: {status: live, note: "starter ruled out before the game about 4 points, about 5 for a weak passer; about 1 moves after the opener (research 21, 22)"}
     NBA: {status: live, note: "absences are in the close (research 13); props move minutes to teammates (research 08); star sizes not measured, so no NBA news picks (decision 0044)"}
   news_source:

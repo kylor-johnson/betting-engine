@@ -134,6 +134,11 @@ def build_features(first_test: int = 2017, state: dict | None = None, adjust: bo
     wind = _weather()
     units = injury_units()
     refs = referee_resid(meta)
+    try:   # per-quarterback points for a backup start (research 34, decision 0050); the flat size where the rule cannot size it
+        from engine.models import nfl_qb
+        qbv = nfl_qb.game_values()
+    except Exception:
+        qbv = {}
     out = []
     for gid in order:
         m = meta.get(gid)
@@ -157,6 +162,7 @@ def build_features(first_test: int = 2017, state: dict | None = None, adjust: bo
                 out.append({"game_id": gid, "season": s, "week": m["week"], "team": team, "opp": opp, "home": home, "neutral": int(m["location"] == "Neutral"),
                             "implied": imp, "points": pts, "spread": m["spread"], "total": m["total"],
                             "backup_qb": int(usual is not None and qb is not None and qb != usual),
+                            "qb_pts": qbv.get((gid, team), QB_FLAT if (usual is not None and qb is not None and qb != usual) else 0.0),
                             "wind": w[0], "rain": w[1], "dome": int((m["roof"] or "") in ("dome", "closed")),
                             **{f"o_{k}": f["off"].get(k) for k in STATS}, **{f"d_{k}": fo["dfn"].get(k) for k in STATS},
                             "o_drives_opp": fo["off"].get("drives"), "games": f["games"],
@@ -199,13 +205,13 @@ def _unit_feats(units: dict, s: int, post: bool, wk: int, team: str, opp: str) -
 
 
 def live_row(state: dict, season: int, team: str, opp: str, home: int, implied: float, spread: float, total: float,
-             backup_qb: int = 0, wind: float | None = None, rain: float | None = None, dome: int = 0,
+             backup_qb: int = 0, qb_pts: float | None = None, wind: float | None = None, rain: float | None = None, dome: int = 0,
              units: dict | None = None, week: int | None = None, ref_total: float = 0.0) -> dict:
     """The same row `build_features` makes, for a game not yet played (form = everything completed so far)."""
     f = _pre(state["forms"], state["season_avg"], state["league"], season, team)
     fo = _pre(state["forms"], state["season_avg"], state["league"], season, opp)
     return {"season": season, "team": team, "opp": opp, "home": home, "implied": implied, "spread": spread, "total": total,
-            "backup_qb": backup_qb, "wind": wind, "rain": rain, "dome": dome,
+            "backup_qb": backup_qb, "qb_pts": (QB_FLAT if backup_qb else 0.0) if qb_pts is None else qb_pts, "wind": wind, "rain": rain, "dome": dome,
             **{f"o_{k}": f["off"].get(k) for k in STATS}, **{f"d_{k}": fo["dfn"].get(k) for k in STATS},
             "o_drives_opp": fo["off"].get("drives"), "games": f["games"],
             **_unit_feats(units or {}, season, False, week or 0, team, opp), "ref_total": ref_total / 2}
@@ -311,7 +317,10 @@ def _weather() -> dict[str, tuple[float | None, float | None]]:
 
 
 BASE_FEATURES = ("o_epa", "o_sr", "o_ppd", "o_drives", "o_proe", "d_epa", "d_sr", "d_ppd", "d_drives", "o_drives_opp",
-                 "home", "backup_qb", "wind6", "rain")
+                 "home", "qb_pts", "wind6", "rain")
+# Decision 0050 (research 34): the yes/no backup-quarterback flag became `qb_pts`, the points the market charges for THIS starter's absence
+# (engine.models.nfl_qb). Held-out 2023-2026 side error 168.69 -> 167.87, 176.02 -> 174.22 on quarterback-change games.
+QB_FLAT = 3.2
 CLUSTER_FEATURES = ("ol_out", "sk_out", "opp_dl_out", "opp_lb_out", "opp_db_out")
 REF_FEATURES = ("ref_total",)
 # Decision 0036: wind and rain at kickoff were fitted on the weather that actually happened (research 18: that was the totals "lead"), so
