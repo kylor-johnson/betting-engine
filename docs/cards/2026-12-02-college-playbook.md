@@ -1,10 +1,10 @@
 # College playbook picks
 
-How these are made: PLAYBOOK.md. Our team points come from the College game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4). Full-game picks: staked, except team totals, tracked, not sent (decision 0044); news picks staked: sourced news Pinnacle has not priced is what clears the bar (decisions 0029, 0044). Props: off. Units: $25; A = 1 unit, B = half a unit; a $0 stake is a paper pick: do not bet it. No cap per game or on the number of bets (decision 0041); a pick Pinnacle has moved against since we first priced it is not issued.
+How these are made: PLAYBOOK.md. Our team points come from the College game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4). Full-game picks: staked, except team totals, tracked, not sent (decision 0044); news picks staked: sourced news Pinnacle has not priced is what clears the bar (decisions 0029, 0044). Props: off. Units: $25; A = 1 unit, B = half a unit; a $0 stake is tracked, not sent: do not bet it. No cap per game or on the number of bets (decision 0041); a pick Pinnacle has moved against since we first priced it is not issued.
 
 **Record:** 19-19-0, -0.62 units at the grade's size (-0.62 staked), closing-line value +0.6% win chance; 7 open.
 
-## Issued (frozen at the number shown; $0 = paper)
+## Issued (frozen at the number shown; $0 = tracked, not sent)
 
 | Pick | Game | Grade | Stake | Don't bet past | Start (MT) | Why |
 |---|---|---|---|---|---|---|
@@ -26,13 +26,13 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Over 54.5 (-110) | North Texas at UTSA | +6.1% | 57.5 / 54.9 / 62.3 | CHECK held: New since yesterday: North Texas starter Tayven Jackson (upper body, missed the UAB win) "is practicing for the Mean Green and is hopeful to play" in the title game at UTSA (RotoWire, citing Haylie Strum of the North Texas Daily, Dec 1, no time given). Neal Brown said Tuesday that the medical staff and Jackson's family will decide. His status is unresolved, not cleared. DraftKings has moved the total up from its 53.5 open, which may already reflect a chance he returns. Pinnacle has no price for this game on today's sheet, so I cannot see what the reference market assumes. An unresolved status is not enough to clear. Hold, and recheck once a decision on Jackson is published. | `401869532|total|over` |
 | Over 38 (-110) | UCLA at Indiana | +4.8% | 40.4 / 37.8 / 45.3 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401869534|total|over` |
 | Over 39.5 (-110) | North Dakota St at New Mexico | +4.2% | 41.5 / 39.5 / 45.2 | Not issued: Pinnacle moved 1.5 against this side since we first priced it (40.5 to 39). | `401874049|total|over` |
-| Buffalo +7 (+100) | Toledo at Buffalo | +2.6% | 6.7 / 7.5 / 4.2 | under the minimum edge | `401869536|side|home` |
+| Over 51 (-110) | Jacksonville St at Liberty | +0.4% | 51.7 / 50.8 / 53.3 | under the minimum edge | `401869535|total|over` |
 
 ## News on this card (adjustments.yaml)
 
 No sourced news entries match games on this card. News is how a shown-only lane gets a staked pick, so an empty section in a busy news week is worth a look.
 
-## Paper lanes ($0, not sent; decision 0036; record in docs/lanes/PAPER-LANES.md)
+## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|

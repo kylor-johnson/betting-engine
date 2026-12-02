@@ -1,4 +1,6 @@
-# CHECK verdicts for the NFL playbook, 2026-12-02 12:34 MT run (earlier verdicts from 07:11 MT kept). Status and reasons only.
+# CHECK verdicts for the NFL playbook, 2026-12-02 14:33 MT run (earlier verdicts from 07:11 and 12:34 MT kept). Status and reasons only.
+# 14:33 run started on Caleb Williams moved from Questionable to Active (full practice, ESPN feed Dec 2 14:05 MT). The engine counts
+# that itself; new hold for the Giants +6.5 row, Jacksonville hold updated.
 # 12:34 run started on Carson Beck (Arizona) moved from Questionable to Doubtful (ESPN feed Dec 2 12:04 MT). No Arizona CHECK row; three
 # rows that had no verdict (Miami-Denver over, Carolina +7, Rams +2.5) get holds below.
 # Run started on Jameis Winston (Giants) added to the injury report as Questionable (ESPN feed Dec 2 05:59 MT, no detail given).
@@ -16,9 +18,19 @@ checks:
   - key: "401873100|side|away"
     verdict: hold
     why: >
-      Nothing new: Caleb Williams is still listed Questionable with an abdomen bruise and said he is "fine" (Jason Lieser, Chicago
-      Sun-Times, ESPN feed Nov 26 15:41 MT), and Trevor Lawrence is active after a full game Sunday (ESPN feed Nov 29 14:51 MT). I found no
-      news that explains a Jacksonville edge or says Pinnacle's Chicago number is wrong. Nothing found is a hold.
+      Update 14:33 MT: Caleb Williams was a full participant in Wednesday's practice and is now listed Active (ESPN feed Dec 2 14:05 MT),
+      which helps Chicago, not Jacksonville. The engine already counts his return in its own entry. Trevor Lawrence is active after a full
+      game Sunday. I found no news that explains a Jacksonville edge. Nothing found is a hold.
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873095|side|home"
+    verdict: hold
+    why: >
+      The market knows something the model gets wrong. Brock Purdy (ankle) practises in a limited way Wednesday (Matt Maiocco, NBC Sports
+      Bay Area, ESPN feed Dec 2 12:27 MT) and Mac Jones (ankle) is expected to be limited too (Cam Inman, Mercury News, ESPN feed Dec 2
+      12:30 MT). DraftKings opened Giants +5.5 and is +6.5 now, so the number has moved toward San Francisco, which fits a real chance
+      Purdy plays. Our lower number leans on the engine's entry for Jones being Questionable with an unknown backup, but if Jones sits the
+      likelier replacement is Purdy, the better passer. J.J. McCarthy is Active for the Giants and Jameis Winston (minor hamstring) is
+      expected to be available (Jordan Raanan, ESPN feed Dec 2 09:09 MT). Nothing says the market is wrong.
     source: "https://www.espn.com/nfl/injuries"
   - key: "401873099|side|home"
     verdict: hold

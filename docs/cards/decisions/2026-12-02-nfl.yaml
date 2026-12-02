@@ -1,7 +1,9 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Run at 12:34 MT on Carson Beck moved to Doubtful: he (back) will not practice Wednesday and Mike LaFleur said Arizona is proceeding as
+  Run at 14:33 MT on Caleb Williams moved from Questionable to Active: he was a full participant in Wednesday's practice (ESPN feed
+  Dec 2 14:05 MT). The engine prices his return itself and Pinnacle has not moved since, so no typed entry; no side on the sheet is
+  flagged. Earlier note: run at 12:34 MT on Carson Beck moved to Doubtful: he (back) will not practice Wednesday and Mike LaFleur said Arizona is proceeding as
   if Kedon Slovis starts against the Eagles (Darren Urban, Cardinals site, ESPN feed Dec 2 12:04 MT). Beck has already missed two games,
   Josh Johnson started Sunday and Slovis finished it, and Pinnacle's Cardinals +4.5 (DraftKings opened +3.5) prices a backup, so no entry
   and no flag. Earlier note: run at 07:11 MT on Jameis Winston added to the Giants' injury report as Questionable (ESPN feed Dec 2 05:59 MT, no detail given).
@@ -13,9 +15,9 @@ decisions:
     side: away
     status: Pass
     why_pass: >
-      Kept from yesterday and not flagged this morning. Flagged earlier only by the price. I looked for quarterback or injury news behind it
-      and found none new. Caleb Williams is still Questionable with an abdomen bruise and said he is "fine" (Chicago Sun-Times, ESPN feed
-      Nov 26 15:41 MT); Trevor Lawrence played a full game Sunday. A price gap with no news is not a reason.
+      Kept from yesterday and not flagged. Flagged earlier only by the price. The only new news helps Chicago: Caleb Williams was a full
+      participant Wednesday and is now Active (ESPN feed Dec 2 14:05 MT). Trevor Lawrence played a full game Sunday. I found no news that
+      favours Jacksonville, and a price gap with no news is not a reason.
   - game: "Cincinnati Bengals at Cleveland Browns"
     market: spread
     side: home
