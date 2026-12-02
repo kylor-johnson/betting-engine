@@ -1,13 +1,13 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Wed Dec 2, 8:39 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Wed Dec 2, 10:22 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
 | **Model** (every staked pick, at the stake and number sent) | 78 sent, 70 graded | 33-37-0 | -3.26u (−$85.16) | 38 units ($1,125.00) recommended in all; luck range ±8.28u (±$269.37) |
-| **Model, paper picks** (not sent; graded at the stake they would carry) | 5 issued, 3 graded | 3-0-0 | +1.32u (+$33.01) | not sent: tracked lanes, holds, a stop |
+| **Model, paper picks** (not sent; graded at the stake they would carry) | 6 issued, 3 graded | 3-0-0 | +1.32u (+$33.01) | not sent: tracked lanes, holds, a stop |
 | **You, on the model's picks** | 83 | 33-34 | −$122.82 | followed 58 of 78 picks |
 | **You, your own bets** | 93 | 53-36 | +$132.52 | not on the model's list |
 | **You, everything** | 180 (22 open) | 86-70 | +$9.70 | the account's own grading |
@@ -79,8 +79,8 @@ Spreads, totals and team totals, all sports, after the price (the scale above). 
 | Tue 11:32 AM | College | Over 38.5 | -110 | Over 39.5 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $36.6 vs $12.5 sent, 3 wagers on it | open, $12 at risk; W +$11.36; W +$11.00 |
 | Tue 11:32 AM | College | Over 37 | -110 | Over 37.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $48 vs $12.5 sent, 4 wagers on it | open, $12 at risk; L −$12.50; L −$12.50; L −$11.00 |
 | Tue 12:32 PM | NBA | Orlando Magic team total over 105 | -115 | Orlando Magic team total over 105.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
-| Wed 8:02 AM | NBA | Los Angeles Clippers team total over 111 | -115 | Los Angeles Clippers team total over 111 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $50 vs $12.5 sent, 2 wagers on it | L −$25.00; open, $25 at risk |
 | Wed 8:02 AM | NFL | Under 55.5 | -110 | Under 55 | ½ unit ($25) | L (-0.50 units, −$25.00) | bet: same number | L −$25.00 |
+| Wed 8:02 AM | NBA | Los Angeles Clippers team total over 111 | -115 | Los Angeles Clippers team total over 111 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $50 vs $12.5 sent, 2 wagers on it | L −$25.00; open, $25 at risk |
 | Wed 9:02 AM | NBA | Charlotte Hornets team total over 112.5 | -115 | Charlotte Hornets team total over 113 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $50 vs $12.5 sent, 2 wagers on it | L −$25.00; open, $25 at risk |
 | Wed 9:14 AM | College | Over 39.5 | -110 | Over 40 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; L −$12.50 |
 | Wed 9:14 AM | College | Virginia +3 | -110 | Virginia +3 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $24.5 vs $12.5 sent, 2 wagers on it | open, $12 at risk; W +$11.36 |

@@ -5,7 +5,7 @@ checks:
     source: "https://www.espn.com/nba/injuries"
   - key: "401910076|total|over"
     verdict: hold
-    why: "Detroit ruled out Jalen Duren (hamstring, feed Dec 1 16:53 MT) and lists Cade Cunningham (knee), Kevin Huerter (calf) and Paul Reed (wrist) as questionable (feed Dec 1 15:22 MT). Memphis is without Jerami Grant, Cameron Boozer, GG Jackson and Scotty Pippen Jr., is on the second night of a back-to-back, and Zach Edey sat Tuesday with an ankle (feed Dec 2 07:55 MT). Pinnacle's 216.5 matches DraftKings' opener, so the news was known when the line was set. Absences on both sides point to fewer points, not more; nothing sourced supports the over."
+    why: "Detroit ruled out Jalen Duren (hamstring, feed Dec 1 16:53 MT) and lists Cade Cunningham (knee), Kevin Huerter (calf) and Paul Reed (wrist) as questionable (feed Dec 1 15:22 MT). Memphis is without Jerami Grant, Cameron Boozer, GG Jackson and Scotty Pippen Jr., is on the second night of a back-to-back, and Zach Edey sat Tuesday with an ankle (feed Dec 2 07:55 MT). Pinnacle's 216.5 matches DraftKings' opener, so the news was known when the line was set. Absences on both sides point to fewer points, not more; nothing sourced supports the over. The 10:00 MT run's trigger had Jerami Grant and Cameron Boozer leaving the official report, but the ESPN feed still has Grant re-evaluated two weeks from Nov 23 and Boozer four weeks from Nov 23, and the official PDF did not load, so neither return is confirmed."
     source: "https://www.espn.com/nba/injuries"
   - key: "401910088|team_total|away_over"
     verdict: hold
