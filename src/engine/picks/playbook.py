@@ -230,8 +230,8 @@ def tracked_market(st: dict, market: str) -> bool:
 
 # The largest news adjustment the playbook accepts, in points (decision 0036). Above it the entry counts for nothing and the card says so:
 # the agent sizes news, code owns the number, and one typed entry must not be able to make a pick by itself. NFL starter out is his own
-# value (research 34, `_news_cap`); a college starter about 4, a weak passer about 5 (research 21, 22); an NBA star roughly 3 to 6 (agent guide, untested).
-MAX_NEWS_POINTS = {"NFL": 3.0, "College": 5.5, "NBA": 4.0}
+# value (research 34, `_news_cap`); a college starter about 4, a weak passer about 5 (research 21, 22); an NBA regular about 1.5, a true star 4 to 6 (research 35).
+MAX_NEWS_POINTS = {"NFL": 3.0, "College": 5.5, "NBA": 6.0}   # NBA 6 since decision 0053 (a true star, research 35)
 # Decision 0050 (research 34): an NFL spread entry may go up to the team's starter value (engine.models.nfl_qb, `engine qb-value`) plus
 # this margin, so a star quarterback ruled out can be sized at what the market charges for him (4 to 6 points), not 3.
 NFL_QB_MARGIN = 1.5
