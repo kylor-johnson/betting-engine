@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from statistics import mean
@@ -27,6 +28,7 @@ CACHE = config.DATA / "models" / "nfl_qb_value.json"
 A, B = 1.9, 0.445                 # research 34, fitted 2016-2022
 K, PRIOR = 250.0, -0.10           # shrink toward a backup level (declared before looking, not searched)
 FLAT = 3.2                        # 2016-2022 average, for a backup start the per-quarterback rule cannot size
+TOTAL_A, TOTAL_B = 1.35, 0.329    # research 34b: the closing total drops 2.4 points on average when a starter sits, more for a bigger gap
 SHARE, MIN_PRIOR = 0.6, 2         # established starter: 60%+ of the team's earlier starts this season, over 2+ games
 # Chance the starter sits, by status (research 34: starters listed on the final report, 2018-2026). Questionable started 56%.
 SITS = {"Out": 1.0, "Injured Reserve": 1.0, "Suspension": 1.0, "Doubtful": 0.91, "Questionable": 0.44}
@@ -40,6 +42,11 @@ FRESH_HOURS = 6
 def points(q_starter: float, q_replacement: float, dropbacks: float) -> float:
     """What the market moves the spread when the starter sits, in the team's points (never below 0)."""
     return max(0.0, A + B * (q_starter - q_replacement) * dropbacks)
+
+
+def total_points(q_starter: float, q_replacement: float, dropbacks: float) -> float:
+    """What the market takes off the game total when the starter sits (research 34b; never below 0)."""
+    return max(0.0, TOTAL_A + TOTAL_B * (q_starter - q_replacement) * dropbacks)
 
 
 def _dropbacks(first: int, last: int) -> list[tuple]:
@@ -148,6 +155,11 @@ def build() -> dict:
                        for q, n in others.items()), key=lambda x: -x["dropbacks"])
         tab[team] = {"starter": st["names"].get(cur, cur), "starter_id": cur, "starter_epa": round(qs, 3), "dropbacks": round(db, 1),
                      "others": alts[:4], "last_game": st["last_game"].get((s, team)), **_with_backup(qs, db, alts, set())}
+        usual = max(starts, key=starts.get)
+        if usual != cur and starts[usual] >= 3:     # the season's usual starter is not the current one: he may come back
+            qu = st["quality"](usual, s)
+            tab[team]["usual"] = {"name": st["names"].get(usual, usual), "epa": round(qu, 3), "starts": starts[usual],
+                                  "points": round(points(qu, qs, db), 1), "total": round(total_points(qu, qs, db), 1)}
     out = {"stamp": _stamp(), "built_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "season": season,
            "rule": f"{A} + {B} x EPA-per-dropback gap x dropbacks a game (research 34)", "games": gv, "table": tab}
     CACHE.parent.mkdir(parents=True, exist_ok=True)
@@ -179,7 +191,8 @@ def _with_backup(qs: float, db: float, alts: list[dict], unavailable: set[str]) 
     from engine.models.props import norm_name
     bk = next((a for a in alts if norm_name(a["name"]) not in unavailable), None)
     qb = bk["epa"] if bk else PRIOR
-    return {"backup": bk["name"] if bk else "unknown backup", "backup_epa": round(qb, 3), "points": round(points(qs, qb, db), 1)}
+    return {"backup": bk["name"] if bk else "unknown backup", "backup_epa": round(qb, 3), "points": round(points(qs, qb, db), 1),
+            "total": round(total_points(qs, qb, db), 1)}
 
 
 _NAMES: dict | None = None
@@ -212,7 +225,68 @@ def table() -> dict:
     return build()["table"]
 
 
-# ---------- quarterback news, priced by the engine ----------
+
+
+# ---------- quarterback news, priced by the engine (decisions 0050, 0051) ----------
+#
+# Each quarterback who matters this week (a team's current starter, and its usual starter if he is out and may come back) gets a timeline:
+# ESPN status changes, reporter posts (playing / not playing / uncertain) and practice reports, oldest first. After every event the chance he
+# sits (starter) or plays (returning starter) is worked out again. The news in an event is the CHANGE in that chance, so a Wednesday
+# "did not practice" on a Questionable starter adds only what it changes, and an upgrade from Questionable to Out adds only the rest.
+# Only changes in the last FRESH_HOURS count as unpriced news; everything older is one "priced" entry, and the model counts him out.
+
+PRACTICE = (("dnp", re.compile(r"did not practice|didn'?t practice|\bdnp\b|sat out (?:of )?practice|missed practice|absent from practice|"
+                               r"not (?:seen )?at (?:\w+ )?practice|did not participate")),
+            ("full", re.compile(r"full practice|practiced fully|full participa|fully participat|practiced in full|full go")),
+            ("limited", re.compile(r"\blimited\b")))
+# Research 34b, 2018-2026 final reports, established starters. Starter who played last week: Questionable started 89% after a full last
+# practice (19), 55% limited (78), 40% did not practice (10), 56% overall. Returning from a missed game: Questionable 50% full (8), 31%
+# limited (36); off the report after a full practice 70% (61); Doubtful 10%; Out 0%.
+STARTER_SITS = {"full": 0.11, "limited": 0.45, "dnp": 0.60, None: 0.44}
+RETURN_PLAYS = {"full": 0.50, "limited": 0.31, "dnp": 0.0, None: 0.35}
+RETURN_ACTIVE = 0.70
+SERIOUS = ("Out", "Injured Reserve", "Suspension")
+
+
+def practice_level(headline: str) -> str | None:
+    h = str(headline).lower()
+    if "practic" not in h and "dnp" not in h:
+        return None
+    if "will practice" in h or "expected to practice" in h or "practice window" in h or "practice squad" in h:
+        return None
+    for level, rx in PRACTICE:
+        if rx.search(h):
+            return level
+    return None
+
+
+def sit_chance(status: str | None, level: str | None, reporter: str | None) -> float:
+    """Chance a starter who played last week sits."""
+    if reporter == "not playing":
+        return 1.0
+    if reporter == "playing":
+        return 0.0
+    if status in SERIOUS:
+        return 1.0
+    if status == "Doubtful":
+        return SITS["Doubtful"]
+    if status == "Questionable":
+        return STARTER_SITS.get(level, STARTER_SITS[None])
+    return 0.0
+
+
+def play_chance(status: str | None, level: str | None, reporter: str | None, was_listed: bool) -> float:
+    """Chance a usual starter who missed time plays this week."""
+    if reporter == "playing":
+        return 1.0
+    if reporter == "not playing" or status in SERIOUS:
+        return 0.0
+    if status == "Doubtful":
+        return 0.10
+    if status == "Questionable":
+        return RETURN_PLAYS.get(level, RETURN_PLAYS[None])
+    return RETURN_ACTIVE if was_listed else 0.0
+
 
 def _mt(ts: datetime) -> str:
     from zoneinfo import ZoneInfo
@@ -222,81 +296,175 @@ def _mt(ts: datetime) -> str:
 RELIEF_DROPBACKS = 5     # another quarterback with this many dropbacks in the starter's last game = he left it (hurt or benched)
 
 
-def _not_after_injury_game(v: dict, ts):
-    """If the starter left his last game, the news broke then (the TV audience saw it), not when a report or post came later: the news time
-    is moved back to about the end of that game (kickoff + 3.5 hours). Pinnacle then has no line from before it, so nothing is counted."""
+def _injury_game_end(v: dict):
+    """If the starter left his last game, about when that game ended (kickoff + 3.5 hours, UTC, naive): the TV audience saw it then."""
     lg = v.get("last_game") or {}
     if lg.get("relief_dropbacks", 0) < RELIEF_DROPBACKS:
-        return ts
+        return None
     from zoneinfo import ZoneInfo
     try:
-        end = (datetime.fromisoformat(f"{lg['day']} {lg['time']}").replace(tzinfo=ZoneInfo("America/New_York")) + timedelta(hours=3.5))
+        end = datetime.fromisoformat(f"{lg['day']} {lg['time']}").replace(tzinfo=ZoneInfo("America/New_York")) + timedelta(hours=3.5)
     except (KeyError, ValueError):
-        return ts
-    end = end.astimezone(timezone.utc).replace(tzinfo=None)
-    return end if ts is None or end < ts else ts
+        return None
+    return end.astimezone(timezone.utc).replace(tzinfo=None)
 
 
-def starter_status(con, tab: dict, now: datetime) -> dict[str, dict]:
-    """team abbreviation -> {player, status, sits, news_utc, source, why} for each team whose CURRENT starter (the table's) has a status that
-    matters. ESPN's status and when it changed to that (injury_changes); a reporter post newer than that overrides it ("not playing" = sits,
-    "playing" = plays). A status first stored before the change log began has no time, so it cannot be shown unpriced and counts for nothing."""
-    from engine.models.props import TEAM_NAMES, norm_name
-    abbr = {v: k for k, v in TEAM_NAMES.items()}           # nflverse abbreviation -> Wagerhouse name
-    by_name = {norm_name(v["starter"]): t for t, v in tab.items()}
-    have = {r[0] for r in con.execute("SELECT table_name FROM information_schema.tables").fetchall()}
-    out: dict[str, dict] = {}
+def _nflverse_practice() -> dict[str, str]:
+    """Normalized QB name -> last practice level on this season's latest nflverse injury report (no time on it: baseline only)."""
+    import duckdb
+    from engine.models.props import norm_name
+    files = sorted(RAW.glob("injuries_*.parquet"))
+    if not files:
+        return {}
+    try:
+        rows = duckdb.connect().sql(f"""SELECT full_name, practice_status FROM read_parquet('{files[-1]}')
+                                        WHERE position = 'QB' AND week = (SELECT max(week) FROM read_parquet('{files[-1]}'))""").fetchall()
+    except Exception:
+        return {}
+    m = {"Did Not Participate In Practice": "dnp", "Limited Participation in Practice": "limited", "Full Participation in Practice": "full"}
+    return {norm_name(n): m[p] for n, p in rows if p in m}
+
+
+def timeline(con, name: str, now: datetime, have: set[str], baseline_level: str | None = None) -> tuple[dict, list]:
+    """(state at the window start, events) for one quarterback. Events: (ts naive UTC, kind, value, source, why), oldest first."""
+    from engine.models.props import norm_name
+    n = norm_name(name)
+    since = (now - timedelta(days=MAX_AGE_DAYS)).replace(tzinfo=None)
+    base = {"status": None, "level": baseline_level, "reporter": None, "listed": False}
+    ev = []
     if "injury_status" in have:
-        for pid, name, status in con.execute("SELECT player_id, name, status FROM injury_status WHERE pos = 'QB'").fetchall():
-            t = by_name.get(norm_name(name))
-            if not t or status not in SITS:
-                continue
-            ts = None
-            if "injury_changes" in have:
-                # when he FIRST went onto the report in this spell (not-listed or healthy -> any status that matters): an upgrade from
-                # Questionable to Out is not new news, the market moved on the first report (Tyler Shough, Dec 2)
-                ph = ",".join("?" * len(SITS))
-                row = con.execute(f"SELECT max(ts_utc) FROM injury_changes WHERE player_id = ? AND new_status IN ({ph}) "
-                                  f"AND (old_status IS NULL OR old_status NOT IN ({ph}))", [pid, *SITS, *SITS]).fetchone()
-                ts = row[0] if row else None
-            out[t] = {"player": name, "status": status, "sits": SITS[status], "news_utc": ts, "source": "https://www.espn.com/nfl/injuries",
-                      "why": f"ESPN lists {name} {status}"}
+        cur = [s for nm, s in con.execute("SELECT name, status FROM injury_status WHERE pos = 'QB'").fetchall() if norm_name(nm) == n]
+        changes = []
+        if "injury_changes" in have:
+            changes = [r for r in con.execute("SELECT ts_utc, name, old_status, new_status, comment FROM injury_changes WHERE pos = 'QB' "
+                                              "ORDER BY ts_utc").fetchall() if norm_name(r[1]) == n]
+        before = [c for c in changes if c[0] < since]
+        inside = [c for c in changes if c[0] >= since]
+        if before:
+            base["status"] = before[-1][3]
+        elif inside:
+            base["status"] = inside[0][2]
+        elif cur:
+            base["status"] = cur[0]
+        if not inside and cur:
+            base["status"] = cur[0]           # no change this window: ESPN's current status is the truth
+        for ts, _, old, new, comment in inside:
+            ev.append((ts, "status", new, "https://www.espn.com/nfl/injuries", f"ESPN: {old or 'not listed'} to {new}"))
     if "player_news" in have:
-        since = (now - timedelta(days=MAX_AGE_DAYS)).replace(tzinfo=None)
-        posts = defaultdict(list)
-        for name, sig, src_ts, posted, url, src, head in con.execute(
-                "SELECT player, signal, source_utc, posted_utc, coalesce(source_url, url), source, headline FROM player_news "
-                "WHERE sport = 'NFL' AND position = 'Quarterback' AND signal IN ('playing', 'not playing', 'uncertain') AND posted_utc >= ? "
-                "ORDER BY coalesce(source_utc, posted_utc)", [since]).fetchall():
-            t = by_name.get(norm_name(name))
-            if t:
-                posts[t].append((src_ts or posted, sig, name, url, src, head))
-        for t, ps in posts.items():
-            last_play = max((p[0] for p in ps if p[1] == "playing"), default=None)
-            spell = [p for p in ps if p[1] != "playing" and (last_play is None or p[0] > last_play)]
-            decisive = [p for p in ps if p[1] in ("playing", "not playing")]
-            cur = out.get(t)
-            latest = decisive[-1] if decisive else None
-            if latest and (cur is None or cur["news_utc"] is None or latest[0] > cur["news_utc"]):
-                ts, sig, name, url, src, head = latest
-                out[t] = {"player": name, "status": f"reported {sig}", "sits": 1.0 if sig == "not playing" else 0.0, "news_utc": ts,
-                          "source": url or "https://www.nbcsports.com/fantasy/football/player-news",
-                          "why": f"{src or 'a reporter'}: \"{' '.join(str(head).split())}\""}
-            # the news broke at the FIRST report of this spell (an "uncertain" post counts), not at the latest or most decisive one
-            if spell and t in out and out[t]["sits"] and (out[t]["news_utc"] is None or spell[0][0] < out[t]["news_utc"]):
-                out[t]["news_utc"] = spell[0][0]
-                out[t]["why"] += f" (first reported {_mt(spell[0][0])} by {spell[0][4] or 'a reporter'})"
-        for t in out:
-            out[t]["news_utc"] = _not_after_injury_game(tab[t], out[t]["news_utc"])
-    for t in out:
-        out[t]["team_name"] = abbr.get(t)
+        rows = con.execute("SELECT coalesce(source_utc, posted_utc), signal, headline, coalesce(source_url, url), source, player FROM player_news "
+                           "WHERE sport = 'NFL' AND posted_utc >= ? ORDER BY 1", [since]).fetchall()
+        for ts, sig, head, url, src, player in rows:
+            if norm_name(str(player)) != n:
+                continue
+            who = f"{src or 'a reporter'}: \"{' '.join(str(head).split())}\""
+            lvl = practice_level(head)
+            if lvl:
+                ev.append((ts, "practice", lvl, url, who))
+            elif sig in ("playing", "not playing", "uncertain"):
+                ev.append((ts, "reporter", sig, url, who))
+    ev.sort(key=lambda e: e[0])
+    return base, ev
+
+
+def _walk_chances(base: dict, ev: list, chance, week_start=None) -> list[tuple]:
+    """[(ts, chance, source, why)] starting with (None, chance at the window start, ...). Practice levels and reporter calls belong to one
+    game week: they reset when the team's last game ended (`week_start`); ESPN's status carries over."""
+    st = dict(base)
+    if st["status"] in SITS:
+        st["listed"] = True
+    out = [(None, chance(st), None, None)]
+    reset = week_start is None
+    for ts, kind, val, src, why in ev:
+        if not reset and ts > week_start:
+            st["level"], st["reporter"], reset = None, None, True
+            out.append((week_start, chance(st), None, "a new game week (last week's practice and reports no longer apply)"))
+        if kind == "status":
+            st["status"], st["reporter"] = val, None
+            if val in SITS:
+                st["listed"] = True
+        elif kind == "practice":
+            st["level"] = val
+        elif val == "uncertain":
+            st["reporter"] = None
+            if st["status"] not in SITS:
+                st["status"] = "Questionable"
+                st["listed"] = True
+        else:
+            st["reporter"] = val
+        out.append((ts, chance(st), src, why))
+    if not reset:
+        st["level"], st["reporter"] = None, None
+        out.append((week_start, chance(st), None, "a new game week (last week's practice and reports no longer apply)"))
+    return out
+
+
+def _game_end(v: dict):
+    """When the team's last game ended (kickoff + 3.5 hours, UTC, naive)."""
+    lg = v.get("last_game") or {}
+    from zoneinfo import ZoneInfo
+    try:
+        end = datetime.fromisoformat(f"{lg['day']} {lg['time']}").replace(tzinfo=ZoneInfo("America/New_York")) + timedelta(hours=3.5)
+    except (KeyError, ValueError):
+        return None
+    return end.astimezone(timezone.utc).replace(tzinfo=None)
+
+
+def _date_back_to_injury_game(ch: list, injury_end) -> list:
+    """The starter left his last game: every later rise in his chance to sit is the same injury, which the TV audience saw, so it is dated
+    to the end of that game (and is priced by now). A fall (he is reported playing) keeps its own time: that is news."""
+    if injury_end is None:
+        return ch
+    out = [ch[0]]
+    for i in range(1, len(ch)):
+        ts, c, src, why = ch[i]
+        if ts is not None and ts > injury_end and c > ch[i - 1][1]:
+            ts = injury_end
+        out.append((ts, c, src, why))
+    return out
+
+
+def unavailable(con) -> set[str]:
+    """Normalized names of quarterbacks ESPN lists with any status that matters: none of them is counted as the replacement."""
+    from engine.models.props import norm_name
+    try:
+        return {norm_name(n) for n, s in con.execute("SELECT name, status FROM injury_status WHERE pos = 'QB'").fetchall() if s in SITS}
+    except Exception:
+        return set()
+
+
+def news(con, tab: dict, now: datetime) -> dict[str, list[dict]]:
+    """team abbreviation -> list of {role, player, chance, value, total, events: [(ts, chance, source, why)]} for its current starter and,
+    if he missed time, its usual starter."""
+    from engine.models.props import norm_name
+    have = {r[0] for r in con.execute("SELECT table_name FROM information_schema.tables").fetchall()}
+    unav = unavailable(con)
+    prac = _nflverse_practice()
+    out: dict[str, list[dict]] = {}
+    for team, v in tab.items():
+        b = _with_backup(v["starter_epa"], v["dropbacks"], v.get("others") or [], unav)
+        wk = _game_end(v)
+        base, ev = timeline(con, v["starter"], now, have, prac.get(norm_name(v["starter"])))
+        ch = _walk_chances(base, ev, lambda s: sit_chance(s["status"], s["level"], s["reporter"]), wk)
+        ch = _date_back_to_injury_game(ch, _injury_game_end(v))
+        rows = [{"role": "starter", "player": v["starter"], "value": b["points"], "total": b["total"], "events": ch,
+                 "what": f"{v['starter']} is worth {b['points']:g} points over {b['backup']} (EPA a dropback {v['starter_epa']:+.3f} "
+                         f"against {b['backup_epa']:+.3f}, research 34)", "kind": "sits"}]
+        u = v.get("usual")
+        if u:
+            base, ev = timeline(con, u["name"], now, have, prac.get(norm_name(u["name"])))
+            ch = _walk_chances(base, ev, lambda s: play_chance(s["status"], s["level"], s["reporter"], s["listed"]), wk)
+            if base["status"] in SITS or any(e[1] == "status" and e[2] in SITS for e in ev):    # injured, not benched
+                rows.append({"role": "returning", "player": u["name"], "value": u["points"], "total": u["total"], "events": ch,
+                             "what": f"{u['name']} is worth {u['points']:g} points over {v['starter']} (EPA a dropback {u['epa']:+.3f} "
+                                     f"against {v['starter_epa']:+.3f}, research 34)", "kind": "plays"})
+        out[team] = rows
     return out
 
 
 def auto_entries(con, matchups: list[tuple[str, str, datetime]], now: datetime, typed: list[dict] | None = None) -> tuple[list[dict], list[str]]:
-    """adjustments-style spread entries for quarterback news on each upcoming game's teams, sized by the engine (decision 0050).
-    matchups: (home, away, kickoff UTC) as Wagerhouse names them. A typed `adjustments.yaml` spread entry for the same game and team wins
-    (no double count). Returns (entries, notes)."""
+    """adjustments-style entries for quarterback news on each upcoming game's teams, sized by the engine (decisions 0050, 0051): a spread
+    entry per team and a total entry per game for every change in a quarterback's chance to play. Changes older than FRESH_HOURS are one
+    entry marked not fresh (priced). A typed `adjustments.yaml` spread entry for the same game and team, or total entry for the game, wins."""
     from engine.models.props import TEAM_NAMES
     from engine.odds import espn
     try:
@@ -304,35 +472,46 @@ def auto_entries(con, matchups: list[tuple[str, str, datetime]], now: datetime, 
     except Exception as e:
         return [], [f"quarterback values unavailable ({type(e).__name__}: {e}); quarterback news not priced by the engine"]
     try:
-        status = starter_status(con, tab, now)
+        allnews = news(con, tab, now)
     except Exception as e:      # no database or no news tables: no engine entries, said in the notes
         return [], [f"quarterback news not read ({type(e).__name__}); quarterback news not priced by the engine"]
-    unav = unavailable(con)
-    taken = {(espn.norm(str(a.get("game"))), espn.norm(str(a.get("team")))) for a in (typed or []) if a.get("market") == "spread"}
+    typed = typed or []
+    taken = {(espn.norm(str(a.get("game"))), espn.norm(str(a.get("team")))) for a in typed if a.get("market") == "spread"}
+    taken_tot = {espn.norm(str(a.get("game"))) for a in typed if a.get("market") == "total"}
+    nowx = now.replace(tzinfo=None)
     out, notes = [], []
     for home, away, kick in matchups:
         game = f"{away} at {home}"
         for team in (home, away):
-            ab = TEAM_NAMES.get(team)
-            s = status.get(ab)
-            if not s or not s["sits"]:
-                continue
-            if (espn.norm(game), espn.norm(team)) in taken:
-                notes.append(f"{team}: {s['why']}; the typed adjustments.yaml entry is used instead of the engine's")
-                continue
-            ts = s["news_utc"]
-            if ts is not None and (kick.replace(tzinfo=None) - ts) > timedelta(days=MAX_AGE_DAYS):
-                continue
-            fresh = ts is not None and (now.replace(tzinfo=None) - ts) <= timedelta(hours=FRESH_HOURS)
-            v = {**tab[ab], **_with_backup(tab[ab]["starter_epa"], tab[ab]["dropbacks"], tab[ab].get("others") or [], unav)}
-            pts = round(v["points"] * s["sits"], 1)
-            if pts <= 0:
-                continue
-            chance = "" if s["sits"] >= 1 else f" x {s['sits']:.0%} chance he sits"
-            out.append({"game": game, "team": team, "market": "spread", "points": -pts, "auto": True,
-                        "reason": (f"Engine quarterback value (decision 0050): {s['why']}. {v['starter']} is worth {v['points']:g} points over "
-                                   f"{v['backup']} (EPA a dropback {v['starter_epa']:+.3f} against {v['backup_epa']:+.3f}, research 34){chance}."),
-                        "source": s["source"], "added": _mt(now.replace(tzinfo=None)),
-                        "news_at": _mt(ts) if fresh else None, "fresh": fresh,
-                        "first_news": _mt(ts) if ts is not None else "unknown"})
+            for q in allnews.get(TEAM_NAMES.get(team), []):
+                ev = q["events"]
+                sign = -1 if q["role"] == "starter" else 1
+                stale = [e for e in ev if e[0] is None or nowx - e[0] > timedelta(hours=FRESH_HOURS)]
+                fresh = [e for e in ev if e[0] is not None and nowx - e[0] <= timedelta(hours=FRESH_HOURS)]
+                parts = []
+                last = stale[-1][1] if stale else 0.0
+                if last:
+                    first = next((e[0] for e in ev[1:] if e[0] is not None and e[2] is not None), None)
+                    told = [e for e in stale if e[2] is not None]          # the last real report, not a new-week marker
+                    parts.append((last, False, first, told[-1][2] if told else None, told[-1][3] if told else "status before this week's log"))
+                prev = last
+                for ts, c, src, why in fresh:
+                    if abs(c - prev) > 0.005:
+                        parts.append((c - prev, True, ts, src, why))
+                    prev = c
+                for delta, is_fresh, ts, src, why in parts:
+                    chance = f"{abs(delta):.0%} {'more' if delta > 0 else 'less'} chance he {q['kind'][:-1]}s" if is_fresh else \
+                             f"{delta:.0%} chance he {q['kind'][:-1]}s"
+                    reason = f"Engine quarterback value (decisions 0050, 0051): {why}. {q['what']}; {chance}."
+                    common = {"game": game, "team": team, "auto": True, "role": q["role"], "fresh": is_fresh, "source": src or "https://www.espn.com/nfl/injuries",
+                              "added": _mt(nowx), "news_at": _mt(ts) if is_fresh else None, "first_news": _mt(ts) if ts is not None else "before the log",
+                              "reason": reason}
+                    sp = round(sign * q["value"] * delta, 1)
+                    if sp and (espn.norm(game), espn.norm(team)) not in taken:
+                        out.append({**common, "market": "spread", "points": sp})
+                    tot = round(sign * q["total"] * delta, 1)
+                    if tot and espn.norm(game) not in taken_tot:
+                        out.append({**common, "market": "total", "points": tot})
+                if parts and (espn.norm(game), espn.norm(team)) in taken:
+                    notes.append(f"{team}: quarterback news; the typed adjustments.yaml entry is used instead of the engine's")
     return out, notes

@@ -488,26 +488,32 @@ def cmd_scorecard(args) -> int:
 
 
 def cmd_qb_value(args) -> int:
-    """What each NFL team's current starter is worth to the spread (research 34, decision 0050), and any quarterback news the engine is pricing."""
+    """What each NFL team's current starter is worth to the spread and total (research 34, decisions 0050 and 0051), and the quarterback news
+    the engine is pricing: each starter's chance to sit (and a returning starter's chance to play) after every report this week."""
     from datetime import datetime, timezone
     from engine.models import nfl_qb
     tab = nfl_qb.table()
     con = _db.connect(config.DB, read_only=True)
     try:
-        unavailable = nfl_qb.unavailable(con)
-        status = nfl_qb.starter_status(con, tab, datetime.now(timezone.utc))
+        news = nfl_qb.news(con, tab, datetime.now(timezone.utc))
     finally:
         con.close()
-    print(f"NFL quarterback values ({nfl_qb.A} + {nfl_qb.B} x EPA-a-dropback gap x dropbacks a game; research 34). Points = how much the "
-          "spread moves against the team if the starter sits. Size an adjustments.yaml entry at this number.")
+    print(f"NFL quarterback values (research 34). Spread points = {nfl_qb.A} + {nfl_qb.B} x EPA-a-dropback gap x dropbacks a game; total points "
+          f"= {nfl_qb.TOTAL_A} + {nfl_qb.TOTAL_B} x the same. How much the spread and the total move if the starter sits. Size an "
+          "adjustments.yaml entry at these numbers.")
     rows = []
     for team, v in tab.items():
-        b = nfl_qb._with_backup(v["starter_epa"], v["dropbacks"], v.get("others") or [], unavailable)
-        s = status.get(team)
-        news = f"{s['status']} ({s['sits']:.0%} chance he sits)" if s else ""
-        rows.append((b["points"], team, v["starter"], v["starter_epa"], b["backup"], b["backup_epa"], news))
-    for p, team, st, se, bk, be, news in sorted(rows, reverse=True):
-        print(f"{team:4} {st:22} {se:+.3f}  backup {bk:22} {be:+.3f}  {p:4.1f} points  {news}")
+        qs = news.get(team) or []
+        st = qs[0] if qs else {"value": v["points"], "total": v.get("total", 0), "events": [(None, 0.0, None, None)]}
+        now_c = st["events"][-1][1]
+        line = f"{team:4} {v['starter']:22} {v['starter_epa']:+.3f}  {st['value']:4.1f} spread  {st['total']:4.1f} total"
+        if now_c:
+            line += f"  now {now_c:.0%} chance he sits ({st['events'][-1][3]})"
+        for q in qs[1:]:
+            line += f"\n     returning: {q['player']} worth {q['value']:g} spread, {q['total']:g} total; now {q['events'][-1][1]:.0%} chance he plays"
+        rows.append((st["value"], line))
+    for _, line in sorted(rows, key=lambda r: -r[0]):
+        print(line)
     return 0
 
 

@@ -95,3 +95,32 @@ Bears −7.7. This week's Jaguars hold is not a quarterback problem: Lawrence is
 `scripts/research34/nfl_qb_research.py` (A, B, C), `nfl_qb_model_test.py` (model swap), `nfl_qb_table.py` (2026 table). Data: nflverse
 games (closing spread, starting quarterbacks), play-by-play 2015-2026 (dropback EPA by quarterback), injury reports 2018-2026, ESPN BET
 openers 2023+ (`data.nosync/raw/espn`).
+
+## 34b. Totals, practice reports and returning starters (Dec 2, Kylor: "do it build and include")
+
+**Totals.** When a starter sits, the closing total sits **2.4 points** below the market's ratings (580 team-games, 2016-2026, standard
+error 0.11; ridge per season, scoring and allowing per team, on clean games). It grows with the quality gap: 1.2 (like-for-like backup),
+2.9, 2.8, 3.6 (star to weak backup) by quarter on 2023-2026. Per quarterback = 1.35 + 0.329 × the same gap × dropbacks. On 2023-2026 it
+beats one flat size by only 0.09 ± 0.06 points: the direction is right but not proven, so totals lean on the same value as spreads.
+`scripts/research34/nfl_qb_totals.py`.
+
+**Practice and status, 2018-2026 final reports, established starters (3+ starts).** Chance he starts:
+
+| Starter who played last week | Cases | Started |
+|---|---|---|
+| Questionable, full practice | 19 | 89% |
+| Questionable, limited | 78 | 55% |
+| Questionable, did not practice | 10 | 40% |
+| Doubtful | 17 | 6% |
+| Out | 70 | 6% |
+
+| Usual starter who missed the last game | Cases | Started |
+|---|---|---|
+| Off the report after a full practice | 61 | 70% |
+| Questionable, full practice | 8 | 50% |
+| Questionable, limited | 36 | 31% |
+| Doubtful | 10 | 10% |
+| Out | 68 | 0% |
+
+Small groups (full practice, did not practice) are used as measured, not smoothed. Practice reports reach Rotoworld minutes after the
+team posts them; nflverse's injury file carries the official last practice once a day.

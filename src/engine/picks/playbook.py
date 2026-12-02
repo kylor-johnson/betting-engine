@@ -238,6 +238,8 @@ NFL_QB_MARGIN = 1.5
 
 
 def _news_cap(sport: str, a: dict, qb_table: dict | None) -> float | None:
+    if a.get("auto"):
+        return None             # sized by the engine from the measured values (decisions 0050, 0051), not typed
     cap = MAX_NEWS_POINTS.get(sport)
     if sport == "NFL" and a.get("market") == "spread" and qb_table:
         from engine.models.props import TEAM_NAMES
@@ -328,7 +330,7 @@ def apply_news(con, games: list[dict], sport: str, now: datetime, verdicts: dict
                 continue
             if a.get("auto") and not a.get("fresh"):
                 g.setdefault("news", []).append(
-                    f"News, {a.get('team')} {float(a['points']):+g} (priced: the news broke {a.get('first_news')}, more than "
+                    f"News, {a.get('team') if a['market'] == 'spread' else 'total'} {float(a['points']):+g} (priced: the news broke {a.get('first_news')}, more than "
                     f"{nfl_qb.FRESH_HOURS} hours ago, so the market has it; the model counts the starter out instead, decision 0050): "
                     f"{' '.join(str(a['reason']).split())} [{a['source']}]")
                 continue
@@ -353,6 +355,10 @@ def apply_news(con, games: list[dict], sport: str, now: datetime, verdicts: dict
             else:
                 sign = 1
             left, status = slate.unpriced_part(a, rows, now_sp, now_tot, sign)
+            if a.get("auto") and left and status.startswith("partly priced"):
+                # decision 0051: once Pinnacle has reacted to quarterback news at all, its size beats ours (research 34: ours is off by
+                # about 2.5 points a game); the engine's edge is only being first, before Pinnacle moves
+                left, status = 0.0, "priced: " + status.split(": ", 1)[1].split(",")[0] + "; Pinnacle has reacted, and its size beats ours (decision 0051)"
             who = a.get("team") if a["market"] == "spread" else "total"
             g.setdefault("news", []).append(f"News, {who} {float(a['points']):+g} ({status}): {' '.join(str(a['reason']).split())} [{a['source']}]")
             if left:
@@ -880,7 +886,7 @@ def _live_nfl(con, now: datetime) -> tuple[list[dict], list[str]]:
         qb_table = nfl_qb.table()
         typed = slate_adjustments()
         auto, _ = nfl_qb.auto_entries(con, [(w[5], w[4], w[6].replace(tzinfo=timezone.utc)) for w in wh.values()], now, typed=typed)
-        qb_entries += [a for a in auto if abs(float(a["points"])) >= 2.5]
+        qb_entries += [a for a in auto if a.get("role") == "starter" and a["market"] == "spread" and abs(float(a["points"])) >= 2.5]
     except Exception:
         qb_table = {}
     try:
