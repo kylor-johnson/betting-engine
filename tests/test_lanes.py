@@ -85,9 +85,9 @@ def test_wording_changes_are_not_lane_changes_and_money_state_is():
         lane["title"] = lane["title"]          # same structure; text-only edits elsewhere never count
     assert L.check_changed(con, c2, now) is None
     c3 = copy.deepcopy(c)
-    c3["playbook"]["sports"]["NFL"] = {**c3["playbook"]["sports"]["NFL"], "props_stake": False}   # NFL props staked since decision 0040
+    c3["playbook"]["sports"]["NFL"] = {**c3["playbook"]["sports"]["NFL"], "props_stake": True}    # NFL props tracked since decision 0054
     msg = L.check_changed(con, c3, now)
-    assert msg and "NFL player props: now TRACKED, NOT SENT (was sent)." in msg
+    assert msg and "NFL player props: now" in msg and "(was tracked, not sent)" in msg
 
 
 def test_card_lane_block_comes_from_config():

@@ -31,7 +31,7 @@ def test_config_switches():
     assert pb.settings(cfg, "NFL")["weights"]["prop"] == 0.15 and pb.settings(cfg, "NBA")["weights"]["prop"] == 0.25
     nba = pb.settings(cfg, "NBA")
     assert nba["full_game"] == "paper"                                        # 0036 item 2 -> 0040 (staked) -> 0044 (tracked)
-    assert pb.settings(cfg, "College")["full_game"] == "stake"            # team totals tracked (decision 0044)
+    assert pb.settings(cfg, "College")["full_game"] == "paper"   # decision 0054: every lane tracked
     assert all(pb.settings(cfg, s)["live_since"] == "2026-11-23" for s in ("NFL", "NBA", "College"))
     assert cfg["read_hours"]["other"][-1] == 21 and cfg["read_hours"]["sunday"][-1] == 21
     assert "18:30" in cfg["nba_watch"]["run_times"]

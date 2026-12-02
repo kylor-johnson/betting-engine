@@ -126,8 +126,8 @@ def test_live_config_sends_underdog_tickets_and_docs_say_so():
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
     st = teasers.settings(cfg)
     assert st["ticket_legs"] == "underdog" and st["underdog_since"] == "2026-12-01" and st["underdog_review_legs"] == 100
-    assert st["price"] == -110 and st["real_money"] is True
+    assert st["price"] == -110 and st["real_money"] is False             # decision 0054: tickets tracked, not sent
     note = cfg["lanes"]["nfl_teasers"]["models"]["wong_teasers"]["note"]
     assert "underdog legs only (decision 0048)" in note and "75.8%" not in note
-    assert "underdog legs only, decision 0048" in (ROOT / "CHARTER.md").read_text()
+    assert "decision 0054" in (ROOT / "CHARTER.md").read_text() and "**Staked:** nothing." in (ROOT / "CHARTER.md").read_text()
     assert "decision 0048" in (ROOT / "PLAYBOOK.md").read_text()

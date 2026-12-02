@@ -39,17 +39,12 @@ settings.
 6. NFL Wong teasers
 
 Each lane is in one of three states, set in `config.yaml` and shown in `docs/lanes/STATUS.md`: **staked** (sent to Telegram), **paper**
-(issued and graded at $0, not sent; "tracked, not sent"), or **shown** (on the card only). Since decision 0044 (Nov 30, research 29):
-- **Staked:** NFL Wong teasers, underdog legs only, decision 0048 (favorite legs are frozen and graded, tracked, not sent); NFL props,
-  college spreads and totals (my choice, decision 0035); NFL spreads and totals (my choice, decision 0049, Dec 2, although
-  the script lost to the close in every variant tried on 2023-2026).
-- **Tracked, not sent, except news picks:** NFL team totals (an NFL team-total pick is sent only when sourced news Pinnacle has not
-  priced is what clears the bar).
-- **Tracked, not sent:** NBA props (decision 0052, my choice Dec 2: on 2,796 graded props the model adds nothing over Pinnacle), NBA
-  spreads, totals and team totals (the script runs high this season and has no edge once that is corrected),
-  and college team totals (break-even at Wagerhouse's price; a college team-total news pick is still sent).
-- Each tracked lane comes back only on its written test (decision 0044, research 29 §4) and my yes. Expect NBA to send little: its props
-  are mostly held by CHECK.
+(issued and graded at $0, not sent; "tracked, not sent"), or **shown** (on the card only). Since decision 0054 (Dec 2, my call: "until this
+model is dialed then nothing is sent and just tracked so we can learn"):
+- **Staked:** nothing.
+- **Tracked, not sent:** every lane in every sport: NFL and college spreads, totals, team totals, props and news picks; NFL teasers; every
+  NBA lane; the test lanes and college openers. Picks are still issued, frozen, graded and named in the 9am recap.
+- A lane comes back only with a new decision note, on a model that beats the close on games it never saw, and my yes (decision 0054).
 
 Four paper lanes run at $0 beside them (Wagerhouse trailing Pinnacle, early-week NFL against public ratings, NFL derivatives, college team
 totals with the level corrected; `docs/lanes/PAPER-LANES.md`, decisions 0036, 0044, 0047). The teaser record also shows, at $0, how the

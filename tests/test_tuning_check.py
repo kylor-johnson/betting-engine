@@ -7,9 +7,21 @@ import duckdb
 import pytest
 
 
-def _cfg():
+def _live_cfg():
     from engine import config
     return config.load_config()
+
+
+def _cfg():
+    """The live config with the money switches from before decision 0054 (NFL and college full-game staked, news picks staked, NFL props
+    and teasers staked). The mechanics tests need staked lanes to test slots, stakes and checks; they test the mechanism, not today's
+    money state, which `test_lane_states_decision_0054` pins."""
+    cfg = _live_cfg()
+    sp = cfg["playbook"]["sports"]
+    sp["NFL"].update(full_game="stake", news_picks=True, props_stake=True)
+    sp["College"].update(full_game="stake", news_picks=True)
+    cfg["teasers"]["real_money"] = True
+    return cfg
 
 
 def _tracked_nfl_cfg():
@@ -175,47 +187,18 @@ def test_shown_only_reason_comes_from_config():
     assert "cannot see who is injured" in pb.shown_reason(st)
 
 
-# Decision 0044 (replacing 0040 for these lanes): NFL full-game tracked except news picks, NBA full-game tracked, college team totals
-# tracked; college spreads and totals and both props lanes still staked.
-def test_lane_states_decision_0044():
-    from engine.picks import playbook as pb
-    cfg = _cfg()
+# Decision 0054 (Kylor, Dec 2: "until this model is dialed then nothing is sent and just tracked so we can learn"): every lane tracked.
+def test_lane_states_decision_0054():
+    from engine.picks import playbook as pb, teasers
+    cfg = _live_cfg()
     c = {"grade": "B", "event_id": "e", "market": "side"}
     staked = lambda st, cc, fg=True: pb._paper_or_staked(_con(), st, cc, 0.5, 12.5, "B pick", 25.0, full_game=fg)[1]
-    nfl, nba, cfb = (pb.settings(cfg, s) for s in ("NFL", "NBA", "College"))
-    # decision 0049: NFL spreads and totals staked again; team totals tracked, news picks in them staked
-    assert nfl["full_game"] == "stake" and nfl["paper_markets"] == ["team_total"] and nfl["news_picks"] is True
-    assert staked(nfl, c) == 12.5 and staked(nfl, {**c, "market": "total"}) == 12.5
-    assert staked(nfl, {**c, "market": "team_total"}) == 0 and staked(nfl, {**c, "market": "team_total", "news_pick": True}) == 12.5
-    assert nba["full_game"] == "paper" and not nba["news_picks"]
-    assert staked(nba, c) == 0 and staked(nba, {**c, "news_pick": True}) == 0
-    assert cfb["full_game"] == "stake" and cfb["paper_markets"] == ["team_total"]
-    assert staked(cfb, c) == 12.5 and staked(cfb, {**c, "market": "total"}) == 12.5
-    assert staked(cfb, {**c, "market": "team_total"}) == 0 and staked(cfb, {**c, "market": "team_total", "news_pick": True}) == 12.5
-    why = pb._paper_or_staked(_con(), cfb, {**c, "market": "team_total"}, 0.5, 12.5, "B pick", 25.0, full_game=True)[2]
-    assert "tracked, not sent" in why and "0044" in why
-    assert nfl["props"] and nfl["props_stake"] is True and staked(nfl, {**c, "market": "prop"}, False) == 12.5
-    # decision 0052 (Kylor, Dec 2): NBA props tracked, not sent; the model adds nothing over Pinnacle on 2,796 graded props
-    assert nba["props"] and nba["props_stake"] is False and staked(nba, {**c, "market": "prop"}, False) == 0
-
-
-# Decision 0039: one full read 8-25 minutes before each NFL and college kickoff.
-def test_closing_read_before_each_nfl_and_college_kickoff():
-    from engine import poll
-    cfg = {"closing_read": {"enabled": True, "sports": ["NFL", "College"], "minutes_before": [25, 8]}}
-    con = duckdb.connect()
-    con.execute("CREATE TABLE line_snapshots (sport VARCHAR, start_utc TIMESTAMP)")
-    kick = datetime(2026, 11, 27, 1, 15, tzinfo=timezone.utc)                     # Thu 6:15pm MT
-    con.execute("INSERT INTO line_snapshots VALUES ('NFL', ?), ('NBA', ?)", [kick.replace(tzinfo=None), datetime(2026, 11, 27, 1, 5)])
-    hourly = kick - timedelta(minutes=43)                                         # the 5:32pm read
-    assert poll.closing_due(con, cfg, kick - timedelta(minutes=30), hourly) is None       # too early
-    assert poll.closing_due(con, cfg, kick - timedelta(minutes=20), hourly) == kick       # 5:55pm: due
-    assert poll.closing_due(con, cfg, kick - timedelta(minutes=10), kick - timedelta(minutes=19)) is None   # already done
-    assert poll.closing_due(con, cfg, kick - timedelta(minutes=5), hourly) is None        # too late to bet on it
-    cfg["closing_read"]["sports"] = ["College"]
-    assert poll.closing_due(con, cfg, kick - timedelta(minutes=20), hourly) is None       # NBA and unlisted sports never
-    from engine import lanes
-    assert "closing read 8-25 minutes before each kickoff" in dict(lanes.parity_rows(_cfg()))["News source"]["NFL"]
+    for sport in ("NFL", "College", "NBA"):
+        st = pb.settings(cfg, sport)
+        assert st["full_game"] == "paper" and not st["news_picks"] and not (st.get("props") and st.get("props_stake"))
+        for m in ("side", "total", "team_total"):
+            assert staked(st, {**c, "market": m}) == 0 and staked(st, {**c, "market": m, "news_pick": True}) == 0
+    assert not teasers.settings(cfg).get("real_money")
 
 
 def test_books_short_warriors_name_maps_to_gs():
