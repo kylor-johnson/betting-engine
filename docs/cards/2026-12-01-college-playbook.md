@@ -22,11 +22,11 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
+| UCLA +14 (-110) | UCLA at Indiana | +12.0% | -7.9 / -14.0 / 10.2 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401869534|side|away` |
 | Georgia Southern -2.5 (-110) | Louisiana Tech at Georgia Southern | +6.9% | -3.8 / -2.8 / -6.6 | Not issued: Pinnacle moved 1 against this side since we first priced it (-3.5 to -2.5). | `401869546|side|home` |
 | Over 54.5 (-110) | North Texas at UTSA | +5.8% | 57.2 / 54.5 / 62.3 | CHECK held: Rechecked Dec 1 morning and found nothing newer than yesterday. North Texas starter Tayven Jackson broke his collarbone on Nov 14, and receiver James Tyre started at quarterback in the UAB win (ESPN, Nov 28 9:39 PM ET). The title-game line opened after that was known, so the total already prices it. I found no report that Jackson is cleared and nothing that says the market is wrong. Hold. | `401869532|total|over` |
-| Georgia -10 (-105) | Texas at Georgia | +2.8% | -11.1 / -9.8 / -15.1 | under the minimum edge | `401869545|side|home` |
-| Over 40 (-110) | North Dakota St at New Mexico | +2.4% | 41.3 / 39.2 / 45.2 | under the minimum edge | `401874049|total|over` |
-| San Diego St +17 (-110) | San Diego St at Boise St | +0.7% | -15.6 / -16.5 / -13.1 | under the minimum edge | `401869542|side|away` |
+| Over 40 (-110) | North Dakota St at New Mexico | +3.0% | 41.5 / 39.5 / 45.2 | under the minimum edge | `401874049|total|over` |
+| Buffalo +7 (+100) | Toledo at Buffalo | +2.8% | 6.6 / 7.5 / 4.2 | under the minimum edge | `401869536|side|home` |
 
 ## News on this card (adjustments.yaml)
 

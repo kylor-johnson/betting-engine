@@ -1,0 +1,47 @@
+# CHECK verdicts for the NFL playbook, 2026-12-02 07:11 MT run. Status and reasons only.
+# Run started on Jameis Winston (Giants) added to the injury report as Questionable (ESPN feed Dec 2 05:59 MT, no detail given).
+# Winston is a Giants backup: J.J. McCarthy started and won Sunday and is Active, and Winston was the emergency third quarterback earlier
+# this season. No starter changes, so no entry and no CHECK row changes. New verdict for the Miami +16.5 row; the others carried forward.
+checks:
+  - key: "401873103|side|away"
+    verdict: hold
+    why: >
+      I checked both quarterbacks. Malik Willis is on injured reserve (groin/core), and Jeff Hafley said Monday he is "not sure" Willis will
+      be ready when eligible after Week 13 (C. Isaiah Smalls II, Miami Herald, ESPN feed Nov 30 10:26 MT). Kyle McCord started Sunday's
+      23-12 loss to the Jets. Bo Nix is active with no note. If the model is pricing Miami with its usual starter, that is the gap. The
+      market's Denver number prices McCord, and I found nothing that says it is wrong.
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873100|side|away"
+    verdict: hold
+    why: >
+      Nothing new: Caleb Williams is still listed Questionable with an abdomen bruise and said he is "fine" (Jason Lieser, Chicago
+      Sun-Times, ESPN feed Nov 26 15:41 MT), and Trevor Lawrence is active after a full game Sunday (ESPN feed Nov 29 14:51 MT). I found no
+      news that explains a Jacksonville edge or says Pinnacle's Chicago number is wrong. Nothing found is a hold.
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873099|side|home"
+    verdict: hold
+    why: >
+      The market has what the model does not. Tyler Shough is Out with a separated right shoulder and a roughly six-week timeline (Adam
+      Schefter, ESPN feed Dec 1 12:45 MT), and Spencer Rattler is in line to start against Green Bay (ESPN feed Dec 1 12:17 MT). The model
+      prices New Orleans with Shough. Pinnacle's Saints +7.5 had already moved for the doubt and held after the report, so it prices Rattler.
+    source: "https://www.tsn.ca/nfl/article/report-saints-qb-shough-out-indefinitely-due-to-separated-shoulder-rattler-to-start-vs-packers-n1-50656167/"
+  - key: "401873105|side|home"
+    verdict: hold
+    why: >
+      Drake Maye is listed Out (ESPN feed Nov 30 09:30 MT) after an ankle injury an AP source said will keep him out indefinitely (reported
+      Nov 17), and Tommy DeVito started and won Sunday (ESPN feed Nov 29 19:15 MT). Pinnacle's number against Buffalo already prices DeVito.
+    source: "https://www.wbur.org/news/2026/11/17/patriots-drake-maye-ankle-injury-germany"
+  - key: "401873105|total|over"
+    verdict: hold
+    why: >
+      The market knows what the model does not: Drake Maye is listed Out (ESPN feed Nov 30 09:30 MT) and Tommy DeVito starts. The model's
+      high total leans on Maye-era Patriots play-by-play; the market's 43 prices DeVito. Josh Allen is active with no note.
+    source: "https://www.wbur.org/news/2026/11/17/patriots-drake-maye-ankle-injury-germany"
+  - key: "401873095|total|over"
+    verdict: hold
+    why: >
+      This run's trigger is on this game, but it does not touch the Giants' starter: Jameis Winston, newly listed Questionable with no detail
+      (ESPN feed Dec 2 05:59 MT), is a backup behind J.J. McCarthy, who is Active after Sunday's win over the Colts. On the 49ers side Brock
+      Purdy is still Questionable and the team will decide Wednesday whether he practices (Matt Barrows, The Athletic, ESPN feed Nov 30
+      14:19 MT); Mac Jones started Sunday. The market's 46 prices Jones with a chance of Purdy. Nothing says it is wrong.
+    source: "https://www.espn.com/nfl/injuries"

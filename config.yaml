@@ -143,7 +143,7 @@ lanes:
       small_markets: {enabled: true, text: "First-half, quarter and team-total lines are logged and compared with Pinnacle; not yet measured."}
     models:
       wind_totals: {status: passed_weak, switch: models.wind_totals.enabled, doc: docs/research/05-model-first-picks.md, note: "Unders only, Conditional at most; weaker since 2024"}
-      playbook_script: {status: paper, switch: playbook.enabled, doc: docs/decisions/0044-track-lanes-history-rejects.md, note: "game-script team points at the playbook's starting weights, fitted without actual weather plus a forecast-wind term (decision 0036); tracked, not sent: weight below 0 on 2023-2026 in every variant tried (research 28, 29); a pick is sent only when unpriced sourced news is what clears the bar (decision 0044)"}
+      playbook_script: {status: overridden, switch: playbook.enabled, doc: docs/decisions/0049-stake-nfl-sides-and-totals.md, note: "game-script team points at the playbook's starting weights, fitted without actual weather plus a forecast-wind term (decision 0036); spreads and totals staked by Kylor's choice (decision 0049) although the weight was below 0 on 2023-2026 in every variant tried (research 28, 29); team totals tracked, sent only as news picks (decision 0044)"}
       wh_lag_paper: {status: testing, switch: models.paper_lanes.l1, doc: docs/research/24-full-audit.md, note: "paper only: Wagerhouse 1+ point better than Pinnacle's current number, graded on closing-line value (decision 0036, test L1)"}
       early_ratings_paper: {status: testing, switch: models.paper_lanes.f1, doc: docs/research/24-full-audit.md, note: "paper only: from the Tue/Wed ratings post, games 48h+ out (decision 0047; the old Sun-Tue window never fired), public ratings 1.5+ points from Wagerhouse's spread; the line moved toward the ratings 69.5% in 2023-2025 (decision 0036, test F1)"}
       derivatives_paper: {status: testing, switch: models.paper_lanes.d1b, doc: docs/research/24-full-audit.md, note: "paper only: our script's disagreement carried into Pinnacle's first-half and team-total lines, 4%+ (decision 0036, test D1b)"}
@@ -269,8 +269,9 @@ playbook:
   # by its test in docs/research/29-proposal-review.md section 4, with Kylor's yes. Before that: every lane staked (decision 0040).
   sports:
     # weights.prop per sport (decision 0036): the blend weight the forward test supports (research 24: NFL 0.15 on 199 props, NBA 0.25 on 563)
-    # NFL full-game: tracked; news picks staked (decision 0044). QB-out sizes are measured (research 14).
-    NFL: {full_game: paper, news_picks: true, props: true, props_stake: true, period: week, max_per_period: 0, props_per_period: 0, props_per_game: 0, weights: {prop: 0.15}}   # 0 = no cap (decision 0041)
+    # NFL spreads and totals staked again by Kylor's choice (decision 0049, Dec 2); team totals still tracked, news picks in them staked
+    # (decision 0044). QB-out sizes are measured (research 14).
+    NFL: {full_game: stake, paper_markets: [team_total], news_picks: true, props: true, props_stake: true, period: week, max_per_period: 0, props_per_period: 0, props_per_game: 0, weights: {prop: 0.15}}   # 0 = no cap (decision 0041)
     # NBA full-game tracked, not sent (decision 0044); no news picks: NBA news sizes are not measured (research 29 section 1)
     NBA: {full_game: paper, news_picks: false, props: true, props_stake: true, period: day, max_per_period: 0, props_per_period: 0, props_per_game: 0, weights: {prop: 0.25}}   # 0 = no cap (decision 0041)
     # news_picks (decision 0029): only matters in a shown-only lane, where a pick is staked only when unpriced sourced news is what clears the bar.

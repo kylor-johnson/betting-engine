@@ -1,12 +1,43 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Run at 07:03 MT on quarterback status changes: Carson Beck, Justin Herbert (concussion protocol, Uiagalelei starts if not cleared, ESPN
-  feed Nov 30 17:09 MT) and Brock Purdy are all Questionable with nothing resolved, and Haynes King's change to Active has no note. Chargers
-  at Buccaneers is not posted at Wagerhouse, and no side is flagged by the numbers; no adjustment added, the Cleveland entry stays. Every
-  CHECK row is held. Scheduled 08:15 MT run: no quarterback status has changed since, no side is flagged, and the new Bills at Patriots
-  over CHECK row is held because the market's total prices Tommy DeVito for the injured Drake Maye.
+  Run at 17:38 MT on Drew Lock to injured reserve (right elbow tendinitis, John Boyle, Seahawks official site, ESPN feed Dec 1 15:08 MT).
+  Lock is the backup: Mike Macdonald said Monday Sam Darnold remains the starter (ESPN feed Nov 30 16:11 MT) and Jalen Milroe is now QB2
+  (ESPN feed Dec 1 15:33 MT), so no entry and no CHECK row changes. The only flagged side is Jacksonville +3.5, a price gap with no news.
+  Earlier run at 14:33 MT on Deshaun Watson to injured reserve (a formality after Monday's season-ending news; the Cleveland entry stays and
+  counts for nothing), Tyler Shough to Out (Schefter: separated right shoulder, about six weeks, ESPN feed Dec 1 12:45 MT; Rattler in
+  line to start, ESPN feed 12:17 MT) and a stale Wagerhouse number on Bengals at Browns. For the stale number I found no news since
+  Monday that explains Pinnacle sitting nearer Cleveland: Zac Taylor said Monday he has no concern Joe Burrow (ankle, sore) will miss
+  the game (ESPN feed Nov 30 13:26 MT; ESPN story), so it is a price gap with no news and a Pass. The Shough news is already in Pinnacle's
+  Saints +7.5, which did not move after Schefter's report, so I added no entry for it.
 decisions:
+  - game: "Jacksonville Jaguars at Chicago Bears"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Flagged only by the price: Wagerhouse has Jaguars +3.5 at -110 while Pinnacle sits at Bears -4 with juice toward Chicago. I looked
+      for quarterback or injury news behind it and found none new. Caleb Williams is still Questionable with an abdomen bruise and said he
+      is "fine" (Chicago Sun-Times, ESPN feed Nov 26 15:41 MT); Trevor Lawrence played a full game Sunday. A price gap with no news is
+      not a reason, and the playbook CHECK row on this side is held for the same reason.
+  - game: "Cincinnati Bengals at Cleveland Browns"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Flagged only by the price: Wagerhouse has Browns +7 at even money and Pinnacle sits a little nearer Cleveland. I looked for news
+      in the last day that explains it and found none. Watson's injury moves the number toward Cincinnati, not Cleveland, and Shedeur
+      Sanders has been named the starter since Monday. Joe Burrow is sore, but Zac Taylor said Monday there is no concern he misses the
+      game (ESPN feed Nov 30 13:26 MT), and nothing since then says otherwise. A price gap with no news behind it is not a reason.
+  - game: "Green Bay Packers at New Orleans Saints"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Flagged briefly while I had a Shough-out entry on the sheet. I removed it because the news is priced. Shough's doubt was public
+      from Monday (Questionable, Rattler named as the fill-in, ESPN feed Nov 30 12:53 and 15:30 MT), and he left Sunday's game for a
+      while. Pinnacle's Saints +7.5 has not moved since Schefter's six-week report at 12:45 MT. Pinnacle moves on quarterback news
+      within minutes, so it already treats Rattler as the starter. Without the entry, nothing flags this side.
   - game: "Kansas City Chiefs at Los Angeles Rams"
     market: spread
     side: away

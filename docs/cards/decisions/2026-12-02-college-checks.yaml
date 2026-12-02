@@ -1,0 +1,22 @@
+checks:
+  - key: "401869534|side|away"
+    verdict: hold
+    why: >
+      Rechecked 08:16 MT. The market knows UCLA's quarterback situation and our number does not. Starter Nico Iamaleava
+      tore his ACL on Oct. 11 and is out for the season. Backup Ty Dieffenbach has played through a sore hip and an injured
+      left leg since leaving the Michigan game on a stretcher. Bob Chesney said Monday he "was feeling very good about being
+      able to go" (AP, Michael Marot, Dec 1, no time given). Indiana's Josh Hoover hurt his throwing shoulder but was
+      "close to 100%" per Cignetti, and both are expected to start. Our script, built from games played, has UCLA better
+      than Indiana, which does not fit any of this, and Pinnacle has no price for this game on the sheet. I found nothing
+      that says the market is wrong. Hold.
+    source: "https://medicinehatnews.com/sports/national-sports/2026/12/01/no-10-indiana-and-no-15-ucla-are-relying-on-quarterbacks-fighting-through-late-season-injuries/"
+  - key: "401869532|total|over"
+    verdict: hold
+    why: >
+      New since yesterday: North Texas starter Tayven Jackson (upper body, missed the UAB win) "is practicing for the Mean
+      Green and is hopeful to play" in the title game at UTSA (RotoWire, citing Haylie Strum of the North Texas Daily,
+      Dec 1, no time given). Neal Brown said Tuesday that the medical staff and Jackson's family will decide. His status is
+      unresolved, not cleared. DraftKings has moved the total up from its 53.5 open, which may already reflect a chance he
+      returns. Pinnacle has no price for this game on today's sheet, so I cannot see what the reference market assumes.
+      An unresolved status is not enough to clear. Hold, and recheck once a decision on Jackson is published.
+    source: "https://www.rotowire.com/cfootball/headlines/tayven-jackson-injury-practicing-hoping-to-play-in-aac-title-game-242464"

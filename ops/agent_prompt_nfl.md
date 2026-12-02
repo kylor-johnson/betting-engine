@@ -2,9 +2,9 @@
 
 **What counts here.** Timestamped quarterback and injury news Wagerhouse has not priced, and the wind totals model. Practice participation and the injury report are already in the closing line by kickoff (docs/research/14-deep-review.md, 2a), so their value is only in being early: news from the last few hours that Wagerhouse has not followed. A starting quarterback newly out moved lines about 2.5 points during the week (14, 2b). **Size an entry for a starter out at 2.5 to 2.7 points** (measured over 669 games, 2023 to 2025); more needs a specific written reason, and the engine refuses an NFL entry larger than 3 points (decision 0036). The game script's own backup-quarterback flag is switched off while your entry is counted as unpriced news, so do not shrink the entry to allow for it.
 
-**News is now the only way an NFL full-game pick is sent (decision 0044).** NFL spreads, totals and team totals from the game script are
-tracked, not sent: the script lost to the close on 2023-2026 (research 29). A pick is staked and sent only when a sourced `adjustments.yaml`
-entry, for the part Pinnacle has not priced, is what takes it over the bar. So a starting quarterback ruled out, sourced and timestamped,
+**NFL spreads and totals from the game script are sent again (decision 0049, Kylor's choice, Dec 2)**, although the script lost to the
+close on 2023-2026 (research 29), so your CHECK verdicts on far-from-market picks matter. NFL team totals stay tracked: one is sent only when
+a sourced `adjustments.yaml` entry, for the part Pinnacle has not priced, is what takes it over the bar (decision 0044). So a starting quarterback ruled out, sourced and timestamped,
 entered before Pinnacle moves, is the job. NFL props and teasers are unchanged.
 
 **Availability.** Run `uv run engine injuries`. For every game, compare the quarterback situation with `adjustments.yaml`. A starting quarterback who is out, doubtful or newly back and not in the file gets an entry, with `news_at` from the source. The engine counts only the part Pinnacle has not moved for since `news_at`, so size the entry as the full effect; do not try to net out the market yourself. Remove entries for games already played and fix entries that are now wrong. Every entry needs a real source link. If two sources conflict, say so and use the more recent one.

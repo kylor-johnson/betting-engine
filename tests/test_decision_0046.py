@@ -9,12 +9,12 @@ from datetime import datetime, timedelta, timezone
 import duckdb
 
 from test_decision_0045 import TUE, _cand, driven  # noqa: F401  (driven is a fixture)
-from test_tuning_check import _cfg
+from test_tuning_check import _cfg, _tracked_nfl_cfg
 
 
 def test_tracked_row_after_a_staked_news_pick_gets_the_tracked_key(driven):   # R1
     pb, con, queue = driven
-    cfg = _cfg()
+    cfg = _tracked_nfl_cfg()
     queue.append([_cand(edge=0.05, news_edge=0.03)])                 # Tuesday: the news is what clears the bar: staked
     pb.run(cfg, {}, con, TUE, send=False, sport="NFL")
     queue.append([_cand(edge=0.05)])                                  # Thursday: the script alone likes the same side: tracked
@@ -25,7 +25,7 @@ def test_tracked_row_after_a_staked_news_pick_gets_the_tracked_key(driven):   # 
 
 def test_slot_is_stored_so_a_wording_change_does_not_block_a_news_pick(driven):   # R3
     pb, con, queue = driven
-    cfg = _cfg()
+    cfg = _tracked_nfl_cfg()
     queue.append([_cand(edge=0.05)])
     pb.run(cfg, {}, con, TUE, send=False, sport="NFL")
     con.execute("UPDATE playbook_picks SET paper_reason = 'some future wording'")   # a wording edit in _paper_or_staked

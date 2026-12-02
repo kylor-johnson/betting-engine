@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 import duckdb
 import pytest
 
-from test_tuning_check import _cfg
+from test_tuning_check import _cfg, _tracked_nfl_cfg
 
 
 class _Land:
@@ -49,7 +49,7 @@ TUE = datetime(2026, 12, 1, 15, tzinfo=timezone.utc)
 
 def test_tracked_script_pick_does_not_block_a_later_news_pick(driven):
     pb, con, queue = driven
-    cfg = _cfg()
+    cfg = _tracked_nfl_cfg()
     queue.append([_cand(edge=0.05)])                                        # Tuesday: script only, NFL side tracked at $0
     pb.run(cfg, {}, con, TUE, send=False, sport="NFL")
     queue.append([_cand(edge=0.05, news_edge=0.03)])                         # Friday: QB out on the same side clears only with the news

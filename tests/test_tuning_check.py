@@ -12,6 +12,16 @@ def _cfg():
     return config.load_config()
 
 
+def _tracked_nfl_cfg():
+    """The live config with NFL full-game tracked except news picks, as decision 0044 set it (0049 staked it again). The tracked-lane
+    mechanics tests use NFL as their example; they test the mechanism, not today's NFL state."""
+    cfg = _cfg()
+    nfl = cfg["playbook"]["sports"]["NFL"]
+    nfl["full_game"] = "paper"
+    nfl.pop("paper_markets", None)
+    return cfg
+
+
 def _con():
     from engine.models import props
     from engine.picks import playbook as pb, teasers
@@ -173,8 +183,10 @@ def test_lane_states_decision_0044():
     c = {"grade": "B", "event_id": "e", "market": "side"}
     staked = lambda st, cc, fg=True: pb._paper_or_staked(_con(), st, cc, 0.5, 12.5, "B pick", 25.0, full_game=fg)[1]
     nfl, nba, cfb = (pb.settings(cfg, s) for s in ("NFL", "NBA", "College"))
-    assert nfl["full_game"] == "paper" and nfl["news_picks"] is True
-    assert staked(nfl, c) == 0 and staked(nfl, {**c, "news_pick": True}) == 12.5
+    # decision 0049: NFL spreads and totals staked again; team totals tracked, news picks in them staked
+    assert nfl["full_game"] == "stake" and nfl["paper_markets"] == ["team_total"] and nfl["news_picks"] is True
+    assert staked(nfl, c) == 12.5 and staked(nfl, {**c, "market": "total"}) == 12.5
+    assert staked(nfl, {**c, "market": "team_total"}) == 0 and staked(nfl, {**c, "market": "team_total", "news_pick": True}) == 12.5
     assert nba["full_game"] == "paper" and not nba["news_picks"]
     assert staked(nba, c) == 0 and staked(nba, {**c, "news_pick": True}) == 0
     assert cfb["full_game"] == "stake" and cfb["paper_markets"] == ["team_total"]

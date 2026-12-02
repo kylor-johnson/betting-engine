@@ -8,7 +8,7 @@ import duckdb
 
 from test_news_in_playbook import ADJ, NOW, _game, _pin, _with_file
 from test_review18 import _pb_con
-from test_tuning_check import _cfg, _con
+from test_tuning_check import _cfg, _con, _tracked_nfl_cfg
 
 
 def _cand(**kw):
@@ -19,19 +19,19 @@ def _cand(**kw):
 
 def test_paper_lane_keeps_tracked_picks_and_marks_news_picks():
     from engine.picks import playbook as pb
-    st = pb.settings(_cfg(), "NFL")
+    st = pb.settings(_tracked_nfl_cfg(), "NFL")
     script_only = _cand(event_id="a", edge=0.06)
     news = _cand(event_id="b", edge=0.035, news_edge=0.02)           # without the news 1.5%: under the 3% bar
     out = {c["event_id"]: c for c in pb.grade_all([script_only, news], st)}
     assert out["a"]["grade"] == "B" and not out["a"].get("news_pick")   # tracked at $0, still issued and graded
     assert out["b"]["grade"] == "B" and out["b"]["news_pick"] and "0044" in out["b"]["note"]
-    nba = pb.settings(_cfg(), "NBA")                                    # NBA: no news path
+    nba = pb.settings(_tracked_nfl_cfg(), "NBA")                                    # NBA: no news path
     assert not pb.grade_all([_cand(edge=0.035, news_edge=0.02)], nba)[0].get("news_pick")
 
 
 def test_one_position_per_game_prefers_the_news_pick_in_a_tracked_lane():
     from engine.picks import playbook as pb
-    st = pb.settings(_cfg(), "NFL")
+    st = pb.settings(_tracked_nfl_cfg(), "NFL")
     bigger_script = _cand(market="total", side="over", edge=0.08)
     news = _cand(edge=0.035, news_edge=0.02)
     out = {c["market"]: c for c in pb.grade_all([bigger_script, news], st)}
@@ -127,10 +127,10 @@ def test_lane_change_line_and_cards_say_tracked():
     from engine import lanes
     cfg = _cfg()
     ls = lanes.lanes(cfg)
-    assert lanes.lane_state(cfg, ls["nfl_sides_totals"]) == "paper (news picks staked)"
+    assert lanes.lane_state(cfg, ls["nfl_sides_totals"]) == "staked (team totals paper; news picks staked)"   # decision 0049
     assert lanes.lane_state(cfg, ls["nba_sides_totals"]) == "paper"
     assert lanes.lane_state(cfg, ls["college_sides_totals"]) == "staked (team totals paper; news picks staked)"
-    assert "news picks (B, half a unit; real money)" in lanes.can_produce(cfg, ls["nfl_sides_totals"])
+    assert "team totals tracked, not sent" in lanes.can_produce(cfg, ls["nfl_sides_totals"])
     assert "team totals tracked, not sent" in lanes.can_produce(cfg, ls["college_sides_totals"])
     assert "news picks" not in lanes.can_produce(cfg, ls["nba_sides_totals"])
 

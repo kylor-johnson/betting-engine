@@ -16,7 +16,9 @@ from datetime import datetime, timezone
 # Since dates: the day the lane's current state began (decision 0044, Nov 30) or the sport's live_since for lanes staked throughout.
 # Targets and dates are the written paths back (decision 0044's table) and the charter's yardsticks; this file only reports them.
 LANES = [
-    ("NFL full-game", "NFL", "p.market IN ('side','total','team_total')", "2026-11-30", 40,
+    ("NFL spreads and totals", "NFL", "p.market IN ('side','total')", "2026-12-02", 25,
+     "at 25 staked picks", "review line below -1.5% (charter; decision 0049)"),
+    ("NFL team totals", "NFL", "p.market = 'team_total'", "2026-11-30", 40,
      "Jan 5", "back if above +0.5% (decision 0044)"),
     ("College spreads and totals", "College", "p.market IN ('side','total')", None, 60,
      "about Jan 12", "kept above 0%, tracked below -1% (research 28)"),

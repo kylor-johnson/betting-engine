@@ -1,0 +1,18 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  Scheduled run at 08:16. No side is flagged now: Wagerhouse has moved Georgia Southern to -2.5, matching Pinnacle.
+  The only new quarterback news is that North Texas starter Tayven Jackson is practicing and hopes to play Saturday at UTSA
+  (RotoWire via the North Texas Daily, Dec 1). His status is unresolved and Pinnacle has no price for that game, so I added
+  no adjustment. Both CHECK rows (UCLA +14 and the North Texas-UTSA over) stay held.
+decisions:
+  - game: "Louisiana Tech Bulldogs at Georgia Southern Eagles"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Wagerhouse trailing Pinnacle by half a point was a price gap, not a reason, and Wagerhouse has since moved to match
+      Pinnacle. I searched for quarterback news on both teams for Friday's Sun Belt title game and found none. The only
+      listed absence is Georgia Southern receiver Jeremiah Ware, out per the Sun Belt availability report (RotoWire, Dec 1),
+      and a receiver is not the kind of news that counts here. The line has moved toward Louisiana Tech since the open,
+      which is against this side, and I cannot explain that move with news, so it is a Pass.

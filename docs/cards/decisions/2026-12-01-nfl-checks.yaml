@@ -12,11 +12,11 @@ checks:
   - key: "401873099|side|home"
     verdict: hold
     why: >
-      The market has news the model does not: Tyler Shough (right shoulder) is Questionable and still being evaluated (Matthew Paras,
-      Times-Picayune, ESPN feed Nov 30 12:53 MT), and Kellen Moore confirmed Spencer Rattler starts if Shough cannot (Ross Jackson, WWL-TV,
-      ESPN feed Nov 30 15:30 MT). The model prices New Orleans with Shough; the market's number already carries the doubt. Unresolved, and
-      nothing says the market is wrong.
-    source: "https://www.espn.com/nfl/injuries"
+      Updated at the 14:33 MT run: the market has what the model does not. Tyler Shough is now Out with a separated right shoulder and a
+      roughly six-week timeline (Adam Schefter, ESPN feed Dec 1 12:45 MT), and Spencer Rattler is in line to start against Green Bay
+      (ESPN feed Dec 1 12:17 MT). The model prices New Orleans with Shough. Pinnacle's Saints +7.5 had already moved for the doubt and
+      held after the report, so it prices Rattler. This side is the wrong way round for the news.
+    source: "https://www.tsn.ca/nfl/article/report-saints-qb-shough-out-indefinitely-due-to-separated-shoulder-rattler-to-start-vs-packers-n1-50656167/"
   - key: "401873105|side|home"
     verdict: hold
     why: >

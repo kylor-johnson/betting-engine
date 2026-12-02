@@ -7,7 +7,15 @@ checks:
     verdict: hold
     why: "Both teams are missing scorers the market has had for hours. Minnesota is without Anthony Edwards and DiVincenzo (long-term), and LaMelo Ball was ruled out at Nov 30 22:49 UTC. Portland ruled out Damian Lillard (Dec 1 00:21 UTC) and Yang Hansen, is still without Sharpe and Krejci, and lists Avdija, Robert Williams III and Youngblood as questionable. The total dropped from DraftKings' 216.5 opener to 215.5, which fits this news. The model's 225 alone is the outlier, and nothing I found says the market is wrong."
     source: "https://www.espn.com/nba/injuries"
+  - key: "401910071|total|over"
+    verdict: hold
+    why: "The market has news the model does not. New York is without Josh Hart (Questionable, then ruled out on the feed at Dec 1 18:42 UTC), Jordan Clarkson (out, Dec 1 18:24 UTC) and Andre Drummond (out, Nov 30 21:51 UTC). Chicago is without Norman Powell (out, Nov 30 20:39 UTC), Leonard Miller (out, Dec 1 23:18 UTC) and Caleb Wilson (out four to six weeks). Wagerhouse's total fell from 222 to 221 and then to 220.5 today while this news came out. Nothing sourced says an over beats the market. The game has also tipped."
+    source: "https://www.espn.com/nba/injuries"
   - key: "prop|4396993|pts|over|14.5|401910068"
     verdict: hold
     why: "Haliburton missed all of 2025-26 with a torn Achilles. He had a mild left hamstring strain in October 2026 (NBA.com), and the feed lists him as probable for tonight with a hamstring issue (Nov 30 22:02 UTC). A 14.5 points line for a player the model projects at about 21 most likely prices a minutes limit or a reduced role while the hamstring and the return play out. I found no report since Nov 30 that settles his minutes either way. Finding nothing is a hold."
+    source: "https://www.nba.com/news/haliburton-to-miss-time-with-hamstring-strain"
+  - key: "prop|4396993|pts|over|12.5|401910068"
+    verdict: hold
+    why: "Same player and reason as the 14.5 row. The line dropping to 12.5 points means the market now prices an even tighter minutes limit on Haliburton's hamstring and return from the Achilles. I found no sourced report on his minutes tonight, and Indiana at Cleveland is no longer on the slate sheet, so it has started. Finding nothing is a hold."
     source: "https://www.nba.com/news/haliburton-to-miss-time-with-hamstring-strain"

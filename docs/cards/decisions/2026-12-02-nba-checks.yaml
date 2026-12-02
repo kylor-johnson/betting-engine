@@ -1,0 +1,17 @@
+checks:
+  - key: "401910084|total|over"
+    verdict: hold
+    why: "The market knows about absences the model underweights. Minnesota is without Anthony Edwards (knee surgery, feed Oct 29), Donte DiVincenzo (Achilles, targeting January, feed Nov 24) and Jaylen Clark (hamstring, feed Nov 29), and LaMelo Ball sat Tuesday with an ankle (feed Nov 30 15:49 MT) with no update for tonight. The Clippers are without Bradley Beal and Jordan Miller, and Yanic Konan Niederhauser was downgraded to out Tuesday (feed Dec 2 07:57 MT). Both teams played Tuesday. The model's high total is the same overestimate that the market corrected on Minnesota's game yesterday; I found nothing saying an over beats this market."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401910076|total|over"
+    verdict: hold
+    why: "Detroit ruled out Jalen Duren (hamstring, feed Dec 1 16:53 MT) and lists Cade Cunningham (knee), Kevin Huerter (calf) and Paul Reed (wrist) as questionable (feed Dec 1 15:22 MT). Memphis is without Jerami Grant, Cameron Boozer, GG Jackson and Scotty Pippen Jr., is on the second night of a back-to-back, and Zach Edey sat Tuesday with an ankle (feed Dec 2 07:55 MT). Pinnacle's 216.5 matches DraftKings' opener, so the news was known when the line was set. Absences on both sides point to fewer points, not more; nothing sourced supports the over."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401910088|team_total|away_over"
+    verdict: hold
+    why: "Toronto is without Kawhi Leonard (knee, not yet cleared for contact, Blake Murphy of Sportsnet, feed Dec 1 17:22 MT) and RJ Barrett (hamstring, not yet cleared for practice, Michael Grange, feed Dec 1 17:20 MT), and it is on the second night of a back-to-back. That is most of the gap between the model's team points and the market's. San Antonio losing Stephon Castle (hip, out, feed Dec 1 16:16 MT) is known and priced in a spread that matches DraftKings' 13.5 opener. Nothing found says the market's Toronto number is too low."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "prop|4432166|pra|over|28.5|401910076"
+    verdict: hold
+    why: "Cunningham is listed questionable with a knee (feed Dec 1 15:22 MT). A 28.5 Pts & Rebs & Asts line for a player the model has at about 36 prices a real chance he sits or plays limited minutes; the model does not adjust for questionable. I searched for a newer report on his status tonight and found none from this season. An unresolved status is a hold, not a clear."
+    source: "https://www.espn.com/nba/injuries"
