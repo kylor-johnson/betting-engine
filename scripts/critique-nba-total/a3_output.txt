@@ -1,0 +1,74 @@
+
+== test season 2025: 1258 games; model fitted on [2024]
+  mean own-close -2.97, corrected +0.55, actual-close +0.66; overs among raw |gap|>=6: 55/427
+  V5a raw: n 780 mean move open->close our way +1.84 pts (sd 4.57, se 0.16); moved our way 449, against 250
+  V5b corrected: n 740 mean move open->close our way +1.93 pts (sd 4.52, se 0.17); moved our way 433, against 226
+  V0a raw |gap|>=3: 357-408 (46.7% ± 1.8%, break-even 52.4%) -83.5 units at -110
+  V1a corrected |gap|>=3: 361-387 (48.3% ± 1.8%, break-even 52.4%) -58.8 units at -110
+  V0b raw |gap|>=6: 198-229 (46.4% ± 2.4%, break-even 52.4%) -49.0 units at -110
+  V1b corrected |gap|>=6: 172-186 (48.0% ± 2.6%, break-even 52.4%) -29.6 units at -110
+  V2a under, a team on b2b: 182-179 (50.4% ± 2.6%, break-even 52.4%) -13.5 units at -110
+  V2b under, both on b2b: 40-29 (58.0% ± 5.9%, break-even 52.4%) +7.4 units at -110
+  V3a over, fast pair (top 20%): 57-51 (52.8% ± 4.8%, break-even 52.4%) +0.8 units at -110
+  V3b under, slow pair (bottom 20%): 119-131 (47.6% ± 3.2%, break-even 52.4%) -22.8 units at -110
+  V4a team raw |gap|>=4: 350-395 (47.0% ± 1.8%, break-even 52.4%) -76.8 units at -110
+  V4b team corrected |gap|>=4: 305-346 (46.9% ± 2.0%, break-even 52.4%) -68.7 units at -110
+  V5a raw at open |gap|>=3: 407-373 (52.2% ± 1.8%, break-even 52.4%) -3.0 units at -110
+  V5b corrected at open |gap|>=3: 401-339 (54.2% ± 1.8%, break-even 52.4%) +25.5 units at -110
+  slope (own): actual-close = -0.131 (± 0.080) x (own-close)
+  slope (corr): actual-close = -0.089 (± 0.089) x (corr-close)
+  team slope raw -0.127 (± 0.058), corrected -0.101 (± 0.063)
+
+== test season 2026: 1245 games; model fitted on [2024, 2025]
+  mean own-close +1.23, corrected +0.46, actual-close +0.26; overs among raw |gap|>=6: 213/304
+  V5a raw: n 636 mean move open->close our way +0.98 pts (sd 3.33, se 0.13); moved our way 345, against 207
+  V5b corrected: n 630 mean move open->close our way +0.93 pts (sd 3.35, se 0.13); moved our way 334, against 213
+  V0a raw |gap|>=3: 348-365 (48.8% ± 1.9%, break-even 52.4%) -48.6 units at -110
+  V1a corrected |gap|>=3: 348-363 (48.9% ± 1.9%, break-even 52.4%) -46.6 units at -110
+  V0b raw |gap|>=6: 157-147 (51.6% ± 2.9%, break-even 52.4%) -4.3 units at -110
+  V1b corrected |gap|>=6: 154-148 (51.0% ± 2.9%, break-even 52.4%) -8.0 units at -110
+  V2a under, a team on b2b: 168-179 (48.4% ± 2.7%, break-even 52.4%) -26.3 units at -110
+  V2b under, both on b2b: 31-35 (47.0% ± 6.1%, break-even 52.4%) -6.8 units at -110
+  V3a over, fast pair (top 20%): 238-239 (49.9% ± 2.3%, break-even 52.4%) -22.6 units at -110
+  V3b under, slow pair (bottom 20%): 18-29 (38.3% ± 7.1%, break-even 52.4%) -12.6 units at -110
+  V4a team raw |gap|>=4: 322-291 (52.5% ± 2.0%, break-even 52.4%) +1.7 units at -110
+  V4b team corrected |gap|>=4: 312-291 (51.7% ± 2.0%, break-even 52.4%) -7.4 units at -110
+  V5a raw at open |gap|>=3: 333-303 (52.4% ± 2.0%, break-even 52.4%) -0.3 units at -110
+  V5b corrected at open |gap|>=3: 340-290 (54.0% ± 2.0%, break-even 52.4%) +19.1 units at -110
+  slope (own): actual-close = -0.003 (± 0.095) x (own-close)
+  slope (corr): actual-close = -0.024 (± 0.096) x (corr-close)
+  team slope raw -0.030 (± 0.064), corrected -0.043 (± 0.065)
+
+== test season 2027: 249 games; model fitted on [2024, 2025, 2026]
+  mean own-close +4.18, corrected +0.65, actual-close -1.10; overs among raw |gap|>=6: 87/88
+  V5a raw: n 138 mean move open->close our way +0.99 pts (sd 4.08, se 0.35); moved our way 70, against 47
+  V5b corrected: n 140 mean move open->close our way +1.32 pts (sd 4.05, se 0.34); moved our way 74, against 40
+  V0a raw |gap|>=3: 71-85 (45.5% ± 4.0%, break-even 52.4%) -20.5 units at -110
+  V1a corrected |gap|>=3: 61-78 (43.9% ± 4.2%, break-even 52.4%) -22.5 units at -110
+  V0b raw |gap|>=6: 40-48 (45.5% ± 5.3%, break-even 52.4%) -11.6 units at -110
+  V1b corrected |gap|>=6: 28-33 (45.9% ± 6.4%, break-even 52.4%) -7.5 units at -110
+  V2a under, a team on b2b: 32-38 (45.7% ± 6.0%, break-even 52.4%) -8.9 units at -110
+  V2b under, both on b2b: 8-5 (61.5% ± 13.5%, break-even 52.4%) +2.3 units at -110
+  V3a over, fast pair (top 20%): 42-51 (45.2% ± 5.2%, break-even 52.4%) -12.8 units at -110
+  V3b under, slow pair (bottom 20%): 1-4 (20.0% ± 17.9%, break-even 52.4%) -3.1 units at -110
+  V4a team raw |gap|>=4: 55-74 (42.6% ± 4.4%, break-even 52.4%) -24.0 units at -110
+  V4b team corrected |gap|>=4: 38-52 (42.2% ± 5.2%, break-even 52.4%) -17.5 units at -110
+  V5a raw at open |gap|>=3: 72-66 (52.2% ± 4.3%, break-even 52.4%) -0.5 units at -110
+  V5b corrected at open |gap|>=3: 74-66 (52.9% ± 4.2%, break-even 52.4%) +1.3 units at -110
+  slope (own): actual-close = -0.100 (± 0.182) x (own-close)
+  slope (corr): actual-close = -0.109 (± 0.230) x (corr-close)
+  team slope raw -0.180 (± 0.140), corrected -0.217 (± 0.166)
+
+== all held-out seasons pooled (2025, 2026, 2027 to date)
+  V0a raw |gap|>=3: 776-858 (47.5% ± 1.2%, break-even 52.4%) -152.5 units at -110
+  V1a corrected |gap|>=3: 770-828 (48.2% ± 1.2%, break-even 52.4%) -128.0 units at -110
+  V0b raw |gap|>=6: 395-424 (48.2% ± 1.7%, break-even 52.4%) -64.9 units at -110
+  V1b corrected |gap|>=6: 354-367 (49.1% ± 1.9%, break-even 52.4%) -45.2 units at -110
+  V2a under, a team on b2b: 382-396 (49.1% ± 1.8%, break-even 52.4%) -48.7 units at -110
+  V2b under, both on b2b: 79-69 (53.4% ± 4.1%, break-even 52.4%) +2.8 units at -110
+  V3a over, fast pair (top 20%): 337-341 (49.7% ± 1.9%, break-even 52.4%) -34.6 units at -110
+  V3b under, slow pair (bottom 20%): 138-164 (45.7% ± 2.9%, break-even 52.4%) -38.5 units at -110
+  V4a team raw |gap|>=4: 727-760 (48.9% ± 1.3%, break-even 52.4%) -99.1 units at -110
+  V4b team corrected |gap|>=4: 655-689 (48.7% ± 1.4%, break-even 52.4%) -93.5 units at -110
+  V5a raw at open |gap|>=3: 812-742 (52.3% ± 1.3%, break-even 52.4%) -3.8 units at -110
+  V5b corrected at open |gap|>=3: 815-695 (54.0% ± 1.3%, break-even 52.4%) +45.9 units at -110
