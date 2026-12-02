@@ -1,4 +1,6 @@
-# CHECK verdicts for the NFL playbook, 2026-12-02 07:11 MT run. Status and reasons only.
+# CHECK verdicts for the NFL playbook, 2026-12-02 12:34 MT run (earlier verdicts from 07:11 MT kept). Status and reasons only.
+# 12:34 run started on Carson Beck (Arizona) moved from Questionable to Doubtful (ESPN feed Dec 2 12:04 MT). No Arizona CHECK row; three
+# rows that had no verdict (Miami-Denver over, Carolina +7, Rams +2.5) get holds below.
 # Run started on Jameis Winston (Giants) added to the injury report as Questionable (ESPN feed Dec 2 05:59 MT, no detail given).
 # Winston is a Giants backup: J.J. McCarthy started and won Sunday and is Active, and Winston was the emergency third quarterback earlier
 # this season. No starter changes, so no entry and no CHECK row changes. New verdict for the Miami +16.5 row; the others carried forward.
@@ -43,5 +45,30 @@ checks:
       This run's trigger is on this game, but it does not touch the Giants' starter: Jameis Winston, newly listed Questionable with no detail
       (ESPN feed Dec 2 05:59 MT), is a backup behind J.J. McCarthy, who is Active after Sunday's win over the Colts. On the 49ers side Brock
       Purdy is still Questionable and the team will decide Wednesday whether he practices (Matt Barrows, The Athletic, ESPN feed Nov 30
-      14:19 MT); Mac Jones started Sunday. The market's 46 prices Jones with a chance of Purdy. Nothing says it is wrong.
+      14:19 MT); Mac Jones started Sunday. The market's 46 prices Jones with a chance of Purdy. Nothing says it is wrong. Update 12:34 MT:
+      Purdy will practice Wednesday in a limited capacity (Matt Maiocco, NBC Sports Bay Area, ESPN feed Dec 2 12:27 MT) and Jones is
+      expected to be limited too (ESPN feed Dec 2 12:30 MT). Still unresolved, and the engine prices Purdy's chance itself.
     source: "https://www.espn.com/nfl/injuries"
+  - key: "401873103|total|over"
+    verdict: hold
+    why: >
+      The market knows what the model does not. Malik Willis is on injured reserve and Jeff Hafley is "not sure" he is ready when eligible
+      (Miami Herald, ESPN feed Nov 30 10:26 MT), so Kyle McCord starts again after a 218-yard, two-interception game in Sunday's 23-12 loss
+      to the Jets (ESPN feed Nov 29 16:27 MT). The model's high total leans on Miami's earlier play-by-play; the market's number prices
+      McCord. Bo Nix is active with no note. I found nothing that says the market is wrong.
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873106|side|away"
+    verdict: hold
+    why: >
+      I checked both quarterbacks and found no news the market is missing. Bryce Young is active after a 304-yard game Monday night (ESPN
+      feed Nov 30 22:13 MT). Kirk Cousins started and won Sunday and remains the Vikings' starter; Kyler Murray is healthy but the
+      backup, and the engine already prices his small value. Nothing found is a hold.
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873096|side|home"
+    verdict: hold
+    why: >
+      The only news I found favours the Rams and is already public: Kyren Williams and Tyler Higbee carry no designation for Thursday
+      (Adam Schefter, reported Dec 2), and Pinnacle has already moved to Rams +1.5 while Wagerhouse sits at +2.5, so the market is moving
+      with that news. Mahomes and Stafford are both active; the Chiefs lose right guard Trey Smith and get Kenneth Walker III back. Nothing
+      says the market's number is wrong by the size of the model's gap.
+    source: "https://wire.report/article/rams-clear-kyren-williams-tyler-higbee-for-thursday-night-game-2026-12-02"

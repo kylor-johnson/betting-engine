@@ -1,7 +1,10 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Run at 07:11 MT on Jameis Winston added to the Giants' injury report as Questionable (ESPN feed Dec 2 05:59 MT, no detail given).
+  Run at 12:34 MT on Carson Beck moved to Doubtful: he (back) will not practice Wednesday and Mike LaFleur said Arizona is proceeding as
+  if Kedon Slovis starts against the Eagles (Darren Urban, Cardinals site, ESPN feed Dec 2 12:04 MT). Beck has already missed two games,
+  Josh Johnson started Sunday and Slovis finished it, and Pinnacle's Cardinals +4.5 (DraftKings opened +3.5) prices a backup, so no entry
+  and no flag. Earlier note: run at 07:11 MT on Jameis Winston added to the Giants' injury report as Questionable (ESPN feed Dec 2 05:59 MT, no detail given).
   Winston is a backup: J.J. McCarthy started and won Sunday and is Active, so no entry and no CHECK row changes. No side on the sheet is
   flagged this morning; earlier Passes are kept for games not yet played, and the Cleveland entry still counts for nothing.
 decisions:
