@@ -17,8 +17,8 @@ checks:
     source: "https://www.espn.com/nba/injuries"
   - key: "401910088|team_total|away_over"
     verdict: hold
-    why: "Toronto is without Kawhi Leonard (knee, not yet cleared for contact, Blake Murphy of Sportsnet, feed Dec 1 17:22 MT), RJ Barrett (hamstring, Michael Grange, feed Dec 1 17:20 MT), Immanuel Quickley (foot, Esfandiar Baraheni of The Athletic, feed Dec 2 11:15 MT) and Collin Murray-Boyles (shin, Josh Lewenberg of TSN, feed Dec 2 11:19 MT), Scottie Barnes is questionable (feed Dec 2 11:15 MT), and it is on the second night of a back-to-back. Pinnacle has San Antonio -15 against DraftKings' -13.5 opener, so it has moved for the new Toronto absences. Nothing found says the market's Toronto number is too low."
-    source: "https://www.espn.com/nba/injuries"
+    why: "Toronto is without Kawhi Leonard (knee, not yet cleared for contact, Blake Murphy of Sportsnet, feed Dec 1 17:22 MT), RJ Barrett (hamstring, Michael Grange, feed Dec 1 17:20 MT), Immanuel Quickley (foot, Esfandiar Baraheni of The Athletic, feed Dec 2 11:15 MT) and Collin Murray-Boyles (shin, Josh Lewenberg of TSN, feed Dec 2 11:19 MT), Scottie Barnes is questionable (feed Dec 2 11:15 MT), and it is on the second night of a back-to-back. Pinnacle has San Antonio -15 against DraftKings' -13.5 opener, so it has moved for the new Toronto absences. Nothing found says the market's Toronto number is too low. Update 17:00 MT: the engine's relay reports Barnes not playing (Blake Murphy); the official report and TSN still say questionable, and Pinnacle now has San Antonio -17, so the market has moved further against Toronto. Barnes sitting means fewer Toronto points, not more."
+    source: "https://www.tsn.ca/nba/article/raptors-murray-boyles-quickley-out-barnes-questionable-vs-spurs/"
   - key: "prop|4432166|pra|over|28.5|401910076"
     verdict: hold
     why: "Cade Cunningham (knee) is listed out for Wednesday's game versus Memphis (ESPN feed Dec 2 11:05 MT). He will not play, so there is nothing to clear."
