@@ -1,0 +1,22 @@
+checks:
+  - key: "401869534|total|over"
+    verdict: hold
+    why: >
+      Rechecked 09:51 MT. Both starters are expected to play and the market prices that. Indiana's Josh Hoover was "close
+      to 100 percent" after his throwing-shoulder injury, per Curt Cignetti on Sunday (ClutchPoints, Zachary Weinberger,
+      Nov 29 7:36 PM ET). UCLA's Ty Dieffenbach started against USC on a sore hip and leg, and Bob Chesney said Monday he
+      was feeling very good about being able to go (AP, Dec 1). Nico Iamaleava has been out for the season since Oct. 11.
+      Pinnacle is at 38 and DraftKings has come down from 39.5 to 38.5. Our script's higher total comes from season
+      efficiency that includes UCLA's games before its offense fell off (UCLA offense rank 125 over the last four).
+      I found nothing that says the market is wrong. Hold.
+    source: "https://clutchpoints.com/ncaa-football/indiana-football-news-curt-cignetti-josh-hoover-injury-update-big-ten-championship-game"
+  - key: "401869532|total|over"
+    verdict: hold
+    why: >
+      Tayven Jackson (broken collarbone Nov. 14) is still unresolved. Neal Brown says he is "on track to play" but "he'll
+      need to be officially medically cleared", and it is "still unclear who North Texas will start" (Dallas Morning News
+      via Yahoo, Shawn McFarland, Dec 3 05:00 MT). A Fox Sports piece on Dec 1 called his clearance unlikely. If he
+      cannot go, the starter is James Tyre, a converted receiver, because the other backups are hurt. Pinnacle has the
+      total at 55, up from DraftKings' 53.5 open, so the market already prices a good chance Jackson plays. If he is
+      ruled out, the over gets worse, not better. Hold until a decision is published.
+    source: "https://sports.yahoo.com/college-football/articles/inside-north-texas-improbable-quarterback-120000035.html"

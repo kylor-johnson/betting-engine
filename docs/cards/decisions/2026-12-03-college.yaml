@@ -1,0 +1,16 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  Scheduled run at 09:51. No side is flagged on the sheet. I searched for quarterback news on all ten conference title
+  games. The only open status is North Texas starter Tayven Jackson: he is "on track to play" but still needs medical
+  clearance (Dallas Morning News, Dec 3 05:00 MT). He is unresolved, so I added no adjustment. Both CHECK rows
+  (UCLA-Indiana over and North Texas-UTSA over) stay held.
+decisions:
+  - game: "Louisiana Tech Bulldogs at Georgia Southern Eagles"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept from Dec 2. Wagerhouse trailing Pinnacle by half a point was a price gap, not a reason, and Wagerhouse has
+      since moved to match Pinnacle. I found no quarterback news for either team for Friday's Sun Belt title game, and
+      I cannot explain the line's move toward Louisiana Tech with news.

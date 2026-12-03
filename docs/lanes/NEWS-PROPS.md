@@ -6,15 +6,15 @@ Pass: average closing-line value above +4 points of chance over 100 graded picks
 
 | Graded | Record | Average closing-line value | Picks with a close | Open | Pinnacle had already moved toward us (average, points) | Verdict |
 |---|---|---|---|---|---|---|
-| 18 | 6-12 | -0.1 | 18 | 5 | -0.0 on 19 | not enough yet |
+| 23 | 9-14 | -0.3 | 23 | 0 | -0.0 on 19 | not enough yet |
 
 | Logged (UTC) | Prop | Pinnacle price | Edge | Minutes after news | Why | Result | Closing-line value |
 |---|---|---|---|---|---|---|---|
-| Wed Dec 2 22:02 | Ja'Kobe Walter under 13.5 pts | -118 | +9.8% | 2 | out: Collin Murray-Boyles, Immanuel Quickley; second night of a back-to-back; blowout risk (spread 15) (-2% on the projection) | open | n/a |
-| Wed Dec 2 22:02 | Allen Graves under 10.5 pts | -134 | +8.7% | 2 | out: Collin Murray-Boyles, Immanuel Quickley; second night of a back-to-back (+6% on the projection) | open | n/a |
-| Wed Dec 2 22:02 | Jakob Poeltl under 11.5 pts | -117 | +6.9% | 2 | out: Collin Murray-Boyles, Immanuel Quickley; second night of a back-to-back (+6% on the projection) | open | n/a |
-| Wed Dec 2 22:02 | Darius Garland under 30.5 pra | -118 | +6.3% | 57 | out: Brandon Ingram; second night of a back-to-back | open | n/a |
-| Wed Dec 2 22:02 | Brook Lopez over 11.5 pts | -115 | +5.3% | 57 | out: Brandon Ingram; second night of a back-to-back | open | n/a |
+| Wed Dec 2 22:02 | Ja'Kobe Walter under 13.5 pts | -118 | +9.8% | 2 | out: Collin Murray-Boyles, Immanuel Quickley; second night of a back-to-back; blowout risk (spread 15) (-2% on the projection) | W | +0.0 |
+| Wed Dec 2 22:02 | Allen Graves under 10.5 pts | -134 | +8.7% | 2 | out: Collin Murray-Boyles, Immanuel Quickley; second night of a back-to-back (+6% on the projection) | L | +0.2 |
+| Wed Dec 2 22:02 | Jakob Poeltl under 11.5 pts | -117 | +6.9% | 2 | out: Collin Murray-Boyles, Immanuel Quickley; second night of a back-to-back (+6% on the projection) | L | -4.1 |
+| Wed Dec 2 22:02 | Darius Garland under 30.5 pra | -118 | +6.3% | 57 | out: Brandon Ingram; second night of a back-to-back | W | +0.0 |
+| Wed Dec 2 22:02 | Brook Lopez over 11.5 pts | -115 | +5.3% | 57 | out: Brandon Ingram; second night of a back-to-back | W | +0.2 |
 | Tue Dec 1 00:02 | Nikola Jokic over 48.5 pra | -106 | +8.1% | 2 | out: Spencer Jones, Jamal Murray, Christian Braun, DeMar DeRozan, Aaron Gordon; second night of a back-to-back (+21% on the projection) | W | +0.0 |
 | Tue Dec 1 00:02 | Julian Strawther under 13.5 pts | -103 | +24.6% | 2 | out: Spencer Jones, Jamal Murray, Christian Braun, DeMar DeRozan, Aaron Gordon; second night of a back-to-back (+21% on the projection) | L | +0.0 |
 | Tue Dec 1 00:02 | Nikola Jokic over 8.5 ast | -145 | +8.1% | 2 | out: Spencer Jones, Jamal Murray, Christian Braun, DeMar DeRozan, Aaron Gordon; second night of a back-to-back (+21% on the projection) | L | +0.0 |
