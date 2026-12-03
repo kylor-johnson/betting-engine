@@ -193,7 +193,7 @@ lanes:
     inputs:
       wagerhouse_spreads: {enabled: true, text: "Wagerhouse's NFL spreads and totals: favorites of -7.5 to -8.5 and underdogs of +1.5 to +2.5 with the total at 49 or lower, frozen at first sight."}
     models:
-      wong_teasers: {status: paper, switch: teasers.enabled, doc: docs/decisions/0054-nothing-sent-everything-tracked.md, note: "tracked, not sent since decision 0054 (Kylor, Dec 2). Before: 2-team 6-point at -110; tickets pair underdog legs only (decision 0048): underdog legs won 266-70 (79.2%) since 2018, break-even 72.4%; favorite legs tracked, not sent"}
+      wong_teasers: {status: overridden, switch: teasers.enabled, doc: docs/decisions/0055-underdog-teasers-sent.md, note: "sent again since decision 0055 (Kylor, Dec 2): 2-team 6-point at -110; tickets pair underdog legs only (decision 0048): underdog legs won 266-70 (79.2%) since 2018, break-even 72.4%; favorite legs tracked, not sent"}
     not_evaluating: ["college or NBA teasers (neither clears break-even)", "13-point or 3+ team teasers (leaks)", "legs outside the Wong ranges or with totals over 49"]
   nfl_props:
     title: NFL player props
@@ -225,7 +225,7 @@ lanes:
 # Wagerhouse's 2-team 6-point teaser pays -110 ("WH 6/4 MIX" in his tickets); if that changes, change `price` here (a kill condition).
 teasers:
   enabled: true
-  real_money: false           # decision 0054 (Kylor, Dec 2): nothing sent, tickets tracked at $0. Was true since decision 0019
+  real_money: true            # decision 0055 (Kylor, Dec 2): underdog-only tickets sent again; 0054 had set false (tracked at $0)
   points: 6.0
   price: -110
   max_total: 49.0

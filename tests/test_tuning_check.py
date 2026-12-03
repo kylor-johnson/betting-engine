@@ -198,7 +198,8 @@ def test_lane_states_decision_0054():
         assert st["full_game"] == "paper" and not st["news_picks"] and not (st.get("props") and st.get("props_stake"))
         for m in ("side", "total", "team_total"):
             assert staked(st, {**c, "market": m}) == 0 and staked(st, {**c, "market": m, "news_pick": True}) == 0
-    assert not teasers.settings(cfg).get("real_money")
+    # Decision 0055 (Kylor, Dec 2: "yes send teasers"): underdog-only teaser tickets are the one lane sent again.
+    assert teasers.settings(cfg).get("real_money") is True and teasers.settings(cfg).get("ticket_legs") == "underdog"
 
 
 def test_books_short_warriors_name_maps_to_gs():

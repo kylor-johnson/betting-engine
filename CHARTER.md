@@ -41,8 +41,9 @@ settings.
 Each lane is in one of three states, set in `config.yaml` and shown in `docs/lanes/STATUS.md`: **staked** (sent to Telegram), **paper**
 (issued and graded at $0, not sent; "tracked, not sent"), or **shown** (on the card only). Since decision 0054 (Dec 2, my call: "until this
 model is dialed then nothing is sent and just tracked so we can learn"):
-- **Staked:** nothing.
-- **Tracked, not sent:** every lane in every sport: NFL and college spreads, totals, team totals, props and news picks; NFL teasers; every
+- **Staked:** NFL Wong teasers, underdog legs only, 1 NFL unit a ticket (decision 0055, Dec 2, my call: "yes send teasers"; its test was
+  already passed on history, no model involved). Favorite legs stay tracked, not sent.
+- **Tracked, not sent:** every other lane in every sport: NFL and college spreads, totals, team totals, props and news picks; every
   NBA lane; the test lanes and college openers. Picks are still issued, frozen, graded and named in the 9am recap.
 - A lane comes back only with a new decision note, on a model that beats the close on games it never saw, and my yes (decision 0054).
 
