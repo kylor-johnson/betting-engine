@@ -29,9 +29,9 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 |---|---|---|---|---|---|
 | Over 38 (-110) | UCLA at Indiana | +4.8% | 40.4 / 37.8 / 45.3 | CHECK held: Rechecked 09:51 MT. Both starters are expected to play and the market prices that. Indiana's Josh Hoover was "close to 100 percent" after his throwing-shoulder injury, per Curt Cignetti on Sunday (ClutchPoints, Zachary Weinberger, Nov 29 7:36 PM ET). UCLA's Ty Dieffenbach started against USC on a sore hip and leg, and Bob Chesney said Monday he was feeling very good about being able to go (AP, Dec 1). Nico Iamaleava has been out for the season since Oct. 11. Pinnacle is at 38 and DraftKings has come down from 39.5 to 38.5. Our script's higher total comes from season efficiency that includes UCLA's games before its offense fell off (UCLA offense rank 125 over the last four). I found nothing that says the market is wrong. Hold. | `401869534|total|over` |
 | Over 55 (-110) | North Texas at UTSA | +4.5% | 57.6 / 55.1 / 62.3 | CHECK held: Tayven Jackson (broken collarbone Nov. 14) is still unresolved. Neal Brown says he is "on track to play" but "he'll need to be officially medically cleared", and it is "still unclear who North Texas will start" (Dallas Morning News via Yahoo, Shawn McFarland, Dec 3 05:00 MT). A Fox Sports piece on Dec 1 called his clearance unlikely. If he cannot go, the starter is James Tyre, a converted receiver, because the other backups are hurt. Pinnacle has the total at 55, up from DraftKings' 53.5 open, so the market already prices a good chance Jackson plays. If he is ruled out, the over gets worse, not better. Hold until a decision is published. | `401869532|total|over` |
-| Over 44 (-110) | Texas at Georgia | +1.6% | 45.5 / 43.7 / 48.8 | under the minimum edge | `401869545|total|over` |
-| Over 51 (-110) | Jacksonville St at Liberty | +0.4% | 51.7 / 50.8 / 53.3 | under the minimum edge | `401869535|total|over` |
-| San Diego St +17 (-110) | San Diego St at Boise St | -0.4% | -16.4 / -17.6 / -13.1 | under the minimum edge | `401869542|side|away` |
+| Over 39.5 (-110) | North Dakota St at New Mexico | +4.4% | 41.6 / 39.6 / 45.2 | Not issued: Pinnacle moved 1.5 against this side since we first priced it (40.5 to 39). | `401874049|total|over` |
+| Georgia -8 (-110) | Texas at Georgia | +1.6% | -9.8 / -8.1 / -15.1 | under the minimum edge | `401869545|side|home` |
+| Over 51 (-110) | Jacksonville St at Liberty | +0.3% | 51.7 / 50.7 / 53.3 | under the minimum edge | `401869535|total|over` |
 
 ## News on this card (adjustments.yaml)
 
@@ -41,6 +41,7 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
+| Wagerhouse trailing Pinnacle | Jacksonville St +12.5 (Jacksonville St at Liberty) | -110 | Wagerhouse -12.5, Pinnacle -11.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Under 53.5 (Louisiana Tech at Georgia Southern) | -110 | Wagerhouse 53.5, Pinnacle 52.5 |
 | Wagerhouse trailing Pinnacle | San Diego St +17 (San Diego St at Boise St) | -110 | Wagerhouse -17, Pinnacle -16 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 57.5 (San Diego St at Boise St) | -110 | Wagerhouse 57.5, Pinnacle 58.5 |

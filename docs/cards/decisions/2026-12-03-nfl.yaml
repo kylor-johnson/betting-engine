@@ -1,11 +1,10 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Stale-number run at 12:24 MT. The one flagged side is Washington at Tennessee Over 43, where Wagerhouse sits below Pinnacle; I found no
-  timestamped news behind it (no quarterback change for either team, and the drop from the 49.5 opener fits the rain on the sheet's
-  forecast), so it is a Pass. The only quarterback news since the last run is Joe Burrow on the field Thursday with no extra ankle tape
-  (Mike Petraglia, CLNSCincy, ESPN feed Dec 3 12:09 MT), which may explain Pinnacle's Bengals -7.5; he is still Questionable, the engine
-  prices his status itself, and that side is not flagged.
+  Quarterback-news run at 14:33 MT. Joe Burrow (ankle) was a full participant in Thursday's practice and ESPN now lists him Active (Chris
+  Easterling, Akron Beacon Journal, ESPN feed Dec 3 14:25 MT); the engine prices that change itself, and Pinnacle's Bengals -7.5 from
+  earlier today already leaned toward him playing. After the rebuild the numbers flag no side on this slate, so there is no new Bet or
+  Conditional; earlier Passes are kept.
 decisions:
   - game: "Washington Commanders at Tennessee Titans"
     market: total
@@ -29,8 +28,9 @@ decisions:
     status: Pass
     why_pass: >
       Kept. Flagged earlier only by the price. Watson's injury moves the number toward Cincinnati, not Cleveland, and Shedeur Sanders has
-      been the named starter since Monday. Joe Burrow (ankle) was limited Wednesday (Ben Baby, ESPN feed Dec 2 14:28 MT); the engine
-      prices that itself. A price gap with no news behind it is not a reason.
+      been the named starter since Monday. Joe Burrow (ankle) was a full participant Thursday and is now Active (Akron Beacon Journal,
+      ESPN feed Dec 3 14:25 MT), which helps Cincinnati, not Cleveland; the engine prices that itself. A price gap with no news is not a
+      reason.
   - game: "Green Bay Packers at New Orleans Saints"
     market: spread
     side: away
