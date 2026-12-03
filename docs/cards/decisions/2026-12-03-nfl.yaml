@@ -1,11 +1,20 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Rerun at 10:32 MT after the 8:15 run failed offline. No side on the sheet is flagged. The only new quarterback news is Brock Purdy:
-  John Lynch said Thursday he starts against the Giants if he passes all his markers (David Lombardi, ESPN feed Dec 3 09:29 MT); that is
-  still unresolved and the engine prices it itself, so no typed entry. Earlier Passes are kept for games not yet played, and every CHECK
-  row is a hold.
+  Stale-number run at 12:24 MT. The one flagged side is Washington at Tennessee Over 43, where Wagerhouse sits below Pinnacle; I found no
+  timestamped news behind it (no quarterback change for either team, and the drop from the 49.5 opener fits the rain on the sheet's
+  forecast), so it is a Pass. The only quarterback news since the last run is Joe Burrow on the field Thursday with no extra ankle tape
+  (Mike Petraglia, CLNSCincy, ESPN feed Dec 3 12:09 MT), which may explain Pinnacle's Bengals -7.5; he is still Questionable, the engine
+  prices his status itself, and that side is not flagged.
 decisions:
+  - game: "Washington Commanders at Tennessee Titans"
+    market: total
+    side: over
+    status: Pass
+    why_pass: >
+      Flagged only because Wagerhouse is a point and a half to two points under Pinnacle. I looked for quarterback or injury news on
+      either team and found none: Jayden Daniels and Cam Ward are both active with no note in the ESPN feed. The whole market has fallen
+      from the 49.5 opener with rain in the forecast, the wind model is not in play, and a price gap with no news is not a reason.
   - game: "Jacksonville Jaguars at Chicago Bears"
     market: spread
     side: away

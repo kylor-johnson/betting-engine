@@ -1,6 +1,14 @@
 # CHECK verdicts for the NFL playbook, 2026-12-03 10:32 MT run (rerun after the 8:15 run failed offline). Status and reasons only.
 # Two rows with no verdict yet (Rams team total over, Arizona +4.5) get holds; the others are carried forward from Dec 2 with updates.
 checks:
+  - key: "401873098|total|under"
+    verdict: hold
+    why: >
+      Added 12:24 MT Dec 3. The market has gone up from the 51.5 DraftKings opener to 55, against the model's lower number. Jared Goff is
+      active after a 313-yard game (ESPN feed Nov 26), and Kevin Stefanski said Monday Michael Penix Jr. remains Atlanta's starter (Josh
+      Kendall, The Athletic, ESPN feed Nov 30 11:19 MT). The game is indoors in Atlanta, so weather is not a factor. I found no injury news
+      that says the market's 55 is wrong, and this week's practice reports are not out in anything I could open. Nothing found is a hold.
+    source: "https://www.espn.com/nfl/injuries"
   - key: "401873096|team_total|home_over"
     verdict: hold
     why: >
