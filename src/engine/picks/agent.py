@@ -12,6 +12,7 @@ import json
 import os
 import shutil
 import subprocess
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -299,6 +300,35 @@ def finalize(cfg, env, day: str, sport: str = "NFL", send: bool = True, reason: 
     return sent, out
 
 
+OFFLINE_WAIT_SECONDS = 900   # a run that starts while the Mac has no internet (just woken) waits up to 15 minutes for it
+OFFLINE_STEP_SECONDS = 30
+
+
+def wait_online(max_seconds: int = OFFLINE_WAIT_SECONDS, step: int = OFFLINE_STEP_SECONDS, sleep=time.sleep) -> bool:
+    """True once the Mac has internet; False if it still has none after max_seconds (Dec 3: the 8:15 NFL run failed on a
+    half-woken Mac with no DNS, then the College and NBA runs worked minutes later)."""
+    from engine.poll import online
+    waited = 0
+    while not online():
+        if waited >= max_seconds:
+            return False
+        sleep(step)
+        waited += step
+    return True
+
+
+def _build_sheet(sport: str):
+    """The slate, read again once internet is back when the first read failed for lack of it."""
+    from engine.poll import _network_error
+    try:
+        return slate.build(sport)
+    except Exception as e:
+        cause = e.__cause__ or e.__context__
+        if not (_network_error(e) or (cause is not None and _network_error(cause))) or not wait_online():
+            raise
+        return slate.build(sport)
+
+
 def run(reason: str, send: bool = True, skip_research: bool = False, sport: str = "NFL") -> tuple[int, list[str]]:
     cfg, env = config.load_config(), config.load_env()
     day = today_mt(cfg)
@@ -318,7 +348,8 @@ def run(reason: str, send: bool = True, skip_research: bool = False, sport: str 
             c.close()
 
     try:
-        sheet = slate.build(sport)
+        wait_online()
+        sheet = _build_sheet(sport)
         slate.save(sheet)
         flagged = sum(1 for g in sheet["games"] for m in g["markets"] for s in m.get("sides", []) if s["numbers_say_bet"])
         if not sheet["games"]:

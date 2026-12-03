@@ -38,7 +38,7 @@ Owner: Kylor (Denver, Mountain time). Research is in `docs/research/`, decisions
 - **News:** the Rotoworld relay tagged by `ops/reporters.yaml`, the official NBA injury report PDF, then ESPN.
 - **History and stats:** nflverse (`nflreadpy`), CollegeFootballData (free key in `.env`), The Prediction Tracker, Open-Meteo.
 - If a source is down or returns junk, fail loudly. Today only these reach Telegram as `system`: a failed Wagerhouse read (retried once after 20 seconds; not sent when the Mac has no internet at all, because it was asleep or offline: the missed-reads line covers that once it is back), missed reads, a
-  missed or failed research run, a lane change, a stop or review line, the daily check, and on every read a NOT DELIVERED line per staked pick
+  missed or failed research run (a run that starts with no internet waits up to 15 minutes for it first), a lane change, a stop or review line, the daily check, and on every read a NOT DELIVERED line per staked pick
   that has not reached Telegram or a $0 pick sent as a bet (decision 0033). A failed system line is sent again on the next read for 48 hours, except a read failure that a later good read already got past. Other source problems are kind `problem` (held back, on the board and in
   the log), and a playbook or teaser failure is only in the log until the daily check catches its effect. Never skip silently.
 

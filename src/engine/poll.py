@@ -166,7 +166,8 @@ def _network_error(e: BaseException) -> bool:
     import urllib.error
     text = f"{type(e).__name__}: {e}"
     return isinstance(e, (ConnectionError, TimeoutError, socket.timeout, urllib.error.URLError, OSError)) or \
-        any(w in text for w in ("URLError", "Connection reset", "ConnectionReset", "timed out", "TimeoutError", "unreachable"))
+        any(w in text for w in ("URLError", "Connection reset", "ConnectionReset", "timed out", "TimeoutError", "unreachable", "urlopen error",
+                                    "nodename nor servname", "Name or service not known", "Network is down"))
 
 
 def online(timeout: float = 8.0) -> bool:
