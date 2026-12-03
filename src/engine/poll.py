@@ -157,15 +157,50 @@ def lane_change_key(structure_hash: str, now: datetime) -> str:
 
 
 SYSTEM_KINDS = ("gap", "failure", "lane")
+RETRY_SECONDS = 20
+
+
+def _network_error(e: BaseException) -> bool:
+    """A connection problem rather than a bad answer: reset, refused, timed out, no route, or a source wrapping one (URLError)."""
+    import socket
+    import urllib.error
+    text = f"{type(e).__name__}: {e}"
+    return isinstance(e, (ConnectionError, TimeoutError, socket.timeout, urllib.error.URLError, OSError)) or \
+        any(w in text for w in ("URLError", "Connection reset", "ConnectionReset", "timed out", "TimeoutError", "unreachable"))
+
+
+def online(timeout: float = 8.0) -> bool:
+    """Does this Mac reach the internet at all? Two well-known hosts; any HTTP answer (even an error page) counts as online."""
+    import urllib.error
+    import urllib.request
+    for url in ("https://www.apple.com/library/test/success.html", "https://1.1.1.1"):
+        try:
+            urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=timeout).close()
+            return True
+        except urllib.error.HTTPError:
+            return True
+        except Exception:
+            continue
+    return False
 
 
 def resend_system(con, env: dict, now: datetime, out: list[str], hours: int = 48) -> None:
     """Send again any system line (engine broken, missed read, lane change, stop, review, NOT DELIVERED) whose send failed in the
     last `hours`. `_deliver` saves a failed line as not delivered and never looks at its key again, so a stop that tripped while
     Telegram was down was never told (audit 24). A line held back by telegram.send_kinds stays held back."""
-    rows = con.execute("SELECT key, text FROM alerts_sent WHERE kind IN ('gap', 'failure', 'lane') AND NOT delivered AND ts_utc >= ?",
+    rows = con.execute("SELECT key, text, kind, ts_utc FROM alerts_sent WHERE kind IN ('gap', 'failure', 'lane') AND NOT delivered AND ts_utc >= ?",
                        [(now - timedelta(hours=hours)).astimezone(timezone.utc).replace(tzinfo=None)]).fetchall()
-    for key, text in rows:
+    try:
+        ok = con.execute("SELECT max(ts_utc) FROM polls WHERE ok").fetchall()
+        last_ok = ok[0][0] if ok else None
+    except Exception:           # no polls table yet
+        last_ok = None
+    for key, text, kind, ts in rows:
+        if kind == "failure" and last_ok is not None and last_ok > ts:
+            # a failed read that a later read already got past is not news any more (Kylor, Dec 2: four stale FAILED lines at once)
+            con.execute("UPDATE alerts_sent SET delivered = true WHERE key = ?", [key])
+            out.append(f"not sent late (a later read worked): {text.splitlines()[0]}")
+            continue
         try:
             sent = telegram.send(env, text, kind="system")
         except SourceError as e:
@@ -275,15 +310,27 @@ def run(force: bool = False, send_alerts: bool = True) -> tuple[int, list[str]]:
         # research runs are not left waiting on its write lock (audit 24; NBA nights now read twice an hour, decision 0037)
         con.close()
         try:
-            wh = Wagerhouse(env.get("WAGERHOUSE_USER", ""), env.get("WAGERHOUSE_PASSWORD", ""))
-            snaps, problems = snap.collect(wh, cfg["sports"], now)
+            try:
+                wh = Wagerhouse(env.get("WAGERHOUSE_USER", ""), env.get("WAGERHOUSE_PASSWORD", ""))
+                snaps, problems = snap.collect(wh, cfg["sports"], now)
+            except Exception as e1:
+                if isinstance(e1, PermissionError) or not _network_error(e1):
+                    raise
+                import time
+                time.sleep(RETRY_SECONDS)          # a dropped connection once is common; try the whole read again before calling it failed
+                wh = Wagerhouse(env.get("WAGERHOUSE_USER", ""), env.get("WAGERHOUSE_PASSWORD", ""))
+                snaps, problems = snap.collect(wh, cfg["sports"], now)
         except Exception as e:  # fail loudly: record it, alert, exit non-zero
             con = snap.connect(config.DB)
             msg = str(e) if isinstance(e, (SourceError, PermissionError)) else f"{type(e).__name__}: {e}"
             con.execute("INSERT INTO polls VALUES (?,?,?,?,?)", [now.replace(tzinfo=None), False, 0, 0, msg])
             if not isinstance(e, SourceError):
                 out.append(traceback.format_exc())
-            if send_alerts:
+            if send_alerts and _network_error(e) and not online():
+                # The Mac has no internet at all (asleep and waking for seconds, or offline): Telegram could not get it anyway, and the
+                # missed-reads line says so once the Mac is back. Logged, not sent (Kylor, Dec 2).
+                out.append(f"Line read FAILED with no internet on this Mac (asleep or offline); not sent: {msg}")
+            elif send_alerts:
                 _deliver(con, env, [rules.Alert(f"fail|{now.isoformat()}", "failure", f"Line read FAILED: {msg}")], now, out)
             else:
                 out.append(f"Line read FAILED: {msg}")
