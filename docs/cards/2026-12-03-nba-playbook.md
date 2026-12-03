@@ -16,24 +16,26 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Miami Heat team total over 121 (-115) | Washington Wizards at Miami Heat | +2.3% | 122.6 / 120.8 / 125.3 | under the minimum edge | `401910086|team_total|home_over` |
+| Over 231 (-110) | Washington Wizards at Miami Heat | +2.5% | 233.3 / 230.6 / 238.2 | under the minimum edge | `401910086|total|over` |
+| Atlanta Hawks +2 (-110) | Philadelphia 76ers at Atlanta Hawks | +1.8% | 0.8 / 2.0 / -3.0 | under the minimum edge | `401909450|side|home` |
+| Over 222.5 (-110) | San Antonio Spurs at Dallas Mavericks | +1.7% | 224.3 / 222.5 / 227.6 | under the minimum edge | `401909451|total|over` |
 | Cleveland Cavaliers team total under 120.5 (-115) | Cleveland Cavaliers at Chicago Bulls | +1.1% | 119.2 / 120.1 / 117.9 | under the minimum edge | `401910087|team_total|away_under` |
-| Utah Jazz team total over 107 (-115) | Utah Jazz at Portland Trail Blazers | +1.0% | 108.2 / 107.1 / 109.9 | under the minimum edge | `401910089|team_total|away_over` |
+| Over 207.5 (-110) | Boston Celtics at Detroit Pistons | +0.8% | 208.9 / 207.5 / 211.6 | under the minimum edge | `401909452|total|over` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Jrue Holiday over 4.5 Assists (Pinnacle +120) | Utah Jazz at Portland Trail Blazers | +2.0% | typical outcome 5 against a line of 4.5; chance over: ours 47%, Pinnacle 42%; blowout risk (spread 10.5) (-2% on the projection) | under the minimum edge | `prop|3995|ast|over|4.5|401910089` |
-| Keyonte George over 5.5 Assists (Pinnacle +115) | Utah Jazz at Portland Trail Blazers | +1.6% | typical outcome 6 against a line of 5.5; chance over: ours 48%, Pinnacle 43%; out: Svi Mykhailiuk, Josh Green; blowout risk (spread 10.5) (+1% on the projection) | under the minimum edge | `prop|4433627|ast|over|5.5|401910089` |
-| Davion Mitchell over 25.5 Pts & Rebs & Asts (Pinnacle +100) | Washington Wizards at Miami Heat | +1.5% | typical outcome 27.8 against a line of 25.5; chance over: ours 51%, Pinnacle 47%; blowout risk (spread 10.5) (-3% on the projection) | under the minimum edge | `prop|4278053|pra|over|25.5|401910086` |
-| Josh Giddey under 13.5 Points (Pinnacle -115) | Cleveland Cavaliers at Chicago Bulls | +1.1% | typical outcome 10 against a line of 13.5; chance over: ours 45%, Pinnacle 50% | under the minimum edge | `prop|4871145|pts|under|13.5|401910087` |
-| Meleek Thomas over 1.5 Threes Made (Pinnacle -125) | Cleveland Cavaliers at Chicago Bulls | +0.8% | typical outcome 2 against a line of 1.5; chance over: ours 56%, Pinnacle 52% | under the minimum edge | `prop|5041951|fg3m|over|1.5|401910087` |
+| Jrue Holiday over 4.5 Assists (Pinnacle +120) | Utah Jazz at Portland Trail Blazers | +2.1% | typical outcome 5 against a line of 4.5; chance over: ours 48%, Pinnacle 42%; blowout risk (spread 10.5) (-2% on the projection) | under the minimum edge | `prop|3995|ast|over|4.5|401910089` |
+| Keyonte George over 5.5 Assists (Pinnacle +115) | Utah Jazz at Portland Trail Blazers | +1.6% | typical outcome 6 against a line of 5.5; chance over: ours 48%, Pinnacle 43%; out: Josh Green, Svi Mykhailiuk; blowout risk (spread 10.5) (+1% on the projection) | under the minimum edge | `prop|4433627|ast|over|5.5|401910089` |
+| Davion Mitchell over 25.5 Pts & Rebs & Asts (Pinnacle +100) | Washington Wizards at Miami Heat | +1.5% | typical outcome 27.9 against a line of 25.5; chance over: ours 51%, Pinnacle 47%; blowout risk (spread 10.5) (-3% on the projection) | under the minimum edge | `prop|4278053|pra|over|25.5|401910086` |
+| Josh Giddey under 13.5 Points (Pinnacle -115) | Cleveland Cavaliers at Chicago Bulls | +1.2% | typical outcome 10 against a line of 13.5; chance over: ours 45%, Pinnacle 50% | under the minimum edge | `prop|4871145|pts|under|13.5|401910087` |
 | Jusuf Nurkic over 8.5 Rebounds (Pinnacle +122) | Utah Jazz at Portland Trail Blazers | +0.6% | typical outcome 9 against a line of 8.5; chance over: ours 46%, Pinnacle 42% | under the minimum edge | `prop|3102530|reb|over|8.5|401910089` |
-| Davion Mitchell over 13.5 Points (Pinnacle -124) | Washington Wizards at Miami Heat | +0.4% | typical outcome 15.9 against a line of 13.5; chance over: ours 56%, Pinnacle 52%; blowout risk (spread 10.5) (-3% on the projection) | under the minimum edge | `prop|4278053|pts|over|13.5|401910086` |
+| Klay Thompson over 13.5 Points (Pinnacle -110) | Washington Wizards at Miami Heat | +0.5% | typical outcome 15.1 against a line of 13.5; chance over: ours 53%, Pinnacle 49% | under the minimum edge | `prop|6475|pts|over|13.5|401910086` |
 | Ja Morant over 6.5 Assists (Pinnacle +111) | Utah Jazz at Portland Trail Blazers | +0.4% | typical outcome 7 against a line of 6.5; chance over: ours 48%, Pinnacle 44% | under the minimum edge | `prop|4279888|ast|over|6.5|401910089` |
-| Klay Thompson over 13.5 Points (Pinnacle -110) | Washington Wizards at Miami Heat | +0.3% | typical outcome 15 against a line of 13.5; chance over: ours 53%, Pinnacle 49% | under the minimum edge | `prop|6475|pts|over|13.5|401910086` |
-| Meleek Thomas over 10.5 Points (Pinnacle -109) | Cleveland Cavaliers at Chicago Bulls | +0.2% | typical outcome 12 against a line of 10.5; chance over: ours 52%, Pinnacle 49% | under the minimum edge | `prop|5041951|pts|over|10.5|401910087` |
+| Davion Mitchell over 13.5 Points (Pinnacle -124) | Washington Wizards at Miami Heat | +0.3% | typical outcome 15.9 against a line of 13.5; chance over: ours 56%, Pinnacle 52%; blowout risk (spread 10.5) (-3% on the projection) | under the minimum edge | `prop|4278053|pts|over|13.5|401910086` |
+| Keyonte George over 30.5 Pts & Rebs & Asts (Pinnacle -110) | Utah Jazz at Portland Trail Blazers | +0.3% | typical outcome 32.8 against a line of 30.5; chance over: ours 53%, Pinnacle 49%; out: Josh Green, Svi Mykhailiuk; blowout risk (spread 10.5) (+2% on the projection) | under the minimum edge | `prop|4433627|pra|over|30.5|401910089` |
+| Meleek Thomas over 1.5 Threes Made (Pinnacle -125) | Cleveland Cavaliers at Chicago Bulls | +0.1% | typical outcome 2 against a line of 1.5; chance over: ours 56%, Pinnacle 52% | under the minimum edge | `prop|5041951|fg3m|over|1.5|401910087` |
 
 ## News on this card (adjustments.yaml)
 
