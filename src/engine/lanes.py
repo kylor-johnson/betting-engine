@@ -392,7 +392,8 @@ def parity_rows(cfg: dict) -> list[tuple[str, dict[str, str]]]:
     out.append(("News into our number (decision 0029)", news))
     tz = teasers.settings(cfg)
     names = {"game_script": "Game script", "player_value": "Player value measured", "news_source": "News source",
-             "weather": "Weather model", "props_model": "Props model", "teasers": "Teasers", "agent_guide": "Research-agent guide"}
+             "weather": "Weather model", "props_model": "Props model", "teasers": "Teasers", "agent_guide": "Research-agent guide",
+             "news_desk": "News desk (context, base rates, timing)", "other_books": "Other books' lines"}
     for comp, cells in (cfg.get("parity") or {}).items():
         row = {}
         for sp in SPORTS:

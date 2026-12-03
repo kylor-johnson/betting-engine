@@ -45,6 +45,7 @@ uv run engine telegram-setup                  # after sending your bot any messa
 | `uv run engine bet add "Kansas State +10 -110 25" --note "why"` | Log a bet by hand with a reason (graded bets arrive from the account automatically) |
 | `uv run engine check` | The charter's working checks and the sport parity check (`docs/lanes/CHECKS.md`); runs itself every morning |
 | `uv run engine qb-value` | What each NFL team's current starter is worth to the spread and total, his chance to sit now (status, reports, practice), and any injured starter coming back (decisions 0050, 0051) |
+| `uv run engine news-timing` | The news desk's timing log: each piece of quarterback news the engine priced, and whether Pinnacle moved before or after our read (decision 0056) |
 | `uv run engine scorecard` | The Monday scorecard: each lane's record and closing-line value with its luck range, and how far it is from its verdict; sent to Telegram on Mondays from 9am |
 | `uv run engine news [--sport College]` | Every news entry in `adjustments.yaml` for upcoming games and whether it counts in the playbook number now |
 | `uv run engine lock take "why"` / `lock release` / `lock` | One session owns the code: take the lock before changing code, config, the charter or the playbook; release it after committing (decision 0027) |

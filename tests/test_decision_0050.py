@@ -80,10 +80,13 @@ def test_practice_report_moves_a_questionable_starter():
     con = _con("Questionable", [(NOW - timedelta(hours=30), "Active", "Questionable")],
                [(NOW - timedelta(minutes=30), None, "Drake Maye (ankle) did not practice Wednesday.")])
     fresh = _spread(nfl_qb.auto_entries(con, [GAME], NOW)[0], True)
-    assert fresh[0]["points"] == -round(5.4 * (0.60 - 0.44), 1)
+    S = nfl_qb.STARTER_SITS          # decision 0056: re-measured on 2016-2025
+    assert fresh[0]["points"] == -round(5.4 * (S["dnp"] - S[None]), 1)
     con2 = _con("Questionable", [(NOW - timedelta(hours=30), "Active", "Questionable")],
                 [(NOW - timedelta(minutes=30), None, "Drake Maye (ankle) was a full participant in practice Thursday.")])
-    assert _spread(nfl_qb.auto_entries(con2, [GAME], NOW)[0], True)[0]["points"] == round(5.4 * (0.44 - 0.11), 1)   # good news: team better
+    # Good news after a Questionable tag the model never counted (5.4 x 0.44 = 2.4, under its 2.5 floor) is a return to what was
+    # counted, worth 0 (decision 0056, count once; it was +1.8 here before).
+    assert _spread(nfl_qb.auto_entries(con2, [GAME], NOW)[0], True) == []
     assert nfl_qb.practice_level("Bengals coach Zac Taylor said Joe Burrow (ankle) will practice Wednesday.") is None
 
 

@@ -284,12 +284,13 @@ def agent_passed(entry: dict, verdicts: dict) -> bool:
     return bool(later) and later[-1].strip().lower() == "pass"
 
 
-def apply_news(con, games: list[dict], sport: str, now: datetime, verdicts: dict | None = None) -> list[str]:
+def apply_news(con, games: list[dict], sport: str, now: datetime, verdicts: dict | None = None, log_timing: bool = True) -> list[str]:
     """Sourced news from `adjustments.yaml` moves our number, but only the part Pinnacle has not moved for since the news broke
     (`slate.unpriced_part`; decision 0029). Each game gets `adj_margin` (home margin, points), `adj_total` and `news` lines. Pure apart from
     reading the file and Pinnacle's stored lines. Returns problems to log; a bad file is reported, never half-applied."""
     from engine.odds import espn
     from engine.picks import slate
+    news_problem = None
     try:
         adjs = slate.load_adjustments()
     except Exception as e:
@@ -303,8 +304,14 @@ def apply_news(con, games: list[dict], sport: str, now: datetime, verdicts: dict
             qb_table = None
         auto, _ = nfl_qb.auto_entries(con, [(g["home"], g["away"], g["kick"]) for g in games], now, typed=adjs)
         adjs = adjs + auto
+        try:        # the news desk's timing log (decision 0056): written once per piece of fresh news, never blocks a read
+            if log_timing:
+                from engine.reports import news_timing
+                news_timing.log(con, games, auto, now)
+        except Exception as e:
+            news_problem = f"playbook NFL: news timing log not written ({type(e).__name__}: {e})"
     if not adjs:
-        return []
+        return [news_problem] if news_problem else []
     by_game = {}
     for a in adjs:
         by_game.setdefault(espn.norm(str(a["game"])), []).append(a)
@@ -322,7 +329,17 @@ def apply_news(con, games: list[dict], sport: str, now: datetime, verdicts: dict
         rows = hist.get(g["event_id"], [])
         now_sp = rows[-1][1] if rows else None
         now_tot = rows[-1][2] if rows else None
+        # Decision 0056 (review of Dec 2, NFL total F6b): when the script's backup flag carries a starter's absence (qb_out), the script's
+        # total already has it, so the engine's total entry for that team adds nothing.
+        carried = {espn.norm(str(a.get("team"))) for a in mine if a.get("auto") and a.get("role") == "starter" and a["market"] == "spread"
+                   and sport == "NFL" and qb_out([a], rows, g["home"], g["away"], str(a.get("team")))
+                   and abs(float(a.get("points") or 0)) >= nfl_qb.MODEL_FLOOR}
         for a in mine:
+            if a.get("auto") and a["market"] == "total" and espn.norm(str(a.get("team"))) in carried:
+                g.setdefault("news", []).append(
+                    f"News, total {float(a['points']):+g} (not applied: the script counts {a.get('team')}'s backup quarterback, so its total "
+                    f"has the absence already, decision 0056): {' '.join(str(a['reason']).split())} [{a['source']}]")
+                continue
             if not a.get("auto") and agent_passed(a, verdicts):
                 g.setdefault("news", []).append(
                     f"News, {a.get('team') or a['market']} {a.get('points')} (not applied: the research agent marked this game Pass, decision 0044): "
@@ -331,7 +348,8 @@ def apply_news(con, games: list[dict], sport: str, now: datetime, verdicts: dict
             if a.get("auto") and not a.get("fresh"):
                 g.setdefault("news", []).append(
                     f"News, {a.get('team') if a['market'] == 'spread' else 'total'} {float(a['points']):+g} (priced: the news broke {a.get('first_news')}, more than "
-                    f"{nfl_qb.FRESH_HOURS} hours ago, so the market has it; the model counts the starter out instead, decision 0050): "
+                    f"{nfl_qb.FRESH_HOURS} hours ago, so the market has it; "
+                    f"{'the model counts the starter out instead, decision 0050' if a['market'] == 'spread' and a.get('role') == 'starter' and abs(float(a['points'])) >= nfl_qb.MODEL_FLOOR else 'too small for the model to count him out, so a later return adds nothing, decision 0056' if a.get('role') == 'starter' else 'the model rates the team with its current starter'}): "
                     f"{' '.join(str(a['reason']).split())} [{a['source']}]")
                 continue
             cap = _news_cap(sport, a, qb_table)
@@ -366,7 +384,7 @@ def apply_news(con, games: list[dict], sport: str, now: datetime, verdicts: dict
                     g["adj_margin"] = g.get("adj_margin", 0.0) + sign * left
                 else:
                     g["adj_total"] = g.get("adj_total", 0.0) + left
-    return []
+    return [news_problem] if news_problem else []
 
 
 def unmatched_news(games: list[dict]) -> list[str]:
@@ -694,9 +712,11 @@ def qb_out(entries: list[dict], rows: list, home: str, away: str, team: str) -> 
         if espn.norm(str(a.get("game"))) != game:
             return True                     # apply_news will not count it for this game, so the script carries it
         sign = 1 if espn.norm(team) == espn.norm(home) else -1
-        left, _ = slate.unpriced_part(a, rows, rows[-1][1] if rows else None, rows[-1][2] if rows else None, sign)
+        left, status = slate.unpriced_part(a, rows, rows[-1][1] if rows else None, rows[-1][2] if rows else None, sign)
         if not left:
             return True
+        if a.get("auto") and status.startswith("partly priced"):
+            return True                     # apply_news drops a partly priced engine entry (decision 0051), so the script carries it (0056)
     return False
 
 
@@ -886,7 +906,7 @@ def _live_nfl(con, now: datetime) -> tuple[list[dict], list[str]]:
         qb_table = nfl_qb.table()
         typed = slate_adjustments()
         auto, _ = nfl_qb.auto_entries(con, [(w[5], w[4], w[6].replace(tzinfo=timezone.utc)) for w in wh.values()], now, typed=typed)
-        qb_entries += [a for a in auto if a.get("role") == "starter" and a["market"] == "spread" and abs(float(a["points"])) >= 2.5]
+        qb_entries += [a for a in auto if a.get("role") == "starter" and a["market"] == "spread" and abs(float(a["points"])) >= nfl_qb.MODEL_FLOOR]
     except Exception:
         qb_table = {}
     try:

@@ -19,7 +19,11 @@ CREATE TABLE IF NOT EXISTS injury_status (
 CREATE TABLE IF NOT EXISTS injury_changes (
   ts_utc TIMESTAMP, player_id VARCHAR, team VARCHAR, name VARCHAR, pos VARCHAR,
   old_status VARCHAR, new_status VARCHAR, comment VARCHAR);
+CREATE TABLE IF NOT EXISTS injury_comments (
+  ts_utc TIMESTAMP, player_id VARCHAR, team VARCHAR, name VARCHAR, pos VARCHAR, status VARCHAR, comment VARCHAR);
 """
+# injury_comments (decision 0056): ESPN's player-news blurb for each listed player, logged every time it changes, even when the status tag
+# does not ("Purdy (ankle) was limited Wednesday" while he stays Questionable). The tag alone has no context; the blurb is the context.
 # statuses that matter for a line, worst first
 SERIOUS = ("Out", "Injured Reserve", "Doubtful", "Questionable", "Suspension")
 
@@ -87,6 +91,7 @@ def check(con, now: datetime) -> tuple[list[Change], bool]:
     """Fetch, compare with what is stored, store. Returns (changes, first_run)."""
     con.execute(SCHEMA)
     prev = dict(con.execute("SELECT player_id, status FROM injury_status").fetchall())
+    prev_comment = dict(con.execute("SELECT player_id, comment FROM injury_status").fetchall())
     players = fetch()
     first = not prev
     changes = [] if first else diff(prev, players)
@@ -99,4 +104,9 @@ def check(con, now: datetime) -> tuple[list[Change], bool]:
         con.executemany("INSERT INTO injury_changes VALUES (?,?,?,?,?,?,?,?)",
                         [(ts, c.player.player_id, c.player.team, c.player.name, c.player.pos, c.old_status,
                           c.player.status, c.player.comment) for c in changes])
+    said = [p for p in {q.player_id: q for q in players}.values()
+            if p.comment and (first or prev_comment.get(p.player_id) != p.comment or prev.get(p.player_id) != p.status)]
+    if said:
+        con.executemany("INSERT INTO injury_comments VALUES (?,?,?,?,?,?,?)",
+                        [(ts, p.player_id, p.team, p.name, p.pos, p.status, p.comment) for p in said])
     return changes, first

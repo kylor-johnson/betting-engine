@@ -37,6 +37,7 @@ MAX_AGE_DAYS = 8                  # news older than this before kickoff is not n
 # Engine news older than this is treated as priced, whatever the line did since: lines move for other reasons too, and two-day-old
 # news every outlet has carried is in the market (Tyler Shough, Dec 2: Saints +6.5 -> +7.5 on the report, back to +6.5 on other money).
 FRESH_HOURS = 6
+MODEL_FLOOR = 2.5                 # a starter entry this size or larger turns the script model's backup flag on (playbook.qb_out)
 
 
 def points(q_starter: float, q_replacement: float, dropbacks: float) -> float:
@@ -239,12 +240,33 @@ PRACTICE = (("dnp", re.compile(r"did not practice|didn'?t practice|\bdnp\b|sat o
                                r"not (?:seen )?at (?:\w+ )?practice|did not participate")),
             ("full", re.compile(r"full practice|practiced fully|full participa|fully participat|practiced in full|full go")),
             ("limited", re.compile(r"\blimited\b")))
-# Research 34b, 2018-2026 final reports, established starters. Starter who played last week: Questionable started 89% after a full last
-# practice (19), 55% limited (78), 40% did not practice (10), 56% overall. Returning from a missed game: Questionable 50% full (8), 31%
-# limited (36); off the report after a full practice 70% (61); Doubtful 10%; Out 0%.
-STARTER_SITS = {"full": 0.11, "limited": 0.45, "dnp": 0.60, None: 0.44}
-RETURN_PLAYS = {"full": 0.50, "limited": 0.31, "dnp": 0.0, None: 0.35}
-RETURN_ACTIVE = 0.70
+# Decision 0056, re-measured on nflverse 2016-2025 final reports (scripts/direction/base_rates.py; established starter = 60%+ of offensive
+# snaps over his last 3 games). Starter who played the last game, Questionable: played 91% after a full last practice (32), 57% limited (108),
+# 43% did not practice (21). Returning from a missed game, Questionable: 53% full (15), 38% limited (56), 0% did not practice (2); off the
+# report after a full practice 77% (98). Research 34b (2018-2026) had 89/55/40 and 50/31/70: same picture, fewer seasons.
+STARTER_SITS = {"full": 0.09, "limited": 0.43, "dnp": 0.57, None: 0.44}
+RETURN_PLAYS = {"full": 0.53, "limited": 0.38, "dnp": 0.0, None: 0.35}
+RETURN_ACTIVE = 0.77
+# A starting quarterback with a concussion played that week 37% of the time (81, 2016-2025); a regular at any position with a new
+# concussion 36% (777). Used until the week's practice report says more.
+CONCUSSION_SITS = 0.63
+# What the words around a tag say (decision 0056). The tag alone is not news: Caleb Williams went to Questionable for an X-ray he said was
+# "fine" (Nov 26) and the engine counted 2 points. A precaution with no practice report yet changes nothing until practice does.
+MINOR = re.compile(r"\bfine\b|x-?rays? (?:came back|were|was) negative|negative x-?rays?|precaution|not concerned|isn'?t concerned|no concern|"
+                   r"won'?t miss|not expected to miss|expected to play|good to go|no limitations|will practice|cleared")
+CONCUSSION = re.compile(r"concussion")
+
+
+def context(text: str) -> str | None:
+    """'concussion', 'minor' or None (nothing that changes the chance on its own), from a blurb or a reporter's headline."""
+    t = str(text or "").lower()
+    if CONCUSSION.search(t) and not re.search(r"clear(?:ed|s)? (?:the )?(?:concussion )?protocol", t):
+        return "concussion"
+    if MINOR.search(t):
+        return "minor"
+    return None
+
+
 SERIOUS = ("Out", "Injured Reserve", "Suspension")
 
 
@@ -260,8 +282,8 @@ def practice_level(headline: str) -> str | None:
     return None
 
 
-def sit_chance(status: str | None, level: str | None, reporter: str | None) -> float:
-    """Chance a starter who played last week sits."""
+def sit_chance(status: str | None, level: str | None, reporter: str | None, ctx: str | None = None) -> float:
+    """Chance a starter who played last week sits. `ctx` is what this week's blurbs and posts say (`context`)."""
     if reporter == "not playing":
         return 1.0
     if reporter == "playing":
@@ -270,7 +292,11 @@ def sit_chance(status: str | None, level: str | None, reporter: str | None) -> f
         return 1.0
     if status == "Doubtful":
         return SITS["Doubtful"]
+    if ctx == "concussion":
+        return CONCUSSION_SITS if level is None else STARTER_SITS[level]
     if status == "Questionable":
+        if level is None and ctx == "minor":
+            return 0.0              # a precaution with no practice yet: nothing measured says he is at risk
         return STARTER_SITS.get(level, STARTER_SITS[None])
     return 0.0
 
@@ -330,7 +356,7 @@ def timeline(con, name: str, now: datetime, have: set[str], baseline_level: str 
     from engine.models.props import norm_name
     n = norm_name(name)
     since = (now - timedelta(days=MAX_AGE_DAYS)).replace(tzinfo=None)
-    base = {"status": None, "level": baseline_level, "reporter": None, "listed": False}
+    base = {"status": None, "level": baseline_level, "reporter": None, "listed": False, "ctx": None}
     ev = []
     if "injury_status" in have:
         cur = [s for nm, s in con.execute("SELECT name, status FROM injury_status WHERE pos = 'QB'").fetchall() if norm_name(nm) == n]
@@ -350,6 +376,13 @@ def timeline(con, name: str, now: datetime, have: set[str], baseline_level: str 
             base["status"] = cur[0]           # no change this window: ESPN's current status is the truth
         for ts, _, old, new, comment in inside:
             ev.append((ts, "status", new, "https://www.espn.com/nfl/injuries", f"ESPN: {old or 'not listed'} to {new}"))
+            ev += _said(ts, comment, "https://www.espn.com/nfl/injuries", f"ESPN: \"{' '.join(str(comment or '').split())}\"")
+        if "injury_comments" in have:     # blurbs that changed while the tag did not (decision 0056)
+            seen = {(c[0], str(c[4] or "")) for c in inside}
+            for ts, nm, comment in con.execute("SELECT ts_utc, name, comment FROM injury_comments WHERE pos = 'QB' AND ts_utc >= ? "
+                                               "ORDER BY ts_utc", [since]).fetchall():
+                if norm_name(nm) == n and (ts, str(comment or "")) not in seen:
+                    ev += _said(ts, comment, "https://www.espn.com/nfl/injuries", f"ESPN: \"{' '.join(str(comment or '').split())}\"")
     if "player_news" in have:
         rows = con.execute("SELECT coalesce(source_utc, posted_utc), signal, headline, coalesce(source_url, url), source, player FROM player_news "
                            "WHERE sport = 'NFL' AND posted_utc >= ? ORDER BY 1", [since]).fetchall()
@@ -362,8 +395,21 @@ def timeline(con, name: str, now: datetime, have: set[str], baseline_level: str 
                 ev.append((ts, "practice", lvl, url, who))
             elif sig in ("playing", "not playing", "uncertain"):
                 ev.append((ts, "reporter", sig, url, who))
+            if context(head):
+                ev.append((ts, "context", context(head), url, who))
     ev.sort(key=lambda e: e[0])
     return base, ev
+
+
+def _said(ts, text, src, who) -> list:
+    """Practice level and context in a blurb, as timeline events (the status itself is its own event)."""
+    out = []
+    lvl = practice_level(text)
+    if lvl:
+        out.append((ts, "practice", lvl, src, who))
+    if context(text):
+        out.append((ts, "context", context(text), src, who))
+    return out
 
 
 def _walk_chances(base: dict, ev: list, chance, week_start=None) -> list[tuple]:
@@ -374,9 +420,9 @@ def _walk_chances(base: dict, ev: list, chance, week_start=None) -> list[tuple]:
         st["listed"] = True
     out = [(None, chance(st), None, None)]
     reset = week_start is None
-    for ts, kind, val, src, why in ev:
+    for i, (ts, kind, val, src, why) in enumerate(ev):
         if not reset and ts > week_start:
-            st["level"], st["reporter"], reset = None, None, True
+            st["level"], st["reporter"], st["ctx"], reset = None, None, None, True
             out.append((week_start, chance(st), None, "a new game week (last week's practice and reports no longer apply)"))
         if kind == "status":
             st["status"], st["reporter"] = val, None
@@ -384,6 +430,8 @@ def _walk_chances(base: dict, ev: list, chance, week_start=None) -> list[tuple]:
                 st["listed"] = True
         elif kind == "practice":
             st["level"] = val
+        elif kind == "context":
+            st["ctx"] = val
         elif val == "uncertain":
             st["reporter"] = None
             if st["status"] not in SITS:
@@ -391,9 +439,11 @@ def _walk_chances(base: dict, ev: list, chance, week_start=None) -> list[tuple]:
                 st["listed"] = True
         else:
             st["reporter"] = val
+        if i + 1 < len(ev) and ev[i + 1][0] == ts:
+            continue            # a tag and its blurb arrive together: one change, judged on both (decision 0056)
         out.append((ts, chance(st), src, why))
     if not reset:
-        st["level"], st["reporter"] = None, None
+        st["level"], st["reporter"], st["ctx"] = None, None, None
         out.append((week_start, chance(st), None, "a new game week (last week's practice and reports no longer apply)"))
     return out
 
@@ -444,7 +494,7 @@ def news(con, tab: dict, now: datetime) -> dict[str, list[dict]]:
         b = _with_backup(v["starter_epa"], v["dropbacks"], v.get("others") or [], unav)
         wk = _game_end(v)
         base, ev = timeline(con, v["starter"], now, have, prac.get(norm_name(v["starter"])))
-        ch = _walk_chances(base, ev, lambda s: sit_chance(s["status"], s["level"], s["reporter"]), wk)
+        ch = _walk_chances(base, ev, lambda s: sit_chance(s["status"], s["level"], s["reporter"], s.get("ctx")), wk)
         ch = _date_back_to_injury_game(ch, _injury_game_end(v))
         rows = [{"role": "starter", "player": v["starter"], "value": b["points"], "total": b["total"], "events": ch,
                  "what": f"{v['starter']} is worth {b['points']:g} points over {b['backup']} (EPA a dropback {v['starter_epa']:+.3f} "
@@ -454,6 +504,9 @@ def news(con, tab: dict, now: datetime) -> dict[str, list[dict]]:
             base, ev = timeline(con, u["name"], now, have, prac.get(norm_name(u["name"])))
             ch = _walk_chances(base, ev, lambda s: play_chance(s["status"], s["level"], s["reporter"], s["listed"]), wk)
             if base["status"] in SITS or any(e[1] == "status" and e[2] in SITS for e in ev):    # injured, not benched
+                # Decision 0056: while the usual starter may come back, the stand-in's own status is not priced: if the stand-in sits,
+                # the likelier starter is the returning one, not the backup his value is measured against (Mac Jones and Purdy, Dec 2).
+                rows = []
                 rows.append({"role": "returning", "player": u["name"], "value": u["points"], "total": u["total"], "events": ch,
                              "what": f"{u['name']} is worth {u['points']:g} points over {v['starter']} (EPA a dropback {u['epa']:+.3f} "
                                      f"against {v['starter_epa']:+.3f}, research 34)", "kind": "plays"})
@@ -494,10 +547,17 @@ def auto_entries(con, matchups: list[tuple[str, str, datetime]], now: datetime, 
                     first = next((e[0] for e in ev[1:] if e[0] is not None and e[2] is not None), None)
                     told = [e for e in stale if e[2] is not None]          # the last real report, not a new-week marker
                     parts.append((last, False, first, told[-1][2] if told else None, told[-1][3] if told else "status before this week's log"))
+                # Count once (decision 0056, review of Dec 2 section 0): a starter's stale chance under the model's backup floor was counted
+                # by neither the model (qb_out needs MODEL_FLOOR points) nor the news (stale = priced). A later fall in that chance is then
+                # a return to what was already counted, worth 0, not fresh news (Caleb Williams, Dec 2: +2 points for nothing).
+                uncounted = q["role"] == "starter" and last and abs(q["value"] * last) < MODEL_FLOOR
                 prev = last
                 for ts, c, src, why in fresh:
-                    if abs(c - prev) > 0.005:
-                        parts.append((c - prev, True, ts, src, why))
+                    d = c - prev
+                    if uncounted and d < 0:
+                        d = 0.0
+                    if abs(d) > 0.005:
+                        parts.append((d, True, ts, src, why))
                     prev = c
                 for delta, is_fresh, ts, src, why in parts:
                     chance = f"{abs(delta):.0%} {'more' if delta > 0 else 'less'} chance he {q['kind'][:-1]}s" if is_fresh else \

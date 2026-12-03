@@ -422,7 +422,7 @@ def cmd_news(args) -> int:
         for sport in ([args.sport] if args.sport else ["NFL", "College", "NBA"]):
             games, problems = playbook.live_games(con, now, sport)
             seen += games
-            problems += playbook.apply_news(con, games, sport, now)
+            problems += playbook.apply_news(con, games, sport, now, log_timing=False)   # read-only here
             print(f"# {sport}")
             for line in problems:
                 print("PROBLEM: " + line)
@@ -482,6 +482,17 @@ def cmd_scorecard(args) -> int:
     con = _db.connect(config.DB, read_only=True)
     try:
         print(scorecard.text(con, cfg))
+    finally:
+        con.close()
+    return 0
+
+
+def cmd_news_timing(args) -> int:
+    """The news desk's timing log: was the engine first to quarterback news, or behind Pinnacle (decision 0056)."""
+    from engine.reports import news_timing
+    con = _db.connect(config.DB, read_only=True)
+    try:
+        print(news_timing.text(con))
     finally:
         con.close()
     return 0
@@ -903,6 +914,8 @@ def main(argv=None) -> int:
     a.set_defaults(func=cmd_check)
     a = sub.add_parser("qb-value", help="what each NFL starter is worth to the spread, and quarterback news the engine is pricing (decision 0050)")
     a.set_defaults(func=cmd_qb_value)
+    a = sub.add_parser("news-timing", help="the news desk's timing log: quarterback news the engine priced, and whether Pinnacle moved before or after our read")
+    a.set_defaults(func=cmd_news_timing)
     a = sub.add_parser("scorecard", help="the Monday scorecard: each lane against the closing line, its luck range and its verdict date")
     a.set_defaults(func=cmd_scorecard)
     a = sub.add_parser("news", help="every adjustments.yaml entry for upcoming games and whether it counts in the playbook number now")

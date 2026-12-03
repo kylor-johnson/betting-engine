@@ -32,7 +32,9 @@ Owner: Kylor (Denver, Mountain time). Research is in `docs/research/`, decisions
   reports under `/cloud/api/Report/`. The client refuses any operation not on its read-only list. Reads are scheduled (hours in
   `config.yaml`), never a constant poll. The history report does not return open bets. Wagerhouse props (Bet Builder) are not readable.
 - **Pinnacle** guest lines and props: the market reference. Vig removed before use.
-- **ESPN:** DraftKings lines (kept for history and the bet audit, not the reference), NFL injuries, NBA box scores.
+- **ESPN:** DraftKings lines (kept for history and the bet audit, not the reference), NFL injuries and their player-news blurbs, NBA box scores.
+- **Other books:** FanDuel, BetMGM, bet365, BetRivers, consensus and opener from Action Network's public scoreboard (no key; decision 0056).
+  History and the stale-Pinnacle check, not the reference.
 - **News:** the Rotoworld relay tagged by `ops/reporters.yaml`, the official NBA injury report PDF, then ESPN.
 - **History and stats:** nflverse (`nflreadpy`), CollegeFootballData (free key in `.env`), The Prediction Tracker, Open-Meteo.
 - If a source is down or returns junk, fail loudly. Today only these reach Telegram as `system`: a failed Wagerhouse read, missed reads, a

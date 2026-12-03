@@ -102,6 +102,16 @@ def collect(wh: Wagerhouse, sports: list[str], now: datetime) -> tuple[list[Snap
                         sharp_by_event[ev.event_id] = sl
             except espn.SourceError as e:
                 problems.append(f"{sport}: {e}")
+        books_by_event: dict[str, list] = {}
+        try:        # other books (decision 0056): history and the stale-Pinnacle check; a failure is a problem line, not a lost read
+            from engine.odds import books
+            for name, bl in books.lines(sport):
+                near = [e for e in events if abs((e.start - bl.start).total_seconds()) < 12 * 3600]
+                ev, how = espn.find_event(near, bl.away, bl.home)
+                if ev is not None and how == "both teams":
+                    books_by_event.setdefault(ev.event_id, []).append((name, bl))
+        except espn.SourceError as e:
+            problems.append(f"{sport}: {e}")
         for l in lines:
             ev = match_event(l, events)
             if ev is None:
@@ -115,6 +125,9 @@ def collect(wh: Wagerhouse, sports: list[str], now: datetime) -> tuple[list[Snap
                 snaps.append(Snap(now, SHARP, sport, ev.event_id, l.away, l.home, ev.start, sl.home_spread,
                                   sl.home_spread_price, sl.away_spread_price, sl.home_ml, sl.away_ml, sl.total,
                                   sl.over_price, sl.under_price, sl.copy_utc))
+            for name, bl in books_by_event.get(ev.event_id, []):
+                snaps.append(Snap(now, books.PREFIX + name, sport, ev.event_id, l.away, l.home, ev.start, bl.home_spread,
+                                  bl.home_spread_price, bl.away_spread_price, bl.home_ml, bl.away_ml, bl.total, bl.over_price, bl.under_price))
             try:        # DraftKings is history only (CLAUDE.md): one failure is a problem line, not a lost read (audit 24)
                 odds = espn.event_odds(ev, None)
             except espn.SourceError as e:
