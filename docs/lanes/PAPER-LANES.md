@@ -1,6 +1,6 @@
 # Paper lanes (generated; do not edit)
 
-Generated Thu Dec 3, 2:32 PM MT by the hourly read. Decision 0036, research 24 (tests L1, F1, D1b). $0: never sent to Telegram, never staked.
+Generated Thu Dec 3, 7:02 PM MT by the hourly read. Decision 0036, research 24 (tests L1, F1, D1b). $0: never sent to Telegram, never staked.
 
 Each pick is frozen at first sight and graded on closing-line value: the win chance at the frozen number if Pinnacle's last read before the start is fair, minus the chance the frozen price needs (above 0 = beat the close after the price). Kill rule: at 150 graded picks a lane (per sport for L1) is turned off with a decision note unless its average closing-line value is above zero with its 95% range above zero.
 

@@ -26,6 +26,8 @@ checks:
       ESPN feed Dec 2 12:04 MT); Slovis would make his first NFL start and would be Arizona's fifth starter this season (azfamily, Dec 1).
       The engine's table still lists Josh Johnson as Arizona's starter, so a different replacement than the table's, but his value is
       small. DraftKings opened Cardinals +3.5 and Pinnacle sits near +4.5, which prices a backup. I found nothing that says that is wrong.
+      Update 19:04 MT Dec 3: Beck remained absent from practice Thursday (Darren Urban, Cardinals site, ESPN feed Dec 3 13:07 MT), which
+      only confirms what the market already prices.
     source: "https://arizonasports.com/nfl/arizona-cardinals/cardinals-to-start-kedon-slovis-at-qb-if-carson-beck-cannot-go"
   - key: "401873106|side|away"
     verdict: hold
@@ -57,7 +59,9 @@ checks:
       yesterday was a step in the right direction" (David Lombardi, San Francisco Standard, ESPN feed Dec 3 09:29 MT). Mac Jones (ankle)
       was expected to be limited Wednesday (ESPN feed Dec 2 12:30 MT). Purdy's status is still unresolved, the market's 46 prices Jones
       with a real chance of Purdy, and the engine prices Purdy's chance itself. J.J. McCarthy is Active for the Giants; Jameis Winston
-      (minor hamstring) is a backup expected to be available. Nothing says the market is wrong.
+      (minor hamstring) is a backup expected to be available. Nothing says the market is wrong. Update 19:04 MT Dec 3: Purdy (ankle) and
+      Mac Jones (ankle) were both limited in Thursday's practice (Eric Branch, San Francisco Chronicle, ESPN feed Dec 3 15:59 MT; ESPN feed
+      Dec 3 16:21 MT), and both are Questionable, as is Winston (limited Thursday). Still unresolved, the engine prices Purdy's chance, hold.
     source: "https://www.espn.com/nfl/injuries"
   - key: "401873095|side|home"
     verdict: hold

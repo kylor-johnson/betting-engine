@@ -6,9 +6,7 @@ How these are made: PLAYBOOK.md. Our team points come from the NBA game-script m
 
 ## Issued (frozen at the number shown; $0 = tracked, not sent)
 
-| Pick | Game | Grade | Stake | Don't bet past | Start (MT) | Why |
-|---|---|---|---|---|---|---|
-| Miami Heat team total over 121 (-115) | Washington Wizards at Miami Heat | B | tracked, not sent | Miami Heat team total over 121 | Thu 5:30 PM | our handicap Washington Wizards 112.9, Miami Heat 125.3 (market Washington Wizards 110.5, Miami Heat 121.0). Blended at the playbook weight, our team total number is 122.9 against Wagerhouse's 121; win chance 56.9% against 53.5% needed. |
+None open.
 
 ## Best of the rest (C: shown, not staked)
 
@@ -16,26 +14,26 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Chicago Bulls +4 (-110) | Cleveland Cavaliers at Chicago Bulls | +2.4% | 2.5 / 4.0 / -1.9 | under the minimum edge | `401910087|side|home` |
-| Atlanta Hawks +2 (-110) | Philadelphia 76ers at Atlanta Hawks | +1.8% | 0.8 / 2.0 / -3.0 | under the minimum edge | `401909450|side|home` |
-| Over 222.5 (-110) | San Antonio Spurs at Dallas Mavericks | +1.7% | 224.3 / 222.5 / 227.6 | under the minimum edge | `401909451|total|over` |
+| Over 222.5 (-110) | San Antonio Spurs at Dallas Mavericks | +2.4% | 224.6 / 223.0 / 227.6 | under the minimum edge | `401909451|total|over` |
+| Atlanta Hawks +1.5 (-110) | Philadelphia 76ers at Atlanta Hawks | +1.8% | 0.2 / 1.2 / -3.0 | under the minimum edge | `401909450|side|home` |
 | Over 207.5 (-110) | Boston Celtics at Detroit Pistons | +0.8% | 208.9 / 207.5 / 211.6 | under the minimum edge | `401909452|total|over` |
-| Over 225.5 (-110) | Utah Jazz at Portland Trail Blazers | +0.6% | 226.9 / 225.8 / 228.9 | under the minimum edge | `401910089|total|over` |
+| Over 226 (-110) | Utah Jazz at Portland Trail Blazers | +0.4% | 227.4 / 226.6 / 228.9 | under the minimum edge | `401910089|total|over` |
+| Portland Trail Blazers -4.5 (-110) | Memphis Grizzlies at Portland Trail Blazers | -0.2% | -5.1 / -4.5 / -7.1 | under the minimum edge | `401909453|side|home` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Keyonte George over 5.5 Assists (Pinnacle +119) | Utah Jazz at Portland Trail Blazers | +1.9% | typical outcome 6 against a line of 5.5; chance over: ours 48%, Pinnacle 43%; out: Svi Mykhailiuk, Josh Green; blowout risk (spread 10.5) (+1% on the projection) | under the minimum edge | `prop|4433627|ast|over|5.5|401910089` |
-| Jrue Holiday over 4.5 Assists (Pinnacle +118) | Utah Jazz at Portland Trail Blazers | +1.4% | typical outcome 5 against a line of 4.5; chance over: ours 47%, Pinnacle 43%; out: Robert Williams III; blowout risk (spread 10.5) (-1% on the projection) | under the minimum edge | `prop|3995|ast|over|4.5|401910089` |
-| Keyonte George over 29.5 Pts & Rebs & Asts (Pinnacle -120) | Utah Jazz at Portland Trail Blazers | +0.7% | typical outcome 32.8 against a line of 29.5; chance over: ours 55%, Pinnacle 51%; out: Svi Mykhailiuk, Josh Green; blowout risk (spread 10.5) (+2% on the projection) | under the minimum edge | `prop|4433627|pra|over|29.5|401910089` |
-| Ja Morant over 6.5 Assists (Pinnacle +114) | Utah Jazz at Portland Trail Blazers | +0.6% | typical outcome 7 against a line of 6.5; chance over: ours 47%, Pinnacle 44%; out: Robert Williams III (+1% on the projection) | under the minimum edge | `prop|4279888|ast|over|6.5|401910089` |
-| Davion Mitchell over 25.5 Pts & Rebs & Asts (Pinnacle -115) | Washington Wizards at Miami Heat | +0.4% | typical outcome 27.9 against a line of 25.5; chance over: ours 54%, Pinnacle 50%; blowout risk (spread 10.5) (-3% on the projection) | under the minimum edge | `prop|4278053|pra|over|25.5|401910086` |
-| Meleek Thomas over 10.5 Points (Pinnacle -109) | Cleveland Cavaliers at Chicago Bulls | +0.4% | typical outcome 12 against a line of 10.5; chance over: ours 53%, Pinnacle 49% | under the minimum edge | `prop|5041951|pts|over|10.5|401910087` |
-| Klay Thompson over 13.5 Points (Pinnacle -113) | Washington Wizards at Miami Heat | +0.3% | typical outcome 15.1 against a line of 13.5; chance over: ours 53%, Pinnacle 50% | under the minimum edge | `prop|6475|pts|over|13.5|401910086` |
-| Jarrett Allen under 15.5 Points (Pinnacle -120) | Cleveland Cavaliers at Chicago Bulls | +0.3% | typical outcome 12 against a line of 15.5; chance over: ours 45%, Pinnacle 49% | under the minimum edge | `prop|4066328|pts|under|15.5|401910087` |
-| Josh Giddey under 13.5 Points (Pinnacle -131) | Cleveland Cavaliers at Chicago Bulls | +0.3% | typical outcome 10 against a line of 13.5; chance over: ours 43%, Pinnacle 47% | under the minimum edge | `prop|4871145|pts|under|13.5|401910087` |
-| Meleek Thomas over 1.5 Threes Made (Pinnacle -131) | Cleveland Cavaliers at Chicago Bulls | +0.3% | typical outcome 2 against a line of 1.5; chance over: ours 57%, Pinnacle 53% | under the minimum edge | `prop|5041951|fg3m|over|1.5|401910087` |
+| Keyonte George over 5.5 Assists (Pinnacle +119) | Utah Jazz at Portland Trail Blazers | +1.8% | typical outcome 6 against a line of 5.5; chance over: ours 47%, Pinnacle 43%; out: Svi Mykhailiuk, Josh Green; blowout risk (spread 10.5) (+1% on the projection) | under the minimum edge | `prop|4433627|ast|over|5.5|401910089` |
+| Jrue Holiday over 4.5 Assists (Pinnacle +115) | Utah Jazz at Portland Trail Blazers | +1.1% | typical outcome 5 against a line of 4.5; chance over: ours 48%, Pinnacle 44%; out: Robert Williams III; blowout risk (spread 10.5) (-1% on the projection) | under the minimum edge | `prop|3995|ast|over|4.5|401910089` |
+| Ja Morant over 6.5 Assists (Pinnacle +119) | Utah Jazz at Portland Trail Blazers | +0.9% | typical outcome 7 against a line of 6.5; chance over: ours 47%, Pinnacle 43%; out: Robert Williams III (+1% on the projection) | under the minimum edge | `prop|4279888|ast|over|6.5|401910089` |
+| Keyonte George over 29.5 Pts & Rebs & Asts (Pinnacle -120) | Utah Jazz at Portland Trail Blazers | +0.8% | typical outcome 32.8 against a line of 29.5; chance over: ours 55%, Pinnacle 51%; out: Svi Mykhailiuk, Josh Green; blowout risk (spread 10.5) (+2% on the projection) | under the minimum edge | `prop|4433627|pra|over|29.5|401910089` |
+| Jusuf Nurkic over 8.5 Points (Pinnacle -125) | Utah Jazz at Portland Trail Blazers | -0.9% | typical outcome 10 against a line of 8.5; chance over: ours 55%, Pinnacle 52%; out: Svi Mykhailiuk, Josh Green (+5% on the projection) | under the minimum edge | `prop|3102530|pts|over|8.5|401910089` |
+| Keyonte George over 20.5 Points (Pinnacle -118) | Utah Jazz at Portland Trail Blazers | -0.9% | typical outcome 22 against a line of 20.5; chance over: ours 53%, Pinnacle 51%; out: Svi Mykhailiuk, Josh Green; blowout risk (spread 10.5) (+2% on the projection) | under the minimum edge | `prop|4433627|pts|over|20.5|401910089` |
+| Keyonte George over 3.5 Rebounds (Pinnacle -105) | Utah Jazz at Portland Trail Blazers | -1.1% | typical outcome 4 against a line of 3.5; chance over: ours 50%, Pinnacle 48%; blowout risk (spread 10.5) (-3% on the projection) | under the minimum edge | `prop|4433627|reb|over|3.5|401910089` |
+| Brice Sensabaugh under 15.5 Points (Pinnacle -122) | Utah Jazz at Portland Trail Blazers | -1.2% | typical outcome 13 against a line of 15.5; chance over: ours 46%, Pinnacle 49%; out: Svi Mykhailiuk, Josh Green (+5% on the projection) | under the minimum edge | `prop|5105839|pts|under|15.5|401910089` |
+| Ja Morant under 3.5 Rebounds (Pinnacle -146) | Utah Jazz at Portland Trail Blazers | -1.5% | typical outcome 3 against a line of 3.5; chance over: ours 42%, Pinnacle 45% | under the minimum edge | `prop|4279888|reb|under|3.5|401910089` |
+| Toumani Camara under 4.5 Rebounds (Pinnacle -103) | Utah Jazz at Portland Trail Blazers | -1.6% | typical outcome 4 against a line of 4.5; chance over: ours 51%, Pinnacle 53%; blowout risk (spread 10.5) (-3% on the projection) | under the minimum edge | `prop|4431736|reb|under|4.5|401910089` |
 
 ## News on this card (adjustments.yaml)
 
