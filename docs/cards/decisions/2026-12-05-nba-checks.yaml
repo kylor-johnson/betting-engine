@@ -1,0 +1,5 @@
+checks:
+  - key: "401909452|team_total|home_over"
+    verdict: hold
+    why: "The market knows what the model may be underweighting: Detroit is without Cade Cunningham (knee), ruled out for Saturday against Boston (ESPN feed, Dec 4 15:19 MT; he was also out Wednesday, ESPN feed Dec 2 11:05 MT), and Jalen Duren (ankle, out at least another week, ESPN feed Dec 2 13:03 MT). DraftKings opened Detroit +2.5 and the spread is now +5.5, a move that fits the star being out. Nothing found that the low Detroit team total has wrong."
+    source: "https://www.espn.com/nba/injuries"
