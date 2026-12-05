@@ -14,24 +14,33 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Detroit Pistons team total over 100.5 (-115) | Boston Celtics at Detroit Pistons | +4.2% | 102.7 / 100.5 / 106.0 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401909452|team_total|home_over` |
-| Portland Trail Blazers -4 (-110) | Memphis Grizzlies at Portland Trail Blazers | +0.7% | -4.9 / -4.1 / -7.4 | under the minimum edge | `401909453|side|home` |
+| Detroit Pistons team total over 100.5 (-115) | Boston Celtics at Detroit Pistons | +4.7% | 102.8 / 100.7 / 106.0 | CHECK held: The market knows what the model may be underweighting: Detroit is without Cade Cunningham (knee), ruled out for Saturday against Boston (ESPN feed, Dec 4 15:19 MT; he was also out Wednesday, ESPN feed Dec 2 11:05 MT), and Jalen Duren (ankle, out at least another week, ESPN feed Dec 2 13:03 MT). DraftKings opened Detroit +2.5 and the spread is now +5.5, a move that fits the star being out. Nothing found that the low Detroit team total has wrong. | `401909452|team_total|home_over` |
+| Portland Trail Blazers -4 (-110) | Memphis Grizzlies at Portland Trail Blazers | +0.2% | -4.7 / -3.9 / -7.4 | under the minimum edge | `401909453|side|home` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Sam Hauser over 6.5 Points (Pinnacle +111) | Boston Celtics at Detroit Pistons | -0.1% | typical outcome 7 against a line of 6.5; chance over: ours 47%, Pinnacle 44% | under the minimum edge | `prop|4065804|pts|over|6.5|401909452` |
+| Ty Jerome over 4.5 Assists (Pinnacle +115) | Memphis Grizzlies at Portland Trail Blazers | +0.1% | typical outcome 5 against a line of 4.5; chance over: ours 47%, Pinnacle 43% | under the minimum edge | `prop|4065733|ast|over|4.5|401909453` |
+| Cam Spencer over 4.5 Assists (Pinnacle -159) | Memphis Grizzlies at Portland Trail Blazers | -0.1% | typical outcome 6 against a line of 4.5; chance over: ours 61%, Pinnacle 57% | under the minimum edge | `prop|4433083|ast|over|4.5|401909453` |
+| Ja Morant under 30.5 Pts & Rebs & Asts (Pinnacle -115) | Memphis Grizzlies at Portland Trail Blazers | -0.1% | typical outcome 26.9 against a line of 30.5; chance over: ours 47%, Pinnacle 50%; out: Jrue Holiday (+4% on the projection) | under the minimum edge | `prop|4279888|pra|under|30.5|401909453` |
+| Sam Hauser over 6.5 Points (Pinnacle +111) | Boston Celtics at Detroit Pistons | -0.2% | typical outcome 7 against a line of 6.5; chance over: ours 47%, Pinnacle 44% | under the minimum edge | `prop|4065804|pts|over|6.5|401909452` |
 | Neemias Queta over 9.5 Points (Pinnacle +102) | Boston Celtics at Detroit Pistons | -0.4% | typical outcome 10 against a line of 9.5; chance over: ours 49%, Pinnacle 46% | under the minimum edge | `prop|4397424|pts|over|9.5|401909452` |
+| Deni Avdija under 26.5 Points (Pinnacle -116) | Memphis Grizzlies at Portland Trail Blazers | -0.4% | typical outcome 24 against a line of 26.5; chance over: ours 47%, Pinnacle 50%; out: Jrue Holiday (+4% on the projection) | under the minimum edge | `prop|4683021|pts|under|26.5|401909453` |
+| Paul George over 3.5 Assists (Pinnacle -102) | Boston Celtics at Detroit Pistons | -0.6% | typical outcome 4 against a line of 3.5; chance over: ours 50%, Pinnacle 47% | under the minimum edge | `prop|4251|ast|over|3.5|401909452` |
+| Scoot Henderson under 15.5 Points (Pinnacle -112) | Memphis Grizzlies at Portland Trail Blazers | -0.6% | typical outcome 13 against a line of 15.5; chance over: ours 48%, Pinnacle 51%; out: Jrue Holiday (+4% on the projection) | under the minimum edge | `prop|4683678|pts|under|15.5|401909453` |
+| Kris Murray under 6.5 Points (Pinnacle -104) | Memphis Grizzlies at Portland Trail Blazers | -0.7% | typical outcome 5.9 against a line of 6.5; chance over: ours 50%, Pinnacle 52% | under the minimum edge | `prop|4594326|pts|under|6.5|401909453` |
 | Mitchell Robinson under 5.5 Rebounds (Pinnacle +105) | Boston Celtics at Detroit Pistons | -0.7% | typical outcome 5 against a line of 5.5; chance over: ours 52%, Pinnacle 54% | under the minimum edge | `prop|4351852|reb|under|5.5|401909452` |
-| Paul George over 3.5 Assists (Pinnacle -102) | Boston Celtics at Detroit Pistons | -0.7% | typical outcome 4 against a line of 3.5; chance over: ours 50%, Pinnacle 47% | under the minimum edge | `prop|4251|ast|over|3.5|401909452` |
-| Daniss Jenkins over 2.5 Threes Made (Pinnacle +251) | Boston Celtics at Detroit Pistons | -0.8% | typical outcome 2 against a line of 2.5; chance over: ours 28%, Pinnacle 27% | under the minimum edge | `prop|5107199|fg3m|over|2.5|401909452` |
-| Kevin Huerter over 8.5 Points (Pinnacle -115) | Boston Celtics at Detroit Pistons | -0.8% | typical outcome 10 against a line of 8.5; chance over: ours 53%, Pinnacle 50% | under the minimum edge | `prop|4066372|pts|over|8.5|401909452` |
-| Jayson Tatum under 2.5 Threes Made (Pinnacle +104) | Boston Celtics at Detroit Pistons | -1.0% | typical outcome 2 against a line of 2.5; chance over: ours 52%, Pinnacle 54% | under the minimum edge | `prop|4065648|fg3m|under|2.5|401909452` |
-| John Collins under 5.5 Rebounds (Pinnacle -129) | Boston Celtics at Detroit Pistons | -1.1% | typical outcome 4 against a line of 5.5; chance over: ours 45%, Pinnacle 47% | under the minimum edge | `prop|3908845|reb|under|5.5|401909452` |
-| Isaiah Joe over 14.5 Points (Pinnacle -120) | Boston Celtics at Detroit Pistons | -1.1% | typical outcome 15.9 against a line of 14.5; chance over: ours 53%, Pinnacle 51% | under the minimum edge | `prop|4395702|pts|over|14.5|401909452` |
-| Payton Pritchard over 3.5 Assists (Pinnacle -136) | Boston Celtics at Detroit Pistons | -1.4% | typical outcome 4 against a line of 3.5; chance over: ours 56%, Pinnacle 54% | under the minimum edge | `prop|4066354|ast|over|3.5|401909452` |
 
 ## News on this card (adjustments.yaml)
 
-No sourced news entries match games on this card. News is how a shown-only lane gets a staked pick, so an empty section in a busy news week is worth a look.
+| Game | Entry | Counted? |
+|---|---|---|
+| Memphis Grizzlies at Portland Trail Blazers | Portland Trail Blazers -1.5: Jrue Holiday (shoulder) has been ruled out for Saturday's game against the Grizzlies (ESPN NBA injury feed, Dec 5 14:00 MT). He played Thursday against Utah (he | NO: not applied: no Pinnacle line stored from before the news, so it cannot be shown unpriced |
+| Memphis Grizzlies at Portland Trail Blazers | total +1: Jrue Holiday (shoulder) ruled out for Saturday against Memphis (ESPN NBA injury feed, Dec 5 14:00 MT). A non-star regular out moves the total up about 1 point ( | NO: not applied: no Pinnacle line stored from before the news, so it cannot be shown unpriced |
+
+## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)
+
+| Lane | Bet | Price | Why |
+|---|---|---|---|
+| Wagerhouse trailing Pinnacle | Over 206 (Boston Celtics at Detroit Pistons) | -110 | Wagerhouse 206, Pinnacle 207 |
