@@ -10,30 +10,30 @@ The last column puts every market on one scale (decision 0044): Pinnacle's closi
 
 | Sport | Market | Graded picks | W-L | Units | Luck range | Closing-line value (as stored) | Closing-line value after the price (one scale) |
 |---|---|---|---|---|---|---|---|
-| College | side | 15 | 7-8 | -0.82 | ±3.71 | +2.8% on 15 | +0.5% on 15 (±1.8) |
+| College | side | 24 | 14-10 | +1.39 | ±4.69 | +1.5% on 24 | -0.7% on 24 (±1.4) |
 | College | team_total | 18 | 9-9 | -0.16 | ±4.19 | -1.8% on 11 | -1.8% on 11 (±1.5) |
-| College | total | 5 | 3-2 | +0.36 | ±2.13 | -0.5% on 5 | -2.9% on 5 (±2.4) |
+| College | total | 6 | 4-2 | +0.82 | ±2.34 | -0.8% on 6 | -3.2% on 6 (±2.1) |
 | NBA | prop | 5 | 3-2 | +0.67 | ±2.51 | -3.0% on 5 | -3.0% on 5 (±0.4) |
 | NBA | side | 2 | 1-1 | -0.05 | ±1.35 | +0.0% on 2 | -2.4% on 2 (±0.0) |
-| NBA | team_total | 13 | 5-8 | -1.83 | ±3.37 | -2.6% on 12 | -2.6% on 12 (±2.2) |
+| NBA | team_total | 14 | 6-8 | -1.39 | ±3.50 | -2.6% on 13 | -2.6% on 13 (±2.1) |
 | NBA | total | 3 | 2-1 | +0.41 | ±1.65 | -3.8% on 3 | -6.2% on 3 (±1.5) |
 | NFL | prop | 4 | 2-2 | +0.04 | ±2.16 | -2.1% on 2 | -2.1% on 2 (±0.2) |
 | NFL | side | 1 | 0-1 | -0.50 | ±0.95 | +6.6% on 1 | +4.2% on 1 |
-| NFL | team_total | 4 | 3-1 | +0.91 | ±1.98 | +2.6% on 4 | +2.6% on 4 (±1.5) |
+| NFL | team_total | 5 | 4-1 | +1.39 | ±2.21 | +2.2% on 5 | +2.2% on 5 (±1.4) |
 | NFL | total | 3 | 2-1 | +0.41 | ±1.65 | +2.4% on 3 | +0.0% on 3 (±4.2) |
 
 ## Weight re-fit from graded candidates
 
 | Sport | Market | Graded candidates | Fitted weight | Current weight | Enough to apply (40+) |
 |---|---|---|---|---|---|
-| College | side | 68 | 0.0 | 0.25 | yes |
-| College | team_total | 53 | 0.498 | 0.4 | yes |
-| College | total | 56 | 0.09 | 0.35 | yes |
-| NBA | prop | 3038 | 0.029 | 0.25 | yes |
-| NBA | side | 33 | 0.252 | 0.25 | no |
-| NBA | team_total | 57 | 0.0 | 0.4 | yes |
-| NBA | total | 63 | 0.0 | 0.35 | yes |
-| NFL | prop | 762 | 0.286 | 0.15 | yes |
-| NFL | side | 15 | 0.401 | 0.25 | no |
-| NFL | team_total | 13 | 0.454 | 0.4 | no |
-| NFL | total | 15 | 1.0 | 0.35 | no |
+| College | side | 75 | 0.014 | 0.25 | yes |
+| College | team_total | 54 | 0.514 | 0.4 | yes |
+| College | total | 59 | 0.24 | 0.35 | yes |
+| NBA | prop | 3180 | 0.0 | 0.25 | yes |
+| NBA | side | 35 | 0.238 | 0.25 | no |
+| NBA | team_total | 60 | 0.0 | 0.4 | yes |
+| NBA | total | 66 | 0.0 | 0.35 | yes |
+| NFL | prop | 816 | 0.231 | 0.15 | yes |
+| NFL | side | 16 | 0.159 | 0.25 | no |
+| NFL | team_total | 15 | 0.19 | 0.4 | no |
+| NFL | total | 16 | 1.0 | 0.35 | no |
