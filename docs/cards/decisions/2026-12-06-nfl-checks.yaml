@@ -1,5 +1,7 @@
 # CHECK verdicts for the NFL playbook, 2026-12-06 07:03 MT run (quarterback news: Penix and Burrow expected to play). Status and reasons only.
 # Five CHECK rows on the dry run. All holds. 08:15 MT run: added a hold for the Singletary carries prop CHECK.
+# 10:03 MT run (inactive lists): same five CHECK rows. Only backups are inactive (Kurtis Rourke for San Francisco, Mac Jones active as
+# Purdy's backup); no starter changed for Dallas, Seattle, Washington, Tennessee, Philadelphia, Arizona or the Giants. All holds stand.
 checks:
   - key: "401873108|side|away"
     verdict: hold
