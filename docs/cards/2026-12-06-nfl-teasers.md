@@ -8,7 +8,6 @@ Rule: a 2-team, 6-point NFL teaser at Wagerhouse's -110. Each leg is a favorite 
 
 | Game | Leg | Teased to | Total | Kickoff (MT) | First seen (MT) |
 |---|---|---|---|---|---|
-| Cincinnati Bengals at Cleveland Browns | Cincinnati Bengals -7.5 | Cincinnati Bengals -1.5 | 42.5 | Sun 11:00 AM | Mon 12:02 PM |
 | Buffalo Bills at New England Patriots | Buffalo Bills -8.5 | Buffalo Bills -2.5 | 44.5 | Sun 2:25 PM | Sun 8:02 AM |
 | Houston Texans at Pittsburgh Steelers | Pittsburgh Steelers +2.5 | Pittsburgh Steelers +8.5 | 40 | Sun 6:20 PM | Tue 2:32 PM |
 

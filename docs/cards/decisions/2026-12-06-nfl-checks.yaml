@@ -2,6 +2,8 @@
 # Five CHECK rows on the dry run. All holds. 08:15 MT run: added a hold for the Singletary carries prop CHECK.
 # 10:03 MT run (inactive lists): same five CHECK rows. Only backups are inactive (Kurtis Rourke for San Francisco, Mac Jones active as
 # Purdy's backup); no starter changed for Dallas, Seattle, Washington, Tennessee, Philadelphia, Arizona or the Giants. All holds stand.
+# 12:03 MT run (in-game news on Penix and Daniels, both in games under way): two CHECK rows left (Dallas +7, Arizona +4); no news for
+# Dallas, Seattle, Philadelphia or Arizona on the ESPN feed today. Holds stand.
 checks:
   - key: "401873108|side|away"
     verdict: hold

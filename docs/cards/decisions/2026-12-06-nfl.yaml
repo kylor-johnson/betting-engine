@@ -1,9 +1,10 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Re-run at 10:03 MT for the inactive lists (ESPN feed about 09:33-09:44 MT): Penix and Burrow are active, and only backups (Jack Strand,
-  Case Keenum, Taylen Green and others) are inactive, so every usual starter plays as the lines assumed and no adjustment was added.
-  Houston at Pittsburgh is still the only flagged side, a wind Conditional, with the forecast down from 16 to 14.1 mph.
+  Re-run at 12:03 MT for in-game news. Penix was ruled out for the rest of the Lions game with a left shoulder injury (Tori McElhaney,
+  Falcons site, ESPN feed 11:56 MT), and Daniels (ankle) went back into the Titans game (JP Finlay, NBC Sports Washington, ESPN feed
+  11:38 MT). Both games kicked off at 11:00 MT, and live betting is out of scope, so neither changes anything here. Houston at Pittsburgh
+  is still the only flagged side, a wind Conditional, with the forecast back up to 16.4 mph.
 decisions:
   - game: "Cincinnati Bengals at Cleveland Browns"
     market: total
@@ -17,9 +18,9 @@ decisions:
     side: under
     status: Conditional
     summary: >
-      This is the wind model's pick: about 14 mph of forecast wind and steady rain for the Sunday night game in open-air Pittsburgh, in
+      This is the wind model's pick: about 16 mph of forecast wind and rain for the Sunday night game in open-air Pittsburgh, in
       the range where unders have held up in testing, though weaker since 2024.
-    condition: "Forecast still at or above 14 mph two hours before kickoff."
+    condition: "Forecast still at or above 16 mph two hours before kickoff."
     reasons:
       price: >
         Wagerhouse and Pinnacle agree on the total, so this is not a price gap; the wind forecast is the only thing that flags it.
@@ -28,15 +29,15 @@ decisions:
         Dec 5 sheet, and Houston scores 2.43 points a drive against 2.05 from its success rate. The efficiency total sits above the
         market; context, not a reason.
       situation: >
-        Open-air stadium at night, 14.1 mph forecast wind, 9.1 mm of rain and about 57 degrees from Open-Meteo, about 8 hours before
-        kickoff, so the forecast can still change; it was 16 mph at the 08:15 run. C.J. Stroud starts for Houston and Drew Allar for
+        Open-air stadium at night, 16.4 mph forecast wind, 2.9 mm of rain and about 57 degrees from Open-Meteo, about 6 hours before
+        kickoff, so the forecast can still change; it was 14.1 mph at the 10:03 run. C.J. Stroud starts for Houston and Drew Allar for
         Pittsburgh, with no quarterback news for either on the ESPN feed.
       priced_in: >
         The total opened at 41.5 at DraftKings and is 36.5 at Pinnacle now, a drop of five points, so the market has already moved a lot
         for weather or something I could not find. The wind model's point and a half is its own tested piece on top of that, and is
         all this pick rests on.
       kills_it: >
-        The forecast falling below 14 mph by two hours before kickoff, or a Pittsburgh quarterback change the line has not moved for.
+        The forecast falling below 16 mph by two hours before kickoff, or a Pittsburgh quarterback change the line has not moved for.
   - game: "Jacksonville Jaguars at Chicago Bears"
     market: total
     side: under
