@@ -1,6 +1,6 @@
 # College openers on paper
 
-Generated Sun Dec 6, 12:02 PM MT by the hourly read. Research 23 (test T4), decision 0034. $0: never sent, never staked.
+Generated Sun Dec 6, 2:32 PM MT by the hourly read. Research 23 (test T4), decision 0034. $0: never sent, never staked.
 
 Every college game Wagerhouse posts gets our college script's own number against Wagerhouse's first number. Where we differ by 3+ points on the side or 4+ on the total, a paper pick is frozen at that first number. Graded on the move to the close (Pinnacle's last number before kickoff) and on the result at the first number.
 
@@ -14,4 +14,7 @@ Kill rule checked at 150 graded picks (62 so far): off if the average move is un
 
 ## Open
 
-None open.
+| Game | Pick | First number | Our number | Kickoff (MT) |
+|---|---|---|---|---|
+| Navy at Army | home -0 | -0 | home by +3.5 | Sat 1:00 PM |
+| Navy at Army | over 38 | 38 | 57.3 | Sat 1:00 PM |

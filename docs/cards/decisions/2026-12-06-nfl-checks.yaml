@@ -4,6 +4,8 @@
 # Purdy's backup); no starter changed for Dallas, Seattle, Washington, Tennessee, Philadelphia, Arizona or the Giants. All holds stand.
 # 12:03 MT run (in-game news on Penix and Daniels, both in games under way): two CHECK rows left (Dallas +7, Arizona +4); no news for
 # Dallas, Seattle, Philadelphia or Arizona on the ESPN feed today. Holds stand.
+# 14:33 MT run (Penix and Daniels tags Out to Questionable, both in games under way): one CHECK row left (Dallas +7, Monday). No new
+# quarterback news for Dallas or Seattle on the ESPN feed. Hold stands.
 checks:
   - key: "401873108|side|away"
     verdict: hold

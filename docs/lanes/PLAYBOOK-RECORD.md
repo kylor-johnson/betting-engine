@@ -18,8 +18,8 @@ The last column puts every market on one scale (decision 0044): Pinnacle's closi
 | NBA | team_total | 14 | 6-8 | -1.39 | ±3.50 | -2.6% on 13 | -2.6% on 13 (±2.1) |
 | NBA | total | 3 | 2-1 | +0.41 | ±1.65 | -3.8% on 3 | -6.2% on 3 (±1.5) |
 | NFL | prop | 4 | 2-2 | +0.04 | ±2.16 | -2.1% on 2 | -2.1% on 2 (±0.2) |
-| NFL | side | 1 | 0-1 | -0.50 | ±0.95 | +6.6% on 1 | +4.2% on 1 |
-| NFL | team_total | 5 | 4-1 | +1.39 | ±2.21 | +2.2% on 5 | +2.2% on 5 (±1.4) |
+| NFL | side | 4 | 1-3 | -1.05 | ±1.91 | +2.1% on 4 | -0.3% on 4 (±4.4) |
+| NFL | team_total | 7 | 5-2 | +1.36 | ±2.60 | +0.8% on 7 | +0.8% on 7 (±2.2) |
 | NFL | total | 3 | 2-1 | +0.41 | ±1.65 | +2.4% on 3 | +0.0% on 3 (±4.2) |
 
 ## Weight re-fit from graded candidates

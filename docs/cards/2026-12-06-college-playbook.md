@@ -12,7 +12,9 @@ None open.
 
 CHECK rows clear the edge but our number is far from the market. The research agent writes a verdict for each one in `docs/cards/decisions/<date>-college-checks.yaml` (`key`, `verdict: clear` or `hold`, `why`, `source`; a clear also needs `because`, a positive reason the market is wrong, and `market_assumes`, what the current number already prices); a cleared one is issued on the next read like any other B pick: tracked at $0 in a tracked lane or market, staked otherwise (decisions 0027, 0044).
 
-None.
+| Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
+|---|---|---|---|---|---|
+| Over 38 (-110) | Navy at Army | +14.7% | 44.7 / 38.0 / 57.3 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401862844|total|over` |
 
 ## News on this card (adjustments.yaml)
 
