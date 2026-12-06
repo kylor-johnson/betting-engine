@@ -1,5 +1,5 @@
 # CHECK verdicts for the NFL playbook, 2026-12-06 07:03 MT run (quarterback news: Penix and Burrow expected to play). Status and reasons only.
-# Five CHECK rows on the dry run. All holds.
+# Five CHECK rows on the dry run. All holds. 08:15 MT run: added a hold for the Singletary carries prop CHECK.
 checks:
   - key: "401873108|side|away"
     verdict: hold
@@ -36,3 +36,10 @@ checks:
       for personal reasons. San Francisco moved from a -5.5 DraftKings opener to -7.5 at Pinnacle, so the market prices Purdy playing.
       Jameis Winston has no designation for the Giants. Nothing says the market has the Giants wrong. Hold.
     source: "https://www.espn.com/nfl/injuries"
+  - key: "prop|00-0035250|carries|under|14.5|401873095"
+    verdict: hold
+    why: >
+      Added 08:15 MT. The model reads Singletary's role as down from his last two games, but this week Cam Skattebo (calf) is ruled out
+      (Dan Salomone, Giants site) and Tyrone Tracy (hamstring) is listed doubtful, so Singletary is set for a large workload. The market's
+      line prices him as the lead back; the model's recent-share number does not see Tracy's status. That is what the market knows. Hold.
+    source: "https://www.thefantasyfootballers.com/news/651413/devin-singletary-headed-for-big-workload/"
