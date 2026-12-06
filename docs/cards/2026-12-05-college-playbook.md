@@ -16,7 +16,9 @@ How these are made: PLAYBOOK.md. Our team points come from the College game-scri
 
 CHECK rows clear the edge but our number is far from the market. The research agent writes a verdict for each one in `docs/cards/decisions/<date>-college-checks.yaml` (`key`, `verdict: clear` or `hold`, `why`, `source`; a clear also needs `because`, a positive reason the market is wrong, and `market_assumes`, what the current number already prices); a cleared one is issued on the next read like any other B pick: tracked at $0 in a tracked lane or market, staked otherwise (decisions 0027, 0044).
 
-None.
+| Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
+|---|---|---|---|---|---|
+| Indiana team total over 27 (-125) | UCLA at Indiana | +2.2% | 29.1 / 27.8 / 31.2 | under the minimum edge | `401869534|team_total|home_over` |
 
 ## News on this card (adjustments.yaml)
 
