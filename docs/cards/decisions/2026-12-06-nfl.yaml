@@ -1,0 +1,91 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  Run at 07:03 MT for two quarterback reports: Michael Penix is expected to play barring a surprise (Jeremy Fowler, ESPN feed 05:23 MT)
+  and Joe Burrow is in line to start (Adam Schefter, ESPN feed 06:45 MT). Both confirm what Friday's reports already said and the engine
+  prices quarterback news itself; Wagerhouse matches Pinnacle at Atlanta +6.5 and is half a point short at Cleveland +7, so no adjustment
+  was added. The sheet flags only two wind-model unders, Cincinnati at Cleveland and Houston at Pittsburgh, both Conditional; the
+  Jacksonville at Chicago wind under is now a Pass because the forecast fell.
+decisions:
+  - game: "Cincinnati Bengals at Cleveland Browns"
+    market: total
+    side: under
+    status: Conditional
+    summary: >
+      This is the wind model's pick: about 13 to 14 mph of forecast wind at open-air Cleveland, in the range where unders have held up
+      in testing, though that effect has weakened since 2024.
+    condition: "Forecast still at or above 13 mph two hours before kickoff."
+    reasons:
+      price: >
+        Wagerhouse is half a point under Pinnacle on this total, so the price is not the reason; the wind forecast is what flags it.
+      matchup: >
+        Context only: Cincinnati's offense is #2 in EPA a play and #5 in points per drive, while Cleveland's is #29 in points per drive
+        and #30 in red-zone touchdown rate and faces a Cincinnati defense #3 in red-zone touchdowns allowed. Cleveland's defense is #3 in
+        punt rate forced. Context, not a reason.
+      situation: >
+        Open-air stadium, 13.7 mph forecast wind, light rain and about 60 degrees from Open-Meteo, about four hours before kickoff.
+        Joe Burrow (ankle) is in line to start (Adam Schefter, ESPN feed Dec 6 06:45 MT); Shedeur Sanders starts for Cleveland.
+      priced_in: >
+        The total opened at 42.5 at DraftKings and is 40.5 at Pinnacle now, so the market has already come down for weather or for
+        Watson's injury. Burrow playing was expected since Thursday (Geoff Hobson, Bengals site), so the number already assumes he
+        starts. The wind model's extra point is its own tested piece on top, and is all this pick rests on.
+      kills_it: >
+        The forecast falling below 13 mph by two hours before kickoff, or a late Burrow scratch that the line has not moved for.
+  - game: "Houston Texans at Pittsburgh Steelers"
+    market: total
+    side: under
+    status: Conditional
+    summary: >
+      This is the wind model's pick: about 14 to 15 mph of forecast wind for the Sunday night game in open-air Pittsburgh, in the range
+      where unders have held up in testing, though weaker since 2024.
+    condition: "Forecast still at or above 14 mph two hours before kickoff."
+    reasons:
+      price: >
+        Wagerhouse and Pinnacle agree on the total, so this is not a price gap; the wind forecast is the only thing that flags it.
+      matchup: >
+        Context only: Pittsburgh's offense was #28 in success rate, #30 in red-zone touchdown rate and #23 in points per drive on the
+        Dec 5 sheet, and Houston scores 2.43 points a drive against 2.05 from its success rate. The efficiency total sits above the
+        market; context, not a reason.
+      situation: >
+        Open-air stadium at night, 14.5 mph forecast wind, light rain and about 58 degrees from Open-Meteo, about 11 hours before
+        kickoff, so the forecast can still change; it was 16.6 mph yesterday. C.J. Stroud starts for Houston.
+      priced_in: >
+        The total opened at 41.5 at DraftKings and is 36.5 at Pinnacle now, a drop of five points, so the market has already moved a lot
+        for weather or something I could not find. The wind model's point and a quarter is its own tested piece on top of that, and is
+        all this pick rests on.
+      kills_it: >
+        The forecast falling below 14 mph by two hours before kickoff, or a Pittsburgh quarterback change the line has not moved for.
+  - game: "Jacksonville Jaguars at Chicago Bears"
+    market: total
+    side: under
+    status: Pass
+    why_pass: >
+      Was a wind Conditional on Dec 5 at 14 mph. The forecast is now 11.1 mph, below that condition, and the sheet no longer flags it.
+      The total has already fallen from 49.5 to 43, so the market has the weather.
+  - game: "Washington Commanders at Tennessee Titans"
+    market: total
+    side: over
+    status: Pass
+    why_pass: >
+      Kept and not flagged. Jayden Daniels and Cam Ward are both active with no note, and the total has fallen from the 49.5 opener with
+      rain in the forecast. A price gap with no news is not a reason.
+  - game: "Jacksonville Jaguars at Chicago Bears"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept and not flagged. The only news helps Chicago: Caleb Williams's finger "hasn't been an issue" in practice (Dan Wiederer,
+      Chicago Tribune, ESPN feed Dec 4 17:09 MT). I found nothing that favours Jacksonville.
+  - game: "Cincinnati Bengals at Cleveland Browns"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept. Watson's injury moves the number toward Cincinnati, and Shedeur Sanders has started since Monday. Burrow being in line to
+      start (Adam Schefter, ESPN feed Dec 6 06:45 MT) helps Cincinnati, not Cleveland, and confirms what the line already assumed.
+  - game: "Green Bay Packers at New Orleans Saints"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept. Shough's injury is priced: Pinnacle already treats Rattler as the starter, named Wednesday (ESPN feed Dec 2 14:55 MT).

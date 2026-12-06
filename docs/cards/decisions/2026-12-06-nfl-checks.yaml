@@ -1,0 +1,38 @@
+# CHECK verdicts for the NFL playbook, 2026-12-06 07:03 MT run (quarterback news: Penix and Burrow expected to play). Status and reasons only.
+# Five CHECK rows on the dry run. All holds.
+checks:
+  - key: "401873108|side|away"
+    verdict: hold
+    why: >
+      The ESPN feed has no quarterback news for Dallas, and Sam Darnold remains Seattle's starter (Curtis Crabtree, Fox 13, ESPN feed
+      Nov 30 16:11 MT), with Drew Lock on injured reserve. The line has barely moved (DraftKings opened Seattle -6.5, Pinnacle -7 now).
+      A web search turned up no dated report for this game that I could trust. I found nothing the market has wrong, so hold.
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873104|side|home"
+    verdict: hold
+    why: >
+      Unchanged from Dec 5. Carson Beck (back) is out and Kedon Slovis starts (Darren Urban, Cardinals site, ESPN feed Dec 4 10:37 and
+      10:43 MT). The market has had it all week: DraftKings opened Arizona +3.5 and Pinnacle is +4, which prices a first-time starter.
+      Nothing says that is wrong.
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873106|side|away"
+    verdict: hold
+    why: >
+      Unchanged from Dec 5. Bryce Young and Kirk Cousins are both active with no new note on the ESPN feed this morning. The market moved
+      slightly toward Minnesota (DraftKings opened -6.5, Pinnacle -7), and I found no news that says Carolina is better than that.
+    source: "https://www.espn.com/nfl/injuries"
+  - key: "401873102|total|over"
+    verdict: hold
+    why: >
+      The total fell from a 49.5 DraftKings opener to 41.5 at Pinnacle, a big move. Jayden Daniels and Cam Ward are both active with no
+      note, so it is not a quarterback. The sheet's forecast shows rain (2.9 mm) and 11.8 mph wind, which may explain part of it, and the
+      Commanders' Week 13 report lists guard Sam Cosmi as not practising. The market has clearly moved for something; I could not find a
+      sourced reason it overshot, so hold.
+    source: "https://www.commanders.com/news/commanders-vs-titans-week-13-injury-report-2026"
+  - key: "401873095|side|home"
+    verdict: hold
+    why: >
+      Brock Purdy has joined the 49ers in New Jersey and will play (Dianna Russini, ESPN feed Dec 5 17:12 MT), after missing the trip
+      for personal reasons. San Francisco moved from a -5.5 DraftKings opener to -7.5 at Pinnacle, so the market prices Purdy playing.
+      Jameis Winston has no designation for the Giants. Nothing says the market has the Giants wrong. Hold.
+    source: "https://www.espn.com/nfl/injuries"
