@@ -14,34 +14,35 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| New York Knicks team total over 113 (-115) | Washington Wizards at New York Knicks | +5.8% | 115.7 / 113.2 / 119.5 | CHECK held: The market knows the Knicks are without Jordan Clarkson (foot, ruled out Dec 5 15:13 MT) and that OG Anunoby is questionable with right hamstring tightness (Dec 5 15:06 MT), both ESPN feed; Washington's Deandre Ayton is also questionable (illness, Dec 5 14:48 MT). DraftKings moved the game total from 218.5 to 216.5. With Anunoby unresolved, nothing found that the market has wrong. | `401937099|team_total|home_over` |
-| Over 217.5 (-110) | Los Angeles Clippers at Minnesota Timberwolves | +5.1% | 220.9 / 217.2 / 227.7 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401937100|total|over` |
-| Sacramento Kings +14 (-110) | Sacramento Kings at Denver Nuggets | +0.4% | -13.2 / -14.3 / -9.7 | under the minimum edge | `401937102|side|away` |
-| Over 223 (-110) | Los Angeles Lakers at Oklahoma City Thunder | -0.1% | 224.0 / 223.5 / 225.0 | under the minimum edge | `401937101|total|over` |
-| Cleveland Cavaliers team total under 111.5 (-115) | Orlando Magic at Cleveland Cavaliers | -0.4% | 110.5 / 110.8 / 109.9 | under the minimum edge | `401937098|team_total|home_under` |
+| New York Knicks team total over 112.5 (-115) | Washington Wizards at New York Knicks | +6.6% | 115.5 / 112.9 / 119.5 | CHECK held: The news has gone against this over. OG Anunoby (hamstring) was ruled out at 14:31 MT today (Stefan Bondy, New York Post, ESPN feed), on top of Jordan Clarkson (foot, ruled out Dec 5 15:13 MT). Pinnacle moved the Knicks spread 1.5 points for Anunoby. Washington's Deandre Ayton (illness) is also out (10:18 MT). The market has all of it, and nothing says the Knicks total is too low. | `401937099|team_total|home_over` |
+| Over 217 (-110) | Los Angeles Clippers at Minnesota Timberwolves | +5.4% | 220.3 / 216.3 / 227.7 | CHECK held: The market already knows Minnesota is without LaMelo Ball (ruled out, ESPN feed Dec 5 15:10 MT) and Anthony Edwards (knee surgery) and that the Clippers are without Niederhauser (Dec 4 13:51 MT). Jaden McDaniels (illness) was downgraded to questionable for Minnesota at 10:27 MT today and is unresolved. The total fell from a 219.5 DraftKings open to 217. Nothing found that the market has wrong. | `401937100|total|over` |
+| Sacramento Kings +14 (-110) | Sacramento Kings at Denver Nuggets | +0.0% | -13.3 / -14.5 / -9.7 | under the minimum edge | `401937102|side|away` |
+| Cleveland Cavaliers team total under 111.5 (-115) | Orlando Magic at Cleveland Cavaliers | -0.5% | 110.5 / 110.9 / 109.9 | under the minimum edge | `401937098|team_total|home_under` |
+| Over 223 (-110) | Los Angeles Lakers at Oklahoma City Thunder | -1.2% | 223.6 / 222.8 / 225.0 | under the minimum edge | `401937101|total|over` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Jalen Suggs under 10.5 Points (Pinnacle +100) | Orlando Magic at Cleveland Cavaliers | +1.4% | typical outcome 8 against a line of 10.5; chance over: ours 49%, Pinnacle 53% | under the minimum edge | `prop|4432165|pts|under|10.5|401937098` |
-| Brandon Ingram under 27.5 Pts & Rebs & Asts (Pinnacle +101) | Los Angeles Clippers at Minnesota Timberwolves | +1.4% | typical outcome 23 against a line of 27.5; chance over: ours 49%, Pinnacle 54% | under the minimum edge | `prop|3913176|pra|under|27.5|401937100` |
-| Jaime Jaquez over 1.5 Threes Made (Pinnacle +157) | Milwaukee Bucks at Utah Jazz | +1.2% | typical outcome 1 against a line of 1.5; chance over: ours 40%, Pinnacle 37% | under the minimum edge | `prop|4432848|fg3m|over|1.5|401937097` |
-| Brayden Burries over 4.5 Rebounds (Pinnacle -117) | Milwaukee Bucks at Utah Jazz | +1.1% | typical outcome 6 against a line of 4.5; chance over: ours 55%, Pinnacle 50% | under the minimum edge | `prop|5082206|reb|over|4.5|401937097` |
-| Aday Mara over 9.5 Points (Pinnacle +109) | Los Angeles Lakers at Oklahoma City Thunder | +1.0% | typical outcome 11 against a line of 9.5; chance over: ours 49%, Pinnacle 45% | under the minimum edge | `prop|5174983|pts|over|9.5|401937101` |
-| Brook Lopez over 11.5 Points (Pinnacle -113) | Los Angeles Clippers at Minnesota Timberwolves | +0.8% | typical outcome 14 against a line of 11.5; chance over: ours 54%, Pinnacle 50% | under the minimum edge | `prop|3448|pts|over|11.5|401937100` |
-| Aaron Gordon under 11.5 Points (Pinnacle +125) | Sacramento Kings at Denver Nuggets | +0.8% | typical outcome 10 against a line of 11.5; chance over: ours 55%, Pinnacle 58%; out: Spencer Jones; blowout risk (spread 14) (+2% on the projection) | under the minimum edge | `prop|3064290|pts|under|11.5|401937102` |
-| Jaylon Tyson under 1.5 Threes Made (Pinnacle +112) | Orlando Magic at Cleveland Cavaliers | +0.8% | typical outcome 1 against a line of 1.5; chance over: ours 52%, Pinnacle 56% | under the minimum edge | `prop|4683747|fg3m|under|1.5|401937098` |
-| Anthony Black over 3.5 Assists (Pinnacle -141) | Orlando Magic at Cleveland Cavaliers | +0.7% | typical outcome 5 against a line of 3.5; chance over: ours 59%, Pinnacle 55% | under the minimum edge | `prop|4712849|ast|over|3.5|401937098` |
-| Keyonte George over 30.5 Pts & Rebs & Asts (Pinnacle -118) | Milwaukee Bucks at Utah Jazz | +0.7% | typical outcome 33.2 against a line of 30.5; chance over: ours 55%, Pinnacle 51%; out: Josh Green (+2% on the projection) | under the minimum edge | `prop|4433627|pra|over|30.5|401937097` |
+| Brook Lopez over 11.5 Points (Pinnacle -113) | Los Angeles Clippers at Minnesota Timberwolves | +1.4% | typical outcome 14 against a line of 11.5; chance over: ours 54%, Pinnacle 50% | under the minimum edge | `prop|3448|pts|over|11.5|401937100` |
+| Brandon Ingram under 27.5 Pts & Rebs & Asts (Pinnacle -103) | Los Angeles Clippers at Minnesota Timberwolves | +1.3% | typical outcome 22.9 against a line of 27.5; chance over: ours 48%, Pinnacle 53% | under the minimum edge | `prop|3913176|pra|under|27.5|401937100` |
+| Jalen Suggs under 10.5 Points (Pinnacle +100) | Orlando Magic at Cleveland Cavaliers | +1.3% | typical outcome 8 against a line of 10.5; chance over: ours 49%, Pinnacle 53% | under the minimum edge | `prop|4432165|pts|under|10.5|401937098` |
+| Aday Mara over 9.5 Points (Pinnacle +109) | Los Angeles Lakers at Oklahoma City Thunder | +1.2% | typical outcome 11 against a line of 9.5; chance over: ours 49%, Pinnacle 45% | under the minimum edge | `prop|5174983|pts|over|9.5|401937101` |
+| Jaylon Tyson under 1.5 Threes Made (Pinnacle +114) | Orlando Magic at Cleveland Cavaliers | +1.0% | typical outcome 1 against a line of 1.5; chance over: ours 52%, Pinnacle 56% | under the minimum edge | `prop|4683747|fg3m|under|1.5|401937098` |
+| Anthony Black over 3.5 Assists (Pinnacle -141) | Orlando Magic at Cleveland Cavaliers | +0.6% | typical outcome 4 against a line of 3.5; chance over: ours 59%, Pinnacle 55% | under the minimum edge | `prop|4712849|ast|over|3.5|401937098` |
+| Brandon Ingram under 18.5 Points (Pinnacle -105) | Los Angeles Clippers at Minnesota Timberwolves | +0.5% | typical outcome 15.9 against a line of 18.5; chance over: ours 48%, Pinnacle 52% | under the minimum edge | `prop|3913176|pts|under|18.5|401937100` |
+| Isaiah Hartenstein over 10.5 Rebounds (Pinnacle -105) | Los Angeles Lakers at Oklahoma City Thunder | +0.2% | typical outcome 11.7 against a line of 10.5; chance over: ours 51%, Pinnacle 48% | under the minimum edge | `prop|4222252|reb|over|10.5|401937101` |
+| Tristan Da Silva over 2.5 Threes Made (Pinnacle -120) | Orlando Magic at Cleveland Cavaliers | +0.1% | typical outcome 3 against a line of 2.5; chance over: ours 55%, Pinnacle 51% | under the minimum edge | `prop|4702382|fg3m|over|2.5|401937098` |
+| Jaylon Tyson under 9.5 Points (Pinnacle -117) | Orlando Magic at Cleveland Cavaliers | +0.1% | typical outcome 7 against a line of 9.5; chance over: ours 46%, Pinnacle 50% | under the minimum edge | `prop|4683747|pts|under|9.5|401937098` |
 
 ## News on this card (adjustments.yaml)
 
-No sourced news entries match games on this card. News is how a shown-only lane gets a staked pick, so an empty section in a busy news week is worth a look.
+| Game | Entry | Counted? |
+|---|---|---|
+| Washington Wizards at New York Knicks | New York Knicks -1.5: OG Anunoby (hamstring) ruled out for Sunday against the Wizards, Stefan Bondy of the New York Post (ESPN feed Dec 6 14:31 MT; he had been questionable since Dec | NO: not applied: the research agent marked this game Pass, decision 0044 |
 
 ## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
-| Wagerhouse trailing Pinnacle | Over 229.5 (Milwaukee Bucks at Utah Jazz) | -110 | Wagerhouse 229.5, Pinnacle 230.5 |
 | Wagerhouse trailing Pinnacle | Under 216 (Los Angeles Clippers at Minnesota Timberwolves) | -110 | Wagerhouse 216, Pinnacle 215 |

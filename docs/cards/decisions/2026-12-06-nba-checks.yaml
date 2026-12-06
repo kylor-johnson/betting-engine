@@ -1,9 +1,13 @@
 checks:
   - key: "401937100|team_total|away_over"
     verdict: hold
-    why: "The market has news the low total reflects: Minnesota's LaMelo Ball (ankle) ruled out for Sunday against the Clippers (ESPN feed, Dec 5 15:10 MT; he was also out Dec 1), and the Clippers' Yanic Konan Niederhauser (toe, illness) not travelling (ESPN feed, Dec 4 13:51 MT). DraftKings opened the game total 219.5 and it is now 215.5. Nothing found that the Clippers team total has wrong."
+    why: "The low total matches news the market already has. Minnesota's LaMelo Ball (ankle) was ruled out for Sunday against the Clippers (ESPN feed, Dec 5 15:10 MT). The Clippers' Yanic Konan Niederhauser (toe, illness) did not travel (ESPN feed, Dec 4 13:51 MT). DraftKings opened the game total at 219.5 and has it at 217.5. Nothing found that the Clippers team total has wrong."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401937100|total|over"
+    verdict: hold
+    why: "The market already knows Minnesota is without LaMelo Ball (ruled out, ESPN feed Dec 5 15:10 MT) and Anthony Edwards (knee surgery) and that the Clippers are without Niederhauser (Dec 4 13:51 MT). Jaden McDaniels (illness) was downgraded to questionable for Minnesota at 10:27 MT today and is unresolved. The total fell from a 219.5 DraftKings open to 217. Nothing found that the market has wrong."
     source: "https://www.espn.com/nba/injuries"
   - key: "401937099|team_total|home_over"
     verdict: hold
-    why: "The market knows the Knicks are without Jordan Clarkson (foot, ruled out Dec 5 15:13 MT) and that OG Anunoby is questionable with right hamstring tightness (Dec 5 15:06 MT), both ESPN feed; Washington's Deandre Ayton is also questionable (illness, Dec 5 14:48 MT). DraftKings moved the game total from 218.5 to 216.5. With Anunoby unresolved, nothing found that the market has wrong."
+    why: "The news has gone against this over. OG Anunoby (hamstring) was ruled out at 14:31 MT today (Stefan Bondy, New York Post, ESPN feed), on top of Jordan Clarkson (foot, ruled out Dec 5 15:13 MT). Pinnacle moved the Knicks spread 1.5 points for Anunoby. Washington's Deandre Ayton (illness) is also out (10:18 MT). The market has all of it, and nothing says the Knicks total is too low."
     source: "https://www.espn.com/nba/injuries"

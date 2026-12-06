@@ -22,16 +22,16 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Roman Wilson over 4.5 Receiving Yards (Pinnacle -101) | Houston Texans at Pittsburgh Steelers | +3.3% | typical outcome 23.9 against a line of 4.5; chance over: ours 54%, Pinnacle 48% | under the minimum edge | `prop|00-0039739|receiving_yards|over|4.5|401873107` |
+| Roman Wilson over 4.5 Receiving Yards (Pinnacle -101) | Houston Texans at Pittsburgh Steelers | +3.4% | typical outcome 24.3 against a line of 4.5; chance over: ours 54%, Pinnacle 48% | under the minimum edge | `prop|00-0039739|receiving_yards|over|4.5|401873107` |
 | Emanuel Wilson over 19.5 Rushing Yards (Pinnacle -112) | Dallas Cowboys at Seattle Seahawks | +3.1% | typical outcome 56.7 against a line of 19.5; chance over: ours 56%, Pinnacle 50%; out: Jadarian Price; role up (56% share last two games vs 46%) (+12% on the projection) | under the minimum edge | `prop|00-0038797|rushing_yards|over|19.5|401873108` |
 | C.J. Stroud over 1.5 Touchdown Passes (Pinnacle +209) | Houston Texans at Pittsburgh Steelers | +2.3% | typical outcome 2 against a line of 1.5; chance over: ours 35%, Pinnacle 31% | under the minimum edge | `prop|00-0039163|passing_tds|over|1.5|401873107` |
+| Woody Marks over 8.5 Rush Attempts (Pinnacle +109) | Houston Texans at Pittsburgh Steelers | +1.9% | typical outcome 11 against a line of 8.5; chance over: ours 50%, Pinnacle 46%; role down (38% share last two games vs 48%) (-5% on the projection) | under the minimum edge | `prop|00-0040583|carries|over|8.5|401873107` |
 | Zach Charbonnet under 0.5 Touchdowns (Pinnacle +148) | Dallas Cowboys at Seattle Seahawks | +1.8% | typical outcome 0 against a line of 0.5; chance over: ours 58%, Pinnacle 62% | under the minimum edge | `prop|00-0039165|tds|under|0.5|401873108` |
-| Woody Marks over 8.5 Rush Attempts (Pinnacle +106) | Houston Texans at Pittsburgh Steelers | +1.8% | typical outcome 11 against a line of 8.5; chance over: ours 50%, Pinnacle 46%; role down (38% share last two games vs 48%) (-5% on the projection) | under the minimum edge | `prop|00-0040583|carries|over|8.5|401873107` |
-| Tory Horton over 3.5 Receiving Yards (Pinnacle -112) | Dallas Cowboys at Seattle Seahawks | +1.7% | typical outcome 15 against a line of 3.5; chance over: ours 55%, Pinnacle 50% | under the minimum edge | `prop|00-0040648|receiving_yards|over|3.5|401873108` |
+| Tory Horton over 3.5 Receiving Yards (Pinnacle -112) | Dallas Cowboys at Seattle Seahawks | +1.6% | typical outcome 14.8 against a line of 3.5; chance over: ours 54%, Pinnacle 50% | under the minimum edge | `prop|00-0040648|receiving_yards|over|3.5|401873108` |
 | Roman Wilson over 0.5 Receptions (Pinnacle -129) | Houston Texans at Pittsburgh Steelers | +1.3% | typical outcome 2 against a line of 0.5; chance over: ours 58%, Pinnacle 53% | under the minimum edge | `prop|00-0039739|receptions|over|0.5|401873107` |
 | Zach Charbonnet under 19.5 Rush Attempts (Pinnacle -120) | Dallas Cowboys at Seattle Seahawks | +1.3% | typical outcome 15 against a line of 19.5; chance over: ours 44%, Pinnacle 48%; out: Jadarian Price; role up (59% share last two games vs 43%) (+15% on the projection) | under the minimum edge | `prop|00-0039165|carries|under|19.5|401873108` |
 | Jaylen Warren under 16.5 Rush Attempts (Pinnacle -104) | Houston Texans at Pittsburgh Steelers | +1.0% | typical outcome 14 against a line of 16.5; chance over: ours 48%, Pinnacle 51% | under the minimum edge | `prop|00-0037228|carries|under|16.5|401873107` |
-| DK Metcalf over 0.5 Touchdowns (Pinnacle +386) | Houston Texans at Pittsburgh Steelers | +0.6% | typical outcome 0 against a line of 0.5; chance over: ours 21%, Pinnacle 19% | under the minimum edge | `prop|00-0035640|tds|over|0.5|401873107` |
+| DK Metcalf over 0.5 Touchdowns (Pinnacle +386) | Houston Texans at Pittsburgh Steelers | +0.7% | typical outcome 0 against a line of 0.5; chance over: ours 21%, Pinnacle 19% | under the minimum edge | `prop|00-0035640|tds|over|0.5|401873107` |
 
 ## News on this card (adjustments.yaml)
 

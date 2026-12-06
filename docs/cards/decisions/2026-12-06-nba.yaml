@@ -1,2 +1,12 @@
-slate_note: "Seven NBA games and no side or total is flagged; Wagerhouse sits within half a point of Pinnacle everywhere. The two playbook CHECK rows (Clippers and Knicks team total overs) are held: the lower totals line up with LaMelo Ball out for Minnesota and Jordan Clarkson out with OG Anunoby questionable for New York. No new availability news was found that Pinnacle has not already moved for."
-decisions: []
+slate_note: "This run was triggered by injury news. OG Anunoby was ruled out for New York (Stefan Bondy, New York Post, ESPN feed Dec 6 14:31 MT), and Pinnacle moved the Knicks spread 1.5 points for it. Deandre Ayton had been questionable since Dec 5 and was ruled out for Washington at 10:18 MT. Dejounte Murray (Phoenix) and Kawhi Leonard (Toronto) play for teams with no game on this sheet. Wagerhouse is within half a point of Pinnacle everywhere, and no side is flagged once only sourced, unpriced news counts."
+decisions:
+  - game: "Washington Wizards at New York Knicks"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: "Pinnacle moved 1.5 points toward Washington for Anunoby within half an hour of the report, so that news is priced. Ayton had been questionable with illness since Dec 5 and the line has not moved since he was ruled out, which reads as already priced. A Knicks edge exists only if Ayton is counted again, and I found no evidence the market missed him."
+  - game: "Washington Wizards at New York Knicks"
+    market: total
+    side: over
+    status: Pass
+    why_pass: "Pinnacle moved the spread for Anunoby and left the total at 216. The total had already come down from 218.5 while both Anunoby and Ayton were questionable. The role-player-out effect (+1) is an average, not evidence that this total is wrong, and I found nothing else."
