@@ -10,7 +10,7 @@ The last column puts every market on one scale (decision 0044): Pinnacle's closi
 
 | Sport | Market | Graded picks | W-L | Units | Luck range | Closing-line value (as stored) | Closing-line value after the price (one scale) |
 |---|---|---|---|---|---|---|---|
-| College | side | 24 | 14-10 | +1.39 | ±4.69 | +1.5% on 24 | -0.7% on 24 (±1.4) |
+| College | side | 25 | 15-10 | +1.84 | ±4.78 | +1.3% on 25 | -0.9% on 25 (±1.3) |
 | College | team_total | 18 | 9-9 | -0.16 | ±4.19 | -1.8% on 11 | -1.8% on 11 (±1.5) |
 | College | total | 6 | 4-2 | +0.82 | ±2.34 | -0.8% on 6 | -3.2% on 6 (±2.1) |
 | NBA | prop | 5 | 3-2 | +0.67 | ±2.51 | -3.0% on 5 | -3.0% on 5 (±0.4) |
@@ -26,9 +26,9 @@ The last column puts every market on one scale (decision 0044): Pinnacle's closi
 
 | Sport | Market | Graded candidates | Fitted weight | Current weight | Enough to apply (40+) |
 |---|---|---|---|---|---|
-| College | side | 75 | 0.014 | 0.25 | yes |
+| College | side | 76 | 0.04 | 0.25 | yes |
 | College | team_total | 54 | 0.514 | 0.4 | yes |
-| College | total | 59 | 0.24 | 0.35 | yes |
+| College | total | 60 | 0.27 | 0.35 | yes |
 | NBA | prop | 3180 | 0.0 | 0.25 | yes |
 | NBA | side | 35 | 0.238 | 0.25 | no |
 | NBA | team_total | 60 | 0.0 | 0.4 | yes |
