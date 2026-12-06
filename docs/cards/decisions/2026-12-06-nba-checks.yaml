@@ -1,0 +1,9 @@
+checks:
+  - key: "401937100|team_total|away_over"
+    verdict: hold
+    why: "The market has news the low total reflects: Minnesota's LaMelo Ball (ankle) ruled out for Sunday against the Clippers (ESPN feed, Dec 5 15:10 MT; he was also out Dec 1), and the Clippers' Yanic Konan Niederhauser (toe, illness) not travelling (ESPN feed, Dec 4 13:51 MT). DraftKings opened the game total 219.5 and it is now 215.5. Nothing found that the Clippers team total has wrong."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401937099|team_total|home_over"
+    verdict: hold
+    why: "The market knows the Knicks are without Jordan Clarkson (foot, ruled out Dec 5 15:13 MT) and that OG Anunoby is questionable with right hamstring tightness (Dec 5 15:06 MT), both ESPN feed; Washington's Deandre Ayton is also questionable (illness, Dec 5 14:48 MT). DraftKings moved the game total from 218.5 to 216.5. With Anunoby unresolved, nothing found that the market has wrong."
+    source: "https://www.espn.com/nba/injuries"
