@@ -1,0 +1,9 @@
+checks:
+  - key: "401862844|total|over"
+    verdict: hold
+    why: >-
+      Searched for Army and Navy quarterback and availability news ahead of the Dec 12 game and found no 2026 report of either starter
+      out or returning (results were the 2024 and 2025 games; a Fox Sports team page from about Nov 16 lists Cale Hellums as Army's
+      starter). Nothing found is a hold. The gap is the college script not knowing what the market prices in this matchup: two option
+      offenses that run the clock in a rivalry game that usually stays low. Pinnacle has no price on the game yet either.
+    source: "https://www.foxsports.com/college-football/army-black-knights-team"
