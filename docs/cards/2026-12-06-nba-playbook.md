@@ -14,31 +14,23 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 217 (-110) | Los Angeles Clippers at Minnesota Timberwolves | +5.9% | 220.5 / 216.7 / 227.7 | CHECK held: The market already knows Minnesota is without LaMelo Ball (ruled out, ESPN feed Dec 5 15:10 MT) and Anthony Edwards (knee surgery) and that the Clippers are without Niederhauser (Dec 4 13:51 MT). Jaden McDaniels (illness) was downgraded to questionable for Minnesota at 10:27 MT today and is unresolved. The total fell from a 219.5 DraftKings open to 217. Nothing found that the market has wrong. | `401937100|total|over` |
-| Sacramento Kings +14.5 (-110) | Sacramento Kings at Denver Nuggets | +1.2% | -13.5 / -14.7 / -9.7 | under the minimum edge | `401937102|side|away` |
-| Over 223 (-110) | Los Angeles Lakers at Oklahoma City Thunder | -1.6% | 223.4 / 222.5 / 225.0 | under the minimum edge | `401937101|total|over` |
+| Sacramento Kings +14.5 (-110) | Sacramento Kings at Denver Nuggets | +0.7% | -13.6 / -14.9 / -9.7 | under the minimum edge | `401937102|side|away` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Brook Lopez over 11.5 Points (Pinnacle -113) | Los Angeles Clippers at Minnesota Timberwolves | +1.3% | typical outcome 14 against a line of 11.5; chance over: ours 54%, Pinnacle 50% | under the minimum edge | `prop|3448|pts|over|11.5|401937100` |
-| Terrence Shannon Jr. under 17.5 Points (Pinnacle -101) | Los Angeles Clippers at Minnesota Timberwolves | +1.3% | typical outcome 14.1 against a line of 17.5; chance over: ours 48%, Pinnacle 53%; out: Jaden McDaniels (+5% on the projection) | under the minimum edge | `prop|4432847|pts|under|17.5|401937100` |
-| Derrick Jones Jr. over 8.5 Points (Pinnacle -108) | Los Angeles Clippers at Minnesota Timberwolves | +1.1% | typical outcome 10 against a line of 8.5; chance over: ours 53%, Pinnacle 49% | under the minimum edge | `prop|3936099|pts|over|8.5|401937100` |
-| Brandon Ingram under 27.5 Pts & Rebs & Asts (Pinnacle -103) | Los Angeles Clippers at Minnesota Timberwolves | +0.9% | typical outcome 23.1 against a line of 27.5; chance over: ours 48%, Pinnacle 53% | under the minimum edge | `prop|3913176|pra|under|27.5|401937100` |
-| Brandon Ingram under 18.5 Points (Pinnacle -103) | Los Angeles Clippers at Minnesota Timberwolves | +0.7% | typical outcome 15.9 against a line of 18.5; chance over: ours 49%, Pinnacle 53% | under the minimum edge | `prop|3913176|pts|under|18.5|401937100` |
-| Brook Lopez over 1.5 Threes Made (Pinnacle +120) | Los Angeles Clippers at Minnesota Timberwolves | +0.5% | typical outcome 2 against a line of 1.5; chance over: ours 46%, Pinnacle 42% | under the minimum edge | `prop|3448|fg3m|over|1.5|401937100` |
-| Kris Dunn over 3.5 Assists (Pinnacle +137) | Los Angeles Clippers at Minnesota Timberwolves | +0.3% | typical outcome 3 against a line of 3.5; chance over: ours 43%, Pinnacle 39% | under the minimum edge | `prop|2991139|ast|over|3.5|401937100` |
-| Quentin Grimes over 9.5 Points (Pinnacle -102) | Los Angeles Lakers at Oklahoma City Thunder | +0.3% | typical outcome 11 against a line of 9.5; chance over: ours 51%, Pinnacle 47% | under the minimum edge | `prop|4397014|pts|over|9.5|401937101` |
-| Isaiah Hartenstein over 10.5 Rebounds (Pinnacle -105) | Los Angeles Lakers at Oklahoma City Thunder | +0.2% | typical outcome 11.7 against a line of 10.5; chance over: ours 51%, Pinnacle 48% | under the minimum edge | `prop|4222252|reb|over|10.5|401937101` |
-| Darius Acuff under 7.5 Assists (Pinnacle -124) | Sacramento Kings at Denver Nuggets | -0.1% | typical outcome 6 against a line of 7.5; chance over: ours 45%, Pinnacle 48%; blowout risk (spread 14) (-6% on the projection) | under the minimum edge | `prop|5142620|ast|under|7.5|401937102` |
+| De'Andre Hunter under 15.5 Points (Pinnacle -133) | Sacramento Kings at Denver Nuggets | +0.1% | typical outcome 12 against a line of 15.5; chance over: ours 43%, Pinnacle 47%; blowout risk (spread 15) (-7% on the projection) | under the minimum edge | `prop|4065732|pts|under|15.5|401937102` |
+| Aaron Gordon under 11.5 Points (Pinnacle +111) | Sacramento Kings at Denver Nuggets | -0.2% | typical outcome 10 against a line of 11.5; chance over: ours 53%, Pinnacle 56%; out: Spencer Jones; blowout risk (spread 15) (+2% on the projection) | under the minimum edge | `prop|3064290|pts|under|11.5|401937102` |
+| Darius Acuff under 7.5 Assists (Pinnacle -124) | Sacramento Kings at Denver Nuggets | -0.4% | typical outcome 6 against a line of 7.5; chance over: ours 45%, Pinnacle 48%; blowout risk (spread 15) (-7% on the projection) | under the minimum edge | `prop|5142620|ast|under|7.5|401937102` |
+| Keegan Murray under 12.5 Points (Pinnacle -126) | Sacramento Kings at Denver Nuggets | -0.7% | typical outcome 10 against a line of 12.5; chance over: ours 45%, Pinnacle 48%; blowout risk (spread 15) (-7% on the projection) | under the minimum edge | `prop|4594327|pts|under|12.5|401937102` |
+| Nikola Jokic under 44.5 Pts & Rebs & Asts (Pinnacle -110) | Sacramento Kings at Denver Nuggets | -0.8% | typical outcome 41.5 against a line of 44.5; chance over: ours 48%, Pinnacle 51%; out: Spencer Jones; blowout risk (spread 15) (-5% on the projection) | under the minimum edge | `prop|3112335|pra|under|44.5|401937102` |
+| Domantas Sabonis under 30.5 Pts & Rebs & Asts (Pinnacle -102) | Sacramento Kings at Denver Nuggets | -0.9% | typical outcome 27.8 against a line of 30.5; chance over: ours 50%, Pinnacle 53%; blowout risk (spread 15) (-7% on the projection) | under the minimum edge | `prop|3155942|pra|under|30.5|401937102` |
+| Domantas Sabonis under 4.5 Assists (Pinnacle +117) | Sacramento Kings at Denver Nuggets | -1.2% | typical outcome 4 against a line of 4.5; chance over: ours 55%, Pinnacle 57%; blowout risk (spread 15) (-7% on the projection) | under the minimum edge | `prop|3155942|ast|under|4.5|401937102` |
+| Darius Acuff under 35.5 Pts & Rebs & Asts (Pinnacle -115) | Sacramento Kings at Denver Nuggets | -1.3% | typical outcome 32.2 against a line of 35.5; chance over: ours 48%, Pinnacle 50%; blowout risk (spread 15) (-7% on the projection) | under the minimum edge | `prop|5142620|pra|under|35.5|401937102` |
+| Keegan Murray under 4.5 Rebounds (Pinnacle -118) | Sacramento Kings at Denver Nuggets | -1.4% | typical outcome 4 against a line of 4.5; chance over: ours 47%, Pinnacle 49%; blowout risk (spread 15) (-7% on the projection) | under the minimum edge | `prop|4594327|reb|under|4.5|401937102` |
+| Domantas Sabonis under 13.5 Points (Pinnacle +107) | Sacramento Kings at Denver Nuggets | -1.4% | typical outcome 13 against a line of 13.5; chance over: ours 53%, Pinnacle 55%; blowout risk (spread 15) (-7% on the projection) | under the minimum edge | `prop|3155942|pts|under|13.5|401937102` |
 
 ## News on this card (adjustments.yaml)
 
 No sourced news entries match games on this card. News is how a shown-only lane gets a staked pick, so an empty section in a busy news week is worth a look.
-
-## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)
-
-| Lane | Bet | Price | Why |
-|---|---|---|---|
-| Wagerhouse trailing Pinnacle | Under 216 (Los Angeles Clippers at Minnesota Timberwolves) | -110 | Wagerhouse 216, Pinnacle 215 |

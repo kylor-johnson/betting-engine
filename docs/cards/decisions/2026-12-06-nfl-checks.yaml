@@ -6,6 +6,8 @@
 # Dallas, Seattle, Philadelphia or Arizona on the ESPN feed today. Holds stand.
 # 14:33 MT run (Penix and Daniels tags Out to Questionable, both in games under way): one CHECK row left (Dallas +7, Monday). No new
 # quarterback news for Dallas or Seattle on the ESPN feed. Hold stands.
+# 18:45 MT run: still one CHECK row (Dallas +7, Monday). The feed's latest Seattle entries are Lock's surgery (Dec 4) and Milroe as No. 2
+# (Dec 1); nothing for Dallas. Hold stands.
 checks:
   - key: "401873108|side|away"
     verdict: hold

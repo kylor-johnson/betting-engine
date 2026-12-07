@@ -1,10 +1,9 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  Re-run at 14:33 MT for ESPN tags on Penix and Daniels moving from Out to Questionable. Both are in-game tags from games that kicked
-  off at 11:00 MT (Penix's blurb still says he was ruled out for the rest of the Lions game, Tori McElhaney, Falcons site; Daniels's tag
-  at 14:13 MT has no blurb), so the tag and the words disagree and, with live betting out of scope, nothing here changes. No side is
-  flagged now: the Houston at Pittsburgh wind forecast fell to 13.9 mph, below the 16 mph condition, so that Conditional is now a Pass.
+  Scheduled 18:45 MT run. Sunday's games are played or under way, so only Monday's Dallas at Seattle game is left on the sheet,
+  and no side is flagged. The ESPN feed has no quarterback news for Dallas, and Sam Darnold is still Seattle's starter with Milroe as
+  the backup; the Bengals at Browns news entry was removed because that game is played.
 decisions:
   - game: "Cincinnati Bengals at Cleveland Browns"
     market: total
