@@ -14,7 +14,7 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 37.5 (-110) | Navy at Army | +14.7% | 44.2 / 37.2 / 57.3 | CHECK held: Searched for Army and Navy quarterback and availability news ahead of the Dec 12 game and found no 2026 report of either starter out or returning (results were the 2024 and 2025 games; a Fox Sports team page from about Nov 16 lists Cale Hellums as Army's starter). Nothing found is a hold. The gap is the college script not knowing what the market prices in this matchup: two option offenses that run the clock in a rivalry game that usually stays low. Pinnacle has no price on the game yet either. | `401862844|total|over` |
+| Over 37.5 (-110) | Navy at Army | +14.7% | 44.2 / 37.2 / 57.3 | CHECK held: Pinnacle now has the total, matching DraftKings' current number, which is below DraftKings' opener. I searched for Army and Navy quarterback and availability news before the Dec 12 game. There is no December 2026 report that either starter is out or returning. The latest Navy quarterback item I found is from early October: Braxton Woodson had a left ankle sprain from the FAU game and Jackson Gutierrez ran most of the offense at Air Force on Oct 3. That is two months old and the market has had all season to price it. Finding nothing is a hold. The model's high total comes from the college script not knowing that two option offenses run the clock in this rivalry game, which usually stays low. | `401862844|total|over` |
 
 ## News on this card (adjustments.yaml)
 

@@ -1,1 +1,5 @@
-checks: []
+checks:
+  - key: "401937104|total|over"
+    verdict: hold
+    why: "The market already knows about missing players that the model's pace-and-efficiency total does not fully reflect. The engine's injury feed shows Kawhi Leonard out for Toronto (Shams Charania, Dec 4), Trayce Jackson-Davis out at least two weeks (Blake Murphy, Sportsnet, Dec 7 08:38 MT), RJ Barrett questionable (Blake Murphy, Dec 6 14:14 MT), Coby White questionable for Charlotte (Dec 6 15:22 MT) and Kon Knueppel out (Nov 8). The DraftKings total fell from a 210.5 open to 208.5 after the Sunday evening reports. That drop is the market pricing this news, so I found no positive reason the market is wrong. A web search for a newer status on Barrett or White today found nothing."
+    source: "https://www.espn.com/nba/injuries"

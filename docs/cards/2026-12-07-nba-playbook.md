@@ -16,26 +16,26 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 208.5 (-110) | Charlotte Hornets at Toronto Raptors | +2.7% | 210.9 / 208.3 / 215.8 | under the minimum edge | `401937104|total|over` |
+| Over 208.5 (-110) | Charlotte Hornets at Toronto Raptors | +3.2% | 211.1 / 208.6 / 215.8 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401937104|total|over` |
 | Miami Heat team total over 117 (-115) | Miami Heat at Indiana Pacers | +2.4% | 118.6 / 117.4 / 120.5 | under the minimum edge | `401937103|team_total|away_over` |
 | Over 220.5 (-110) | San Antonio Spurs at Memphis Grizzlies | +1.8% | 222.4 / 220.5 / 225.8 | under the minimum edge | `401937080|total|over` |
-| Over 229 (-110) | Brooklyn Nets at Chicago Bulls | +1.5% | 230.6 / 228.5 / 234.5 | under the minimum edge | `401937105|total|over` |
-| New Orleans Pelicans +3 (-110) | Golden St Warriors at New Orleans Pelicans | +1.1% | 2.0 / 2.8 / -0.6 | under the minimum edge | `401937106|side|home` |
+| Over 229 (-110) | Brooklyn Nets at Chicago Bulls | +1.7% | 230.7 / 228.7 / 234.5 | under the minimum edge | `401937105|total|over` |
+| Golden St Warriors team total under 118 (-115) | Golden St Warriors at New Orleans Pelicans | +1.0% | 116.8 / 118.0 / 114.9 | under the minimum edge | `401937106|team_total|away_under` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| RJ Barrett over 16.5 Points (Pinnacle -102) | Charlotte Hornets at Toronto Raptors | +3.7% | typical outcome 20.1 against a line of 16.5; chance over: ours 54%, Pinnacle 47%; listed Questionable (official report); not adjusted | under the minimum edge | `prop|4395625|pts|over|16.5|401937104` |
-| Tyrese Haliburton over 13.5 Points (Pinnacle -118) | Miami Heat at Indiana Pacers | +3.4% | typical outcome 18 against a line of 13.5; chance over: ours 58%, Pinnacle 51%; out: Quenton Jackson (+2% on the projection) | under the minimum edge | `prop|4396993|pts|over|13.5|401937103` |
-| RJ Barrett over 4.5 Rebounds (Pinnacle -114) | Charlotte Hornets at Toronto Raptors | +3.1% | typical outcome 6 against a line of 4.5; chance over: ours 56%, Pinnacle 50%; listed Questionable (official report); not adjusted | under the minimum edge | `prop|4395625|reb|over|4.5|401937104` |
-| Tyrese Haliburton over 24.5 Pts & Rebs & Asts (Pinnacle -125) | Miami Heat at Indiana Pacers | +2.5% | typical outcome 30 against a line of 24.5; chance over: ours 58%, Pinnacle 52%; out: Quenton Jackson (+2% on the projection) | under the minimum edge | `prop|4396993|pra|over|24.5|401937103` |
-| Andrew Nembhard over 6.5 Assists (Pinnacle -108) | Miami Heat at Indiana Pacers | +1.9% | typical outcome 7 against a line of 6.5; chance over: ours 54%, Pinnacle 48%; out: Quenton Jackson (+2% on the projection) | under the minimum edge | `prop|4395712|ast|over|6.5|401937103` |
-| Aaron Nesmith under 1.5 Threes Made (Pinnacle +142) | Miami Heat at Indiana Pacers | +1.0% | typical outcome 1 against a line of 1.5; chance over: ours 58%, Pinnacle 61% | under the minimum edge | `prop|4396909|fg3m|under|1.5|401937103` |
-| Tyrese Haliburton over 7.5 Assists (Pinnacle +111) | Miami Heat at Indiana Pacers | +1.0% | typical outcome 8 against a line of 7.5; chance over: ours 48%, Pinnacle 44%; out: Quenton Jackson (+2% on the projection) | under the minimum edge | `prop|4396993|ast|over|7.5|401937103` |
+| Andrew Nembhard over 6.5 Assists (Pinnacle +116) | Miami Heat at Indiana Pacers | +3.7% | typical outcome 7 against a line of 6.5; chance over: ours 50%, Pinnacle 43%; out: Quenton Jackson (+2% on the projection) | under the minimum edge | `prop|4395712|ast|over|6.5|401937103` |
+| RJ Barrett over 16.5 Points (Pinnacle -102) | Charlotte Hornets at Toronto Raptors | +3.6% | typical outcome 20.1 against a line of 16.5; chance over: ours 54%, Pinnacle 47%; listed Questionable (official report); not adjusted | under the minimum edge | `prop|4395625|pts|over|16.5|401937104` |
+| RJ Barrett over 4.5 Rebounds (Pinnacle -112) | Charlotte Hornets at Toronto Raptors | +3.2% | typical outcome 6 against a line of 4.5; chance over: ours 56%, Pinnacle 49%; listed Questionable (official report); not adjusted | under the minimum edge | `prop|4395625|reb|over|4.5|401937104` |
+| Tyrese Haliburton over 13.5 Points (Pinnacle -124) | Miami Heat at Indiana Pacers | +2.9% | typical outcome 18 against a line of 13.5; chance over: ours 58%, Pinnacle 52%; out: Quenton Jackson (+2% on the projection) | under the minimum edge | `prop|4396993|pts|over|13.5|401937103` |
+| Tyrese Haliburton over 24.5 Pts & Rebs & Asts (Pinnacle -131) | Miami Heat at Indiana Pacers | +2.5% | typical outcome 30 against a line of 24.5; chance over: ours 59%, Pinnacle 53%; out: Quenton Jackson (+2% on the projection) | under the minimum edge | `prop|4396993|pra|over|24.5|401937103` |
+| Aaron Nesmith under 1.5 Threes Made (Pinnacle +136) | Miami Heat at Indiana Pacers | +0.9% | typical outcome 1 against a line of 1.5; chance over: ours 57%, Pinnacle 60% | under the minimum edge | `prop|4396909|fg3m|under|1.5|401937103` |
+| Tyrese Haliburton over 7.5 Assists (Pinnacle +112) | Miami Heat at Indiana Pacers | +0.8% | typical outcome 8 against a line of 7.5; chance over: ours 48%, Pinnacle 44%; out: Quenton Jackson (+2% on the projection) | under the minimum edge | `prop|4396993|ast|over|7.5|401937103` |
 | Coby White over 25.5 Pts & Rebs & Asts (Pinnacle -108) | Charlotte Hornets at Toronto Raptors | +0.3% | typical outcome 27 against a line of 25.5; chance over: ours 52%, Pinnacle 49%; listed Questionable (official report); not adjusted | under the minimum edge | `prop|4395651|pra|over|25.5|401937104` |
 | Davion Mitchell over 14.5 Points (Pinnacle -104) | Miami Heat at Indiana Pacers | +0.1% | typical outcome 15.9 against a line of 14.5; chance over: ours 51%, Pinnacle 48% | under the minimum edge | `prop|4278053|pts|over|14.5|401937103` |
-| Kelly Oubre Jr. over 12.5 Points (Pinnacle +100) | Miami Heat at Indiana Pacers | -0.0% | typical outcome 14 against a line of 12.5; chance over: ours 50%, Pinnacle 47%; out: Quenton Jackson (+2% on the projection) | under the minimum edge | `prop|3133603|pts|over|12.5|401937103` |
+| Kelly Oubre Jr. over 12.5 Points (Pinnacle +103) | Miami Heat at Indiana Pacers | +0.1% | typical outcome 14 against a line of 12.5; chance over: ours 49%, Pinnacle 46%; out: Quenton Jackson (+2% on the projection) | under the minimum edge | `prop|3133603|pts|over|12.5|401937103` |
 
 ## News on this card (adjustments.yaml)
 

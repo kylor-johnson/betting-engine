@@ -1,14 +1,14 @@
 # Paper lanes (generated; do not edit)
 
-Generated Mon Dec 7, 8:02 AM MT by the hourly read. Decision 0036, research 24 (tests L1, F1, D1b). $0: never sent to Telegram, never staked.
+Generated Mon Dec 7, 9:02 AM MT by the hourly read. Decision 0036, research 24 (tests L1, F1, D1b). $0: never sent to Telegram, never staked.
 
 Each pick is frozen at first sight and graded on closing-line value: the win chance at the frozen number if Pinnacle's last read before the start is fair, minus the chance the frozen price needs (above 0 = beat the close after the price). Kill rule: at 150 graded picks a lane (per sport for L1) is turned off with a decision note unless its average closing-line value is above zero with its 95% range above zero.
 
 | Lane | Sport | Issued | Graded W-L-P | A coin flip lands in | Closing-line value (95% range) | Kill rule |
 |---|---|---|---|---|---|---|
-| Wagerhouse trailing Pinnacle | NFL | 40 | 16-19-3 | 33-67% | -4.2% (-6.0 to -2.5) | checked at 150 (38 so far) |
+| Wagerhouse trailing Pinnacle | NFL | 41 | 16-19-3 | 33-67% | -4.2% (-6.0 to -2.5) | checked at 150 (38 so far) |
 | &nbsp;&nbsp;of which fresh gap: Pinnacle just moved | NFL | 6 | 2-3-1 | 6-94% | -0.5% (-2.6 to +1.7) | label only |
-| &nbsp;&nbsp;of which standing gap | NFL | 34 | 14-16-2 | 32-68% | -4.9% (-6.9 to -3.0) | label only |
+| &nbsp;&nbsp;of which standing gap | NFL | 35 | 14-16-2 | 32-68% | -4.9% (-6.9 to -3.0) | label only |
 | Wagerhouse trailing Pinnacle | College | 60 | 28-31-1 | 37-63% | -1.8% (-2.4 to -1.2) | checked at 150 (60 so far) |
 | &nbsp;&nbsp;of which fresh gap: Pinnacle just moved | College | 9 | 5-4-0 | 17-83% | -2.2% (-3.3 to -1.0) | label only |
 | &nbsp;&nbsp;of which standing gap | College | 51 | 23-27-1 | 36-64% | -1.7% (-2.4 to -1.0) | label only |
@@ -26,4 +26,5 @@ Each pick is frozen at first sight and graded on closing-line value: the win cha
 | L1 NBA | Miami Heat at Indiana Pacers | Under 237.5 | -110 | Wagerhouse 237.5, Pinnacle 236.5 | Mon 5:00 PM |
 | L1 NBA | Golden St Warriors at New Orleans Pelicans | Under 230 | -110 | Wagerhouse 230, Pinnacle 229 | Mon 6:00 PM |
 | L1 NFL | Dallas Cowboys at Seattle Seahawks | Dallas Cowboys +7 | -110 | Wagerhouse -7, Pinnacle -6.5 (home spread) | Mon 6:15 PM |
+| L1 NFL | Denver Broncos at New York Jets | Denver Broncos -3 | -120 | Wagerhouse +3, Pinnacle +3.5 (home spread) | Sun 11:00 AM |
 | L1 NFL | Los Angeles Chargers at Las Vegas Raiders | Las Vegas Raiders -3 | -120 | Wagerhouse -3, Pinnacle -3.5 (home spread) | Sun 2:05 PM |
