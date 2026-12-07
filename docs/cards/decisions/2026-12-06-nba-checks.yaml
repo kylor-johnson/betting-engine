@@ -5,7 +5,7 @@ checks:
     source: "https://www.espn.com/nba/injuries"
   - key: "401937100|total|over"
     verdict: hold
-    why: "The market already knows Minnesota is without LaMelo Ball (ruled out, ESPN feed Dec 5 15:10 MT) and Anthony Edwards (knee surgery) and that the Clippers are without Niederhauser (Dec 4 13:51 MT). Jaden McDaniels (illness) was downgraded to questionable for Minnesota at 10:27 MT today and is unresolved. The total fell from a 219.5 DraftKings open to 217. Nothing found that the market has wrong."
+    why: "The market already knows Minnesota is without LaMelo Ball (ruled out, ESPN feed Dec 5 15:10 MT) and Anthony Edwards (knee surgery) and that the Clippers are without Niederhauser (Dec 4 13:51 MT). Jaden McDaniels (illness) was downgraded to questionable for Minnesota at 10:27 MT today and ruled out at 15:25 MT (ESPN feed); a role player out is about +1 on a total on average, which is not evidence that this one is wrong. The total fell from a 219.5 DraftKings open to 217. Nothing found that the market has wrong."
     source: "https://www.espn.com/nba/injuries"
   - key: "401937099|team_total|home_over"
     verdict: hold
