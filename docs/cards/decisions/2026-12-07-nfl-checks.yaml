@@ -1,11 +1,21 @@
-# CHECK verdicts for the NFL playbook, 2026-12-07 08:03 MT run. Status and reasons only.
-# One CHECK row (Patriots +5 against Minnesota). Held: the market prices Drake Maye's fibula fracture and Tommy DeVito starting.
+# CHECK verdicts for the NFL playbook, 2026-12-07 12:03 MT run. Status and reasons only.
+# Two CHECK rows, both held: Patriots +5 (market prices Drake Maye out) and Rams at 49ers over (market prices Stafford's shoulder doubt).
 checks:
   - key: "401873109|side|home"
     verdict: hold
     why: >
       Drake Maye fractured his right fibula on Nov 15 and is expected out until about the end of the regular season (TSN report,
-      Nov 2026); he was inactive again Dec 6 (ESPN feed Dec 6 20:00 UTC) and Tommy DeVito has started since. The line opened Patriots
-      +5.5 at DraftKings and Pinnacle is +5, which prices DeVito starting. The model's gap is what you would expect if it still leans on
-      Maye's play; I found nothing the market has wrong.
+      Nov 2026); he was inactive again Dec 6 and ESPN lists him Out (feed Dec 7 16:40 UTC); Tommy DeVito has started since. The line
+      opened Patriots +5.5 at DraftKings and Pinnacle is +5, which prices DeVito starting. The model's gap is what you would expect if
+      it still leans on Maye's play; I found nothing the market has wrong.
     source: "https://www.tsn.ca/nfl/article/report-patriots-qb-maye-has-fractured-fibula-n1-50542578/"
+  - key: "401873120|total|over"
+    verdict: hold
+    why: >
+      The market knows something the model does not: Matthew Stafford hurt his right throwing shoulder on a hit late in the first half
+      against the Chiefs on Dec 3, looked uncomfortable throwing on the sideline, had no tests done (Rams spokesperson, Bleacher Report
+      Dec 4), and ESPN moved him Active to Questionable (Dec 5 14:09 MT); Rapoport expects him to play through it if possible. The side
+      has moved from 49ers -4.5 at the DraftKings open to -6, which is the market pricing a real chance he sits or plays hurt, while
+      the model's 52.4 assumes a healthy usual starter. Note: the engine's quarterback table names Cooper Kupp as his replacement, but
+      the reporting says Stetson Bennett would start with Ty Simpson as backup. Nothing I found says the market has it wrong.
+    source: "https://bleacherreport.com/articles/25541237-matthew-stafford-injured-latest-news-rams-qb-and-status-week-14-vs-49ers"

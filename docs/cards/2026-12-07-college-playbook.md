@@ -14,8 +14,16 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 37.5 (-110) | Navy at Army | +14.7% | 44.2 / 37.2 / 57.3 | CHECK held: Pinnacle now has the total, matching DraftKings' current number, which is below DraftKings' opener. I searched for Army and Navy quarterback and availability news before the Dec 12 game. There is no December 2026 report that either starter is out or returning. The latest Navy quarterback item I found is from early October: Braxton Woodson had a left ankle sprain from the FAU game and Jackson Gutierrez ran most of the offense at Air Force on Oct 3. That is two months old and the market has had all season to price it. Finding nothing is a hold. The model's high total comes from the college script not knowing that two option offenses run the clock in this rivalry game, which usually stays low. | `401862844|total|over` |
+| Over 37 (-110) | Navy at Army | +16.6% | 44.0 / 36.9 / 57.3 | CHECK held: Pinnacle now has the total, matching DraftKings' current number, which is below DraftKings' opener. I searched for Army and Navy quarterback and availability news before the Dec 12 game. There is no December 2026 report that either starter is out or returning. The latest Navy quarterback item I found is from early October: Braxton Woodson had a left ankle sprain from the FAU game and Jackson Gutierrez ran most of the offense at Air Force on Oct 3. That is two months old and the market has had all season to price it. Finding nothing is a hold. The model's high total comes from the college script not knowing that two option offenses run the clock in this rivalry game, which usually stays low. | `401862844|total|over` |
+| Buffalo +11.5 (-110) | North Texas at Buffalo | +2.5% | 9.5 / 11.6 / 3.1 | under the minimum edge | `401874404|side|home` |
+| Tulsa -8 (-110) | Kennesaw St at Tulsa | -1.9% | -8.1 / -8.0 / -8.5 | under the minimum edge | `401874403|side|home` |
 
 ## News on this card (adjustments.yaml)
 
 No sourced news entries match games on this card. News is how a shown-only lane gets a staked pick, so an empty section in a busy news week is worth a look.
+
+## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)
+
+| Lane | Bet | Price | Why |
+|---|---|---|---|
+| Wagerhouse trailing Pinnacle | Army pick (Navy at Army) | -110 | Wagerhouse -0, Pinnacle -1 (home spread) |
