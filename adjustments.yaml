@@ -4,12 +4,4 @@
 # remove (-) from the total. Do not net out what the market already did; the engine does that.
 # `game` and `team` must be written exactly as Wagerhouse names them ("Away at Home"); `uv run engine news` lists any entry that matches
 # no game. Sizes per sport: ops/agent_prompt_<sport>.md. Remove an entry once the game is played.
-adjustments:
-  - game: "Washington Wizards at New York Knicks"
-    team: "New York Knicks"
-    market: spread
-    points: -1.5
-    reason: "OG Anunoby (hamstring) ruled out for Sunday against the Wizards, Stefan Bondy of the New York Post (ESPN feed Dec 6 14:31 MT; he had been questionable since Dec 5). Starting regular out, sized at the measured 1.5 (research 35)."
-    source: "https://www.espn.com/nba/injuries"
-    added: "2026-12-06 15:00 MT"
-    news_at: "2026-12-06 14:31 MT"
+adjustments: []
