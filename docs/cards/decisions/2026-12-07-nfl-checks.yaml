@@ -1,0 +1,11 @@
+# CHECK verdicts for the NFL playbook, 2026-12-07 08:03 MT run. Status and reasons only.
+# One CHECK row (Patriots +5 against Minnesota). Held: the market prices Drake Maye's fibula fracture and Tommy DeVito starting.
+checks:
+  - key: "401873109|side|home"
+    verdict: hold
+    why: >
+      Drake Maye fractured his right fibula on Nov 15 and is expected out until about the end of the regular season (TSN report,
+      Nov 2026); he was inactive again Dec 6 (ESPN feed Dec 6 20:00 UTC) and Tommy DeVito has started since. The line opened Patriots
+      +5.5 at DraftKings and Pinnacle is +5, which prices DeVito starting. The model's gap is what you would expect if it still leans on
+      Maye's play; I found nothing the market has wrong.
+    source: "https://www.tsn.ca/nfl/article/report-patriots-qb-maye-has-fractured-fibula-n1-50542578/"

@@ -14,7 +14,7 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 38 (-110) | Navy at Army | +14.7% | 44.7 / 38.0 / 57.3 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401862844|total|over` |
+| Over 38 (-110) | Navy at Army | +14.7% | 44.7 / 38.0 / 57.3 | CHECK held: Searched for Army and Navy quarterback and availability news ahead of the Dec 12 game and found no 2026 report of either starter out or returning (results were the 2024 and 2025 games; a Fox Sports team page from about Nov 16 lists Cale Hellums as Army's starter). Nothing found is a hold. The gap is the college script not knowing what the market prices in this matchup: two option offenses that run the clock in a rivalry game that usually stays low. Pinnacle has no price on the game yet either. | `401862844|total|over` |
 
 ## News on this card (adjustments.yaml)
 

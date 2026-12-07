@@ -1,0 +1,16 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  08:03 MT run, started by the next week's lines posting and a stale-number flag. The only flagged side is Jets +3.5, where
+  Wagerhouse is a better price than Pinnacle with no news behind the gap, so it is a Pass. The fresh quarterback news is Jayden
+  Daniels's left ankle sprain with an MRI due Monday (Ian Rapoport, NFL Network, ESPN feed Dec 7 06:48 MT); Pinnacle has no line on
+  Houston at Washington yet, so there is nothing to measure against and no entry was added until the MRI result is known.
+decisions:
+  - game: "Denver Broncos at New York Jets"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      The flag is a price gap: Pinnacle sits at the same number with heavier juice on the Jets, and DraftKings opened a half point
+      lower. I looked for news on Bo Nix, Geno Smith and either team's injury report and found none dated this week; the Jets' last
+      quarterback note is from Nov 29. A gap with no news behind it is not a reason, so Pass (the trailing-Pinnacle test lane tracks it).

@@ -6,14 +6,14 @@ Pass: average closing-line value above +4 points of chance over 100 graded picks
 
 | Graded | Record | Average closing-line value | Picks with a close | Open | Pinnacle had already moved toward us (average, points) | Verdict |
 |---|---|---|---|---|---|---|
-| 23 | 9-14 | -0.3 | 23 | 4 | -0.4 on 21 | not enough yet |
+| 27 | 11-16 | -0.1 | 27 | 0 | -0.4 on 21 | not enough yet |
 
 | Logged (UTC) | Prop | Pinnacle price | Edge | Minutes after news | Why | Result | Closing-line value |
 |---|---|---|---|---|---|---|---|
-| Sun Dec 6 22:02 | Karl-Anthony Towns over 4.5 ast | +116 | +5.0% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | open | n/a |
-| Sun Dec 6 22:02 | Karl-Anthony Towns under 21.5 pts | -110 | +4.4% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | open | n/a |
-| Sun Dec 6 22:02 | Mikal Bridges under 12.5 pts | -102 | +7.1% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | open | n/a |
-| Sun Dec 6 22:02 | Josh Hart under 10.5 pts | -127 | +5.9% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | open | n/a |
+| Sun Dec 6 22:02 | Karl-Anthony Towns over 4.5 ast | +116 | +5.0% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | L | +0.0 |
+| Sun Dec 6 22:02 | Karl-Anthony Towns under 21.5 pts | -110 | +4.4% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | W | +0.0 |
+| Sun Dec 6 22:02 | Mikal Bridges under 12.5 pts | -102 | +7.1% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | W | +2.4 |
+| Sun Dec 6 22:02 | Josh Hart under 10.5 pts | -127 | +5.9% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | L | +1.9 |
 | Wed Dec 2 22:02 | Brook Lopez over 11.5 pts | -115 | +5.3% | 57 | out: Brandon Ingram; second night of a back-to-back | W | +0.2 |
 | Wed Dec 2 22:02 | Darius Garland under 30.5 pra | -118 | +6.3% | 57 | out: Brandon Ingram; second night of a back-to-back | W | +0.0 |
 | Wed Dec 2 22:02 | Jakob Poeltl under 11.5 pts | -117 | +6.9% | 2 | out: Collin Murray-Boyles, Immanuel Quickley; second night of a back-to-back (+6% on the projection) | L | -4.1 |
