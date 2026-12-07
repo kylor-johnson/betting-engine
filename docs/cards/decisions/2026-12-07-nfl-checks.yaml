@@ -1,21 +1,29 @@
-# CHECK verdicts for the NFL playbook, 2026-12-07 12:03 MT run. Status and reasons only.
-# Two CHECK rows, both held: Patriots +5 (market prices Drake Maye out) and Rams at 49ers over (market prices Stafford's shoulder doubt).
+# CHECK verdicts for the NFL playbook, 2026-12-07 14:33 MT run (stale number). Status and reasons only.
+# Three CHECK rows, all held: Patriots +5 (market prices Drake Maye out), Rams at 49ers over (Stafford doubt, no fresh news),
+# Emanuel Wilson over 5.5 carries (market already prices Jadarian Price out and Wilson as the No. 2 back).
 checks:
   - key: "401873109|side|home"
     verdict: hold
     why: >
-      Drake Maye fractured his right fibula on Nov 15 and is expected out until about the end of the regular season (TSN report,
-      Nov 2026); he was inactive again Dec 6 and ESPN lists him Out (feed Dec 7 16:40 UTC); Tommy DeVito has started since. The line
-      opened Patriots +5.5 at DraftKings and Pinnacle is +5, which prices DeVito starting. The model's gap is what you would expect if
-      it still leans on Maye's play; I found nothing the market has wrong.
+      Unchanged from the 12:03 run. Drake Maye fractured his right fibula on Nov 15 and is expected out until about the end of the
+      regular season (TSN); ESPN still lists him Out (feed Dec 7 16:40 UTC) and Tommy DeVito has started since. Pinnacle and
+      Wagerhouse are both Patriots +5, which prices DeVito starting. I found nothing the market has wrong.
     source: "https://www.tsn.ca/nfl/article/report-patriots-qb-maye-has-fractured-fibula-n1-50542578/"
   - key: "401873120|total|over"
     verdict: hold
     why: >
-      The market knows something the model does not: Matthew Stafford hurt his right throwing shoulder on a hit late in the first half
-      against the Chiefs on Dec 3, looked uncomfortable throwing on the sideline, had no tests done (Rams spokesperson, Bleacher Report
-      Dec 4), and ESPN moved him Active to Questionable (Dec 5 14:09 MT); Rapoport expects him to play through it if possible. The side
-      has moved from 49ers -4.5 at the DraftKings open to -6, which is the market pricing a real chance he sits or plays hurt, while
-      the model's 52.4 assumes a healthy usual starter. Note: the engine's quarterback table names Cooper Kupp as his replacement, but
-      the reporting says Stetson Bennett would start with Ty Simpson as backup. Nothing I found says the market has it wrong.
-    source: "https://bleacherreport.com/articles/25541237-matthew-stafford-injured-latest-news-rams-qb-and-status-week-14-vs-49ers"
+      I looked for new Stafford news after the 12:03 run. The newest dated report I could open is Rams Wire on Yahoo (Dec 4 22:07
+      UTC): a team spokesperson said "He felt good today" and he is not expected to miss time. ESPN still tags him Questionable (Dec 5).
+      A search summary said McVay spoke on Monday, but I could not open a page that dates it, so I do not count it. Pinnacle's no-vig
+      total sits close to Wagerhouse's, so there is no real stale gap. The model's high number assumes a healthy Stafford, and the market
+      is pricing some doubt about that shoulder. Nothing sourced says the market has it wrong.
+    source: "https://sports.yahoo.com/nfl/articles/rams-share-good-news-matthew-220710259.html"
+  - key: "prop|00-0038797|carries|over|5.5|401873108"
+    verdict: hold
+    why: >
+      The market knows what the model is reacting to. Jadarian Price tore his ACL in practice on Thursday, Dec 3, and is Out
+      (RotoWire on CBS, Dec 7 10:36 ET; final injury report on SportsBettingDime, Dec 7 12:16 ET). George Holani is also out.
+      Reporting has Wilson as the No. 2 back, taking inside carries behind Zach Charbonnet, who practiced fully and has a much
+      higher carries line. Wilson had been inactive for Seattle's last three games, so the model's "role up" share looks
+      wrong for him. Pinnacle's line already prices the No. 2 role, and I found nothing saying he gets more than that.
+    source: "https://www.cbssports.com/fantasy/football/news/seahawks-emanuel-wilson-positioned-for-no-2-role-sans-price-holani/"
