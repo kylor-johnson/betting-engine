@@ -1,5 +1,9 @@
 checks:
   - key: "401937104|total|over"
     verdict: hold
-    why: "The market already knows about missing players that the model's pace-and-efficiency total does not fully reflect. The engine's injury feed shows Kawhi Leonard out for Toronto (Shams Charania, Dec 4), Trayce Jackson-Davis out at least two weeks (Blake Murphy, Sportsnet, Dec 7 08:38 MT), RJ Barrett questionable (Blake Murphy, Dec 6 14:14 MT), Coby White questionable for Charlotte (Dec 6 15:22 MT) and Kon Knueppel out (Nov 8). The DraftKings total fell from a 210.5 open to 208.5 after the Sunday evening reports. That drop is the market pricing this news, so I found no positive reason the market is wrong. A web search for a newer status on Barrett or White today found nothing."
+    why: "Re-checked at 17:00 MT after the official-report trigger. The engine's injury feed now has RJ Barrett ruled out for tonight (Blake Murphy, Sportsnet, Dec 7 15:57 MT), on top of Kawhi Leonard out, Trayce Jackson-Davis out at least two weeks (Dec 7 08:38 MT) and Kon Knueppel out for Charlotte. The total has kept falling, from a 210.5 DraftKings open to 207.5 at Pinnacle and DraftKings on the 17:00 sheet, so the market has priced these absences. The model's pace-and-efficiency total does not see tonight's lineups. I found no positive reason the market is wrong."
+    source: "https://www.espn.com/nba/injuries"
+  - key: "401937105|team_total|home_over"
+    verdict: hold
+    why: "The market knows Chicago is short-handed tonight and the model does not. The engine's injury feed has Josh Giddey ruled out (Will Gottlieb, Dec 7 16:30 MT; he was not listed on the official report earlier, then Doubtful) and Norman Powell ruled out (Dec 7 10:36 MT), with Caleb Wilson out long-term. Brooklyn is without Moritz Wagner. Since the open, the game total fell from 232.5 to 227 at Pinnacle and Chicago went from -3.5 to -2, which is the market cutting Chicago's scoring for these absences. The model's 120.1 Chicago points come from box scores that included Giddey and Powell. Hold."
     source: "https://www.espn.com/nba/injuries"
