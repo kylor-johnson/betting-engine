@@ -1,4 +1,5 @@
-# CHECK verdicts for the NFL playbook, 2026-12-08 07:03 MT run (trigger: Nick Mullens Out to Active). Status and reasons only.
+# CHECK verdicts for the NFL playbook, 2026-12-08 07:03 MT run, re-checked at the 08:15 MT scheduled run (no new quarterback news in
+# the ESPN feed for Patriots, Vikings, Rams, 49ers, Chiefs or Bengals). Status and reasons only.
 # Three CHECK rows, all held: nothing found that the market has wrong.
 checks:
   - key: "401873109|side|home"
