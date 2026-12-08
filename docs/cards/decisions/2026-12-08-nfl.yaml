@@ -1,0 +1,27 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  07:03 MT run, started by Nick Mullens going from Out to Active. Mullens is Seattle's emergency third quarterback and was inactive
+  for Monday's win over Dallas (ESPN, Dec 8 00:02 UTC), so it changes nothing. The sheet flags no side; Carson Beck being Out
+  (ESPN, Dec 8 12:18 UTC) is already handled by the engine, and Slovis started and won last week.
+decisions:
+  - game: "Kansas City Chiefs at Cincinnati Bengals"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept from Dec 7. Not flagged. I found no news on Mahomes, Burrow or either injury list dated this week, so it stays a Pass.
+  - game: "Indianapolis Colts at Philadelphia Eagles"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept from Dec 7. Hurts on injured reserve and Milton starting are weeks old and priced. Steichen said Monday that Richardson
+      stays the starter (ESPN feed Dec 7 19:46 UTC). It is a price gap only, so Pass.
+  - game: "Denver Broncos at New York Jets"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept from Dec 7. Not flagged. Glenn said Monday that Geno Smith stays the starter while healthy (ESPN feed Dec 7 19:21 UTC),
+      and Bo Nix played Sunday with no injury noted. There is no news behind any gap, so Pass.
