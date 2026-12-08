@@ -1,0 +1,5 @@
+checks:
+  - key: "401937080|total|over"
+    verdict: hold
+    why: "The market has news our model may not weigh fully: Ty Jerome ruled out (feed 10:55 MT Dec 8), Luke Kornet out (Jared Weiss, 11:19 MT Dec 8), Tobias Harris out (ProjectSpurs, 15:59 MT Dec 7), and Coward, Grant and Pippen Jr. still questionable for Memphis. The total has fallen from 221.5 at open to 217 and I found no sourced reason the market is wrong about it."
+    source: "Engine injury feed (Rotoworld relay), Ty Jerome item 2026-12-08 17:55 UTC; https://www.cbssports.com/fantasy/basketball/news/grizzlies-ty-jerome-remaining-out-vs-san-antonio (search result, not a dated Dec 8 page)"

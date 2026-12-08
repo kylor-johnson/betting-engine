@@ -15,8 +15,8 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
 | Over 37 (-110) | Navy at Army | +17.7% | 44.5 / 37.6 / 57.3 | CHECK held: Pinnacle still has the total at DraftKings' current number, which is below DraftKings' opener. I searched again for Army and Navy quarterback and availability news before the Dec 12 game and found no December 2026 report that either starter is out or returning; the latest Navy quarterback item is still Braxton Woodson's ankle sprain from early October, which the market has long priced. Finding nothing is a hold. The model's high total comes from the college script not knowing that two option offenses run the clock in this rivalry game, which usually stays low. | `401862844|total|over` |
+| South Alabama +4.5 (-110) | Fresno St at South Alabama | +4.2% | 2.9 / 5.1 / -3.8 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401932016|side|home` |
 | Buffalo +12 (-110) | North Texas at Buffalo | +3.1% | 9.7 / 11.8 / 3.1 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401874404|side|home` |
-| South Alabama +4.5 (-110) | Fresno St at South Alabama | +2.7% | 3.2 / 5.5 / -3.8 | under the minimum edge | `401932016|side|home` |
 | Tulsa -7 (-110) | Kennesaw St at Tulsa | +1.6% | -7.6 / -7.3 / -8.5 | under the minimum edge | `401874403|side|home` |
 
 ## News on this card (adjustments.yaml)

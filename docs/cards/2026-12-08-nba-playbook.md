@@ -14,19 +14,19 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 217 (-110) | San Antonio Spurs at Memphis Grizzlies | +4.8% | 220.2 / 217.2 / 225.8 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401937080|total|over` |
-| Boston Celtics team total under 111.5 (-115) | Boston Celtics at Atlanta Hawks | -0.5% | 110.5 / 110.8 / 110.1 | under the minimum edge | `401937079|team_total|away_under` |
+| Over 217 (-110) | San Antonio Spurs at Memphis Grizzlies | +5.3% | 220.3 / 217.3 / 225.8 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401937080|total|over` |
+| Atlanta Hawks +5 (-110) | Boston Celtics at Atlanta Hawks | -1.2% | 4.6 / 5.1 / 3.2 | under the minimum edge | `401937079|side|home` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Julian Champagnie over 8.5 Points (Pinnacle +108) | San Antonio Spurs at Memphis Grizzlies | +2.0% | typical outcome 10 against a line of 8.5; chance over: ours 50%, Pinnacle 45%; out: Luke Kornet; blowout risk (spread 9.5) | under the minimum edge | `prop|4592479|pts|over|8.5|401937080` |
-| Stephon Castle over 28.5 Pts & Rebs & Asts (Pinnacle -100) | San Antonio Spurs at Memphis Grizzlies | +1.1% | typical outcome 31 against a line of 28.5; chance over: ours 51%, Pinnacle 47%; out: Luke Kornet; blowout risk (spread 9.5) | under the minimum edge | `prop|4845367|pra|over|28.5|401937080` |
-| Taylor Hendricks over 7.5 Points (Pinnacle -108) | San Antonio Spurs at Memphis Grizzlies | +0.8% | typical outcome 9 against a line of 7.5; chance over: ours 53%, Pinnacle 49%; out: Ty Jerome (+4% on the projection) | under the minimum edge | `prop|4684806|pts|over|7.5|401937080` |
+| Julian Champagnie over 8.5 Points (Pinnacle +111) | San Antonio Spurs at Memphis Grizzlies | +2.2% | typical outcome 10 against a line of 8.5; chance over: ours 50%, Pinnacle 44%; out: Luke Kornet; blowout risk (spread 9.5) | under the minimum edge | `prop|4592479|pts|over|8.5|401937080` |
+| Stephon Castle over 28.5 Pts & Rebs & Asts (Pinnacle -102) | San Antonio Spurs at Memphis Grizzlies | +0.9% | typical outcome 31 against a line of 28.5; chance over: ours 51%, Pinnacle 47%; out: Luke Kornet; blowout risk (spread 9.5) | under the minimum edge | `prop|4845367|pra|over|28.5|401937080` |
 | Stephon Castle over 16.5 Points (Pinnacle -104) | San Antonio Spurs at Memphis Grizzlies | +0.2% | typical outcome 18 against a line of 16.5; chance over: ours 51%, Pinnacle 48%; out: Luke Kornet; blowout risk (spread 9.5) | under the minimum edge | `prop|4845367|pts|over|16.5|401937080` |
-| Stephon Castle over 2.5 Threes Made (Pinnacle +152) | San Antonio Spurs at Memphis Grizzlies | +0.1% | typical outcome 2 against a line of 2.5; chance over: ours 40%, Pinnacle 37%; blowout risk (spread 9.5) (-1% on the projection) | under the minimum edge | `prop|4845367|fg3m|over|2.5|401937080` |
-| Onyeka Okongwu under 1.5 Threes Made (Pinnacle +112) | Boston Celtics at Atlanta Hawks | +0.0% | typical outcome 1 against a line of 1.5; chance over: ours 53%, Pinnacle 56% | under the minimum edge | `prop|4431680|fg3m|under|1.5|401937079` |
+| Stephon Castle over 2.5 Threes Made (Pinnacle +153) | San Antonio Spurs at Memphis Grizzlies | +0.1% | typical outcome 2 against a line of 2.5; chance over: ours 40%, Pinnacle 37%; blowout risk (spread 9.5) (-1% on the projection) | under the minimum edge | `prop|4845367|fg3m|over|2.5|401937080` |
+| Onyeka Okongwu under 1.5 Threes Made (Pinnacle +112) | Boston Celtics at Atlanta Hawks | -0.1% | typical outcome 1 against a line of 1.5; chance over: ours 53%, Pinnacle 56% | under the minimum edge | `prop|4431680|fg3m|under|1.5|401937079` |
+| Taylor Hendricks over 7.5 Points (Pinnacle -120) | San Antonio Spurs at Memphis Grizzlies | -0.2% | typical outcome 9 against a line of 7.5; chance over: ours 54%, Pinnacle 51%; out: Ty Jerome (+4% on the projection) | under the minimum edge | `prop|4684806|pts|over|7.5|401937080` |
 | Julian Champagnie over 2.5 Threes Made (Pinnacle +139) | San Antonio Spurs at Memphis Grizzlies | -0.4% | typical outcome 2 against a line of 2.5; chance over: ours 41%, Pinnacle 39%; blowout risk (spread 9.5) (-2% on the projection) | under the minimum edge | `prop|4592479|fg3m|over|2.5|401937080` |
 | Jalen Johnson under 1.5 Threes Made (Pinnacle -174) | Boston Celtics at Atlanta Hawks | -0.5% | typical outcome 1 against a line of 1.5; chance over: ours 37%, Pinnacle 41% | under the minimum edge | `prop|4701230|fg3m|under|1.5|401937079` |
 | Zach Edey under 7.5 Rebounds (Pinnacle -142) | San Antonio Spurs at Memphis Grizzlies | -0.6% | typical outcome 6 against a line of 7.5; chance over: ours 42%, Pinnacle 45% | under the minimum edge | `prop|4600663|reb|under|7.5|401937080` |

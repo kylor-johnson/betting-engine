@@ -19,11 +19,11 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| New England Patriots +5 (-110) | Minnesota Vikings at New England Patriots | +7.0% | 2.9 / 4.8 / -2.6 | CHECK held: Unchanged from Dec 7. Drake Maye fractured his right fibula on Nov 15 and is expected out until about the end of the regular season (TSN); ESPN still lists him Out (feed Dec 7 16:40 UTC) and Tommy DeVito has started since. The Patriots +5 number prices DeVito starting. I found no newer news on either quarterback, so nothing says the market is wrong. | `401873109|side|home` |
-| Over 46.5 (-110) | Los Angeles Rams at San Francisco 49ers | +4.6% | 48.7 / 46.7 / 52.4 | CHECK held: I searched again this morning for a dated Stafford shoulder update and found nothing newer than the Rams Wire report of Dec 4 22:07 UTC ("He felt good today"). ESPN still tags him Questionable (Dec 4 21:45 UTC entry). The model's high total assumes a healthy Stafford, and the market is pricing some doubt about the shoulder. Nothing sourced says the market has it wrong. | `401873120|total|over` |
-| Cincinnati Bengals +3 (-120) | Kansas City Chiefs at Cincinnati Bengals | +3.3% | 1.6 / 2.8 / -2.0 | CHECK held: I looked for Chiefs or Bengals news this week and found none dated. Mahomes played the Thursday win over the Rams and Burrow played Sunday's loss to the Browns (ESPN feed, Dec 4 04:22 and Dec 6 22:07 UTC), neither with an injury noted. The gap is the model against the market with no news behind it, which is what noise looks like, so it is held. | `401873119|side|home` |
+| New England Patriots +5 (-110) | Minnesota Vikings at New England Patriots | +7.0% | 2.9 / 4.8 / -2.6 | CHECK held: Drake Maye is still out (fractured fibula, TSN; ESPN Out, Dec 7 16:40 UTC) and DeVito starts, which the number prices. The new item is Minnesota edge rusher Andrew Van Ginkel out for the season (Boston.com, Dec 8), but the line had already moved toward New England (opened Patriots +5.5 at DraftKings, now +4.5 to +5). A non-quarterback loss does not explain a gap this size, and nothing says the market missed it, so it is held. | `401873109|side|home` |
+| Over 46.5 (-110) | Los Angeles Rams at San Francisco 49ers | +4.6% | 48.7 / 46.7 / 52.4 | CHECK held: Stafford is still tagged Questionable (ESPN, Dec 4 21:45 UTC). The only Dec 8 item, McVay calling him ready, comes from a single site I could not confirm elsewhere, and Pinnacle's no-vig total is unchanged from this morning. Nothing sourced says the market has the shoulder wrong. | `401873120|total|over` |
+| Cincinnati Bengals +3 (-120) | Kansas City Chiefs at Cincinnati Bengals | +3.3% | 1.6 / 2.8 / -2.0 | CHECK held: I searched again for Chiefs or Bengals news dated this week and found none. Mahomes and Burrow both played last week with no injury noted (ESPN feed, Dec 4 04:22 and Dec 6 22:07 UTC). The gap is the model against the market with no news behind it, so it is held. | `401873119|side|home` |
 | Under 55 (-110) | Tennessee Titans at Detroit Lions | +2.8% | 53.5 / 54.6 / 51.6 | under the minimum edge | `401873117|total|under` |
-| Indianapolis Colts +3 (-110) | Indianapolis Colts at Philadelphia Eagles | +2.6% | -2.6 / -2.8 / -1.8 | under the minimum edge | `401873114|side|away` |
+| Over 40 (-110) | Pittsburgh Steelers at Jacksonville Jaguars | +2.7% | 41.2 / 39.8 / 43.8 | under the minimum edge | `401873123|total|over` |
 
 ## Props: best of the rest (C: shown, not staked)
 
@@ -65,6 +65,7 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Early-week NFL against public ratings | Detroit Lions -8.5 (Tennessee Titans at Detroit Lions) | -110 | ratings home margin +14.5, Wagerhouse home spread -8.5 |
 | Early-week NFL against public ratings | Miami Dolphins +17 (Chicago Bears at Miami Dolphins) | -110 | ratings home margin -13.0, Wagerhouse home spread +17 |
 | Early-week NFL against public ratings | Denver Broncos -3 (Denver Broncos at New York Jets) | +100 | ratings home margin -7.0, Wagerhouse home spread +3 |
+| Wagerhouse trailing Pinnacle | New York Jets +3 (Denver Broncos at New York Jets) | -120 | Wagerhouse +3, Pinnacle +2.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Las Vegas Raiders -3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | Wagerhouse -3, Pinnacle -3.5 (home spread) |
 | Early-week NFL against public ratings | Las Vegas Raiders -3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | ratings home margin +5.0, Wagerhouse home spread -3 |
 | Wagerhouse trailing Pinnacle | Over 46.5 (Los Angeles Rams at San Francisco 49ers) | -110 | Wagerhouse 46.5, Pinnacle 47.5 |

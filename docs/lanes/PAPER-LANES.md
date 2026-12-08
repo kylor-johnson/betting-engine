@@ -1,13 +1,13 @@
 # Paper lanes (generated; do not edit)
 
-Generated Tue Dec 8, 1:02 PM MT by the hourly read. Decision 0036, research 24 (tests L1, F1, D1b). $0: never sent to Telegram, never staked.
+Generated Tue Dec 8, 2:32 PM MT by the hourly read. Decision 0036, research 24 (tests L1, F1, D1b). $0: never sent to Telegram, never staked.
 
 Each pick is frozen at first sight and graded on closing-line value: the win chance at the frozen number if Pinnacle's last read before the start is fair, minus the chance the frozen price needs (above 0 = beat the close after the price). Kill rule: at 150 graded picks a lane (per sport for L1) is turned off with a decision note unless its average closing-line value is above zero with its 95% range above zero.
 
 | Lane | Sport | Issued | Graded W-L-P | A coin flip lands in | Closing-line value (95% range) | Kill rule |
 |---|---|---|---|---|---|---|
-| Wagerhouse trailing Pinnacle | NFL | 49 | 16-20-3 | 34-66% | -4.0% (-5.8 to -2.3) | checked at 150 (39 so far) |
-| &nbsp;&nbsp;of which fresh gap: Pinnacle just moved | NFL | 6 | 2-3-1 | 6-94% | -0.5% (-2.6 to +1.7) | label only |
+| Wagerhouse trailing Pinnacle | NFL | 50 | 16-20-3 | 34-66% | -4.0% (-5.8 to -2.3) | checked at 150 (39 so far) |
+| &nbsp;&nbsp;of which fresh gap: Pinnacle just moved | NFL | 7 | 2-3-1 | 6-94% | -0.5% (-2.6 to +1.7) | label only |
 | &nbsp;&nbsp;of which standing gap | NFL | 43 | 14-17-2 | 32-68% | -4.7% (-6.7 to -2.7) | label only |
 | Wagerhouse trailing Pinnacle | College | 64 | 28-31-1 | 37-63% | -1.8% (-2.4 to -1.2) | checked at 150 (60 so far) |
 | &nbsp;&nbsp;of which fresh gap: Pinnacle just moved | College | 10 | 5-4-0 | 17-83% | -2.2% (-3.3 to -1.0) | label only |
@@ -27,22 +27,23 @@ Each pick is frozen at first sight and graded on closing-line value: the win cha
 | F1 NFL | Minnesota Vikings at New England Patriots | New England Patriots +5 | -110 | ratings home margin +0.1, Wagerhouse home spread +5 | Thu 6:15 PM |
 | L1 College | Navy at Army | Army pick | -110 | Wagerhouse -0, Pinnacle -1 (home spread) | Sat 1:00 PM |
 | L1 College | Navy at Army | Navy pick | -110 | Wagerhouse -0, Pinnacle +1 (home spread) | Sat 1:00 PM |
-| F1 NFL | Tennessee Titans at Detroit Lions | Detroit Lions -8.5 | -110 | ratings home margin +14.5, Wagerhouse home spread -8.5 | Sun 11:00 AM |
-| L1 NFL | Denver Broncos at New York Jets | Under 42.5 | -110 | Wagerhouse 42.5, Pinnacle 41.5 | Sun 11:00 AM |
-| L1 NFL | Denver Broncos at New York Jets | Denver Broncos -3 | -120 | Wagerhouse +3, Pinnacle +3.5 (home spread) | Sun 11:00 AM |
-| L1 NFL | Indianapolis Colts at Philadelphia Eagles | Over 41.5 | -110 | Wagerhouse 41.5, Pinnacle 42.5 | Sun 11:00 AM |
 | F1 NFL | Tampa Bay Buccaneers at Baltimore Ravens | Tampa Bay Buccaneers +2.5 | -110 | ratings home margin -0.9, Wagerhouse home spread -2.5 | Sun 11:00 AM |
+| L1 NFL | Denver Broncos at New York Jets | Denver Broncos -3 | -120 | Wagerhouse +3, Pinnacle +3.5 (home spread) | Sun 11:00 AM |
+| L1 NFL | Kansas City Chiefs at Cincinnati Bengals | Cincinnati Bengals +2.5 | -110 | Wagerhouse +2.5, Pinnacle +1 (home spread) | Sun 11:00 AM |
+| L1 NFL | Denver Broncos at New York Jets | New York Jets +3 | -120 | Wagerhouse +3, Pinnacle +2.5 (home spread) | Sun 11:00 AM |
+| L1 NFL | Denver Broncos at New York Jets | Under 42.5 | -110 | Wagerhouse 42.5, Pinnacle 41.5 | Sun 11:00 AM |
+| F1 NFL | Tennessee Titans at Detroit Lions | Detroit Lions -8.5 | -110 | ratings home margin +14.5, Wagerhouse home spread -8.5 | Sun 11:00 AM |
 | F1 NFL | Chicago Bears at Miami Dolphins | Miami Dolphins +17 | -110 | ratings home margin -13.0, Wagerhouse home spread +17 | Sun 11:00 AM |
 | F1 NFL | Denver Broncos at New York Jets | Denver Broncos -3 | +100 | ratings home margin -7.0, Wagerhouse home spread +3 | Sun 11:00 AM |
-| L1 NFL | Kansas City Chiefs at Cincinnati Bengals | Cincinnati Bengals +2.5 | -110 | Wagerhouse +2.5, Pinnacle +1 (home spread) | Sun 11:00 AM |
 | L1 NFL | Houston Texans at Washington Commanders | Houston Texans -2.5 | -110 | Wagerhouse +2.5, Pinnacle +3 (home spread) | Sun 11:00 AM |
+| L1 NFL | Indianapolis Colts at Philadelphia Eagles | Over 41.5 | -110 | Wagerhouse 41.5, Pinnacle 42.5 | Sun 11:00 AM |
 | L1 NFL | Tennessee Titans at Detroit Lions | Detroit Lions -9 | -110 | Wagerhouse -9, Pinnacle -10 (home spread) | Sun 11:00 AM |
 | L1 NFL | Atlanta Falcons at Cleveland Browns | Over 35.5 | -110 | Wagerhouse 35.5, Pinnacle 36.5 | Sun 11:00 AM |
-| F1 NFL | Los Angeles Chargers at Las Vegas Raiders | Las Vegas Raiders -3 | -120 | ratings home margin +5.0, Wagerhouse home spread -3 | Sun 2:05 PM |
 | L1 NFL | Los Angeles Chargers at Las Vegas Raiders | Las Vegas Raiders -3 | -120 | Wagerhouse -3, Pinnacle -3.5 (home spread) | Sun 2:05 PM |
-| L1 NFL | Los Angeles Rams at San Francisco 49ers | Over 46.5 | -110 | Wagerhouse 46.5, Pinnacle 47.5 | Sun 2:25 PM |
-| F1 NFL | New York Giants at Seattle Seahawks | Seattle Seahawks -7 | -110 | ratings home margin +8.7, Wagerhouse home spread -7 | Sun 2:25 PM |
+| F1 NFL | Los Angeles Chargers at Las Vegas Raiders | Las Vegas Raiders -3 | -120 | ratings home margin +5.0, Wagerhouse home spread -3 | Sun 2:05 PM |
 | F1 NFL | Los Angeles Rams at San Francisco 49ers | Los Angeles Rams +6.5 | -110 | ratings home margin +4.4, Wagerhouse home spread -6.5 | Sun 2:25 PM |
+| F1 NFL | New York Giants at Seattle Seahawks | Seattle Seahawks -7 | -110 | ratings home margin +8.7, Wagerhouse home spread -7 | Sun 2:25 PM |
+| L1 NFL | Los Angeles Rams at San Francisco 49ers | Over 46.5 | -110 | Wagerhouse 46.5, Pinnacle 47.5 | Sun 2:25 PM |
 | F1 NFL | Buffalo Bills at Green Bay Packers | Buffalo Bills -2.5 | -110 | ratings home margin -4.1, Wagerhouse home spread +2.5 | Sun 6:20 PM |
 | L1 NFL | Pittsburgh Steelers at Jacksonville Jaguars | Under 41.5 | -110 | Wagerhouse 41.5, Pinnacle 40.5 | Mon 6:15 PM |
 | L1 College | North Texas at Buffalo | Buffalo +12 | -110 | Wagerhouse +12, Pinnacle +11 (home spread) | Tue 7:00 PM |
