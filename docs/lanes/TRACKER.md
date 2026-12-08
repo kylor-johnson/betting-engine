@@ -1,16 +1,16 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Tue Dec 8, 8:03 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Tue Dec 8, 1:03 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
 | **Model** (every staked pick, at the stake and number sent) | 80 sent, 79 graded | 39-40-0 | -1.53u (−$54.50) | 39.5 units ($1,200.00) recommended in all; luck range ±8.70u (±$280.74) |
-| **Model, tracked, not sent** (no money; graded at the stake they would carry) | 28 issued, 25 graded | 18-7-0 | +4.69u (+$113.17) | not sent: tracked lanes, holds, a stop |
+| **Model, tracked, not sent** (no money; graded at the stake they would carry) | 29 issued, 25 graded | 18-7-0 | +4.69u (+$113.17) | not sent: tracked lanes, holds, a stop |
 | **You, on the model's picks** | 90 | 38-36 | −$34.20 | followed 65 of 80 picks |
-| **You, your own bets** | 115 | 68-43 | +$287.56 | not on the model's list |
-| **You, everything** | 212 (22 open) | 107-81 | +$227.86 | the account's own grading |
+| **You, your own bets** | 118 | 70-44 | +$327.04 | not on the model's list |
+| **You, everything** | 215 (22 open) | 109-82 | +$267.34 | the account's own grading |
 
 ## Money rules
 
@@ -102,14 +102,14 @@ Spreads, totals and team totals, all sports, after the price (the scale above). 
 | Fri 9:02 PM | NBA | Washington Wizards team total over 107.5 | -115 | Washington Wizards team total over 107.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
 | Sat 8:02 AM | College | UCLA +4.5 | -110 | UCLA +3.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, stake $62.7 vs $12.5 sent | L −$62.70 |
 | Sat 8:02 AM | College | Kentucky team total under 26.5 | -115 | Kentucky team total under 25.5 | ½ unit ($12.50) | W (+0.43 units, +$10.87) | bet: same number | W +$11.00 |
-| Sat 9:02 AM | College | Liberty team total under 33.5 | +125 | Liberty team total under 32.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.00 |
+| Sat 9:02 AM | College | Arkansas team total over 16.5 | -125 | Arkansas team total over 17 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.50 |
 | Sat 9:02 AM | College | Maryland team total over 21.5 | +130 | Maryland team total over 23 | ½ unit ($12.50) | W (+0.65 units, +$16.25) | bet: same number | W +$15.60 |
 | Sat 9:02 AM | College | Georgia Tech team total over 9.5 | -120 | Georgia Tech team total over 10.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.00 |
 | Sat 9:02 AM | College | South Carolina team total under 22.5 | +120 | South Carolina team total under 22 | ½ unit ($12.50) | W (+0.60 units, +$15.00) | bet: 0.5 points better, price -110 vs +120 sent | W +$10.90 |
 | Sat 9:02 AM | College | Sam Houston St team total over 14.5 | -110 | Sam Houston St team total over 15 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | not bet | — |
 | Sat 9:02 AM | College | Central Florida team total over 21.5 | -120 | Central Florida team total over 22.5 | ½ unit ($12.50) | W (+0.42 units, +$10.42) | bet: same number | W +$10.00 |
+| Sat 9:02 AM | College | Liberty team total under 33.5 | +125 | Liberty team total under 32.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.00 |
 | Sat 9:02 AM | College | Arkansas St team total over 24.5 | -115 | Arkansas St team total over 25 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.00 |
-| Sat 9:02 AM | College | Arkansas team total over 16.5 | -125 | Arkansas team total over 17 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.50 |
 | Sat 9:36 AM | College | Kansas St team total over 24.5 | +100 | Kansas St team total over 25 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
 | Sat 9:36 AM | College | Notre Dame team total under 39.5 | -105 | Notre Dame team total under 39 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
 | Sat 9:36 AM | College | Boise St team total under 49.5 | -115 | Boise St team total under 49 | ½ unit ($12.50) | W (+0.43 units, +$10.87) | bet: same number, price -105 vs -115 sent | W +$12.00 |
@@ -244,6 +244,7 @@ Spreads, totals and team totals, all sports, after the price (the scale above). 
 | Thu 10:30 AM | Football #462 Bengals/Browns U 42 -120 - buying ½ For Game | L | $37.5 | W +$31.25 |
 | Thu 10:31 AM | Football #456 Jaguars/Bears U 45½ -130 - buying 1 For Game | L | $25 | W +$19.23 |
 | Thu 10:31 AM | Football #474 Texans/Steelers U 38½ -120 - buying ½ For Game | L | $25 | W +$20.83 |
+| Fri 9:43 AM | G16607795  Football - Dallas Cowboys vs Seattle Seahawks / Game / Total Player Rushing Yds / Sam Darnold Over  | same-game builder | $40 | W +$34.48 |
 | Fri 9:45 AM | G16607855  Football - Cincinnati Bengals vs Cleveland Browns / Game / player longest rush / Shedeur Sanders Ov | same-game builder | $25 | W +$22.32 |
 | Fri 9:45 AM | G16607866  Football - Jacksonville Jaguars vs Chicago Bears / Game / Total Player Interceptions / Trevor Lawre | same-game builder | $25 | W +$16.23 |
 | Sun 9:59 AM | G16727564  Football - Detroit Lions vs Atlanta Falcons / Game / Detroit Lions Total Touchdowns / Over 3.5 -139 | same-game builder | $35 | L −$35.00 |
@@ -258,6 +259,8 @@ Spreads, totals and team totals, all sports, after the price (the scale above). 
 | Sun 6:01 PM | Football #1473067 David Montgomery/Receiving Yards O 9½ -115 - For Game | L | $11.5 | W +$10.00 |
 | Sun 6:11 PM | Football #473 Texans -130 - For Game | M | $20 | L −$20.00 |
 | Sun 6:11 PM | Football #1473059 CJ Stroud/Passing Yards O 216½ -120 - For Game | L | $25 | W +$20.83 |
+| Mon 2:16 PM | Football #1475091 Brevyn Spann Ford/Receiving Yards O 14½ -110 - For Game | L | $27.5 | W +$25.00 |
+| Mon 2:16 PM | Football #1475172 Rashid Shaheed/Receiving Yards U 19½ -110 - For Game | L | $20 | L −$20.00 |
 
 Left out of the model comparison (still counted in your account total): Donovan Mitchell/3pt Shots Made U 2½ +105 ($12): placed by mistake instead of the Mitchell points+rebounds+assists under (Kylor, Nov 23); Los Angeles Clippers U 111 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Charlotte Hornets U 112.5 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Boston College/Miami Florida O 53.5 -110 ($12): placed by mistake: the pick was Boston College +25.5 (Kylor, Nov 25)
 

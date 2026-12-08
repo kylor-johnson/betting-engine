@@ -1,25 +1,25 @@
-# CHECK verdicts for the NFL playbook, 2026-12-08 07:03 MT run, re-checked at the 08:15 MT scheduled run (no new quarterback news in
-# the ESPN feed for Patriots, Vikings, Rams, 49ers, Chiefs or Bengals). Status and reasons only.
+# CHECK verdicts for the NFL playbook, 2026-12-08, re-checked at the 13:03 MT stale-number run. Status and reasons only.
 # Three CHECK rows, all held: nothing found that the market has wrong.
 checks:
   - key: "401873109|side|home"
     verdict: hold
     why: >
-      Unchanged from Dec 7. Drake Maye fractured his right fibula on Nov 15 and is expected out until about the end of the regular
-      season (TSN); ESPN still lists him Out (feed Dec 7 16:40 UTC) and Tommy DeVito has started since. The Patriots +5 number
-      prices DeVito starting. I found no newer news on either quarterback, so nothing says the market is wrong.
-    source: "https://www.tsn.ca/nfl/article/report-patriots-qb-maye-has-fractured-fibula-n1-50542578/"
+      Drake Maye is still out (fractured fibula, TSN; ESPN Out, Dec 7 16:40 UTC) and DeVito starts, which the number prices. The
+      new item is Minnesota edge rusher Andrew Van Ginkel out for the season (Boston.com, Dec 8), but the line had already moved
+      toward New England (opened Patriots +5.5 at DraftKings, now +4.5 to +5). A non-quarterback loss does not explain a gap this
+      size, and nothing says the market missed it, so it is held.
+    source: "https://www.boston.com/sports/new-england-patriots/2026/12/08/patriots-vikings-andrew-van-ginkel-season-ending-injury/"
   - key: "401873120|total|over"
     verdict: hold
     why: >
-      I searched again this morning for a dated Stafford shoulder update and found nothing newer than the Rams Wire report of Dec 4
-      22:07 UTC ("He felt good today"). ESPN still tags him Questionable (Dec 4 21:45 UTC entry). The model's high total assumes a
-      healthy Stafford, and the market is pricing some doubt about the shoulder. Nothing sourced says the market has it wrong.
-    source: "https://sports.yahoo.com/nfl/articles/rams-share-good-news-matthew-220710259.html"
+      Stafford is still tagged Questionable (ESPN, Dec 4 21:45 UTC). The only Dec 8 item, McVay calling him ready, comes from a
+      single site I could not confirm elsewhere, and Pinnacle's no-vig total is unchanged from this morning. Nothing sourced says
+      the market has the shoulder wrong.
+    source: "https://www.nbcsports.com/fantasy/football/player-news/2026-12-04/stafford-shoulder-feels-good-no-imaging-today"
   - key: "401873119|side|home"
     verdict: hold
     why: >
-      I looked for Chiefs or Bengals news this week and found none dated. Mahomes played the Thursday win over the Rams and Burrow
-      played Sunday's loss to the Browns (ESPN feed, Dec 4 04:22 and Dec 6 22:07 UTC), neither with an injury noted. The gap is
-      the model against the market with no news behind it, which is what noise looks like, so it is held.
+      I searched again for Chiefs or Bengals news dated this week and found none. Mahomes and Burrow both played last week with no
+      injury noted (ESPN feed, Dec 4 04:22 and Dec 6 22:07 UTC). The gap is the model against the market with no news behind it,
+      so it is held.
     source: "https://www.bengals.com/team/injury-report"

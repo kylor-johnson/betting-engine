@@ -1,10 +1,19 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  08:15 MT scheduled run. The sheet flags no side, and the injury feed has nothing new on a starting quarterback since the 07:03 run:
-  the only later items are Prescott's Monday-night line and Kyler Murray not appearing for Minnesota (ESPN, Dec 8 03:56 UTC). Jayden
-  Daniels stays Questionable after a clean ankle MRI (The Athletic via ESPN, Dec 7 20:07 UTC); the engine prices his status itself.
+  13:03 MT run, started by a stale number. I found no news from the last few hours that explains a Pinnacle move Wagerhouse has
+  not followed: the new items are Andrew Van Ginkel out for the season for Minnesota (Boston.com, Dec 8; the Vikings line had
+  already come toward New England), Carson Beck out for Arizona (not on this slate), and one unconfirmed report that McVay called
+  Stafford ready. Jayden Daniels is still Questionable after the clean MRI (Dec 7 20:07 UTC); the engine prices that itself.
 decisions:
+  - game: "Los Angeles Chargers at Las Vegas Raiders"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Flagged only because Wagerhouse pays +100 on Chargers +3 where Pinnacle charges -111. Herbert played Sunday and Mendoza has
+      no injury listed in the ESPN feed; I found no dated news on either team this week that the market has missed. A price gap
+      with no news behind it is not a reason, so Pass.
   - game: "Kansas City Chiefs at Cincinnati Bengals"
     market: spread
     side: away

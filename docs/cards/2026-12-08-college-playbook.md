@@ -14,10 +14,10 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 37 (-110) | Navy at Army | +17.3% | 44.3 / 37.4 / 57.3 | CHECK held: Pinnacle now has the total, matching DraftKings' current number, which is below DraftKings' opener. I searched for Army and Navy quarterback and availability news before the Dec 12 game. There is no December 2026 report that either starter is out or returning. The latest Navy quarterback item I found is from early October: Braxton Woodson had a left ankle sprain from the FAU game and Jackson Gutierrez ran most of the offense at Air Force on Oct 3. That is two months old and the market has had all season to price it. Finding nothing is a hold. The model's high total comes from the college script not knowing that two option offenses run the clock in this rivalry game, which usually stays low. | `401862844|total|over` |
-| Buffalo +11.5 (-110) | North Texas at Buffalo | +2.0% | 9.7 / 11.8 / 3.1 | under the minimum edge | `401874404|side|home` |
-| South Alabama +5.5 (-110) | Fresno St at South Alabama | +0.8% | 3.6 / 6.1 / -3.8 | under the minimum edge | `401932016|side|home` |
-| Tulsa -7 (-110) | Kennesaw St at Tulsa | -2.3% | -7.0 / -6.5 / -8.5 | under the minimum edge | `401874403|side|home` |
+| Over 37 (-110) | Navy at Army | +17.7% | 44.5 / 37.6 / 57.3 | CHECK held: Pinnacle still has the total at DraftKings' current number, which is below DraftKings' opener. I searched again for Army and Navy quarterback and availability news before the Dec 12 game and found no December 2026 report that either starter is out or returning; the latest Navy quarterback item is still Braxton Woodson's ankle sprain from early October, which the market has long priced. Finding nothing is a hold. The model's high total comes from the college script not knowing that two option offenses run the clock in this rivalry game, which usually stays low. | `401862844|total|over` |
+| Buffalo +12 (-110) | North Texas at Buffalo | +3.1% | 9.7 / 11.8 / 3.1 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401874404|side|home` |
+| South Alabama +4.5 (-110) | Fresno St at South Alabama | +2.7% | 3.2 / 5.5 / -3.8 | under the minimum edge | `401932016|side|home` |
+| Tulsa -7 (-110) | Kennesaw St at Tulsa | +1.6% | -7.6 / -7.3 / -8.5 | under the minimum edge | `401874403|side|home` |
 
 ## News on this card (adjustments.yaml)
 
@@ -29,4 +29,5 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 |---|---|---|---|
 | Wagerhouse trailing Pinnacle | Army pick (Navy at Army) | -110 | Wagerhouse -0, Pinnacle -1 (home spread) |
 | Wagerhouse trailing Pinnacle | Navy pick (Navy at Army) | -110 | Wagerhouse -0, Pinnacle +1 (home spread) |
+| Wagerhouse trailing Pinnacle | Buffalo +12 (North Texas at Buffalo) | -110 | Wagerhouse +12, Pinnacle +11 (home spread) |
 | Wagerhouse trailing Pinnacle | Fresno St -5.5 (Fresno St at South Alabama) | -110 | Wagerhouse +5.5, Pinnacle +6.5 (home spread) |
