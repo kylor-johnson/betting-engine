@@ -1,0 +1,10 @@
+checks:
+  - key: "401862844|total|over"
+    verdict: hold
+    why: >-
+      Pinnacle still has the total at DraftKings' current number, which is below DraftKings' opener. I searched again for Army and Navy
+      quarterback and availability news before the Dec 12 game and found no December 2026 report that either starter is out or returning;
+      the latest Navy quarterback item is still Braxton Woodson's ankle sprain from early October, which the market has long priced.
+      Finding nothing is a hold. The model's high total comes from the college script not knowing that two option offenses run the clock
+      in this rivalry game, which usually stays low.
+    source: "https://www.foxsports.com/college-football/navy-midshipmen-vs-air-force-falcons-oct-03-2026-game-boxscore-43431?tab=news"
