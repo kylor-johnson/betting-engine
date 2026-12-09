@@ -1,4 +1,4 @@
-"""The live model-picks page (Kylor, Nov 23): only picks the model sent to Telegram, never his own bets or paper picks."""
+"""The live model-picks page (Kylor, Nov 23): picks the model sent to Telegram, never his own bets; tracked $0 picks marked tracked (0059)."""
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
@@ -16,15 +16,18 @@ def _pick(con, key, dollars, units, nominal):
                           nominal, 0.01])
 
 
-def test_only_staked_model_picks_reach_the_page(monkeypatch):
+def test_model_picks_reach_the_page_with_tracked_ones_marked(monkeypatch):
     from engine.bets import public_page, tracker
     con = _pb_con()
     _pick(con, "staked", 25.0, 0.5, 0.5)
     _pick(con, "paper", 0.0, 0.0, 0.5)
     monkeypatch.setattr(tracker, "wagers", lambda since: (_ for _ in ()).throw(AssertionError("must not read Kylor's own bets")))
     d = public_page.data(con, {}, NOW)
-    assert [p["pick"] for p in d["picks"]] == ["pick staked"]
-    assert d["picks"][0]["stake"] == 25.0 and d["picks"][0]["status"] == "upcoming"
+    by = {p["pick"]: p for p in d["picks"]}
+    assert set(by) == {"pick staked", "pick paper"}
+    assert by["pick staked"]["stake"] == 25.0 and by["pick staked"]["status"] == "upcoming" and not by["pick staked"]["tracked"]
+    assert by["pick paper"]["tracked"] and by["pick paper"]["stake"] > 0     # graded at the stake it would carry
+    assert "Sent bets" in public_page.html(d) and "Tracked (no money)" in public_page.html(d)
     assert not any(k in d["picks"][0] for k in ("wagers", "bet", "you_net", "you_risk"))
     assert "</script>" not in public_page.html(d).split("const D=")[1].split(";\n")[0]
 

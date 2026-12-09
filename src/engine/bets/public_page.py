@@ -1,9 +1,10 @@
 """The live model-picks page (Kylor, Nov 23: "a live tracker ... so it updates the picks, only the ones you recommended via the model and not
 the ones I placed myself").
 
-Built from the same records as tracker.html (`tracker.recommendations`), but it holds only what the model sent to Telegram: staked playbook
-picks and staked teaser tickets, each with its stake, limit, result and closing-line value. Nothing from the Wagerhouse account (no wagers, no
-balances, no "did you bet it") and no paper picks. Rebuilt with the tracker and pushed to Vercel (`public_tracker` in config.yaml) when it changed.
+Built from the same records as tracker.html (`tracker.recommendations`): staked playbook picks and staked teaser tickets the model sent to
+Telegram, each with its stake, limit, result and closing-line value, and (decision 0059, Kylor Dec 9: "put the tracked picks on the live site
+too") the tracked $0 picks, marked tracked and graded at the stake they would carry. The page opens on the sent bets and keeps the two records
+apart. Nothing from the Wagerhouse account (no wagers, no balances, no "did you bet it"). Rebuilt with the tracker and pushed to Vercel (`public_tracker` in config.yaml) when it changed.
 
 The page is public to anyone with the link (a free Vercel project cannot be password-protected); the project name is random and the page
 asks search engines not to index it.
@@ -34,7 +35,7 @@ def site_dir(cfg: dict) -> Path:
 
 
 def data(con, cfg: dict, now: datetime | None = None) -> dict:
-    """Model picks only. Pure apart from reading the database."""
+    """Model picks only (sent and tracked). Pure apart from reading the database."""
     now = now or datetime.now(timezone.utc)
     tz = config.display_tz(cfg)
     since = datetime.fromisoformat(tr.START).replace(tzinfo=tz).astimezone(timezone.utc)
@@ -45,14 +46,14 @@ def data(con, cfg: dict, now: datetime | None = None) -> dict:
         pass
     picks = []
     for r in tr.recommendations(con, cfg, since):
-        if r.paper or not r.dollars:
-            continue                         # only what reached Telegram as a bet
+        if not r.paper and not r.dollars:
+            continue                         # sent bets, plus tracked $0 picks (decision 0059)
         status = "settled" if r.result else "live" if r.kick <= now else "upcoming"
         kick = r.kick.astimezone(tz)
         picks.append({"sport": r.sport, "market": MARKETS.get(r.market, r.market), "pick": r.pick, "game": r.game,
                       "price": r.price, "limit": r.limit or "", "stake": r.dollars, "units": round(r.dollars / r.unit, 2) if r.unit else None,
                       "sent": r.sent.astimezone(tz).isoformat(), "kick": kick.isoformat(), "day": kick.date().isoformat(),
-                      "status": status, "result": {"W": "won", "L": "lost", "P": "push", "V": "void"}.get(r.result or ""),
+                      "status": status, "tracked": bool(r.paper), "result": {"W": "won", "L": "lost", "P": "push", "V": "void"}.get(r.result or ""),
                       "net": r.model_dollars if r.kind == "pick" else (None if r.profit_units is None else round(r.profit_units * r.unit, 2)),
                       "net_units": None if r.profit_units is None else round(r.profit_units, 2), "clv": clv.get(r.key)})
     picks.sort(key=lambda p: p["kick"], reverse=True)
@@ -130,10 +131,12 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 .won{background:var(--winbg);color:var(--win)}.lost{background:var(--lossbg);color:var(--loss)}.push{background:var(--pushbg);color:var(--push)}
 .upcoming{background:var(--openbg);color:var(--open)}.live{background:var(--livebg);color:var(--live)}
 .empty{color:var(--muted);padding:20px 0;text-align:center}
+.tracked{background:var(--soft);color:var(--muted)}.card.paper{border-style:dashed}
 @media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><main>
 <h1>Model picks</h1>
 <div class="sub" id="sub"></div>
+<div class="bar" id="views"></div>
 <div class="stats" id="stats"></div>
 <div class="bar" id="sports"></div>
 <div id="list"></div>
@@ -143,9 +146,10 @@ const fmt=n=>(n<0?'-':'+')+'$'+Math.abs(n).toFixed(2).replace(/\.00$/,'');
 const price=p=>p==null?'':(p>0?'+':'')+Math.round(p);
 const when=s=>new Date(s).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let sport='All';
+let sport='All', view='sent';
+const VIEWS=[['sent','Sent bets'],['tracked','Tracked (no money)']];
 function render(){
-  const ps=D.picks.filter(p=>sport==='All'||p.sport===sport);
+  const ps=D.picks.filter(p=>(sport==='All'||p.sport===sport)&&(view==='tracked')===!!p.tracked);
   const done=ps.filter(p=>p.result);
   const w=done.filter(p=>p.result==='won').length,l=done.filter(p=>p.result==='lost').length,pu=done.filter(p=>p.result==='push').length;
   const net=done.reduce((a,p)=>a+(p.net||0),0), risk=done.reduce((a,p)=>a+(p.result==='push'?0:p.stake),0);
@@ -160,20 +164,24 @@ function render(){
     const g=ps.filter(p=>p.status===key); if(!g.length) continue;
     if(key==='upcoming') g.sort((a,b)=>a.kick.localeCompare(b.kick));
     html+=`<h2>${title} (${g.length})</h2>`+g.map(p=>{
-      const tag=p.result?`<span class="tag ${p.result}">${p.result}</span>`:`<span class="tag ${p.status}">${p.status==='live'?'in play':'open'}</span>`;
+      const tag=(p.tracked?'<span class="tag tracked">tracked</span> ':'')+(p.result?`<span class="tag ${p.result}">${p.result}</span>`:`<span class="tag ${p.status}">${p.status==='live'?'in play':'open'}</span>`);
       const res=p.net!=null?`<div>${fmt(p.net)}</div>`:'';
-      return `<div class="card"><div><div class="pick">${esc(p.pick)} ${p.market!=='Teaser'?`<span class="meta">(${price(p.price)})</span>`:''}</div>
+      return `<div class="card${p.tracked?' paper':''}"><div><div class="pick">${esc(p.pick)} ${p.market!=='Teaser'?`<span class="meta">(${price(p.price)})</span>`:''}</div>
       <div class="meta">${esc(p.sport)} · ${esc(p.market)} · ${esc(p.game)}</div>
       <div class="meta">${when(p.kick)}${p.limit?' · don\'t bet past '+esc(p.limit):''}${p.clv!=null?' · CLV '+(p.clv*100).toFixed(1)+'%':''}</div></div>
-      <div class="right">${tag}<div>$${p.stake}</div>${res}</div></div>`}).join('');
+      <div class="right">${tag}<div>${p.tracked?'would be ':''}$${p.stake}</div>${res}</div></div>`}).join('');
   }
-  document.getElementById('list').innerHTML=html||'<div class="empty">No picks sent yet.</div>';
+  document.getElementById('list').innerHTML=html||`<div class="empty">No ${view==='tracked'?'tracked':'sent'} picks yet.</div>`;
+  document.getElementById('sub').textContent=view==='tracked'
+    ?`Picks the model tracked at $0 since ${D.start}: not sent as bets, graded at the stake they would carry. Updated ${when(D.updated)}; reloads every 15 minutes.`
+    :`Every pick the model sent to Telegram since ${D.start}, graded at the stake and number sent. Updated ${when(D.updated)}; reloads every 15 minutes.`;
 }
 const sports=['All',...new Set(D.picks.map(p=>p.sport))];
 document.getElementById('sports').innerHTML=sports.map(s=>`<button data-s="${s}">${s}</button>`).join('');
 document.querySelectorAll('#sports button').forEach(b=>b.onclick=()=>{sport=b.dataset.s;document.querySelectorAll('#sports button').forEach(x=>x.classList.toggle('on',x===b));render()});
 document.querySelector('#sports button').classList.add('on');
-document.getElementById('sub').textContent=`Every pick the model sent to Telegram since ${D.start}, graded at the stake and number sent. Updated ${when(D.updated)}; reloads every 15 minutes.`;
+document.getElementById('views').innerHTML=VIEWS.map(([k,t])=>`<button data-v="${k}" class="${k===view?'on':''}">${t} (${D.picks.filter(p=>(k==='tracked')===!!p.tracked).length})</button>`).join('');
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x===b));render()});
 render();
 </script></main></body></html>
 """
