@@ -431,6 +431,8 @@ def run(force: bool = False, send_alerts: bool = True) -> tuple[int, list[str]]:
             if local.hour >= 7 and (not cstamp.exists() or cstamp.read_text().strip() != local.date().isoformat()):
                 try:     # the charter's working checks, once a day (decision 0030); one system line only when something fails
                     from engine import checks as _checks
+                    from engine import lanes as _lanes
+                    _lanes.write_status_file(cfg, con)     # the drift-guard table, fresh each day (it went stale for 5 days, Dec 3-8)
                     _, cres = _checks.write(con, cfg, now)
                     ctext = _checks.telegram_text(cres)
                     if ctext and send_alerts:
