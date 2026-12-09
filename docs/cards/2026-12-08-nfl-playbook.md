@@ -2,7 +2,7 @@
 
 How these are made: PLAYBOOK.md. Our team points come from the NFL game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4, props 0.15). Full-game picks: tracked, not sent (issued and graded at $0; decision 0044). Props: tracked, not sent (issued and graded, not staked; decision 0025). Units: $50; A = 1 unit, B = half a unit; a $0 stake is tracked, not sent: do not bet it. No cap per game or on the number of bets (decision 0041); a pick Pinnacle has moved against since we first priced it is not issued.
 
-**Record:** 12-11-0, +0.19 units at the grade's size (+0.36 staked), closing-line value +0.7% win chance; 4 open.
+**Record:** 12-11-0, +0.19 units at the grade's size (+0.36 staked), closing-line value +0.7% win chance; 5 open.
 
 ## Issued (frozen at the number shown; $0 = tracked, not sent)
 
@@ -12,6 +12,7 @@ How these are made: PLAYBOOK.md. Our team points come from the NFL game-script m
 | Under 55 (-110) | Tennessee Titans at Detroit Lions | B | tracked, not sent | Under 54.5 | Sun 11:00 AM | our handicap Tennessee Titans 21.3, Detroit Lions 30.3 (market Tennessee Titans 23.0, Detroit Lions 31.5). Blended at the playbook weight, our total number is 53.5 against Wagerhouse's 55; win chance 55.4% against 52.4% needed. |
 | Washington Commanders +3 (-110) | Houston Texans at Washington Commanders | B | tracked, not sent | Washington Commanders +3 | Sun 11:00 AM | our handicap Houston Texans 23.0, Washington Commanders 21.9 (market Houston Texans 23.8, Washington Commanders 21.0). Blended at the playbook weight, our side number is 2.4 against Wagerhouse's 3; win chance 55.9% against 52.4% needed. |
 | Los Angeles Chargers +3 (+100) | Los Angeles Chargers at Las Vegas Raiders | B | tracked, not sent | Los Angeles Chargers +3 | Sun 2:05 PM | our handicap Los Angeles Chargers 22.0, Las Vegas Raiders 23.5 (market Los Angeles Chargers 20.6, Las Vegas Raiders 23.4). Blended at the playbook weight, our side number is -2.5 against Wagerhouse's -3; win chance 55.5% against 50.0% needed. |
+| Over 40 (-110) | New York Giants at Seattle Seahawks | B | tracked, not sent | Over 40 | Sun 2:25 PM | our handicap New York Giants 18.3, Seattle Seahawks 25.5 (market New York Giants 16.6, Seattle Seahawks 23.6). Blended at the playbook weight, our total number is 41.4 against Wagerhouse's 40; win chance 55.9% against 52.4% needed. |
 
 ## Best of the rest (C: shown, not staked)
 
@@ -19,26 +20,26 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| New England Patriots +5 (-110) | Minnesota Vikings at New England Patriots | +7.0% | 2.9 / 4.8 / -2.6 | CHECK held: Drake Maye is still out (fractured fibula, TSN; ESPN Out, Dec 7 16:40 UTC) and DeVito starts, which the number prices. The new item is Minnesota edge rusher Andrew Van Ginkel out for the season (Boston.com, Dec 8), but the line had already moved toward New England (opened Patriots +5.5 at DraftKings, now +4.5 to +5). A non-quarterback loss does not explain a gap this size, and nothing says the market missed it, so it is held. | `401873109|side|home` |
-| Over 46.5 (-110) | Los Angeles Rams at San Francisco 49ers | +4.6% | 48.7 / 46.7 / 52.4 | CHECK held: Stafford is still tagged Questionable (ESPN, Dec 4 21:45 UTC). The only Dec 8 item, McVay calling him ready, comes from a single site I could not confirm elsewhere, and Pinnacle's no-vig total is unchanged from this morning. Nothing sourced says the market has the shoulder wrong. | `401873120|total|over` |
-| Cincinnati Bengals +3 (-120) | Kansas City Chiefs at Cincinnati Bengals | +3.3% | 1.6 / 2.8 / -2.0 | CHECK held: I searched again for Chiefs or Bengals news dated this week and found none. Mahomes and Burrow both played last week with no injury noted (ESPN feed, Dec 4 04:22 and Dec 6 22:07 UTC). The gap is the model against the market with no news behind it, so it is held. | `401873119|side|home` |
-| Under 55 (-110) | Tennessee Titans at Detroit Lions | +2.8% | 53.5 / 54.6 / 51.6 | under the minimum edge | `401873117|total|under` |
-| Over 40 (-110) | Pittsburgh Steelers at Jacksonville Jaguars | +2.7% | 41.2 / 39.8 / 43.8 | under the minimum edge | `401873123|total|over` |
+| New England Patriots +5 (-110) | Minnesota Vikings at New England Patriots | +10.7% | 2.7 / 4.5 / -2.6 | CHECK held: Drake Maye is still out (fractured fibula, TSN; ESPN Out, Dec 7 16:40 UTC) and DeVito starts, which the number prices. The new item is Minnesota edge rusher Andrew Van Ginkel out for the season (Boston.com, Dec 8), but the line had already moved toward New England (opened Patriots +5.5 at DraftKings, now +4.5 to +5). A non-quarterback loss does not explain a gap this size, and nothing says the market missed it, so it is held. | `401873109|side|home` |
+| Over 46.5 (-110) | Los Angeles Rams at San Francisco 49ers | +4.4% | 48.6 / 46.6 / 52.4 | CHECK held: Stafford is still tagged Questionable (ESPN, Dec 4 21:45 UTC). The only Dec 8 item, McVay calling him ready, comes from a single site I could not confirm elsewhere, and Pinnacle's no-vig total is unchanged from this morning. Nothing sourced says the market has the shoulder wrong. | `401873120|total|over` |
+| Over 39.5 (-110) | Pittsburgh Steelers at Jacksonville Jaguars | +3.7% | 41.0 / 39.5 / 43.8 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401873123|total|over` |
+| Cincinnati Bengals +3 (-120) | Kansas City Chiefs at Cincinnati Bengals | +3.5% | 1.5 / 2.7 / -2.0 | CHECK held: I searched again for Chiefs or Bengals news dated this week and found none. Mahomes and Burrow both played last week with no injury noted (ESPN feed, Dec 4 04:22 and Dec 6 22:07 UTC). The gap is the model against the market with no news behind it, so it is held. | `401873119|side|home` |
+| Los Angeles Chargers +3 (-110) | Los Angeles Chargers at Las Vegas Raiders | +3.0% | -2.5 / -2.8 / -1.5 | under the minimum edge | `401873118|side|away` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Jordan Addison under 2.5 Receptions (Pinnacle +130) | Minnesota Vikings at New England Patriots | +1.0% | typical outcome 2 against a line of 2.5; chance over: ours 56%, Pinnacle 59%; listed Questionable (-15% on the projection) | under the minimum edge | `prop|00-0038994|receptions|under|2.5|401873109` |
-| Romeo Doubs over 20.5 Receiving Yards (Pinnacle -115) | Minnesota Vikings at New England Patriots | -0.5% | typical outcome 33.9 against a line of 20.5; chance over: ours 53%, Pinnacle 50% | under the minimum edge | `prop|00-0037816|receiving_yards|over|20.5|401873109` |
-| Justin Jefferson under 81.5 Receiving Yards (Pinnacle -114) | Minnesota Vikings at New England Patriots | -0.9% | typical outcome 64.3 against a line of 81.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0036322|receiving_yards|under|81.5|401873109` |
-| Jordan Addison under 39.5 Receiving Yards (Pinnacle -124) | Minnesota Vikings at New England Patriots | -1.1% | typical outcome 26.3 against a line of 39.5; chance over: ours 46%, Pinnacle 48%; listed Questionable (+0% on the projection) | under the minimum edge | `prop|00-0038994|receiving_yards|under|39.5|401873109` |
+| Rhamondre Stevenson under 2.5 Receptions (Pinnacle +153) | Minnesota Vikings at New England Patriots | -0.4% | typical outcome 2 against a line of 2.5; chance over: ours 61%, Pinnacle 63% | under the minimum edge | `prop|00-0036875|receptions|under|2.5|401873109` |
+| Romeo Doubs over 20.5 Receiving Yards (Pinnacle -115) | Minnesota Vikings at New England Patriots | -0.6% | typical outcome 33.4 against a line of 20.5; chance over: ours 53%, Pinnacle 50% | under the minimum edge | `prop|00-0037816|receiving_yards|over|20.5|401873109` |
+| Justin Jefferson under 81.5 Receiving Yards (Pinnacle -114) | Minnesota Vikings at New England Patriots | -0.9% | typical outcome 64.9 against a line of 81.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0036322|receiving_yards|under|81.5|401873109` |
+| Jordan Addison under 2.5 Receptions (Pinnacle +130) | Minnesota Vikings at New England Patriots | -1.0% | typical outcome 2 against a line of 2.5; chance over: ours 58%, Pinnacle 59% | under the minimum edge | `prop|00-0038994|receptions|under|2.5|401873109` |
 | Justin Jefferson under 6.5 Receptions (Pinnacle +112) | Minnesota Vikings at New England Patriots | -1.2% | typical outcome 6 against a line of 6.5; chance over: ours 54%, Pinnacle 56% | under the minimum edge | `prop|00-0036322|receptions|under|6.5|401873109` |
+| Jordan Addison under 39.5 Receiving Yards (Pinnacle -124) | Minnesota Vikings at New England Patriots | -1.3% | typical outcome 26.7 against a line of 39.5; chance over: ours 46%, Pinnacle 48% | under the minimum edge | `prop|00-0038994|receiving_yards|under|39.5|401873109` |
 | Kirk Cousins over 1.5 Touchdown Passes (Pinnacle +134) | Minnesota Vikings at New England Patriots | -1.3% | typical outcome 2 against a line of 1.5; chance over: ours 41%, Pinnacle 40% | under the minimum edge | `prop|00-0029604|passing_tds|over|1.5|401873109` |
-| Rhamondre Stevenson under 2.5 Receptions (Pinnacle +124) | Minnesota Vikings at New England Patriots | -1.5% | typical outcome 2 against a line of 2.5; chance over: ours 57%, Pinnacle 58% | under the minimum edge | `prop|00-0036875|receptions|under|2.5|401873109` |
 | Kirk Cousins over 234.5 Passing Yards (Pinnacle -114) | Minnesota Vikings at New England Patriots | -1.6% | typical outcome 255.2 against a line of 234.5; chance over: ours 52%, Pinnacle 50% | under the minimum edge | `prop|00-0029604|passing_yards|over|234.5|401873109` |
-| T.J. Hockenson under 47.5 Receiving Yards (Pinnacle -114) | Minnesota Vikings at New England Patriots | -1.7% | typical outcome 36.5 against a line of 47.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0035229|receiving_yards|under|47.5|401873109` |
-| Mack Hollins over 26.5 Receiving Yards (Pinnacle -124) | Minnesota Vikings at New England Patriots | -1.7% | typical outcome 38.2 against a line of 26.5; chance over: ours 54%, Pinnacle 52% | under the minimum edge | `prop|00-0033555|receiving_yards|over|26.5|401873109` |
+| T.J. Hockenson under 47.5 Receiving Yards (Pinnacle -114) | Minnesota Vikings at New England Patriots | -1.6% | typical outcome 35.7 against a line of 47.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0035229|receiving_yards|under|47.5|401873109` |
+| Mack Hollins over 26.5 Receiving Yards (Pinnacle -124) | Minnesota Vikings at New England Patriots | -1.6% | typical outcome 38.6 against a line of 26.5; chance over: ours 54%, Pinnacle 52% | under the minimum edge | `prop|00-0033555|receiving_yards|over|26.5|401873109` |
 
 ## News on this card (adjustments.yaml)
 

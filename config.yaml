@@ -244,6 +244,10 @@ teasers:
 playbook:
   enabled: true
   weights: {side: 0.25, total: 0.35, team_total: 0.4}
+  # Decision 0057 (Kylor, Dec 8: "learn from itself"): on tracked ($0) markets the weekly self-review replaces these with the weight learned
+  # from graded candidates, when the fit is beyond luck of the one in force (data.nosync/learned_weights.json, docs/lanes/SELF-REVIEW.md).
+  # A sent market's weight changes only with Kylor's yes.
+  learned_weights: true
   min_edge: {side: 0.03, total: 0.03, team_total: 0.03}   # win chance above what Wagerhouse's price needs
   check_points: {side: 3.0, total: 4.0, team_total: 4.0}  # our own number this far from the market = CHECK (held until researched)
   units: {A: 1.0, B: 0.5}

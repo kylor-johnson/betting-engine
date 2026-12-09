@@ -487,6 +487,34 @@ def cmd_scorecard(args) -> int:
     return 0
 
 
+def cmd_review(args) -> int:
+    """The weekly self-review (decision 0057). --dry-run prints what it would do and changes nothing."""
+    from engine.reports import self_review
+    cfg = config.load_config()
+    con = _db.connect(config.DB, read_only=args.dry_run)
+    try:
+        if args.dry_run:
+            from engine.picks import playbook
+            for sport, market in con.execute("SELECT DISTINCT sport, market FROM playbook_candidates WHERE outcome IS NOT NULL ORDER BY 1, 2").fetchall():
+                r = {"sport": sport, "market": market}
+                rows = playbook.candidate_rows(con, sport, market)
+                f = self_review.fit(rows)
+                if f is None:
+                    continue
+                cur = float(playbook.settings(cfg, r["sport"])["weights"].get(r["market"], 0))
+                new = self_review.weight_move(cur, *f) if len(rows) >= self_review.MIN_N else None
+                print(f"{r['sport']} {r['market']}: in force {cur:g}, fitted {f[0]:.3f} ± {2 * f[1]:.3f} on {len(rows)}"
+                      + ("" if new is None else f" -> would move to {new:g}"))
+            return 0
+        ws, lanes = self_review.run(con, cfg)
+        now_local = datetime.now(timezone.utc).astimezone(config.display_tz(cfg))
+        print(self_review.telegram_text(ws, lanes, now_local) or "Nothing moved and no lane reached its date.")
+        print(f"Wrote {self_review.OUT}")
+    finally:
+        con.close()
+    return 0
+
+
 def cmd_news_timing(args) -> int:
     """The news desk's timing log: was the engine first to quarterback news, or behind Pinnacle (decision 0056)."""
     from engine.reports import news_timing
@@ -916,6 +944,9 @@ def main(argv=None) -> int:
     a.set_defaults(func=cmd_qb_value)
     a = sub.add_parser("news-timing", help="the news desk's timing log: quarterback news the engine priced, and whether Pinnacle moved before or after our read")
     a.set_defaults(func=cmd_news_timing)
+    a = sub.add_parser("review", help="the weekly self-review: re-fit weights (tracked markets move by themselves) and judge lanes on their dates (decision 0057)")
+    a.add_argument("--dry-run", action="store_true", help="print what it would do; change nothing")
+    a.set_defaults(func=cmd_review)
     a = sub.add_parser("scorecard", help="the Monday scorecard: each lane against the closing line, its luck range and its verdict date")
     a.set_defaults(func=cmd_scorecard)
     a = sub.add_parser("news", help="every adjustments.yaml entry for upcoming games and whether it counts in the playbook number now")

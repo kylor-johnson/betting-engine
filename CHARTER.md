@@ -49,7 +49,7 @@ model is dialed then nothing is sent and just tracked so we can learn"):
 
 Four paper lanes run at $0 beside them (Wagerhouse trailing Pinnacle, early-week NFL against public ratings, NFL derivatives, college team
 totals with the level corrected; `docs/lanes/PAPER-LANES.md`, decisions 0036, 0044, 0047). The teaser record also shows, at $0, how the
-favorite legs would have done (decisions 0047, 0048). I am not tuning weights or thresholds (decision 0041).
+favorite legs would have done (decisions 0047, 0048). Thresholds are not tuned (decision 0041). Weights on tracked markets learn by themselves every Monday, only when the data says so beyond luck, and every lane is judged on its written date by fixed rules; money is never switched by code (decision 0057, `docs/lanes/SELF-REVIEW.md`).
 
 Each sport has its own research-agent guide (`ops/agent_prompt_<sport>.md`) and its own record by market (`docs/lanes/PLAYBOOK-RECORD.md`),
 so no sport hides behind another's progress. A lane is never allowed to hide inside another lane's "no bets" message.

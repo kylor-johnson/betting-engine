@@ -454,6 +454,18 @@ def run(force: bool = False, send_alerts: bool = True) -> tuple[int, list[str]]:
                     sstamp.write_text(local.date().isoformat())
                 except Exception as e:
                     problems.append(f"Monday scorecard failed: {type(e).__name__}: {e}")
+            vstamp = config.DATA / "raw" / ".self_review"
+            from engine.reports import self_review as _sr
+            if _sr.due(local, vstamp.read_text().strip() if vstamp.exists() else None):
+                try:     # the weekly self-review (decision 0057): weights learn on tracked markets, lanes judged on their dates
+                    ws, lv = _sr.run(con, cfg, now)
+                    vtext = _sr.telegram_text(ws, lv, local)
+                    if vtext and send_alerts:
+                        from engine.alerts import telegram as _tg
+                        _tg.send(env, vtext, kind="recap")
+                    vstamp.write_text(local.date().isoformat())
+                except Exception as e:
+                    problems.append(f"Weekly self-review failed: {type(e).__name__}: {e}")
         except Exception as e:
             problems.append(f"Checks or recap failed: {type(e).__name__}: {e}")
         try:

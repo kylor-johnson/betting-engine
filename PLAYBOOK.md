@@ -146,7 +146,7 @@ Data points to red-team, never inputs or reasons: Warren Sharp, ArmchairLogan's 
 3. **Pick list with A/B/C grades on the card and Telegram, every slate.** About 1 day. Picks start flowing here.
 4. **NBA**: script from pace and minutes; props already exist. About 2 days.
 5. **College**: script from CollegeFootballData; totals and QB situations first. About 2 days.
-6. Per-principle records and re-fitting every 4 weeks.
+6. Per-principle records and re-fitting: the weekly self-review moves a tracked market's weight when the fit is beyond luck; a sent market's only with Kylor's yes (decision 0057).
 
 ## 9. What is built (2026-11-23)
 

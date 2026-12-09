@@ -1,20 +1,20 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Tue Dec 8, 2:33 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Tue Dec 8, 8:02 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
-| **Model** (every staked pick, at the stake and number sent) | 80 sent, 79 graded | 39-40-0 | -1.53u (−$54.50) | 39.5 units ($1,200.00) recommended in all; luck range ±8.70u (±$280.74) |
-| **Model, tracked, not sent** (no money; graded at the stake they would carry) | 29 issued, 25 graded | 18-7-0 | +4.69u (+$113.17) | not sent: tracked lanes, holds, a stop |
-| **You, on the model's picks** | 90 | 38-36 | −$34.20 | followed 65 of 80 picks |
+| **Model** (every staked pick, at the stake and number sent) | 81 sent, 79 graded | 39-40-0 | -1.53u (−$54.50) | 40.5 units ($1,250.00) recommended in all; luck range ±8.70u (±$280.74) |
+| **Model, tracked, not sent** (no money; graded at the stake they would carry) | 30 issued, 25 graded | 18-7-0 | +4.69u (+$113.17) | not sent: tracked lanes, holds, a stop |
+| **You, on the model's picks** | 90 | 38-36 | −$34.20 | followed 65 of 81 picks |
 | **You, your own bets** | 118 | 70-44 | +$327.04 | not on the model's list |
 | **You, everything** | 215 (22 open) | 109-82 | +$267.34 | the account's own grading |
 
 ## Money rules
 
-- This week (Monday to Sunday MT): 1 units ($50.00) recommended (no weekly cap).
+- This week (Monday to Sunday MT): 2 units ($100.00) recommended (no weekly cap).
 
 ## Where the edge came from (staked picks)
 
@@ -138,6 +138,7 @@ Spreads, totals and team totals, all sports, after the price (the scale above). 
 | Fri 6:40 PM | NFL | Teaser Los Angeles Chargers +8 / San Francisco 49ers +7.5 | -110 |  | 0 units ($0) | L (+0.00 units, +$0.00) | not bet | — |
 | Mon 12:02 PM | NFL | Teaser Los Angeles Rams +7.5 / Cincinnati Bengals -1.5 | -110 |  | 0 units ($0) | L (+0.00 units, +$0.00) | not bet | — |
 | Mon 9:02 AM | NFL | Teaser Tampa Bay Buccaneers +8 / Cincinnati Bengals +7.5 | -110 |  | 1 unit ($50) | open | not bet | — |
+| Tue 7:32 PM | NFL | Teaser Washington Commanders +8.5 / New York Jets +8.5 | -110 |  | 1 unit ($50) | open | not bet | — |
 
 ## Your bets that were not on the model's list
 

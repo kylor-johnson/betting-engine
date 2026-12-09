@@ -109,7 +109,22 @@ def settings(cfg: dict, sport: str = "NFL") -> dict:
     for k in ("weights", "min_edge", "check_points", "units"):
         out[k] = {**DEFAULTS[k], **(pc.get(k) or {}), **(SPORT_DEFAULTS.get(sport, {}).get(k) or {}), **(sp.get(k) or {})}
     out["sport"] = sport
+    if pc.get("learned_weights"):        # decision 0057: weights the weekly self-review learned, on tracked markets only
+        from engine.reports import self_review
+        out["config_weights"] = dict(out["weights"])
+        for market, w in self_review.learned_for(sport).items():
+            if is_tracked(out, market):
+                out["weights"][market] = w
     return out
+
+
+def is_tracked(st: dict, market: str) -> bool:
+    """True when this sport's market is issued at $0 (tracked, not sent), from the live switches (decision 0057: only these learn alone)."""
+    if market == "prop":
+        return not st.get("props_stake", True)
+    if st.get("full_game") in ("paper", "shown"):
+        return True
+    return market == "team_total" and "team_total" in (st.get("paper_markets") or [])
 
 
 def shown_reason(st: dict) -> str:
@@ -1112,22 +1127,30 @@ def grade_candidates(con, scorer=None) -> int:
     return n
 
 
+def candidate_rows(con, sport: str, market: str) -> list[tuple[float, float, float]]:
+    """(our number, the market's number, the outcome) for each graded candidate of one sport and market, oldest first; both sides of one
+    market carry the same numbers, so each is counted once."""
+    raw = con.execute("""SELECT cand_key, event_id, side, own_value, market_value, outcome FROM playbook_candidates WHERE sport=? AND market=?
+                         AND outcome IS NOT NULL AND own_value IS NOT NULL AND market_value IS NOT NULL ORDER BY first_seen_utc""", [sport, market]).fetchall()
+    seen, rows = set(), []
+    for key, eid, side, own, mkt, outcome in raw:
+        ent = "|".join(key.split("|")[2:5]) if market == "prop" else side.split("_")[0] if market == "team_total" else ""
+        if (eid, ent) in seen:
+            continue
+        seen.add((eid, ent))
+        rows.append((own, mkt, outcome))
+    return rows
+
+
 def refit(con, cfg: dict, min_n: int = 40) -> list[dict]:
     """Re-fit the weight on our number per sport and market from graded candidates (PLAYBOOK step 4): the least-squares w in
-    outcome ~ market + w (ours - market). Reported with the current weight; changed only by a session, with a decision note, once `ready`."""
+    outcome ~ market + w (ours - market). Reported with the current weight. A tracked lane's weight is moved by the weekly self-review when
+    the fit is beyond luck (decision 0057, `engine.reports.self_review`); a sent lane's only with Kylor's yes."""
     from engine.models.script import fit_weight
     con.execute(SCHEMA)
     out = []
     for sport, market in con.execute("SELECT DISTINCT sport, market FROM playbook_candidates WHERE outcome IS NOT NULL ORDER BY 1, 2").fetchall():
-        raw = con.execute("""SELECT cand_key, event_id, side, own_value, market_value, outcome FROM playbook_candidates WHERE sport=? AND market=?
-                             AND outcome IS NOT NULL AND own_value IS NOT NULL AND market_value IS NOT NULL ORDER BY first_seen_utc""", [sport, market]).fetchall()
-        seen, rows = set(), []
-        for key, eid, side, own, mkt, outcome in raw:      # both sides of one market carry the same numbers: count it once
-            ent = "|".join(key.split("|")[2:5]) if market == "prop" else side.split("_")[0] if market == "team_total" else ""
-            if (eid, ent) in seen:
-                continue
-            seen.add((eid, ent))
-            rows.append((own, mkt, outcome))
+        rows = candidate_rows(con, sport, market)
         w = fit_weight([r[0] for r in rows], [r[1] for r in rows], [r[2] for r in rows]) if rows else None
         cur = settings(cfg, sport)["weights"].get(market if market != "prop" else "prop")
         out.append({"sport": sport, "market": market, "n": len(rows), "fitted": None if w is None else round(w, 3), "current": cur,
