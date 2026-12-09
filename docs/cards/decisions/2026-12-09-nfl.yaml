@@ -1,9 +1,10 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  08:15 MT scheduled run. The numbers flag no side this morning, and the quarterback feed has nothing newer than yesterday: Maye and
-  Penix are out and priced, while Stafford and Jayden Daniels are still Questionable and the engine prices those itself. Wednesday's
-  first practice reports are not out yet, so the next useful check is this afternoon.
+  10:03 MT run, started by Atlanta placing Michael Penix Jr. on injured reserve (ESPN feed, Dec 9 16:40 UTC). That changes nothing
+  for Sunday at Cleveland: Stefanski ruled Penix out and named Andy Dalton the starter on Monday (ESPN feed Dec 7 18:03 UTC; Atlanta
+  News First, Dec 7), so the market has had it for two days and no entry is added. The numbers still flag no side; the one new CHECK
+  row, Steelers at Jaguars over, is held because no news was found.
 decisions:
   - game: "Los Angeles Chargers at Las Vegas Raiders"
     market: spread

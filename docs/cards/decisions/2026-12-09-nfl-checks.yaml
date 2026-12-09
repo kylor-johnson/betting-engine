@@ -23,3 +23,10 @@ checks:
       ESPN feed after playing last week (Dec 4 04:22 and Dec 6 22:07 UTC). The gap is the model against the market with no news
       behind it, so it is held.
     source: "https://www.bengals.com/team/injury-report"
+  - key: "401873123|total|over"
+    verdict: hold
+    why: >
+      New CHECK row at 10:03 MT. Rudolph started and played Sunday for Pittsburgh (ESPN feed Dec 7 04:57 UTC) and Lawrence is Active
+      for Jacksonville after playing Sunday (Dec 6 23:27 UTC). A search found no Week 14 practice report or dated injury, weather or
+      starter news for either team that the market has missed; Wednesday's first report is not out yet. Finding nothing is a hold.
+    source: "https://www.steelers.com/news/week-13-injury-report-texans"
