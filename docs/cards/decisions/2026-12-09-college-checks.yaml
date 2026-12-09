@@ -1,0 +1,26 @@
+checks:
+  - key: "401862844|total|over"
+    verdict: hold
+    why: >-
+      Searched again for Army and Navy quarterback and availability news for the Dec 12 game and found no 2026 report that either
+      starter is out or returning; search results were all from 2025 or earlier. Pinnacle's total still sits below DraftKings' opener.
+      Finding nothing is a hold; the model's high total likely misses how two option offenses shorten this rivalry game.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401932016|side|home"
+    verdict: hold
+    why: >-
+      Pro Football Network (Dec 8, 8:00 AM ET) says the return of South Alabama quarterback Bishop Davenport has been important for
+      the Jaguars, so the market already knows he is back. OG.com (Dec 8) names no Fresno State starter, says the play caller is not
+      confirmed after the reported offensive coordinator exit, and lists only a receiver and a running back as questionable. The
+      SportsBettingDime opt-out tracker (updated Dec 8, 9:50 PM ET) has no confirmed updates for either team. I found no news the market
+      has wrong, so this is a hold.
+    source: "https://www.profootballnetwork.com/cfb/bowl-predictions-expert-picks-2026/"
+  - key: "401874404|side|home"
+    verdict: hold
+    why: >-
+      Pro Football Network (Dec 8, 8:00 AM ET) says North Texas has lost three of four since quarterback Tayven Jackson broke his
+      collarbone, which explains why the model, built on games already played, rates North Texas lower than the market. The market
+      may be pricing Jackson's return or the season-long team; one preview says he is back and another says the starter left for the
+      portal, and I could not confirm either from a page I opened. The SportsBettingDime opt-out tracker (updated Dec 8, 9:50 PM ET) has
+      no confirmed Buffalo or North Texas updates. With no confirmed status, this is a hold.
+    source: "https://www.profootballnetwork.com/cfb/bowl-predictions-expert-picks-2026/"
