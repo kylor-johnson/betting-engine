@@ -1,32 +1,24 @@
-# CHECK verdicts for the NFL playbook, 2026-12-09, 08:15 MT scheduled run. Status and reasons only.
+# CHECK verdicts for the NFL playbook, 2026-12-09, 14:56 MT stale-number run. Status and reasons only.
 # Three CHECK rows, all held: nothing found that the market has wrong.
 checks:
   - key: "401873109|side|home"
     verdict: hold
     why: >
-      Nothing new since yesterday. The Patriots' Week 14 report (Monday, Dec 7) has Drake Maye not practicing with the fibula
-      injury, and ESPN still lists him Out (Dec 7 16:40 UTC), so DeVito starts Thursday night, which the number already prices.
-      Van Ginkel's season-ending injury (Boston.com, Dec 8) came after the line had already moved toward New England. I found no
-      dated news since that the market has missed, so it is held.
+      Vrabel said Wednesday that Maye (fibula) is "quite a ways away" from playing (ESPN feed Dec 9 19:52 UTC), so DeVito starts
+      Thursday night, which the number already prices. Van Ginkel's season-ending injury (Boston.com, Dec 8) came after the line had
+      already moved toward New England. I found no dated news since that the market has missed, so it is held.
     source: "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings"
   - key: "401873120|total|over"
     verdict: hold
     why: >
-      Stafford is still tagged Questionable in the ESPN feed with no update since Dec 4 21:45 UTC. A search this morning found no
-      new practice report or coach's comment on the shoulder, and a second search at 12:03 MT found no dated Wednesday report either.
-      Nothing sourced says the market has his status wrong.
+      Stafford is still tagged Questionable in the ESPN feed with no update since Dec 4 21:45 UTC. Searches at 08:15, 12:03 and
+      14:56 MT found no Wednesday practice report or coach's comment on the shoulder. Nothing sourced says the market has his status
+      wrong.
     source: "https://bleacherreport.com/articles/25541237-matthew-stafford-injured-latest-news-rams-qb-and-status-week-14-vs-49ers"
   - key: "401873119|side|home"
     verdict: hold
     why: >
-      I searched again for Chiefs or Bengals injury news dated this week and found none. Mahomes and Burrow are both Active in the
-      ESPN feed after playing last week (Dec 4 04:22 and Dec 6 22:07 UTC). The gap is the model against the market with no news
-      behind it, so it is held.
-    source: "https://www.bengals.com/team/injury-report"
-  - key: "401873123|total|over"
-    verdict: hold
-    why: >
-      New CHECK row at 10:03 MT. Rudolph started and played Sunday for Pittsburgh (ESPN feed Dec 7 04:57 UTC) and Lawrence is Active
-      for Jacksonville after playing Sunday (Dec 6 23:27 UTC). A search found no Week 14 practice report or dated injury, weather or
-      starter news for either team that the market has missed; Wednesday's first report is not out yet. Finding nothing is a hold.
-    source: "https://www.steelers.com/news/week-13-injury-report-texans"
+      New since the noon run: the Bengals' Wednesday report lists Burrow limited with ankle and ribs and ESPN tagged him Questionable
+      at 14:43 MT (Dec 9 21:43 UTC), while NBC Sports reports he practiced in full. If anything this cuts against the Bengals, and
+      Pinnacle has already moved from 1.5 at the DraftKings open to 2.5. Nothing says the market is wrong on Cincinnati, so it is held.
+    source: "https://www.bengals.com/news/week-14-2026-injury-report-chiefs-bengals"
