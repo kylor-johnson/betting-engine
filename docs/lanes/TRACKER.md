@@ -1,14 +1,14 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Wed Dec 9, 8:03 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Wed Dec 9, 9:44 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
-| **Model** (every staked pick, at the stake and number sent) | 81 sent, 79 graded | 39-40-0 | -1.53u (−$54.50) | 40.5 units ($1,250.00) recommended in all; luck range ±8.70u (±$280.74) |
-| **Model, tracked, not sent** (no money; graded at the stake they would carry) | 30 issued, 25 graded | 18-7-0 | +4.69u (+$113.17) | not sent: tracked lanes, holds, a stop |
-| **You, on the model's picks** | 90 | 38-36 | −$34.20 | followed 65 of 81 picks |
+| **Model** (every staked pick, at the stake and number sent) | 78 sent, 76 graded | 38-38-0 | -1.53u (−$54.50) | 40.5 units ($1,250.00) recommended in all; luck range ±8.70u (±$280.74) |
+| **Model, tracked, not sent** (no money; graded at the stake they would carry) | 33 issued, 28 graded | 19-9-0 | +3.60u (+$58.62) | not sent: tracked lanes, holds, a stop |
+| **You, on the model's picks** | 90 | 38-36 | −$34.20 | followed 65 of 78 picks |
 | **You, your own bets** | 121 | 71-46 | +$303.04 | not on the model's list |
 | **You, everything** | 218 (22 open) | 110-84 | +$243.34 | the account's own grading |
 
@@ -134,9 +134,6 @@ Spreads, totals and team totals, all sports, after the price (the scale above). 
 | Mon 4:02 PM | College | Over 40 | -110 | Over 40.5 | ½ unit ($12.50) | W (+0.45 units, +$11.36) | bet: same number, stake $25 vs $12.5 sent | W +$22.72 |
 | Wed 11:32 AM | NFL | Jacksonville Jaguars +3 | -110 | Jacksonville Jaguars +3 | ½ unit ($25) | L (-0.50 units, −$25.00) | bet: same number | L −$25.00 |
 | Mon 3:51 PM | NFL | Teaser Green Bay Packers +8 / Pittsburgh Steelers +8.5 | -110 |  | 1 unit ($50) | L (-1.00 units, −$50.00) | bet: 2 wagers on it | L −$25.00; L −$25.00 |
-| Wed 2:02 PM | NFL | Teaser Washington Commanders -1.5 / Seattle Seahawks +8.5 | -110 |  | 0 units ($0) | W (+0.00 units, +$0.00) | not bet | — |
-| Fri 6:40 PM | NFL | Teaser Los Angeles Chargers +8 / San Francisco 49ers +7.5 | -110 |  | 0 units ($0) | L (+0.00 units, +$0.00) | not bet | — |
-| Mon 12:02 PM | NFL | Teaser Los Angeles Rams +7.5 / Cincinnati Bengals -1.5 | -110 |  | 0 units ($0) | L (+0.00 units, +$0.00) | not bet | — |
 | Mon 9:02 AM | NFL | Teaser Tampa Bay Buccaneers +8 / Cincinnati Bengals +7.5 | -110 |  | 1 unit ($50) | open | not bet | — |
 | Tue 7:32 PM | NFL | Teaser Washington Commanders +8.5 / New York Jets +8.5 | -110 |  | 1 unit ($50) | open | not bet | — |
 

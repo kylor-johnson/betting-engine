@@ -60,3 +60,23 @@ def test_publish_reports_the_public_address_not_the_login_walled_deploy_address(
                                            stderr="Production: https://p-abc123-team.vercel.app [3s]\nAliased: https://p.vercel.app [3s]\n")
     out = public_page.publish(con, {}, runner=ok)
     assert "https://p.vercel.app" in out and "abc123" not in out
+
+
+def test_a_zero_dollar_teaser_ticket_is_tracked_not_sent():
+    """Three $0 "PAPER TEASER, DO NOT BET" tickets (Nov 25-30) were counted as sent on the tracker (Kylor, Dec 9: 78 on the site, 81 there)."""
+    from engine.bets import public_page, tracker
+    from engine.picks import teasers
+    con = _pb_con()
+    con.execute(teasers.SCHEMA)
+    k = (NOW + timedelta(days=1)).replace(tzinfo=None)
+    con.execute("INSERT INTO teaser_legs (leg_key, event_id, game, team, line, kickoff_utc) VALUES "
+                "('g1|away', 'g1', 'A at B', 'A', 2.0, ?), ('g2|home', 'g2', 'C at D', 'D', 1.5, ?)", [k, k])
+    con.execute("INSERT INTO teaser_grades (leg_key, result) VALUES ('g1|away', 'W'), ('g2|home', 'L')")
+    for key, units, dollars in (("paper", 0.0, 0.0), ("sent", 1.0, 50.0)):
+        con.execute("INSERT INTO teaser_tickets VALUES (?, ?, 'g1|away', 'g2|home', ?, ?, -110, 't')",
+                    [key, (NOW - timedelta(hours=1)).replace(tzinfo=None), units, dollars])
+    since = NOW - timedelta(days=3)
+    by = {r.key: r for r in tracker.recommendations(con, {}, since)}
+    assert by["paper"].paper and by["paper"].profit_units == -1.0 and by["paper"].dollars > 0     # graded at one unit, tracked
+    assert not by["sent"].paper and by["sent"].dollars == 50.0
+    assert {p["tracked"] for p in public_page.data(con, {}, NOW)["picks"] if p["market"] == "Teaser"} == {True, False}

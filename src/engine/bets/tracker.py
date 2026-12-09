@@ -107,12 +107,15 @@ def recommendations(con, cfg: dict, since: datetime) -> list[Rec]:
         trows = []
     for tk, sent, la, lb, units, dollars, price, ta, lna, gma, ka, tb, lnb, gmb, kb, ra, rb in trows:
         res = pu = None
+        paper = not units                    # a $0 paper ticket ("DO NOT BET"): tracked, graded at one unit, never counted as sent
+        size = units or 1.0
         if ra and rb:
             res = "L" if "L" in (ra, rb) else "P" if "P" in (ra, rb) else "W"
-            pu = -units if res == "L" else 0.0 if res == "P" else units * (100 / abs(price) if price < 0 else price / 100)
+            pu = -size if res == "L" else 0.0 if res == "P" else size * (100 / abs(price) if price < 0 else price / 100)
         legs = [{"team": ta, "line": lna, "game": gma}, {"team": tb, "line": lnb, "game": gmb}]
         out.append(Rec(tk, "teaser", "NFL", sent.replace(tzinfo=timezone.utc), f"{gma} + {gmb}", "teaser", "", f"Teaser {ta} {lna + 6:+g} / {tb} {lnb + 6:+g}",
-                       None, price, dollars, None, max(ka, kb).replace(tzinfo=timezone.utc), res, pu, config.unit_for(cfg, "NFL"), legs))
+                       None, price, round(size * config.unit_for(cfg, "NFL"), 2) if paper else dollars, None, max(ka, kb).replace(tzinfo=timezone.utc),
+                       res, pu, config.unit_for(cfg, "NFL"), legs, paper=paper))
     return out
 
 
