@@ -13,8 +13,8 @@ checks:
     verdict: hold
     why: >
       Stafford is still tagged Questionable in the ESPN feed with no update since Dec 4 21:45 UTC. A search this morning found no
-      new practice report or coach's comment on the shoulder; Wednesday's first practice report has not come out yet. Nothing
-      sourced says the market has his status wrong.
+      new practice report or coach's comment on the shoulder, and a second search at 12:03 MT found no dated Wednesday report either.
+      Nothing sourced says the market has his status wrong.
     source: "https://bleacherreport.com/articles/25541237-matthew-stafford-injured-latest-news-rams-qb-and-status-week-14-vs-49ers"
   - key: "401873119|side|home"
     verdict: hold

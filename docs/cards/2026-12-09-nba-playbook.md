@@ -17,8 +17,8 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Los Angeles Clippers +9.5 (-110) | Houston Rockets at Los Angeles Clippers | -0.1% | 8.8 / 9.5 / 6.8 | under the minimum edge | `401937117|side|home` |
 | Charlotte Hornets +5 (-110) | New York Knicks at Charlotte Hornets | -0.2% | 4.3 / 5.0 / 2.3 | under the minimum edge | `401937107|side|home` |
 | Phoenix Suns +2.5 (-110) | Oklahoma City Thunder at Phoenix Suns | -0.3% | 1.9 / 2.5 / 0.1 | under the minimum edge | `401937113|side|home` |
+| Milwaukee Bucks +7 (-110) | Toronto Raptors at Milwaukee Bucks | -1.0% | 6.6 / 7.0 / 5.2 | under the minimum edge | `401937112|side|home` |
 | Brooklyn Nets -0 (-110) | New Orleans Pelicans at Brooklyn Nets | -1.3% | -0.3 / -0.0 / -1.1 | under the minimum edge | `401937110|side|home` |
-| Indiana Pacers -4.5 (-110) | Indiana Pacers at Washington Wizards | -2.3% | 4.5 / 4.5 / 4.5 | under the minimum edge | `401937109|side|away` |
 
 ## Props: best of the rest (C: shown, not staked)
 
