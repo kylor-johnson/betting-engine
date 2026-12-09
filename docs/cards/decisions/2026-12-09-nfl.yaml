@@ -1,0 +1,34 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  08:15 MT scheduled run. The numbers flag no side this morning, and the quarterback feed has nothing newer than yesterday: Maye and
+  Penix are out and priced, while Stafford and Jayden Daniels are still Questionable and the engine prices those itself. Wednesday's
+  first practice reports are not out yet, so the next useful check is this afternoon.
+decisions:
+  - game: "Los Angeles Chargers at Las Vegas Raiders"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept from Dec 8. Not flagged this morning. Herbert played Sunday and Mendoza has no injury listed in the ESPN feed; I found
+      no dated news on either team this week that the market has missed. A price gap with no news behind it is not a reason.
+  - game: "Kansas City Chiefs at Cincinnati Bengals"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept from Dec 8. Not flagged. I found no news on Mahomes, Burrow or either injury list dated this week, so it stays a Pass.
+  - game: "Indianapolis Colts at Philadelphia Eagles"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept from Dec 8. Hurts on injured reserve and Milton starting are weeks old and priced. Steichen said Monday that Richardson
+      stays the starter (ESPN feed Dec 7 19:46 UTC). It is a price gap only, so Pass.
+  - game: "Denver Broncos at New York Jets"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept from Dec 8. Not flagged. Glenn said Monday that Geno Smith stays the starter while healthy (ESPN feed Dec 7 19:21 UTC),
+      and Bo Nix played Sunday with no injury noted. There is no news behind any gap, so Pass.

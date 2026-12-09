@@ -1,6 +1,6 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Tue Dec 8, 8:02 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Wed Dec 9, 8:03 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
@@ -9,8 +9,8 @@ From 2026-11-23 (Mountain). Updated Tue Dec 8, 8:02 PM MT. Your wagers come from
 | **Model** (every staked pick, at the stake and number sent) | 81 sent, 79 graded | 39-40-0 | -1.53u (−$54.50) | 40.5 units ($1,250.00) recommended in all; luck range ±8.70u (±$280.74) |
 | **Model, tracked, not sent** (no money; graded at the stake they would carry) | 30 issued, 25 graded | 18-7-0 | +4.69u (+$113.17) | not sent: tracked lanes, holds, a stop |
 | **You, on the model's picks** | 90 | 38-36 | −$34.20 | followed 65 of 81 picks |
-| **You, your own bets** | 118 | 70-44 | +$327.04 | not on the model's list |
-| **You, everything** | 215 (22 open) | 109-82 | +$267.34 | the account's own grading |
+| **You, your own bets** | 121 | 71-46 | +$303.04 | not on the model's list |
+| **You, everything** | 218 (22 open) | 110-84 | +$243.34 | the account's own grading |
 
 ## Money rules
 
@@ -262,6 +262,9 @@ Spreads, totals and team totals, all sports, after the price (the scale above). 
 | Sun 6:11 PM | Football #1473059 CJ Stroud/Passing Yards O 216½ -120 - For Game | L | $25 | W +$20.83 |
 | Mon 2:16 PM | Football #1475091 Brevyn Spann Ford/Receiving Yards O 14½ -110 - For Game | L | $27.5 | W +$25.00 |
 | Mon 2:16 PM | Football #1475172 Rashid Shaheed/Receiving Yards U 19½ -110 - For Game | L | $20 | L −$20.00 |
+| Tue 7:40 PM | Basketball #533 Spurs -9½ -110 - For Game | straight | $16.5 | W +$15.00 |
+| Tue 7:41 PM | Basketball #502615 DeAaron Fox/Points O 13½ -130 - For Game | L | $19.5 | L −$19.50 |
+| Tue 7:42 PM | Basketball #533 Spurs O 114 -130 - For Game | E | $19.5 | L −$19.50 |
 
 Left out of the model comparison (still counted in your account total): Donovan Mitchell/3pt Shots Made U 2½ +105 ($12): placed by mistake instead of the Mitchell points+rebounds+assists under (Kylor, Nov 23); Los Angeles Clippers U 111 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Charlotte Hornets U 112.5 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Boston College/Miami Florida O 53.5 -110 ($12): placed by mistake: the pick was Boston College +25.5 (Kylor, Nov 25)
 

@@ -6,15 +6,15 @@ Pass: average closing-line value above +4 points of chance over 100 graded picks
 
 | Graded | Record | Average closing-line value | Picks with a close | Open | Pinnacle had already moved toward us (average, points) | Verdict |
 |---|---|---|---|---|---|---|
-| 27 | 11-16 | -0.1 | 27 | 5 | -0.3 on 26 | not enough yet |
+| 32 | 13-19 | +0.1 | 32 | 0 | -0.3 on 26 | not enough yet |
 
 | Logged (UTC) | Prop | Pinnacle price | Edge | Minutes after news | Why | Result | Closing-line value |
 |---|---|---|---|---|---|---|---|
-| Tue Dec 8 22:02 | Stephon Castle over 6.5 ast | -103 | +7.3% | 81 | out: Luke Kornet; blowout risk (spread 9.5) (-1% on the projection) | open | n/a |
-| Tue Dec 8 22:02 | Stephon Castle over 28.5 pra | -102 | +13.5% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | open | n/a |
-| Tue Dec 8 22:02 | Stephon Castle over 16.5 pts | -104 | +13.4% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | open | n/a |
-| Tue Dec 8 22:02 | Julian Champagnie over 8.5 pts | +107 | +18.4% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | open | n/a |
-| Tue Dec 8 22:02 | De'Aaron Fox under 13.5 pts | -107 | +6.1% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | open | n/a |
+| Tue Dec 8 22:02 | Stephon Castle over 6.5 ast | -103 | +7.3% | 81 | out: Luke Kornet; blowout risk (spread 9.5) (-1% on the projection) | L | +1.1 |
+| Tue Dec 8 22:02 | Stephon Castle over 28.5 pra | -102 | +13.5% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | L | +0.0 |
+| Tue Dec 8 22:02 | Stephon Castle over 16.5 pts | -104 | +13.4% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | W | +0.6 |
+| Tue Dec 8 22:02 | Julian Champagnie over 8.5 pts | +107 | +18.4% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | L | +0.5 |
+| Tue Dec 8 22:02 | De'Aaron Fox under 13.5 pts | -107 | +6.1% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | W | +4.0 |
 | Sun Dec 6 22:02 | Karl-Anthony Towns over 4.5 ast | +116 | +5.0% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | L | +0.0 |
 | Sun Dec 6 22:02 | Karl-Anthony Towns under 21.5 pts | -110 | +4.4% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | W | +0.0 |
 | Sun Dec 6 22:02 | Mikal Bridges under 12.5 pts | -102 | +7.1% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | W | +2.4 |
