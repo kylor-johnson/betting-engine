@@ -101,8 +101,8 @@ def build(state: dict | None = None) -> list[dict]:
     return out
 
 
-def vector(r: dict) -> list[float] | None:
-    x = [r.get(k) for k in FEATURES]
+def vector(r: dict, features: tuple | None = None) -> list[float] | None:
+    x = [r.get(k) for k in (features or FEATURES)]
     return None if any(v is None for v in x) else [float(v) for v in x]
 
 
@@ -121,11 +121,11 @@ def fit_live(rows: list[dict], lam: float = 50.0):
     return ridge([vector(r) for r in use], [r["points"] for r in use], lam)
 
 
-def walk_forward(rows: list[dict] | None = None, lam: float = 50.0) -> dict:
+def walk_forward(rows: list[dict] | None = None, lam: float = 50.0, features: tuple | None = None) -> dict:
     """Train on earlier seasons; the blend weight is fitted on the last training season with a model trained before it."""
     from engine.models.script import _pairs
     rows = rows if rows is not None else build()
-    use = [r for r in rows if r["games"] >= 3 and vector(r) is not None]
+    use = [r for r in rows if r["games"] >= 3 and vector(r, features) is not None]
     seasons = sorted({r["season"] for r in use})
     out = {"seasons": [], "team": [], "game": []}
     for s in seasons[2:]:
@@ -133,16 +133,16 @@ def walk_forward(rows: list[dict] | None = None, lam: float = 50.0) -> dict:
         te = [r for r in use if r["season"] == s]
         inner_tr = [r for r in tr if r["season"] < s - 1]
         inner_te = [r for r in tr if r["season"] == s - 1]
-        model = ridge([vector(r) for r in tr], [r["points"] for r in tr], lam)
-        inner = ridge([vector(r) for r in inner_tr], [r["points"] for r in inner_tr], lam)
-        own_i = [predict(inner, vector(r)) for r in inner_te]
+        model = ridge([vector(r, features) for r in tr], [r["points"] for r in tr], lam)
+        inner = ridge([vector(r, features) for r in inner_tr], [r["points"] for r in inner_tr], lam)
+        own_i = [predict(inner, vector(r, features)) for r in inner_te]
         for r in inner_te:
             r["game_id"] = r["event_id"]
         gi = _pairs(inner_te, own_i)
         w_team = fit_weight(own_i, [r["implied"] for r in inner_te], [r["points"] for r in inner_te])
         w_total = fit_weight([a["own_total"] for a in gi], [a["total"] for a in gi], [a["actual_total"] for a in gi])
         w_side = fit_weight([a["own_margin"] for a in gi], [a["mkt_margin"] for a in gi], [a["actual_margin"] for a in gi])
-        own = [predict(model, vector(r)) for r in te]
+        own = [predict(model, vector(r, features)) for r in te]
         for r, o in zip(te, own):
             r["game_id"] = r["event_id"]
             out["team"].append({"season": s, "implied": r["implied"], "own": o, "blend": r["implied"] + w_team * (o - r["implied"]), "points": r["points"]})

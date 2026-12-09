@@ -1,6 +1,6 @@
 # Self-review (generated weekly by the engine; do not edit)
 
-Updated Tue Dec 8, 8:12 PM MT. Decision 0057: every Monday after the scorecard the engine re-fits its weights and judges each lane on its written date, by rules fixed before the data. Money is never switched on or off by code: a passed lane, or a sent lane that fails, becomes a question to Kylor.
+Updated Tue Dec 8, 8:17 PM MT. Decision 0057: every Monday after the scorecard the engine re-fits its weights and judges each lane on its written date, by rules fixed before the data. Money is never switched on or off by code: a passed lane, or a sent lane that fails, becomes a question to Kylor.
 
 ## Weights on our own number (learned on graded candidates)
 
@@ -19,6 +19,32 @@ A weight moves only when the fit is outside the current weight's luck range (two
 | NFL | side | 28 | 0.25 | -0.288 | -1.28 to 0.70 | tracked | too few (needs 40) |
 | NFL | team total | 25 | 0.4 | -0.104 | -1.09 to 0.88 | tracked | too few (needs 40) |
 | NFL | total | 25 | 0.35 | 1.395 | -0.08 to 2.87 | tracked | too few (needs 40) |
+
+## Each input on its own (held-out seasons, every Monday)
+
+Each input is taken out of the script and put back, on seasons the model never trained on. "Adds beyond the closing line" is the betting question: the weight of the input's own part of our number on what the close missed (above 0 beyond luck = it knows something the close did not). "Our number" is the squared-error gain per game from having it (above 0 = closer to the real score). Nothing is switched off by this check; an input that fails is a question to Kylor (decision 0058).
+
+| Sport | Input | Market | Held-out games | Against the close: weight | Verdict | Our number: error gain | Verdict |
+|---|---|---|---|---|---|---|---|
+| NFL | quarterback value | total | 856 | -0.60 (±0.50) | points the wrong way against the close | -2.23 (±3.63) | no difference beyond luck |
+| NFL | quarterback value | side | 856 | +0.34 (±0.49) | the close already has it | +4.92 (±3.35) | makes our number better |
+| NFL | offense form | total | 856 | -0.02 (±0.25) | the close already has it | +9.47 (±7.12) | makes our number better |
+| NFL | offense form | side | 856 | -0.00 (±0.23) | the close already has it | +13.33 (±6.55) | makes our number better |
+| NFL | defense form | total | 856 | -0.09 (±0.50) | the close already has it | +2.91 (±3.22) | no difference beyond luck |
+| NFL | defense form | side | 856 | +0.27 (±0.48) | the close already has it | +7.26 (±3.17) | makes our number better |
+| NFL | home field | total | 856 | n/a | no difference to measure | -0.04 (±0.13) | no difference beyond luck |
+| NFL | home field | side | 856 | +0.35 (±0.45) | the close already has it | +4.98 (±3.28) | makes our number better |
+| NFL | schedule adjustment | total | 856 | +0.41 (±0.80) | the close already has it | +1.36 (±1.98) | no difference beyond luck |
+| NFL | schedule adjustment | side | 856 | -0.89 (±0.91) | the close already has it | -1.17 (±1.64) | no difference beyond luck |
+| NFL | forecast wind | total | 513 | +0.19 (±0.80) | the close already has it | -1.28 (±3.24) | no difference beyond luck |
+| NBA | pace | total | 1524 | -0.03 (±0.13) | the close already has it | +29.87 (±14.33) | makes our number better |
+| NBA | pace | side | 1524 | +0.05 (±0.28) | the close already has it | +9.35 (±3.73) | makes our number better |
+| NBA | scoring efficiency | total | 1524 | -0.12 (±0.32) | the close already has it | +14.37 (±5.77) | makes our number better |
+| NBA | scoring efficiency | side | 1524 | -0.01 (±0.12) | the close already has it | +41.49 (±9.08) | makes our number better |
+| NBA | home court | total | 1524 | n/a | no difference to measure | +0.00 (±0.01) | no difference beyond luck |
+| NBA | home court | side | 1524 | -0.10 (±0.33) | the close already has it | +2.65 (±3.29) | no difference beyond luck |
+| NBA | back-to-backs | total | 1524 | -3.76 (±5.98) | the close already has it | -0.14 (±0.31) | no difference beyond luck |
+| NBA | back-to-backs | side | 1524 | -0.14 (±0.48) | the close already has it | -0.16 (±2.42) | no difference beyond luck |
 
 ## Review plan
 

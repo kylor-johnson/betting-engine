@@ -17,6 +17,9 @@ MT = ZoneInfo("America/Denver")
 
 @pytest.fixture(autouse=True)
 def _paths(tmp_path, monkeypatch):
+    from engine.reports import input_checks
+    monkeypatch.setattr(input_checks, "nfl", lambda: [])
+    monkeypatch.setattr(input_checks, "nba", lambda: [])
     monkeypatch.setattr(self_review, "LEARNED", tmp_path / "learned.json")
     monkeypatch.setattr(self_review, "OUT", tmp_path / "SELF-REVIEW.md")
 

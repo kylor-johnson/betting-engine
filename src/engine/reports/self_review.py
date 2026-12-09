@@ -243,11 +243,22 @@ def _special(con, cfg: dict, now: datetime, today: date) -> list[dict]:
 
 # ---------- running it ----------
 
-def run(con, cfg: dict, now: datetime | None = None, apply: bool = True) -> tuple[list[dict], list[dict]]:
+INPUT_LINES: list[str] = []     # this run's per-input Telegram lines (decision 0058), read by telegram_text
+
+
+def run(con, cfg: dict, now: datetime | None = None, apply: bool = True, inputs: bool = True) -> tuple[list[dict], list[dict]]:
     now = now or datetime.now(timezone.utc)
     weights = learn_weights(con, cfg, now, apply=apply)
     lanes = review_lanes(con, cfg, now) if apply else []
-    write(con, cfg, now, weights)
+    results = []
+    INPUT_LINES.clear()
+    if inputs and apply:
+        from engine.reports import input_checks
+        con.execute(input_checks.SCHEMA)
+        first = not con.execute("SELECT 1 FROM input_checks LIMIT 1").fetchall()
+        results, changed = input_checks.run(con, now)
+        INPUT_LINES.extend(input_checks.telegram_lines(changed, first) if changed else [])
+    write(con, cfg, now, weights, results)
     return weights, lanes
 
 
@@ -258,7 +269,7 @@ def _pct(x: float | None) -> str:
 def telegram_text(weights: list[dict], lanes: list[dict], now_local: datetime) -> str | None:
     """One message, only when something happened; plain words, units first."""
     moved = [w for w in weights if w["new"] is not None]
-    if not moved and not lanes:
+    if not moved and not lanes and not INPUT_LINES:
         return None
     lines = [f"SELF-REVIEW, {now_local:%a %b %-d} (not a bet)."]
     for w in moved:
@@ -270,11 +281,12 @@ def telegram_text(weights: list[dict], lanes: list[dict], now_local: datetime) -
         clv = "" if r["mean"] is None or r["lane"].startswith("NFL underdog") else \
             f" {_pct(r['mean'])} against the close after the price on {r['n']} (luck ±{100 * (r['luck'] or 0):.1f}%)."
         lines.append(f"• {r['lane']}: {r['verdict']}.{clv} {r['action']}")
-    lines.append("Rules were fixed before the data (decision 0057). Full page: docs/lanes/SELF-REVIEW.md")
+    lines += INPUT_LINES
+    lines.append("Rules were fixed before the data (decisions 0057, 0058). Full page: docs/lanes/SELF-REVIEW.md")
     return "\n".join(lines)
 
 
-def write(con, cfg: dict, now: datetime, weights: list[dict]) -> Path:
+def write(con, cfg: dict, now: datetime, weights: list[dict], inputs: list[dict] | None = None) -> Path:
     con.execute(SCHEMA)
     tz = config.display_tz(cfg)
     out = ["# Self-review (generated weekly by the engine; do not edit)", "",
@@ -293,6 +305,10 @@ def write(con, cfg: dict, now: datetime, weights: list[dict]) -> Path:
                    f"{'n/a' if w['fitted'] is None else w['fitted']} | {rng} | {'tracked' if w['tracked'] else 'sent'} | {week} |")
     if not weights:
         out.append("| none graded yet | | | | | | | |")
+    if inputs is None:     # a run without the input checks keeps the last ones on the page
+        inputs = _last_inputs(con)
+    from engine.reports import input_checks
+    out += [""] + input_checks.page_lines(inputs)
     out += ["", "## Review plan", "", "| Lane | First look | Must clear (after the price) |", "|---|---|---|"]
     for k, p in PLAN.items():
         out.append(f"| {k} | {p.get('date') or str(p['count']) + ' picks'} | {_pct(p['bar'])} beyond luck |")
@@ -316,6 +332,15 @@ def write(con, cfg: dict, now: datetime, weights: list[dict]) -> Path:
         out.append("| none yet | | | | | | |")
     OUT.write_text("\n".join(out) + "\n")
     return OUT
+
+
+def _last_inputs(con) -> list[dict]:
+    from engine.reports import input_checks
+    con.execute(input_checks.SCHEMA)
+    cols = ("sport", "input", "market", "n", "weight", "weight_se", "err_gain", "err_luck", "market_verdict", "number_verdict")
+    rows = con.execute(f"""SELECT {', '.join(cols)} FROM input_checks WHERE looked_utc = (SELECT max(looked_utc) FROM input_checks)
+                           ORDER BY sport DESC, input, market""").fetchall()
+    return [dict(zip(cols, r)) for r in rows]
 
 
 def due(now_local: datetime, last_sent: str | None) -> bool:
