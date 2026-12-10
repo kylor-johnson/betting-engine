@@ -1,0 +1,23 @@
+checks:
+  - key: "401862844|total|over"
+    verdict: hold
+    why: >-
+      Searched again for Army and Navy quarterback news for the Dec 12 game. Previews name Jackson Gutierrez (Navy) and Cale Hellums
+      (Army) as the starters, and no injury report I found lists either as out. Pinnacle's total is 37 against DraftKings' 38.5 opener.
+      Finding nothing is a hold; the model's high total most likely misses how two option offenses shorten this game.
+    source: "https://clutchpoints.com/betting/navy-vs-army-prediction-odds-pick-college-football-2026-week-15"
+  - key: "401932016|side|home"
+    verdict: hold
+    why: >-
+      Today's searches found no new South Alabama or Fresno State quarterback, opt-out or portal news since yesterday's hold. South
+      Alabama quarterback Bishop Davenport's return was already reported (Pro Football Network, Dec 8), so the market has it. I found
+      nothing the market has wrong, so this is a hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401874404|side|home"
+    verdict: hold
+    why: >-
+      Denton Record-Chronicle (Brett Vito, Dec 6, updated Dec 8) says North Texas starter Tayven Jackson has not played since breaking
+      his collarbone Nov 14, was "close" but not ready, and the team hopes he progresses; converted receiver James Tyre starts if he
+      cannot. His status is unresolved and public since Dec 6, and Pinnacle has eased from 11.5 to 11, so the market is pricing that
+      doubt. No portal or opt-out news found. This is a hold.
+    source: "https://dentonrc.com/sports/colleges/mean_green/unt-to-take-on-buffalo-in-return-to-frisco-football-classic-bowl-game/article_8fe5389c-8fd3-4ebc-acb3-8c049918d8fc.html"
