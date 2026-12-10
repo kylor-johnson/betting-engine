@@ -1,0 +1,5 @@
+checks:
+  - key: "401938680|side|away"
+    verdict: hold
+    why: "The market knows what the model misses: Detroit is without Cade Cunningham (knee, The Athletic, ESPN feed Dec 9 15:08 MT) and Jalen Duren (ankle, hamstring, ClutchPoints, Dec 9 15:35 MT), plus Javonte Green and Paul Reed; Philadelphia's Jaylen Brown is also out (Dec 9 15:11 MT). Philadelphia -5 prices Detroit's two missing starters against Brown, and I found nothing saying that is wrong."
+    source: "https://www.espn.com/nba/team/injuries/_/name/det"

@@ -1,0 +1,7 @@
+slate_note: "Scheduled morning run. One side is flagged: Golden State +1 at Wagerhouse while Pinnacle has Golden State as a small favorite. I could not tie that gap to fresh news, so it is a Pass. Detroit at Philadelphia has the slate's big absences (Cunningham, Duren and Jaylen Brown out, ESPN feed Dec 9 around 15:10 MT); they went into adjustments.yaml but Pinnacle priced them before our first stored line, so they count for nothing."
+decisions:
+  - game: "Denver Nuggets at Golden State Warriors"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: "The flag is a price gap: DraftKings opened Golden State as a small underdog and now has them a small favorite, Pinnacle agrees with the move, and Wagerhouse still has Golden State getting a point. I looked for timestamped news behind the move. Stephen Curry is off the Warriors' injury report (reported Dec 10), but he already returned last game against New Orleans, so his availability is not new news the opener missed. Gary Payton II is questionable (ESPN feed, Dec 9 14:32 MT); Denver's only listed absence is Spencer Jones. I found no Jokic or Murray news dated today. A gap I cannot explain with timestamped news is a Pass, and NBA sides are tracked at $0 anyway (decision 0044)."
