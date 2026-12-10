@@ -28,3 +28,33 @@ adjustments:
     source: "https://www.espn.com/nba/team/injuries/_/name/det"
     added: "2026-12-10 08:50 MT"
     news_at: "2026-12-09 15:08 MT"
+  - game: "New York Knicks at Charlotte Hornets"
+    team: "New York Knicks"
+    market: spread
+    points: -1.5
+    reason: "OG Anunoby (hamstring) is out for Thursday's game against Charlotte (ESPN NBA injury feed, Dec 10 14:45 MT; earlier listed day-to-day). Starting forward out, sized at the measured regular-out 1.5 (research 35)."
+    source: "https://www.espn.com/nba/team/injuries/_/name/ny"
+    added: "2026-12-10 15:00 MT"
+    news_at: "2026-12-10 14:45 MT"
+  - game: "New York Knicks at Charlotte Hornets"
+    market: total
+    points: 1.0
+    reason: "OG Anunoby (hamstring) out Thursday (ESPN NBA injury feed, Dec 10 14:45 MT). A regular, not a star, out: about +1 on the total (research 35: worse defense, more pace)."
+    source: "https://www.espn.com/nba/team/injuries/_/name/ny"
+    added: "2026-12-10 15:00 MT"
+    news_at: "2026-12-10 14:45 MT"
+  - game: "San Antonio Spurs at Boston Celtics"
+    team: "San Antonio Spurs"
+    market: spread
+    points: -1.5
+    reason: "Tobias Harris (calf) ruled out for Friday's NBA Cup final against Boston (ESPN NBA injury feed, Dec 10 10:28 MT). Sized at the measured regular-out 1.5 (research 35). Keldon Johnson (hamstring, out a few weeks, Shams Charania, Dec 10 09:22 MT) is also out but I could not verify his minutes, so he is not sized. Wembanyama is questionable and not included."
+    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
+    added: "2026-12-10 15:00 MT"
+    news_at: "2026-12-10 10:28 MT"
+  - game: "San Antonio Spurs at Boston Celtics"
+    market: total
+    points: 1.0
+    reason: "Tobias Harris (calf) ruled out Friday (ESPN NBA injury feed, Dec 10 10:28 MT). A regular, not a star, out: about +1 on the total (research 35). Wembanyama (questionable) not included."
+    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
+    added: "2026-12-10 15:00 MT"
+    news_at: "2026-12-10 10:28 MT"

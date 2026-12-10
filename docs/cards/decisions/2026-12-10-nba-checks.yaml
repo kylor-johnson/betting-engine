@@ -3,3 +3,15 @@ checks:
     verdict: hold
     why: "The market knows what the model misses: Detroit is without Cade Cunningham (knee, The Athletic, ESPN feed Dec 9 15:08 MT) and Jalen Duren (ankle, hamstring, ClutchPoints, Dec 9 15:35 MT), plus Javonte Green and Paul Reed; Philadelphia's Jaylen Brown is also out (Dec 9 15:11 MT). Philadelphia -5 prices Detroit's two missing starters against Brown, and I found nothing saying that is wrong."
     source: "https://www.espn.com/nba/team/injuries/_/name/det"
+  - key: "401937116|total|over"
+    verdict: hold
+    why: "Minnesota is thin tonight: LaMelo Ball (ankle, Dec 9 18:21 MT) and Jaylen Clark (hamstring, Dec 9 18:23 MT) are out, Joan Beringer was listed out today (Dec 10 12:51 MT), and Anthony Edwards is still out after knee surgery; Sacramento is without Zach LaVine and Ben Simmons. The market total carries those absences, and I found nothing saying it is wrong."
+    source: "https://www.espn.com/nba/team/injuries/_/name/min"
+  - key: "401937115|total|over"
+    verdict: hold
+    why: "The market knows Luka Doncic is out for the Lakers (calf, ESPN feed Dec 9 18:16 MT), Svi Mykhailiuk is out for Utah and Lauri Markkanen is questionable (hand, Dec 9 18:57 MT); the model is above a total that already prices Doncic out and Markkanen uncertain, and I found nothing saying the market is wrong."
+    source: "https://www.espn.com/nba/team/injuries/_/name/lal"
+  - key: "prop|4395625|pra|over|24.5|401937112"
+    verdict: hold
+    why: "RJ Barrett is questionable with a hamstring injury (Esfandiar Baraheni of The Athletic, ESPN feed Dec 9 15:32 MT); Pinnacle's low line prices the chance he sits or plays limited minutes, and I found no update clearing him."
+    source: "https://www.espn.com/nba/team/injuries/_/name/tor"
