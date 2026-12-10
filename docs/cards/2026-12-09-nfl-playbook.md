@@ -21,26 +21,26 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
+| New England Patriots +4.5 (-110) | Minnesota Vikings at New England Patriots | +8.7% | 2.7 / 4.5 / -2.6 | CHECK held: Vrabel said Wednesday that Maye (fibula) is "quite a ways away" from playing (ESPN feed Dec 9 19:52 UTC), so DeVito starts Thursday night, which the number already prices. Van Ginkel's season-ending injury (Boston.com, Dec 8) came after the line had already moved toward New England. I found no dated news since that the market has missed, so it is held. | `401873109|side|home` |
 | Denver Broncos -2.5 (-110) | Denver Broncos at New York Jets | +5.7% | 3.3 / 3.0 / 4.4 | Not issued: Pinnacle moved 1 against this side since we first priced it (3.5 to 2.5). | `401873112|side|away` |
-| New England Patriots +4.5 (-110) | Minnesota Vikings at New England Patriots | +5.6% | 2.8 / 4.7 / -2.6 | CHECK held: Vrabel said Wednesday that Maye (fibula) is "quite a ways away" from playing (ESPN feed Dec 9 19:52 UTC), so DeVito starts Thursday night, which the number already prices. Van Ginkel's season-ending injury (Boston.com, Dec 8) came after the line had already moved toward New England. I found no dated news since that the market has missed, so it is held. | `401873109|side|home` |
 | Miami Dolphins +16 (-110) | Chicago Bears at Miami Dolphins | +5.6% | 13.2 / 15.5 / 6.4 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401873111|side|home` |
-| Over 46.5 (-110) | Los Angeles Rams at San Francisco 49ers | +4.6% | 48.7 / 46.7 / 52.4 | CHECK held: Stafford is still tagged Questionable in the ESPN feed with no update since Dec 4 21:45 UTC. Searches at 08:15, 12:03 and 14:56 MT found no Wednesday practice report or coach's comment on the shoulder. Nothing sourced says the market has his status wrong. | `401873120|total|over` |
-| Baltimore Ravens -2.5 (-110) | Tampa Bay Buccaneers at Baltimore Ravens | +3.2% | -3.1 / -3.6 / -1.7 | Not issued: Pinnacle moved 1 against this side since we first priced it (-2 to -1). | `401873116|side|home` |
+| Over 46.5 (-110) | Los Angeles Rams at San Francisco 49ers | +4.6% | 48.7 / 46.6 / 52.4 | CHECK held: Stafford is still tagged Questionable in the ESPN feed with no update since Dec 4 21:45 UTC. Searches at 08:15, 12:03 and 14:56 MT found no Wednesday practice report or coach's comment on the shoulder. Nothing sourced says the market has his status wrong. | `401873120|total|over` |
+| Cincinnati Bengals +3 (-120) | Kansas City Chiefs at Cincinnati Bengals | +3.2% | 1.6 / 2.9 / -2.0 | CHECK held: New since the noon run: the Bengals' Wednesday report lists Burrow limited with ankle and ribs and ESPN tagged him Questionable at 14:43 MT (Dec 9 21:43 UTC), while NBC Sports reports he practiced in full. If anything this cuts against the Bengals, and Pinnacle has already moved from 1.5 at the DraftKings open to 2.5. Nothing says the market is wrong on Cincinnati, so it is held. | `401873119|side|home` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Romeo Doubs over 21.5 Receiving Yards (Pinnacle -114) | Minnesota Vikings at New England Patriots | -0.1% | typical outcome 34.3 against a line of 21.5; chance over: ours 53%, Pinnacle 50% | under the minimum edge | `prop|00-0037816|receiving_yards|over|21.5|401873109` |
-| Justin Jefferson under 87.5 Receiving Yards (Pinnacle -116) | Minnesota Vikings at New England Patriots | -0.2% | typical outcome 64.7 against a line of 87.5; chance over: ours 46%, Pinnacle 49% | under the minimum edge | `prop|00-0036322|receiving_yards|under|87.5|401873109` |
-| Jordan Addison under 39.5 Receiving Yards (Pinnacle -120) | Minnesota Vikings at New England Patriots | -0.2% | typical outcome 24.7 against a line of 39.5; chance over: ours 46%, Pinnacle 48% | under the minimum edge | `prop|00-0038994|receiving_yards|under|39.5|401873109` |
+| Romeo Doubs over 21.5 Receiving Yards (Pinnacle -114) | Minnesota Vikings at New England Patriots | -0.0% | typical outcome 34.3 against a line of 21.5; chance over: ours 53%, Pinnacle 50% | under the minimum edge | `prop|00-0037816|receiving_yards|over|21.5|401873109` |
+| Justin Jefferson under 87.5 Receiving Yards (Pinnacle -116) | Minnesota Vikings at New England Patriots | -0.0% | typical outcome 63.4 against a line of 87.5; chance over: ours 46%, Pinnacle 49% | under the minimum edge | `prop|00-0036322|receiving_yards|under|87.5|401873109` |
+| Jordan Addison under 39.5 Receiving Yards (Pinnacle -120) | Minnesota Vikings at New England Patriots | -0.4% | typical outcome 25.3 against a line of 39.5; chance over: ours 46%, Pinnacle 48% | under the minimum edge | `prop|00-0038994|receiving_yards|under|39.5|401873109` |
+| DeMario Douglas over 29.5 Receiving Yards (Pinnacle +105) | Minnesota Vikings at New England Patriots | -1.0% | typical outcome 35.5 against a line of 29.5; chance over: ours 48%, Pinnacle 46% | under the minimum edge | `prop|00-0038621|receiving_yards|over|29.5|401873109` |
 | Aaron Jones over 9.5 Rush Attempts (Pinnacle +105) | Minnesota Vikings at New England Patriots | -1.2% | typical outcome 10 against a line of 9.5; chance over: ours 48%, Pinnacle 46%; role down (34% share last two games vs 45%) (-6% on the projection) | under the minimum edge | `prop|00-0033293|carries|over|9.5|401873109` |
-| Mack Hollins over 28.5 Receiving Yards (Pinnacle -116) | Minnesota Vikings at New England Patriots | -1.2% | typical outcome 38.2 against a line of 28.5; chance over: ours 53%, Pinnacle 51% | under the minimum edge | `prop|00-0033555|receiving_yards|over|28.5|401873109` |
 | Justin Jefferson under 7.5 Receptions (Pinnacle -148) | Minnesota Vikings at New England Patriots | -1.2% | typical outcome 6 against a line of 7.5; chance over: ours 42%, Pinnacle 43% | under the minimum edge | `prop|00-0036322|receptions|under|7.5|401873109` |
-| Hunter Henry over 23.5 Receiving Yards (Pinnacle +101) | Minnesota Vikings at New England Patriots | -1.3% | typical outcome 27.2 against a line of 23.5; chance over: ours 48%, Pinnacle 47% | under the minimum edge | `prop|00-0033090|receiving_yards|over|23.5|401873109` |
-| Eli Raridon over 22.5 Receiving Yards (Pinnacle +104) | Minnesota Vikings at New England Patriots | -1.3% | typical outcome 26.4 against a line of 22.5; chance over: ours 48%, Pinnacle 46% | under the minimum edge | `prop|00-0041395|receiving_yards|over|22.5|401873109` |
+| Hunter Henry over 23.5 Receiving Yards (Pinnacle +101) | Minnesota Vikings at New England Patriots | -1.3% | typical outcome 27.4 against a line of 23.5; chance over: ours 48%, Pinnacle 47% | under the minimum edge | `prop|00-0033090|receiving_yards|over|23.5|401873109` |
 | Kirk Cousins over 21.5 Pass Completions (Pinnacle +102) | Minnesota Vikings at New England Patriots | -1.3% | typical outcome 22 against a line of 21.5; chance over: ours 48%, Pinnacle 47% | under the minimum edge | `prop|00-0029604|completions|over|21.5|401873109` |
-| DeMario Douglas over 29.5 Receiving Yards (Pinnacle +105) | Minnesota Vikings at New England Patriots | -1.4% | typical outcome 34.4 against a line of 29.5; chance over: ours 47%, Pinnacle 46% | under the minimum edge | `prop|00-0038621|receiving_yards|over|29.5|401873109` |
+| Jordan Addison under 3.5 Receptions (Pinnacle -163) | Minnesota Vikings at New England Patriots | -1.4% | typical outcome 2 against a line of 3.5; chance over: ours 39%, Pinnacle 41% | under the minimum edge | `prop|00-0038994|receptions|under|3.5|401873109` |
+| Will Reichard under 1.5 Field Goals (Pinnacle +127) | Minnesota Vikings at New England Patriots | -1.5% | typical outcome 2 against a line of 1.5; chance over: ours 57%, Pinnacle 58% | under the minimum edge | `prop|00-0039404|fg_made|under|1.5|401873109` |
 
 ## News on this card (adjustments.yaml)
 
@@ -50,38 +50,39 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Houston Texans at Washington Commanders | total -0.6: Engine quarterback value (decisions 0050, 0051): Nicki Jhabvala: "Jayden Daniels (ankle) was limited at practice Wednesday.". Jayden Daniels is worth 2 points o | NO: priced: the news broke 2026-12-06 11:15 MT, more than 6 hours ago, so the market has it; too small for the model to count him out, so a later return adds nothing, decision 0056 |
 | Atlanta Falcons at Cleveland Browns | Atlanta Falcons -4.4: Engine quarterback value (decisions 0050, 0051): ESPN: Out to Injured Reserve. Michael Penix Jr. is worth 4.4 points over Cooper Rush (EPA a dropback -0.044 aga | NO: priced: the news broke 2026-12-04 11:31 MT, more than 6 hours ago, so the market has it; the model counts the starter out instead, decision 0050 |
 | Atlanta Falcons at Cleveland Browns | total -3.2: Engine quarterback value (decisions 0050, 0051): ESPN: Out to Injured Reserve. Michael Penix Jr. is worth 4.4 points over Cooper Rush (EPA a dropback -0.044 aga | NO: not applied: the script counts Atlanta Falcons's backup quarterback, so its total has the absence already, decision 0056 |
-| Kansas City Chiefs at Cincinnati Bengals | Cincinnati Bengals -2.1: Engine quarterback value (decisions 0050, 0051): ESPN: "Burrow (ankle/ribs) was a limited participant in Wednesday's practice, Charlie Goldsmith of FOX19 report | yes: unpriced: Pinnacle has not moved since the news |
-| Kansas City Chiefs at Cincinnati Bengals | total -1.6: Engine quarterback value (decisions 0050, 0051): ESPN: "Burrow (ankle/ribs) was a limited participant in Wednesday's practice, Charlie Goldsmith of FOX19 report | yes: unpriced: Pinnacle has not moved since the news |
-| Los Angeles Rams at San Francisco 49ers | Los Angeles Rams -2.2: Engine quarterback value (decisions 0050, 0051): ESPN: Active to Questionable. Matthew Stafford is worth 4.9 points over Joe Milton III (EPA a dropback +0.105 a | NO: priced: the news broke 2026-12-05 14:09 MT, more than 6 hours ago, so the market has it; too small for the model to count him out, so a later return adds nothing, decision 0056 |
-| Los Angeles Rams at San Francisco 49ers | total -1.6: Engine quarterback value (decisions 0050, 0051): ESPN: Active to Questionable. Matthew Stafford is worth 4.9 points over Joe Milton III (EPA a dropback +0.105 a | NO: priced: the news broke 2026-12-05 14:09 MT, more than 6 hours ago, so the market has it; too small for the model to count him out, so a later return adds nothing, decision 0056 |
+| Kansas City Chiefs at Cincinnati Bengals | Cincinnati Bengals -2.1: Engine quarterback value (decisions 0050, 0051): ESPN: "Burrow (ankle/ribs) was a limited participant in Wednesday's practice, Charlie Goldsmith of FOX19 report | NO: priced: the news broke 2026-12-02 11:06 MT, more than 6 hours ago, so the market has it; too small for the model to count him out, so a later return adds nothing, decision 0056 |
+| Kansas City Chiefs at Cincinnati Bengals | total -1.6: Engine quarterback value (decisions 0050, 0051): ESPN: "Burrow (ankle/ribs) was a limited participant in Wednesday's practice, Charlie Goldsmith of FOX19 report | NO: priced: the news broke 2026-12-02 11:06 MT, more than 6 hours ago, so the market has it; too small for the model to count him out, so a later return adds nothing, decision 0056 |
+| Los Angeles Rams at San Francisco 49ers | Los Angeles Rams -2.2: Engine quarterback value (decisions 0050, 0051): ESPN: Active to Questionable. Matthew Stafford is worth 4.9 points over Aidan O'Connell (EPA a dropback +0.105  | NO: priced: the news broke 2026-12-05 14:09 MT, more than 6 hours ago, so the market has it; too small for the model to count him out, so a later return adds nothing, decision 0056 |
+| Los Angeles Rams at San Francisco 49ers | total -1.6: Engine quarterback value (decisions 0050, 0051): ESPN: Active to Questionable. Matthew Stafford is worth 4.9 points over Aidan O'Connell (EPA a dropback +0.105  | NO: priced: the news broke 2026-12-05 14:09 MT, more than 6 hours ago, so the market has it; too small for the model to count him out, so a later return adds nothing, decision 0056 |
 
 ## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
 | Early-week NFL against public ratings | New England Patriots +5 (Minnesota Vikings at New England Patriots) | -110 | ratings home margin +0.1, Wagerhouse home spread +5 |
+| Wagerhouse trailing Pinnacle | Tampa Bay Buccaneers +2.5 (Tampa Bay Buccaneers at Baltimore Ravens) | -110 | Wagerhouse -2.5, Pinnacle -1 (home spread) |
+| Wagerhouse trailing Pinnacle | Denver Broncos -3 (Denver Broncos at New York Jets) | -120 | Wagerhouse +3, Pinnacle +3.5 (home spread) |
+| Wagerhouse trailing Pinnacle | Cincinnati Bengals +2.5 (Kansas City Chiefs at Cincinnati Bengals) | -110 | Wagerhouse +2.5, Pinnacle +1 (home spread) |
 | NFL derivatives (halves, team totals) | 1st Half Miami Dolphins +9.5 (Chicago Bears at Miami Dolphins) | -109 | 1st Half spread: ours -7.9 against Pinnacle 9.5 (-109), +4.2% |
-| Wagerhouse trailing Pinnacle | New York Jets +3 (Denver Broncos at New York Jets) | -120 | Wagerhouse +3, Pinnacle +2.5 (home spread) |
-| Wagerhouse trailing Pinnacle | Cleveland Browns -3 (Atlanta Falcons at Cleveland Browns) | -125 | Wagerhouse -3, Pinnacle -3.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Detroit Lions -9 (Tennessee Titans at Detroit Lions) | -110 | Wagerhouse -9, Pinnacle -10 (home spread) |
 | Wagerhouse trailing Pinnacle | Under 42.5 (Denver Broncos at New York Jets) | -110 | Wagerhouse 42.5, Pinnacle 41.5 |
-| Wagerhouse trailing Pinnacle | Tampa Bay Buccaneers +2.5 (Tampa Bay Buccaneers at Baltimore Ravens) | -110 | Wagerhouse -2.5, Pinnacle -1 (home spread) |
+| Wagerhouse trailing Pinnacle | Cleveland Browns -3 (Atlanta Falcons at Cleveland Browns) | -125 | Wagerhouse -3, Pinnacle -3.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 41.5 (Indianapolis Colts at Philadelphia Eagles) | -110 | Wagerhouse 41.5, Pinnacle 42.5 |
-| Wagerhouse trailing Pinnacle | Cincinnati Bengals +2.5 (Kansas City Chiefs at Cincinnati Bengals) | -110 | Wagerhouse +2.5, Pinnacle +1 (home spread) |
+| Wagerhouse trailing Pinnacle | Houston Texans -2.5 (Houston Texans at Washington Commanders) | -110 | Wagerhouse +2.5, Pinnacle +3 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 35.5 (Atlanta Falcons at Cleveland Browns) | -110 | Wagerhouse 35.5, Pinnacle 36.5 |
-| Wagerhouse trailing Pinnacle | Denver Broncos -3 (Denver Broncos at New York Jets) | -120 | Wagerhouse +3, Pinnacle +3.5 (home spread) |
 | Early-week NFL against public ratings | Tampa Bay Buccaneers +2.5 (Tampa Bay Buccaneers at Baltimore Ravens) | -110 | ratings home margin -0.9, Wagerhouse home spread -2.5 |
 | Early-week NFL against public ratings | Detroit Lions -8.5 (Tennessee Titans at Detroit Lions) | -110 | ratings home margin +14.5, Wagerhouse home spread -8.5 |
 | Early-week NFL against public ratings | Miami Dolphins +17 (Chicago Bears at Miami Dolphins) | -110 | ratings home margin -13.0, Wagerhouse home spread +17 |
 | Early-week NFL against public ratings | Denver Broncos -3 (Denver Broncos at New York Jets) | +100 | ratings home margin -7.0, Wagerhouse home spread +3 |
+| Wagerhouse trailing Pinnacle | New York Jets +3 (Denver Broncos at New York Jets) | -120 | Wagerhouse +3, Pinnacle +2.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Washington Commanders +3 (Houston Texans at Washington Commanders) | -120 | Wagerhouse +3, Pinnacle +2 (home spread) |
-| Wagerhouse trailing Pinnacle | Houston Texans -2.5 (Houston Texans at Washington Commanders) | -110 | Wagerhouse +2.5, Pinnacle +3 (home spread) |
 | Wagerhouse trailing Pinnacle | Las Vegas Raiders -3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | Wagerhouse -3, Pinnacle -3.5 (home spread) |
 | Early-week NFL against public ratings | Las Vegas Raiders -3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | ratings home margin +5.0, Wagerhouse home spread -3 |
 | Wagerhouse trailing Pinnacle | Los Angeles Chargers +3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | Wagerhouse -3, Pinnacle -2.5 (home spread) |
-| Early-week NFL against public ratings | Seattle Seahawks -7 (New York Giants at Seattle Seahawks) | -110 | ratings home margin +8.7, Wagerhouse home spread -7 |
-| Early-week NFL against public ratings | Los Angeles Rams +6.5 (Los Angeles Rams at San Francisco 49ers) | -110 | ratings home margin +4.4, Wagerhouse home spread -6.5 |
-| Wagerhouse trailing Pinnacle | Over 46.5 (Los Angeles Rams at San Francisco 49ers) | -110 | Wagerhouse 46.5, Pinnacle 47.5 |
+| Wagerhouse trailing Pinnacle | Over 43 (Los Angeles Chargers at Las Vegas Raiders) | -110 | Wagerhouse 43, Pinnacle 44 |
 | Wagerhouse trailing Pinnacle | Seattle Seahawks -7 (New York Giants at Seattle Seahawks) | -110 | Wagerhouse -7, Pinnacle -7.5 (home spread) |
+| Early-week NFL against public ratings | Los Angeles Rams +6.5 (Los Angeles Rams at San Francisco 49ers) | -110 | ratings home margin +4.4, Wagerhouse home spread -6.5 |
+| Early-week NFL against public ratings | Seattle Seahawks -7 (New York Giants at Seattle Seahawks) | -110 | ratings home margin +8.7, Wagerhouse home spread -7 |
+| Wagerhouse trailing Pinnacle | Over 46.5 (Los Angeles Rams at San Francisco 49ers) | -110 | Wagerhouse 46.5, Pinnacle 47.5 |
 | Early-week NFL against public ratings | Buffalo Bills -2.5 (Buffalo Bills at Green Bay Packers) | -110 | ratings home margin -4.1, Wagerhouse home spread +2.5 |
 | Wagerhouse trailing Pinnacle | Under 41.5 (Pittsburgh Steelers at Jacksonville Jaguars) | -110 | Wagerhouse 41.5, Pinnacle 40.5 |

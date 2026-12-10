@@ -1,13 +1,13 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Wed Dec 9, 6:32 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Thu Dec 10, 6:32 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
 | **Model** (every staked pick, at the stake and number sent) | 78 sent, 76 graded | 38-38-0 | -1.53u (−$54.50) | 40.5 units ($1,250.00) recommended in all; luck range ±8.70u (±$280.74) |
-| **Model, tracked, not sent** (no money; graded at the stake they would carry) | 36 issued, 28 graded | 19-9-0 | +3.60u (+$58.62) | not sent: tracked lanes, holds, a stop |
+| **Model, tracked, not sent** (no money; graded at the stake they would carry) | 38 issued, 28 graded | 19-9-0 | +3.60u (+$58.62) | not sent: tracked lanes, holds, a stop |
 | **You, on the model's picks** | 90 | 38-36 | −$34.20 | followed 65 of 78 picks |
 | **You, your own bets** | 121 | 71-46 | +$303.04 | not on the model's list |
 | **You, everything** | 218 (22 open) | 110-84 | +$243.34 | the account's own grading |
@@ -110,9 +110,9 @@ Spreads, totals and team totals, all sports, after the price (the scale above). 
 | Sat 9:02 AM | College | Central Florida team total over 21.5 | -120 | Central Florida team total over 22.5 | ½ unit ($12.50) | W (+0.42 units, +$10.42) | bet: same number | W +$10.00 |
 | Sat 9:02 AM | College | Liberty team total under 33.5 | +125 | Liberty team total under 32.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.00 |
 | Sat 9:02 AM | College | Arkansas team total over 16.5 | -125 | Arkansas team total over 17 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number | L −$12.50 |
+| Sat 9:36 AM | College | Boise St team total under 49.5 | -115 | Boise St team total under 49 | ½ unit ($12.50) | W (+0.43 units, +$10.87) | bet: same number, price -105 vs -115 sent | W +$12.00 |
 | Sat 9:36 AM | College | Notre Dame team total under 39.5 | -105 | Notre Dame team total under 39 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
 | Sat 9:36 AM | College | Kansas St team total over 24.5 | +100 | Kansas St team total over 25 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
-| Sat 9:36 AM | College | Boise St team total under 49.5 | -115 | Boise St team total under 49 | ½ unit ($12.50) | W (+0.43 units, +$10.87) | bet: same number, price -105 vs -115 sent | W +$12.00 |
 | Sat 9:36 AM | College | East Carolina -2.5 | -110 | East Carolina -2.5 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | not bet | — |
 | Sat 10:11 AM | College | Auburn team total over 17.5 | -115 | Auburn team total over 18 | ½ unit ($12.50) | W (+0.43 units, +$10.87) | bet: same number, price -120 vs -115 sent | W +$10.41 |
 | Sat 10:45 AM | College | Utah -2.5 | -110 | Utah -3 | ½ unit ($12.50) | L (-0.50 units, −$12.50) | bet: same number, price -125 vs -110 sent, stake $50 vs $12.5 sent | L −$50.00 |

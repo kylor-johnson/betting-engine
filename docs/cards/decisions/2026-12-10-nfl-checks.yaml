@@ -1,0 +1,29 @@
+# CHECK verdicts for the NFL playbook, 2026-12-10, 08:45 MT scheduled run. Status and reasons only.
+# Four CHECK rows, all held: what I found is either already known to the market or nothing.
+checks:
+  - key: "401873109|side|home"
+    verdict: hold
+    why: >
+      Tonight's game. Maye (fibula) is "quite a ways away" per Vrabel (ESPN feed Dec 9 19:52 UTC), and DeVito was a full participant
+      all week with no designation (ESPN feed Dec 9 21:55 UTC). The line already prices DeVito starting; nothing newer found.
+    source: "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings"
+  - key: "401873111|side|home"
+    verdict: hold
+    why: >
+      Miami's quarterback picture is public: Hafley said McCord and Willis would share first-team reps Wednesday (ESPN feed Dec 9
+      16:56 UTC) and Willis (groin, injured reserve) returned to a limited practice (Dec 9 23:07 UTC). Williams is off Chicago's report
+      (Dec 9 22:30 UTC). The market has all of this; I found nothing it has wrong.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/mia"
+  - key: "401873120|total|over"
+    verdict: hold
+    why: >
+      Stafford (right elbow) practiced fully Wednesday per Adam Caplan (ESPN feed Dec 10 00:17 UTC), more than 15 hours ago, so the
+      market has had it. Mac Jones is limited for San Francisco but Purdy is the starter. Nothing sourced says the total is wrong.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/lar"
+  - key: "401873119|side|home"
+    verdict: hold
+    why: >
+      Rapoport reports Burrow (ankle, ribs) is expected to play Sunday (ESPN feed Dec 10 15:05 UTC), but NBC Sports already reported a
+      full practice Wednesday, so the market likely assumed he plays; I cannot show Pinnacle priced a real chance he sits. The tag is
+      still Questionable while the words say he plays. Held.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/cin"
