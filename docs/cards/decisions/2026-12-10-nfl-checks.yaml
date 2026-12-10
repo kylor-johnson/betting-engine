@@ -25,7 +25,9 @@ checks:
     why: >
       Rapoport reports Burrow (ankle, ribs) is expected to play Sunday (ESPN feed Dec 10 15:05 UTC), but NBC Sports already reported a
       full practice Wednesday, so the market likely assumed he plays; I cannot show Pinnacle priced a real chance he sits. The tag is
-      still Questionable while the words say he plays. Held.
+      still Questionable while the words say he plays. 16:47 MT: he upgraded to a full practice Thursday (Charlie Goldsmith, Fox 19,
+      ESPN feed Dec 10 22:01 UTC), which agrees with a market that already assumes he plays. Since then Pinnacle has moved toward
+      Kansas City, not Cincinnati. Held.
     source: "https://www.espn.com/nfl/team/injuries/_/name/cin"
   - key: "401873123|total|over"
     verdict: hold

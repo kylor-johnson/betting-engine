@@ -1,7 +1,12 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  14:33 MT news run: ESPN moved Jayden Daniels from Questionable to Active at 14:23 MT with no blurb. OC David Blough said he would
+  16:47 MT stale-number run. Since the last run the ESPN feed added only practice news. Burrow upgraded to a full practice
+  Thursday (Charlie Goldsmith, Fox 19, Dec 10 15:01 MT) and Daniels was a full participant Thursday (Dec 10 14:41 MT). Penix's AC sprain
+  update changes nothing, since he is already on injured reserve. None of this explains a Pinnacle move against Wagerhouse: Pinnacle now has Cincinnati +2.5, a move
+  toward Kansas City and away from the Burrow news. Pinnacle has Detroit -10.5 against Wagerhouse -9.5, and searches found no
+  Week 14 Lions or Titans report naming a key player. So no Bet. Both flagged sides, Denver -2.5 and Baltimore (now -2 at
+  Wagerhouse, Pinnacle still -1), stay Passes with no news behind them. Earlier, 14:33 MT news run: ESPN moved Jayden Daniels from Questionable to Active at 14:23 MT with no blurb. OC David Blough said he would
   practice fully Thursday (NBC Sports, Dec 10) after a limited Wednesday; Pinnacle has Washington +3 (-103), Wagerhouse +3. The engine
   already treated his Wednesday report as too small to count him out, and at 2.0 points over Mariota his return is priced, so no
   entry and no new flag. Earlier, 08:45 MT scheduled run. The same two sides are flagged as yesterday, Broncos -2.5 at the Jets and Ravens -2.5, and I still find no
@@ -22,7 +27,8 @@ decisions:
     side: home
     status: Pass
     why_pass: >
-      Unchanged since yesterday. Pinnacle sits at Baltimore -1 with juice on the Ravens and Wagerhouse is -2.5. Jackson on injured
+      Unchanged since yesterday. Pinnacle sits at Baltimore -1 with juice on the Ravens and Wagerhouse has moved from -2.5 to -2. A
+      16:47 MT search found no current Ravens or Buccaneers injury report naming a key player. Jackson on injured
       reserve and Brissett starting are from Nov 30, Mayfield played Sunday with no injury listed (Dec 6 23:48 UTC), and searches
       found no injury report naming a Tampa Bay or Baltimore quarterback. No news, so Pass.
   - game: "Los Angeles Chargers at Las Vegas Raiders"
