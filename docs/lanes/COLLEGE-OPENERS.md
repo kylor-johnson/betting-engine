@@ -1,6 +1,6 @@
 # College openers on paper
 
-Generated Wed Dec 9, 4:02 PM MT by the hourly read. Research 23 (test T4), decision 0034. $0: never sent, never staked.
+Generated Wed Dec 9, 6:02 PM MT by the hourly read. Research 23 (test T4), decision 0034. $0: never sent, never staked.
 
 Every college game Wagerhouse posts gets our college script's own number against Wagerhouse's first number. Where we differ by 3+ points on the side or 4+ on the total, a paper pick is frozen at that first number. Graded on the move to the close (Pinnacle's last number before kickoff) and on the result at the first number.
 
@@ -20,3 +20,5 @@ Kill rule checked at 150 graded picks (62 so far): off if the average move is un
 | Navy at Army | over 38 | 38 | 57.3 | Sat 1:00 PM |
 | North Texas at Buffalo | home +11 | 11 | home by -3.1 | Tue 7:00 PM |
 | Fresno St at South Alabama | home +6 | 6 | home by +3.8 | Wed 5:30 PM |
+| Connecticut at Florida Atlantic | home +3 | 3 | home by +3.1 | Fri 9:00 AM |
+| Indiana at BYU | over 43.5 | 43.5 | 49.6 | Fri 6:00 PM |
