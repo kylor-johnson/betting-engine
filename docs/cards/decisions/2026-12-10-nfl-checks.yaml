@@ -27,3 +27,10 @@ checks:
       full practice Wednesday, so the market likely assumed he plays; I cannot show Pinnacle priced a real chance he sits. The tag is
       still Questionable while the words say he plays. Held.
     source: "https://www.espn.com/nfl/team/injuries/_/name/cin"
+  - key: "401873123|total|over"
+    verdict: hold
+    why: >
+      14:33 MT run. Rudolph started and played all of Pittsburgh's win Sunday (ESPN feed Dec 7 04:57 UTC) and Lawrence played all of
+      Jacksonville's loss (Dec 6 23:27 UTC); neither is on the ESPN injury feed this week, and a search found no Week 14 injury report
+      or weather change for this game. I found nothing the market has wrong, so held.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/pit"

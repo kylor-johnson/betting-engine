@@ -1,7 +1,10 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  08:45 MT scheduled run. The same two sides are flagged as yesterday, Broncos -2.5 at the Jets and Ravens -2.5, and I still find no
+  14:33 MT news run: ESPN moved Jayden Daniels from Questionable to Active at 14:23 MT with no blurb. OC David Blough said he would
+  practice fully Thursday (NBC Sports, Dec 10) after a limited Wednesday; Pinnacle has Washington +3 (-103), Wagerhouse +3. The engine
+  already treated his Wednesday report as too small to count him out, and at 2.0 points over Mariota his return is priced, so no
+  entry and no new flag. Earlier, 08:45 MT scheduled run. The same two sides are flagged as yesterday, Broncos -2.5 at the Jets and Ravens -2.5, and I still find no
   dated news behind either Pinnacle number, so both are Passes. New overnight in the ESPN feed: Stafford practiced fully Wednesday
   (Dec 10 00:17 UTC), Rapoport reports Burrow is expected to play Sunday (Dec 10 15:05 UTC, still tagged Questionable), Dalton will
   start for Atlanta with Penix on injured reserve (Dec 9 17:16 UTC), and Willis returned to a limited practice for Miami.
