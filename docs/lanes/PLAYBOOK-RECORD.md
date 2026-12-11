@@ -33,7 +33,7 @@ The last column puts every market on one scale (decision 0044): Pinnacle's closi
 | NBA | side | 56 | 0.0 | 0.25 | yes |
 | NBA | team_total | 81 | 0.0 | 0.4 | yes |
 | NBA | total | 88 | 0.0 | 0.35 | yes |
-| NFL | prop | 1388 | 0.237 | 0.15 | yes |
+| NFL | prop | 1434 | 0.224 | 0.15 | yes |
 | NFL | side | 29 | 0.0 | 0.25 | no |
 | NFL | team_total | 26 | 0.044 | 0.4 | no |
 | NFL | total | 25 | 1.0 | 0.35 | no |
