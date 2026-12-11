@@ -1,6 +1,6 @@
 # College openers on paper
 
-Generated Thu Dec 10, 4:02 PM MT by the hourly read. Research 23 (test T4), decision 0034. $0: never sent, never staked.
+Generated Thu Dec 10, 5:02 PM MT by the hourly read. Research 23 (test T4), decision 0034. $0: never sent, never staked.
 
 Every college game Wagerhouse posts gets our college script's own number against Wagerhouse's first number. Where we differ by 3+ points on the side or 4+ on the total, a paper pick is frozen at that first number. Graded on the move to the close (Pinnacle's last number before kickoff) and on the result at the first number.
 
@@ -22,3 +22,7 @@ Kill rule checked at 150 graded picks (62 so far): off if the average move is un
 | Fresno St at South Alabama | home +6 | 6 | home by +3.8 | Wed 5:30 PM |
 | Connecticut at Florida Atlantic | home +3 | 3 | home by +3.1 | Fri 9:00 AM |
 | Indiana at BYU | over 43.5 | 43.5 | 49.6 | Fri 6:00 PM |
+| Iowa at Tennessee | away +4 | -4 | home by +0.3 | Sat 10:00 AM |
+| Iowa at Tennessee | over 37 | 37 | 44.8 | Sat 10:00 AM |
+| Boise St at Texas | away +20.5 | -20.5 | home by +0.9 | Sat 1:30 PM |
+| Texas Tech at Miami Florida | under 64.5 | 64.5 | 58.0 | Sat 5:30 PM |

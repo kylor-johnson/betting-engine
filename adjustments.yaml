@@ -5,44 +5,6 @@
 # `game` and `team` must be written exactly as Wagerhouse names them ("Away at Home"); `uv run engine news` lists any entry that matches
 # no game. Sizes per sport: ops/agent_prompt_<sport>.md. Remove an entry once the game is played.
 adjustments:
-  - game: "Detroit Pistons at Philadelphia 76ers"
-    team: "Detroit Pistons"
-    market: spread
-    points: -3.0
-    reason: "Two Detroit starters out for Thursday against the 76ers: Cade Cunningham (knee), Hunter Patterson of The Athletic (ESPN NBA injury feed, Dec 9 15:08 MT), and Jalen Duren (ankle, hamstring), Eric Vincent of ClutchPoints (Dec 9 15:35 MT). Each sized at the measured regular-out 1.5 (research 35), added together; Cunningham not sized as a Jokic-class star."
-    source: "https://www.espn.com/nba/team/injuries/_/name/det"
-    added: "2026-12-10 08:50 MT"
-    news_at: "2026-12-09 15:08 MT"
-  - game: "Detroit Pistons at Philadelphia 76ers"
-    team: "Philadelphia 76ers"
-    market: spread
-    points: -1.5
-    reason: "Jaylen Brown (hamstring) ruled out for Thursday against the Pistons, Derek Bodner of AllPHLY (ESPN NBA injury feed, Dec 9 15:11 MT). Starting wing out, sized at the measured regular-out 1.5 (research 35)."
-    source: "https://www.espn.com/nba/team/injuries/_/name/phi"
-    added: "2026-12-10 08:50 MT"
-    news_at: "2026-12-09 15:11 MT"
-  - game: "Detroit Pistons at Philadelphia 76ers"
-    market: total
-    points: -2.0
-    reason: "Three starters out Thursday (ESPN NBA injury feed, Dec 9 15:08 to 15:35 MT): Cade Cunningham and Jaylen Brown, each his team's lead scorer (star out, about -1.5 each), and Jalen Duren (regular out, about +1: worse defense, more pace), per research 35."
-    source: "https://www.espn.com/nba/team/injuries/_/name/det"
-    added: "2026-12-10 08:50 MT"
-    news_at: "2026-12-09 15:08 MT"
-  - game: "New York Knicks at Charlotte Hornets"
-    team: "New York Knicks"
-    market: spread
-    points: -1.5
-    reason: "OG Anunoby (hamstring) is out for Thursday's game against Charlotte (ESPN NBA injury feed, Dec 10 14:45 MT; earlier listed day-to-day). Starting forward out, sized at the measured regular-out 1.5 (research 35)."
-    source: "https://www.espn.com/nba/team/injuries/_/name/ny"
-    added: "2026-12-10 15:00 MT"
-    news_at: "2026-12-10 14:45 MT"
-  - game: "New York Knicks at Charlotte Hornets"
-    market: total
-    points: 1.0
-    reason: "OG Anunoby (hamstring) out Thursday (ESPN NBA injury feed, Dec 10 14:45 MT). A regular, not a star, out: about +1 on the total (research 35: worse defense, more pace)."
-    source: "https://www.espn.com/nba/team/injuries/_/name/ny"
-    added: "2026-12-10 15:00 MT"
-    news_at: "2026-12-10 14:45 MT"
   - game: "San Antonio Spurs at Boston Celtics"
     team: "San Antonio Spurs"
     market: spread
@@ -51,6 +13,14 @@ adjustments:
     source: "https://www.espn.com/nba/team/injuries/_/name/sa"
     added: "2026-12-10 15:00 MT"
     news_at: "2026-12-10 10:28 MT"
+  - game: "Toronto Raptors at Milwaukee Bucks"
+    team: "Toronto Raptors"
+    market: spread
+    points: 1.0
+    reason: "RJ Barrett (hamstring) returns Thursday at Milwaukee after an eight-game absence, on a minutes limit with no range given (CBS Sports/RotoWire citing Justin Garcia of the Bucks Radio Network and Michael Grange of Sportsnet, Dec 10 6:40 PM ET). A returning starter is the measured regular-out 1.5 in reverse (research 35), cut to 1 for the minutes limit; the size of a limited return is not measured. Total not sized: the direction of a limited return on the total is not measured."
+    source: "https://www.cbssports.com/fantasy/basketball/news/raptors-rj-barrett-available-thursday/"
+    added: "2026-12-10 17:00 MT"
+    news_at: "2026-12-10 16:40 MT"
   - game: "San Antonio Spurs at Boston Celtics"
     market: total
     points: 1.0

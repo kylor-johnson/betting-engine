@@ -13,5 +13,5 @@ checks:
     source: "https://www.espn.com/nba/team/injuries/_/name/lal"
   - key: "prop|4395625|pra|over|24.5|401937112"
     verdict: hold
-    why: "RJ Barrett is questionable with a hamstring injury (Esfandiar Baraheni of The Athletic, ESPN feed Dec 9 15:32 MT); Pinnacle's low line prices the chance he sits or plays limited minutes, and I found no update clearing him."
-    source: "https://www.espn.com/nba/team/injuries/_/name/tor"
+    why: "Updated 5 PM run: Barrett is cleared to play Thursday but on a minutes limit with no range given, returning from an eight-game hamstring absence (CBS Sports/RotoWire citing Justin Garcia of the Bucks Radio Network and Michael Grange of Sportsnet, Dec 10 6:40 PM ET). The model's 33 projection assumes his normal minutes; Pinnacle's 24.5 prices the limit, which is exactly what the model cannot see, so the market is not shown to be wrong."
+    source: "https://www.cbssports.com/fantasy/basketball/news/raptors-rj-barrett-available-thursday/"
