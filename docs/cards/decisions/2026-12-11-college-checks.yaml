@@ -1,0 +1,36 @@
+checks:
+  - key: "401862844|total|over"
+    verdict: hold
+    why: >-
+      Searched again for Army and Navy quarterback or availability news for the Dec 12 game; neither opt-out tracker (SportsBettingDime,
+      updated Dec 11 9:54 AM ET; Top Tier, updated Dec 10 5 PM CT) lists anything for either team. Finding nothing is a hold; the
+      model's high total most likely misses how two option offenses shorten this game.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401932016|side|home"
+    verdict: hold
+    why: >-
+      No new South Alabama or Fresno State quarterback, opt-out or portal news on either opt-out tracker as of Dec 11. South Alabama
+      quarterback Bishop Davenport's return was reported Dec 8, so the market has it. Nothing found that the market has wrong.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401874404|side|home"
+    verdict: hold
+    why: >-
+      North Texas starter Tayven Jackson (broken collarbone Nov 14) is still described as injured with no bowl status in The Game Haus
+      preview (Dec 8); the Denton Record-Chronicle (Dec 6, updated Dec 8) said he was close but not ready. The doubt has been public
+      since Dec 6 and Pinnacle eased from 11.5 to 11, so the market is pricing it. No new update found today. Hold.
+    source: "https://thegamehaus.com/college-football/2026-frisco-football-classic-preview/2026/12/08/"
+  - key: "401874297|side|away"
+    verdict: hold
+    why: >-
+      Checked Texas and Boise State availability for the Dec 19 playoff game. Arch Manning was seen in a sling, but 247Sports' Eric
+      Henry called it precautionary for a minor collarbone issue and coverage expects him to play. Texas's listed absences (LT Trevor
+      Goosby, RB Hollywood Smothers, DT Hero Kanu, S Kobe Black, TE Nick Townsend) are season injuries the market has had for weeks.
+      No Boise State opt-outs or quarterback news. Nothing the market has wrong, so hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401874296|total|over"
+    verdict: hold
+    why: >-
+      Tennessee quarterback Faizon Brandon hurt his knee at Vanderbilt on Nov 28 and will miss the playoff game; George MacIntyre starts.
+      That has been public for nearly two weeks and the total has sat at 36.5 to 37 since it opened, so the market has priced it. No
+      Iowa quarterback news and no playoff opt-outs reported. The model's higher total likely misses two top-ten defenses. Hold.
+    source: "https://www.toptierstate.net/articles/bowl-opt-out-tracker-2026"
