@@ -8,7 +8,6 @@ How these are made: PLAYBOOK.md. Our team points come from the NFL game-script m
 
 | Pick | Game | Grade | Stake | Don't bet past | Start (MT) | Why |
 |---|---|---|---|---|---|---|
-| Minnesota Vikings team total under 22.5 (-105) | Minnesota Vikings at New England Patriots | B | tracked, not sent | Minnesota Vikings team total under 22 | Thu 6:15 PM | our handicap Minnesota Vikings 19.2, New England Patriots 21.8 (market Minnesota Vikings 22.2, New England Patriots 17.9). Blended at the playbook weight, our team total number is 21.4 against Wagerhouse's 22.5; win chance 54.9% against 51.2% needed. |
 | Indianapolis Colts +3 (+100) | Indianapolis Colts at Philadelphia Eagles | B | tracked, not sent | Indianapolis Colts +3 | Sun 11:00 AM | our handicap Indianapolis Colts 20.8, Philadelphia Eagles 22.5 (market Indianapolis Colts 19.4, Philadelphia Eagles 22.2). Blended at the playbook weight, our side number is -2.6 against Wagerhouse's -3; win chance 55.1% against 50.0% needed. |
 | Under 55 (-110) | Tennessee Titans at Detroit Lions | B | tracked, not sent | Under 54.5 | Sun 11:00 AM | our handicap Tennessee Titans 21.3, Detroit Lions 30.3 (market Tennessee Titans 23.0, Detroit Lions 31.5). Blended at the playbook weight, our total number is 53.5 against Wagerhouse's 55; win chance 55.4% against 52.4% needed. |
 | Washington Commanders +3 (-110) | Houston Texans at Washington Commanders | B | tracked, not sent | Washington Commanders +3 | Sun 11:00 AM | our handicap Houston Texans 23.0, Washington Commanders 21.9 (market Houston Texans 23.8, Washington Commanders 21.0). Blended at the playbook weight, our side number is 2.4 against Wagerhouse's 3; win chance 55.9% against 52.4% needed. |
@@ -37,36 +36,30 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Konata Mumpfield under 51.5 Receiving Yards (Pinnacle -114) | Los Angeles Rams at San Francisco 49ers | +1.6% | typical outcome 20.6 against a line of 51.5; chance over: ours 45%, Pinnacle 50% | under the minimum edge | `prop|00-0040590|receiving_yards|under|51.5|401873120` |
 | Emmett Johnson over 9.5 Rushing Yards (Pinnacle -128) | Kansas City Chiefs at Cincinnati Bengals | +1.3% | typical outcome 33.6 against a line of 9.5; chance over: ours 57%, Pinnacle 52%; role up (44% share last two games vs 32%) (+8% on the projection) | under the minimum edge | `prop|00-0041013|rushing_yards|over|9.5|401873119` |
 | Josh Jacobs under 16.5 Rush Attempts (Pinnacle -126) | Buffalo Bills at Green Bay Packers | +1.1% | typical outcome 11 against a line of 16.5; chance over: ours 43%, Pinnacle 48%; role down (41% share last two games vs 55%); listed Questionable (-16% on the projection) | under the minimum edge | `prop|00-0035700|carries|under|16.5|401873122` |
-| Corey Kiner over 0.5 Touchdowns (Pinnacle +761) | Minnesota Vikings at New England Patriots | +1.0% | typical outcome 0 against a line of 0.5; chance over: ours 13%, Pinnacle 11% | under the minimum edge | `prop|00-0040556|tds|over|0.5|401873109` |
 | Josh Jacobs under 57.5 Rushing Yards (Pinnacle -124) | Buffalo Bills at Green Bay Packers | +0.8% | typical outcome 32 against a line of 57.5; chance over: ours 44%, Pinnacle 48%; role down (41% share last two games vs 55%); listed Questionable (-21% on the projection) | under the minimum edge | `prop|00-0035700|rushing_yards|under|57.5|401873122` |
 | Carnell Tate under 5.5 Receptions (Pinnacle +115) | Tennessee Titans at Detroit Lions | +0.6% | typical outcome 4 against a line of 5.5; chance over: ours 53%, Pinnacle 57% | under the minimum edge | `prop|00-0041438|receptions|under|5.5|401873117` |
 | Woody Marks under 15.5 Rush Attempts (Pinnacle -112) | Houston Texans at Washington Commanders | +0.6% | typical outcome 12 against a line of 15.5; chance over: ours 47%, Pinnacle 51%; out: David Montgomery; role down (40% share last two games vs 48%) (+1% on the projection) | under the minimum edge | `prop|00-0040583|carries|under|15.5|401873113` |
-| Justin Jefferson under 88.5 Receiving Yards (Pinnacle -111) | Minnesota Vikings at New England Patriots | +0.6% | typical outcome 63.4 against a line of 88.5; chance over: ours 47%, Pinnacle 50% | under the minimum edge | `prop|00-0036322|receiving_yards|under|88.5|401873109` |
+| Darius Cooper under 2.5 Receptions (Pinnacle -103) | Indianapolis Colts at Philadelphia Eagles | +0.4% | typical outcome 2 against a line of 2.5; chance over: ours 49%, Pinnacle 53% | under the minimum edge | `prop|00-0040024|receptions|under|2.5|401873114` |
+| Omar Cooper Jr. over 2.5 Receptions (Pinnacle -133) | Denver Broncos at New York Jets | +0.3% | typical outcome 5 against a line of 2.5; chance over: ours 57%, Pinnacle 53% | under the minimum edge | `prop|00-0041511|receptions|over|2.5|401873112` |
 
 ## News on this card (adjustments.yaml)
 
 | Game | Entry | Counted? |
 |---|---|---|
-| Houston Texans at Washington Commanders | Washington Commanders -0.2: Engine quarterback value (decisions 0050, 0051): ESPN: "Washington offensive coordinator David Blough said that Daniels (ankle/hand/elbow) is set to be a full p | NO: priced: the news broke 2026-12-06 11:15 MT, more than 6 hours ago, so the market has it; too small for the model to count him out, so a later return adds nothing, decision 0056 |
-| Houston Texans at Washington Commanders | total -0.1: Engine quarterback value (decisions 0050, 0051): ESPN: "Washington offensive coordinator David Blough said that Daniels (ankle/hand/elbow) is set to be a full p | NO: priced: the news broke 2026-12-06 11:15 MT, more than 6 hours ago, so the market has it; too small for the model to count him out, so a later return adds nothing, decision 0056 |
 | Atlanta Falcons at Cleveland Browns | Atlanta Falcons -4.4: Engine quarterback value (decisions 0050, 0051): ESPN: Out to Injured Reserve. Michael Penix Jr. is worth 4.4 points over Cooper Rush (EPA a dropback -0.044 aga | NO: priced: the news broke 2026-12-04 11:31 MT, more than 6 hours ago, so the market has it; the model counts the starter out instead, decision 0050 |
 | Atlanta Falcons at Cleveland Browns | total -3.2: Engine quarterback value (decisions 0050, 0051): ESPN: Out to Injured Reserve. Michael Penix Jr. is worth 4.4 points over Cooper Rush (EPA a dropback -0.044 aga | NO: not applied: the script counts Atlanta Falcons's backup quarterback, so its total has the absence already, decision 0056 |
-| Kansas City Chiefs at Cincinnati Bengals | Cincinnati Bengals -2.1: Engine quarterback value (decisions 0050, 0051): ESPN: "Burrow (ankle/ribs) is expected to play Sunday against the Chiefs, Ian Rapoport of NFL Network reports." | NO: priced: the news broke 2026-12-03 07:02 MT, more than 6 hours ago, so the market has it; too small for the model to count him out, so a later return adds nothing, decision 0056 |
-| Kansas City Chiefs at Cincinnati Bengals | total -1.6: Engine quarterback value (decisions 0050, 0051): ESPN: "Burrow (ankle/ribs) is expected to play Sunday against the Chiefs, Ian Rapoport of NFL Network reports." | NO: priced: the news broke 2026-12-03 07:02 MT, more than 6 hours ago, so the market has it; too small for the model to count him out, so a later return adds nothing, decision 0056 |
 
 ## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
-| NFL derivatives (halves, team totals) | Minnesota Vikings team total under 22.5 (Minnesota Vikings at New England Patriots) | -101 | Game away team total: ours 21.4 against Pinnacle 22.5 (-101), +4.8% |
-| Early-week NFL against public ratings | New England Patriots +5 (Minnesota Vikings at New England Patriots) | -110 | ratings home margin +0.1, Wagerhouse home spread +5 |
-| Wagerhouse trailing Pinnacle | Under 40.5 (Minnesota Vikings at New England Patriots) | -110 | Wagerhouse 40.5, Pinnacle 39.5 |
-| NFL derivatives (halves, team totals) | 1st Half Miami Dolphins +9.5 (Chicago Bears at Miami Dolphins) | -109 | 1st Half spread: ours -7.9 against Pinnacle 9.5 (-109), +4.2% |
+| Wagerhouse trailing Pinnacle | Cleveland Browns -3 (Atlanta Falcons at Cleveland Browns) | -125 | Wagerhouse -3, Pinnacle -3.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Denver Broncos -3 (Denver Broncos at New York Jets) | -120 | Wagerhouse +3, Pinnacle +3.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Cincinnati Bengals +2.5 (Kansas City Chiefs at Cincinnati Bengals) | -110 | Wagerhouse +2.5, Pinnacle +1 (home spread) |
+| Wagerhouse trailing Pinnacle | Indianapolis Colts +3 (Indianapolis Colts at Philadelphia Eagles) | -110 | Wagerhouse -3, Pinnacle -2.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Detroit Lions -9 (Tennessee Titans at Detroit Lions) | -110 | Wagerhouse -9, Pinnacle -10 (home spread) |
 | Wagerhouse trailing Pinnacle | Under 42.5 (Denver Broncos at New York Jets) | -110 | Wagerhouse 42.5, Pinnacle 41.5 |
-| Wagerhouse trailing Pinnacle | Indianapolis Colts +3 (Indianapolis Colts at Philadelphia Eagles) | -110 | Wagerhouse -3, Pinnacle -2.5 (home spread) |
+| NFL derivatives (halves, team totals) | 1st Half Miami Dolphins +9.5 (Chicago Bears at Miami Dolphins) | -109 | 1st Half spread: ours -7.9 against Pinnacle 9.5 (-109), +4.2% |
 | Wagerhouse trailing Pinnacle | Over 41.5 (Indianapolis Colts at Philadelphia Eagles) | -110 | Wagerhouse 41.5, Pinnacle 42.5 |
 | Wagerhouse trailing Pinnacle | Houston Texans -2.5 (Houston Texans at Washington Commanders) | -110 | Wagerhouse +2.5, Pinnacle +3 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 35.5 (Atlanta Falcons at Cleveland Browns) | -110 | Wagerhouse 35.5, Pinnacle 36.5 |
@@ -74,17 +67,17 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Early-week NFL against public ratings | Detroit Lions -8.5 (Tennessee Titans at Detroit Lions) | -110 | ratings home margin +14.5, Wagerhouse home spread -8.5 |
 | Early-week NFL against public ratings | Miami Dolphins +17 (Chicago Bears at Miami Dolphins) | -110 | ratings home margin -13.0, Wagerhouse home spread +17 |
 | Early-week NFL against public ratings | Denver Broncos -3 (Denver Broncos at New York Jets) | +100 | ratings home margin -7.0, Wagerhouse home spread +3 |
+| Wagerhouse trailing Pinnacle | Over 47.5 (Kansas City Chiefs at Cincinnati Bengals) | -110 | Wagerhouse 47.5, Pinnacle 48.5 |
 | Wagerhouse trailing Pinnacle | New York Jets +3 (Denver Broncos at New York Jets) | -120 | Wagerhouse +3, Pinnacle +2.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Washington Commanders +3 (Houston Texans at Washington Commanders) | -120 | Wagerhouse +3, Pinnacle +2 (home spread) |
 | Wagerhouse trailing Pinnacle | Tampa Bay Buccaneers +2.5 (Tampa Bay Buccaneers at Baltimore Ravens) | -110 | Wagerhouse -2.5, Pinnacle -1 (home spread) |
-| Wagerhouse trailing Pinnacle | Cleveland Browns -3 (Atlanta Falcons at Cleveland Browns) | -125 | Wagerhouse -3, Pinnacle -3.5 (home spread) |
 | Early-week NFL against public ratings | Las Vegas Raiders -3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | ratings home margin +5.0, Wagerhouse home spread -3 |
 | Wagerhouse trailing Pinnacle | Los Angeles Chargers +3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | Wagerhouse -3, Pinnacle -2.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 43 (Los Angeles Chargers at Las Vegas Raiders) | -110 | Wagerhouse 43, Pinnacle 44 |
 | Wagerhouse trailing Pinnacle | Las Vegas Raiders -3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | Wagerhouse -3, Pinnacle -3.5 (home spread) |
+| Wagerhouse trailing Pinnacle | Seattle Seahawks -7 (New York Giants at Seattle Seahawks) | -110 | Wagerhouse -7, Pinnacle -7.5 (home spread) |
 | Early-week NFL against public ratings | Seattle Seahawks -7 (New York Giants at Seattle Seahawks) | -110 | ratings home margin +8.7, Wagerhouse home spread -7 |
 | Early-week NFL against public ratings | Los Angeles Rams +6.5 (Los Angeles Rams at San Francisco 49ers) | -110 | ratings home margin +4.4, Wagerhouse home spread -6.5 |
-| Wagerhouse trailing Pinnacle | Seattle Seahawks -7 (New York Giants at Seattle Seahawks) | -110 | Wagerhouse -7, Pinnacle -7.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 46.5 (Los Angeles Rams at San Francisco 49ers) | -110 | Wagerhouse 46.5, Pinnacle 47.5 |
 | Early-week NFL against public ratings | Buffalo Bills -2.5 (Buffalo Bills at Green Bay Packers) | -110 | ratings home margin -4.1, Wagerhouse home spread +2.5 |
 | Wagerhouse trailing Pinnacle | Under 41.5 (Pittsburgh Steelers at Jacksonville Jaguars) | -110 | Wagerhouse 41.5, Pinnacle 40.5 |

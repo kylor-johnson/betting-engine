@@ -14,12 +14,12 @@ The last column puts every market on one scale (decision 0044): Pinnacle's closi
 | College | team_total | 18 | 9-9 | -0.16 | ±4.19 | -1.8% on 11 | -1.8% on 11 (±1.5) |
 | College | total | 9 | 7-2 | +2.18 | ±2.86 | +0.5% on 9 | -1.9% on 9 (±2.0) |
 | NBA | prop | 5 | 3-2 | +0.67 | ±2.51 | -3.0% on 5 | -3.0% on 5 (±0.4) |
-| NBA | side | 2 | 1-1 | -0.05 | ±1.35 | +0.0% on 2 | -2.4% on 2 (±0.0) |
-| NBA | team_total | 14 | 6-8 | -1.39 | ±3.50 | -2.6% on 13 | -2.6% on 13 (±2.1) |
-| NBA | total | 4 | 3-1 | +0.86 | ±1.91 | -4.0% on 4 | -6.3% on 4 (±1.1) |
+| NBA | side | 3 | 2-1 | +0.41 | ±1.65 | -0.6% on 3 | -3.0% on 3 (±1.2) |
+| NBA | team_total | 16 | 8-8 | -0.52 | ±3.74 | -2.0% on 15 | -2.0% on 15 (±2.2) |
+| NBA | total | 5 | 4-1 | +1.32 | ±2.13 | -2.9% on 5 | -5.3% on 5 (±2.3) |
 | NFL | prop | 4 | 2-2 | +0.04 | ±2.16 | -2.1% on 2 | -2.1% on 2 (±0.2) |
 | NFL | side | 4 | 1-3 | -1.05 | ±1.91 | +2.1% on 4 | -0.3% on 4 (±4.4) |
-| NFL | team_total | 10 | 6-4 | +0.84 | ±3.10 | +1.0% on 10 | +1.0% on 10 (±1.6) |
+| NFL | team_total | 11 | 7-4 | +1.32 | ±3.25 | +0.7% on 11 | +0.7% on 11 (±1.6) |
 | NFL | total | 5 | 3-2 | +0.36 | ±2.13 | +0.1% on 5 | -2.3% on 5 (±5.7) |
 
 ## Weight re-fit from graded candidates
@@ -29,11 +29,11 @@ The last column puts every market on one scale (decision 0044): Pinnacle's closi
 | College | side | 78 | 0.08 | 0.25 | yes |
 | College | team_total | 56 | 0.524 | 0.4 | yes |
 | College | total | 62 | 0.503 | 0.35 | yes |
-| NBA | prop | 3830 | 0.067 | 0.25 | yes |
-| NBA | side | 45 | 0.0 | 0.25 | yes |
-| NBA | team_total | 73 | 0.0 | 0.4 | yes |
-| NBA | total | 77 | 0.0 | 0.35 | yes |
+| NBA | prop | 4398 | 0.095 | 0.25 | yes |
+| NBA | side | 56 | 0.0 | 0.25 | yes |
+| NBA | team_total | 81 | 0.0 | 0.4 | yes |
+| NBA | total | 88 | 0.0 | 0.35 | yes |
 | NFL | prop | 1388 | 0.237 | 0.15 | yes |
-| NFL | side | 28 | 0.0 | 0.25 | no |
-| NFL | team_total | 25 | 0.0 | 0.4 | no |
+| NFL | side | 29 | 0.0 | 0.25 | no |
+| NFL | team_total | 26 | 0.044 | 0.4 | no |
 | NFL | total | 25 | 1.0 | 0.35 | no |

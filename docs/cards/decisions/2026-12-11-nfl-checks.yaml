@@ -1,0 +1,22 @@
+# CHECK verdicts for the NFL playbook, 2026-12-11, 08:15 MT scheduled run. Status and reasons only.
+# Three CHECK rows, all held: nothing new overnight, and what is known is already in the market.
+checks:
+  - key: "401873111|side|home"
+    verdict: hold
+    why: >
+      Miami's quarterback picture is public: McCord sharing first-team reps (ESPN feed Dec 9 16:56 UTC) and Willis (groin, injured
+      reserve) still limited Thursday per Marcel Louis-Jacques (Dec 10 21:36 UTC). Williams is off Chicago's report (Dec 9 22:30 UTC).
+      Nothing new overnight that the market has wrong.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/mia"
+  - key: "401873120|total|over"
+    verdict: hold
+    why: >
+      Stafford (right elbow) practiced fully Wednesday per Adam Caplan (ESPN feed Dec 10 00:17 UTC), well over a day ago, so the market
+      has it. Mac Jones is limited for San Francisco but Purdy is the starter. Nothing sourced says the total is wrong.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/lar"
+  - key: "401873123|total|over"
+    verdict: hold
+    why: >
+      Rudolph and Lawrence both played all of last Sunday and neither is on the ESPN injury feed this week; no new quarterback or
+      weather news overnight. I found nothing the market has wrong, so held.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/pit"
