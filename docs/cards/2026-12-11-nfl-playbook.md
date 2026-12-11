@@ -21,26 +21,26 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Miami Dolphins +16 (-110) | Chicago Bears at Miami Dolphins | +5.7% | 13.2 / 15.5 / 6.4 | CHECK held: Miami's quarterback picture is public: McCord sharing first-team reps (ESPN feed Dec 9 16:56 UTC) and Willis (groin, injured reserve) still limited Thursday per Marcel Louis-Jacques (Dec 10 21:36 UTC). Williams is off Chicago's report (Dec 9 22:30 UTC). Nothing new overnight that the market has wrong. | `401873111|side|home` |
-| Denver Broncos -2.5 (-110) | Denver Broncos at New York Jets | +5.5% | 3.3 / 3.0 / 4.4 | Not issued: Pinnacle moved 1 against this side since we first priced it (3.5 to 2.5). | `401873112|side|away` |
-| Baltimore Ravens -2 (-110) | Tampa Bay Buccaneers at Baltimore Ravens | +4.6% | -3.1 / -3.6 / -1.7 | Not issued: Pinnacle moved 1 against this side since we first priced it (-2 to -1). | `401873116|side|home` |
+| Denver Broncos -2.5 (-110) | Denver Broncos at New York Jets | +6.4% | 3.5 / 3.1 / 4.4 | Not issued: Pinnacle moved 1 against this side since we first priced it (3.5 to 2.5). | `401873112|side|away` |
 | Over 46.5 (-110) | Los Angeles Rams at San Francisco 49ers | +4.4% | 48.6 / 46.6 / 52.4 | CHECK held: Stafford (right elbow) practiced fully Wednesday per Adam Caplan (ESPN feed Dec 10 00:17 UTC), well over a day ago, so the market has it. Mac Jones is limited for San Francisco but Purdy is the starter. Nothing sourced says the total is wrong. | `401873120|total|over` |
+| Miami Dolphins +16 (-120) | Chicago Bears at Miami Dolphins | +3.5% | 13.2 / 15.5 / 6.4 | CHECK held: Miami's quarterback picture is public: McCord sharing first-team reps (ESPN feed Dec 9 16:56 UTC) and Willis (groin, injured reserve) still limited Thursday per Marcel Louis-Jacques (Dec 10 21:36 UTC). Williams is off Chicago's report (Dec 9 22:30 UTC). Nothing new overnight that the market has wrong. | `401873111|side|home` |
 | Over 38.5 (-110) | Pittsburgh Steelers at Jacksonville Jaguars | +3.5% | 40.3 / 38.4 / 43.8 | CHECK held: Rudolph and Lawrence both played all of last Sunday and neither is on the ESPN injury feed this week; no new quarterback or weather news overnight. I found nothing the market has wrong, so held. | `401873123|total|over` |
+| Cincinnati Bengals +3 (-120) | Kansas City Chiefs at Cincinnati Bengals | +3.3% | 1.6 / 2.8 / -2.0 | CHECK held: Rapoport reports Burrow (ankle, ribs) is expected to play Sunday (ESPN feed Dec 10 15:05 UTC), but NBC Sports already reported a full practice Wednesday, so the market likely assumed he plays; I cannot show Pinnacle priced a real chance he sits. The tag is still Questionable while the words say he plays. 16:47 MT: he upgraded to a full practice Thursday (Charlie Goldsmith, Fox 19, ESPN feed Dec 10 22:01 UTC), which agrees with a market that already assumes he plays. Since then Pinnacle has moved toward Kansas City, not Cincinnati. Held. | `401873119|side|home` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Konata Mumpfield under 3.5 Receptions (Pinnacle +108) | Los Angeles Rams at San Francisco 49ers | +2.1% | typical outcome 2 against a line of 3.5; chance over: ours 50%, Pinnacle 55% | under the minimum edge | `prop|00-0040590|receptions|under|3.5|401873120` |
-| Omar Cooper Jr. over 31.5 Receiving Yards (Pinnacle -114) | Denver Broncos at New York Jets | +1.8% | typical outcome 66.4 against a line of 31.5; chance over: ours 55%, Pinnacle 50% | under the minimum edge | `prop|00-0041511|receiving_yards|over|31.5|401873112` |
+| Omar Cooper Jr. over 31.5 Receiving Yards (Pinnacle -114) | Denver Broncos at New York Jets | +1.9% | typical outcome 66.1 against a line of 31.5; chance over: ours 55%, Pinnacle 50% | under the minimum edge | `prop|00-0041511|receiving_yards|over|31.5|401873112` |
 | Konata Mumpfield under 51.5 Receiving Yards (Pinnacle -114) | Los Angeles Rams at San Francisco 49ers | +1.6% | typical outcome 20.6 against a line of 51.5; chance over: ours 45%, Pinnacle 50% | under the minimum edge | `prop|00-0040590|receiving_yards|under|51.5|401873120` |
-| Josh Jacobs under 15.5 Rush Attempts (Pinnacle -102) | Buffalo Bills at Green Bay Packers | +1.4% | typical outcome 11 against a line of 15.5; chance over: ours 48%, Pinnacle 53%; role down (41% share last two games vs 55%); listed Questionable (-16% on the projection) | under the minimum edge | `prop|00-0035700|carries|under|15.5|401873122` |
-| Emmett Johnson over 9.5 Rushing Yards (Pinnacle -128) | Kansas City Chiefs at Cincinnati Bengals | +1.3% | typical outcome 33.6 against a line of 9.5; chance over: ours 57%, Pinnacle 52%; role up (44% share last two games vs 32%) (+8% on the projection) | under the minimum edge | `prop|00-0041013|rushing_yards|over|9.5|401873119` |
+| Josh Jacobs under 15.5 Rush Attempts (Pinnacle -102) | Buffalo Bills at Green Bay Packers | +1.5% | typical outcome 11 against a line of 15.5; chance over: ours 48%, Pinnacle 53%; role down (41% share last two games vs 55%); listed Questionable (-16% on the projection) | under the minimum edge | `prop|00-0035700|carries|under|15.5|401873122` |
+| Emmett Johnson over 9.5 Rushing Yards (Pinnacle -128) | Kansas City Chiefs at Cincinnati Bengals | +1.3% | typical outcome 33.5 against a line of 9.5; chance over: ours 57%, Pinnacle 52%; role up (44% share last two games vs 32%) (+8% on the projection) | under the minimum edge | `prop|00-0041013|rushing_yards|over|9.5|401873119` |
+| Konata Mumpfield under 3.5 Receptions (Pinnacle -110) | Los Angeles Rams at San Francisco 49ers | +1.2% | typical outcome 2 against a line of 3.5; chance over: ours 46%, Pinnacle 51% | under the minimum edge | `prop|00-0040590|receptions|under|3.5|401873120` |
 | Josh Jacobs under 54.5 Rushing Yards (Pinnacle -114) | Buffalo Bills at Green Bay Packers | +0.8% | typical outcome 32 against a line of 54.5; chance over: ours 46%, Pinnacle 50%; role down (41% share last two games vs 55%); listed Questionable (-21% on the projection) | under the minimum edge | `prop|00-0035700|rushing_yards|under|54.5|401873122` |
 | Carnell Tate under 5.5 Receptions (Pinnacle +115) | Tennessee Titans at Detroit Lions | +0.6% | typical outcome 4 against a line of 5.5; chance over: ours 53%, Pinnacle 57% | under the minimum edge | `prop|00-0041438|receptions|under|5.5|401873117` |
-| Woody Marks under 15.5 Rush Attempts (Pinnacle -112) | Houston Texans at Washington Commanders | +0.6% | typical outcome 12 against a line of 15.5; chance over: ours 47%, Pinnacle 51%; out: David Montgomery; role down (40% share last two games vs 48%) (+1% on the projection) | under the minimum edge | `prop|00-0040583|carries|under|15.5|401873113` |
 | Michael Pittman Jr. over 1.5 Receptions (Pinnacle +102) | Pittsburgh Steelers at Jacksonville Jaguars | +0.5% | typical outcome 3 against a line of 1.5; chance over: ours 50%, Pinnacle 46% | under the minimum edge | `prop|00-0036252|receptions|over|1.5|401873123` |
-| Darius Cooper under 2.5 Receptions (Pinnacle -103) | Indianapolis Colts at Philadelphia Eagles | +0.4% | typical outcome 2 against a line of 2.5; chance over: ours 49%, Pinnacle 53% | under the minimum edge | `prop|00-0040024|receptions|under|2.5|401873114` |
+| Omar Cooper Jr. over 2.5 Receptions (Pinnacle -133) | Denver Broncos at New York Jets | +0.4% | typical outcome 5 against a line of 2.5; chance over: ours 57%, Pinnacle 53% | under the minimum edge | `prop|00-0041511|receptions|over|2.5|401873112` |
+| Bijan Robinson under 20.5 Rush Attempts (Pinnacle -108) | Atlanta Falcons at Cleveland Browns | +0.0% | typical outcome 17 against a line of 20.5; chance over: ours 48%, Pinnacle 51%; out: Michael Penix Jr. (+2% on the projection) | under the minimum edge | `prop|00-0038542|carries|under|20.5|401873110` |
 
 ## News on this card (adjustments.yaml)
 
@@ -56,10 +56,10 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Wagerhouse trailing Pinnacle | Cleveland Browns -3 (Atlanta Falcons at Cleveland Browns) | -125 | Wagerhouse -3, Pinnacle -3.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Denver Broncos -3 (Denver Broncos at New York Jets) | -120 | Wagerhouse +3, Pinnacle +3.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Cincinnati Bengals +2.5 (Kansas City Chiefs at Cincinnati Bengals) | -110 | Wagerhouse +2.5, Pinnacle +1 (home spread) |
-| Wagerhouse trailing Pinnacle | Indianapolis Colts +3 (Indianapolis Colts at Philadelphia Eagles) | -110 | Wagerhouse -3, Pinnacle -2.5 (home spread) |
+| Wagerhouse trailing Pinnacle | Over 47.5 (Kansas City Chiefs at Cincinnati Bengals) | -110 | Wagerhouse 47.5, Pinnacle 48.5 |
 | Wagerhouse trailing Pinnacle | Detroit Lions -9 (Tennessee Titans at Detroit Lions) | -110 | Wagerhouse -9, Pinnacle -10 (home spread) |
 | Wagerhouse trailing Pinnacle | Under 42.5 (Denver Broncos at New York Jets) | -110 | Wagerhouse 42.5, Pinnacle 41.5 |
-| NFL derivatives (halves, team totals) | 1st Half Miami Dolphins +9.5 (Chicago Bears at Miami Dolphins) | -109 | 1st Half spread: ours -7.9 against Pinnacle 9.5 (-109), +4.2% |
+| Wagerhouse trailing Pinnacle | Indianapolis Colts +3 (Indianapolis Colts at Philadelphia Eagles) | -110 | Wagerhouse -3, Pinnacle -2.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 41.5 (Indianapolis Colts at Philadelphia Eagles) | -110 | Wagerhouse 41.5, Pinnacle 42.5 |
 | Wagerhouse trailing Pinnacle | Houston Texans -2.5 (Houston Texans at Washington Commanders) | -110 | Wagerhouse +2.5, Pinnacle +3 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 35.5 (Atlanta Falcons at Cleveland Browns) | -110 | Wagerhouse 35.5, Pinnacle 36.5 |
@@ -67,17 +67,18 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Early-week NFL against public ratings | Detroit Lions -8.5 (Tennessee Titans at Detroit Lions) | -110 | ratings home margin +14.5, Wagerhouse home spread -8.5 |
 | Early-week NFL against public ratings | Miami Dolphins +17 (Chicago Bears at Miami Dolphins) | -110 | ratings home margin -13.0, Wagerhouse home spread +17 |
 | Early-week NFL against public ratings | Denver Broncos -3 (Denver Broncos at New York Jets) | +100 | ratings home margin -7.0, Wagerhouse home spread +3 |
-| Wagerhouse trailing Pinnacle | Over 47.5 (Kansas City Chiefs at Cincinnati Bengals) | -110 | Wagerhouse 47.5, Pinnacle 48.5 |
+| NFL derivatives (halves, team totals) | 1st Half Miami Dolphins +9.5 (Chicago Bears at Miami Dolphins) | -109 | 1st Half spread: ours -7.9 against Pinnacle 9.5 (-109), +4.2% |
 | Wagerhouse trailing Pinnacle | New York Jets +3 (Denver Broncos at New York Jets) | -120 | Wagerhouse +3, Pinnacle +2.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Washington Commanders +3 (Houston Texans at Washington Commanders) | -120 | Wagerhouse +3, Pinnacle +2 (home spread) |
 | Wagerhouse trailing Pinnacle | Tampa Bay Buccaneers +2.5 (Tampa Bay Buccaneers at Baltimore Ravens) | -110 | Wagerhouse -2.5, Pinnacle -1 (home spread) |
-| Early-week NFL against public ratings | Las Vegas Raiders -3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | ratings home margin +5.0, Wagerhouse home spread -3 |
+| Wagerhouse trailing Pinnacle | Las Vegas Raiders -3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | Wagerhouse -3, Pinnacle -3.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Los Angeles Chargers +3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | Wagerhouse -3, Pinnacle -2.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 43 (Los Angeles Chargers at Las Vegas Raiders) | -110 | Wagerhouse 43, Pinnacle 44 |
-| Wagerhouse trailing Pinnacle | Las Vegas Raiders -3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | Wagerhouse -3, Pinnacle -3.5 (home spread) |
+| Early-week NFL against public ratings | Las Vegas Raiders -3 (Los Angeles Chargers at Las Vegas Raiders) | -120 | ratings home margin +5.0, Wagerhouse home spread -3 |
 | Wagerhouse trailing Pinnacle | Seattle Seahawks -7 (New York Giants at Seattle Seahawks) | -110 | Wagerhouse -7, Pinnacle -7.5 (home spread) |
 | Early-week NFL against public ratings | Seattle Seahawks -7 (New York Giants at Seattle Seahawks) | -110 | ratings home margin +8.7, Wagerhouse home spread -7 |
 | Early-week NFL against public ratings | Los Angeles Rams +6.5 (Los Angeles Rams at San Francisco 49ers) | -110 | ratings home margin +4.4, Wagerhouse home spread -6.5 |
 | Wagerhouse trailing Pinnacle | Over 46.5 (Los Angeles Rams at San Francisco 49ers) | -110 | Wagerhouse 46.5, Pinnacle 47.5 |
+| Wagerhouse trailing Pinnacle | New York Giants +9 (New York Giants at Seattle Seahawks) | -110 | Wagerhouse -9, Pinnacle -8 (home spread) |
 | Early-week NFL against public ratings | Buffalo Bills -2.5 (Buffalo Bills at Green Bay Packers) | -110 | ratings home margin -4.1, Wagerhouse home spread +2.5 |
 | Wagerhouse trailing Pinnacle | Under 41.5 (Pittsburgh Steelers at Jacksonville Jaguars) | -110 | Wagerhouse 41.5, Pinnacle 40.5 |

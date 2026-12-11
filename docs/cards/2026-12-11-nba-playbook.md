@@ -16,22 +16,22 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Boston Celtics +2 (-110) | San Antonio Spurs at Boston Celtics | +0.2% | 1.3 / 2.1 / -1.4 | under the minimum edge | `401909456|side|home` |
+| San Antonio Spurs team total under 108 (-105) | San Antonio Spurs at Boston Celtics | +1.0% | 107.4 / 107.4 / 107.4 | under the minimum edge | `401909456|team_total|away_under` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Victor Wembanyama over 45.5 Pts & Rebs & Asts (Pinnacle -115) | San Antonio Spurs at Boston Celtics | +0.9% | typical outcome 48.7 against a line of 45.5; chance over: ours 54%, Pinnacle 50%; out: Luke Kornet, Keldon Johnson; listed Questionable (official report); not adjusted (+5% on the projection) | under the minimum edge | `prop|5104157|pra|over|45.5|401909456` |
-| Dylan Harper under 1.5 Threes Made (Pinnacle -126) | San Antonio Spurs at Boston Celtics | +0.6% | typical outcome 1 against a line of 1.5; chance over: ours 44%, Pinnacle 48%; listed Questionable (official report); not adjusted | under the minimum edge | `prop|5037871|fg3m|under|1.5|401909456` |
-| Victor Wembanyama over 30.5 Points (Pinnacle +102) | San Antonio Spurs at Boston Celtics | +0.0% | typical outcome 31.9 against a line of 30.5; chance over: ours 50%, Pinnacle 46%; out: Luke Kornet, Keldon Johnson; listed Questionable (official report); not adjusted (+5% on the projection) | under the minimum edge | `prop|5104157|pts|over|30.5|401909456` |
-| Dylan Harper under 27.5 Pts & Rebs & Asts (Pinnacle -112) | San Antonio Spurs at Boston Celtics | -0.3% | typical outcome 23.9 against a line of 27.5; chance over: ours 47%, Pinnacle 51%; out: Luke Kornet, Keldon Johnson; listed Questionable (official report); not adjusted (+5% on the projection) | under the minimum edge | `prop|5037871|pra|under|27.5|401909456` |
+| Victor Wembanyama over 45.5 Pts & Rebs & Asts (Pinnacle -116) | San Antonio Spurs at Boston Celtics | +0.8% | typical outcome 48.6 against a line of 45.5; chance over: ours 54%, Pinnacle 50%; out: Luke Kornet, Keldon Johnson; listed Questionable (official report); not adjusted (+5% on the projection) | under the minimum edge | `prop|5104157|pra|over|45.5|401909456` |
+| Dylan Harper under 1.5 Threes Made (Pinnacle -138) | San Antonio Spurs at Boston Celtics | -0.1% | typical outcome 1 against a line of 1.5; chance over: ours 42%, Pinnacle 46%; listed Questionable (official report); not adjusted | under the minimum edge | `prop|5037871|fg3m|under|1.5|401909456` |
+| Victor Wembanyama over 30.5 Points (Pinnacle -103) | San Antonio Spurs at Boston Celtics | -0.4% | typical outcome 31.9 against a line of 30.5; chance over: ours 50%, Pinnacle 47%; out: Luke Kornet, Keldon Johnson; listed Questionable (official report); not adjusted (+5% on the projection) | under the minimum edge | `prop|5104157|pts|over|30.5|401909456` |
+| Neemias Queta over 6.5 Rebounds (Pinnacle -108) | San Antonio Spurs at Boston Celtics | -0.4% | typical outcome 7.1 against a line of 6.5; chance over: ours 52%, Pinnacle 48% | under the minimum edge | `prop|4397424|reb|over|6.5|401909456` |
 | Paul George over 3.5 Assists (Pinnacle -100) | San Antonio Spurs at Boston Celtics | -0.6% | typical outcome 4 against a line of 3.5; chance over: ours 49%, Pinnacle 47% | under the minimum edge | `prop|4251|ast|over|3.5|401909456` |
-| Stephon Castle over 30.5 Pts & Rebs & Asts (Pinnacle -101) | San Antonio Spurs at Boston Celtics | -0.8% | typical outcome 31.8 against a line of 30.5; chance over: ours 49%, Pinnacle 47%; out: Luke Kornet, Keldon Johnson (+5% on the projection) | under the minimum edge | `prop|4845367|pra|over|30.5|401909456` |
-| Dylan Harper under 4.5 Rebounds (Pinnacle -104) | San Antonio Spurs at Boston Celtics | -0.9% | typical outcome 4 against a line of 4.5; chance over: ours 50%, Pinnacle 52%; listed Questionable (official report); not adjusted | under the minimum edge | `prop|5037871|reb|under|4.5|401909456` |
-| Paul George over 3.5 Threes Made (Pinnacle +270) | San Antonio Spurs at Boston Celtics | -1.0% | typical outcome 2 against a line of 3.5; chance over: ours 26%, Pinnacle 25% | under the minimum edge | `prop|4251|fg3m|over|3.5|401909456` |
-| Paul George under 4.5 Rebounds (Pinnacle +118) | San Antonio Spurs at Boston Celtics | -1.3% | typical outcome 4 against a line of 4.5; chance over: ours 55%, Pinnacle 57% | under the minimum edge | `prop|4251|reb|under|4.5|401909456` |
-| Devin Vassell under 3.5 Rebounds (Pinnacle +118) | San Antonio Spurs at Boston Celtics | -1.4% | typical outcome 3 against a line of 3.5; chance over: ours 56%, Pinnacle 57% | under the minimum edge | `prop|4395630|reb|under|3.5|401909456` |
+| Neemias Queta over 9.5 Points (Pinnacle +105) | San Antonio Spurs at Boston Celtics | -0.6% | typical outcome 10 against a line of 9.5; chance over: ours 48%, Pinnacle 46% | under the minimum edge | `prop|4397424|pts|over|9.5|401909456` |
+| Devin Vassell under 3.5 Rebounds (Pinnacle +118) | San Antonio Spurs at Boston Celtics | -0.9% | typical outcome 3 against a line of 3.5; chance over: ours 55%, Pinnacle 57% | under the minimum edge | `prop|4395630|reb|under|3.5|401909456` |
+| Stephon Castle over 30.5 Pts & Rebs & Asts (Pinnacle +100) | San Antonio Spurs at Boston Celtics | -1.0% | typical outcome 31.1 against a line of 30.5; chance over: ours 49%, Pinnacle 47%; out: Luke Kornet, Keldon Johnson (+5% on the projection) | under the minimum edge | `prop|4845367|pra|over|30.5|401909456` |
+| Stephon Castle over 17.5 Points (Pinnacle -100) | San Antonio Spurs at Boston Celtics | -1.2% | typical outcome 18 against a line of 17.5; chance over: ours 49%, Pinnacle 47%; out: Luke Kornet, Keldon Johnson (+5% on the projection) | under the minimum edge | `prop|4845367|pts|over|17.5|401909456` |
+| Mitchell Robinson under 6.5 Rebounds (Pinnacle -102) | San Antonio Spurs at Boston Celtics | -1.3% | typical outcome 6 against a line of 6.5; chance over: ours 51%, Pinnacle 53% | under the minimum edge | `prop|4351852|reb|under|6.5|401909456` |
 
 ## News on this card (adjustments.yaml)
 
