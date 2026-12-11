@@ -13,14 +13,6 @@ adjustments:
     source: "https://www.espn.com/nba/team/injuries/_/name/sa"
     added: "2026-12-10 15:00 MT"
     news_at: "2026-12-10 10:28 MT"
-  - game: "Toronto Raptors at Milwaukee Bucks"
-    team: "Toronto Raptors"
-    market: spread
-    points: 1.0
-    reason: "RJ Barrett (hamstring) returns Thursday at Milwaukee after an eight-game absence, on a minutes limit with no range given (CBS Sports/RotoWire citing Justin Garcia of the Bucks Radio Network and Michael Grange of Sportsnet, Dec 10 6:40 PM ET). A returning starter is the measured regular-out 1.5 in reverse (research 35), cut to 1 for the minutes limit; the size of a limited return is not measured. Total not sized: the direction of a limited return on the total is not measured."
-    source: "https://www.cbssports.com/fantasy/basketball/news/raptors-rj-barrett-available-thursday/"
-    added: "2026-12-10 17:00 MT"
-    news_at: "2026-12-10 16:40 MT"
   - game: "San Antonio Spurs at Boston Celtics"
     market: total
     points: 1.0
