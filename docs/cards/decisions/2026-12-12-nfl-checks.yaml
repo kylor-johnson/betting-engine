@@ -1,24 +1,26 @@
-# CHECK verdicts for the NFL playbook, 2026-12-12, 08:15 MT scheduled run. Status and reasons only.
-# Three CHECK rows, all held: the quarterback news on these games is public and more than a day old, and nothing new says the market is wrong.
+# CHECK verdicts for the NFL playbook, 2026-12-12, 16:34 MT run (stale number at Wagerhouse). Status and reasons only.
+# Three CHECK rows, all held. Miami's starter is now settled (McCord), which is what the market already assumed.
 checks:
   - key: "401873111|side|home"
     verdict: hold
     why: >
-      Miami's starter is still undecided: Willis (groin) was listed questionable for Sunday by David Furones of the Sun Sentinel (ESPN
-      feed Dec 11 20:29 UTC), and reporting says Hafley has not chosen between Willis and McCord after splitting reps. That news is
-      about 19 hours old and the line has already come down from DraftKings' 17.5 open, so the market has it. Williams is off Chicago's
-      report (Dec 9 22:30 UTC). Nothing found that the market has wrong.
+      Ian Rapoport reported McCord will start Sunday against the Bears (ESPN feed Dec 12 21:02 UTC, 14:02 MT), and the Dolphins did
+      not activate Willis (groin) from injured reserve (ESPN feed Dec 12 22:00 UTC). McCord has started the last four games, so the
+      market already priced him: Pinnacle is 17 and DraftKings 17.5, unchanged by the news. The engine's own Miami +4.5 entry from that
+      post points the wrong way (McCord starting is not a Willis return) and should not be what makes this a pick. Nothing says the
+      market is wrong.
     source: "https://www.espn.com/nfl/team/injuries/_/name/mia"
   - key: "401873120|total|over"
     verdict: hold
     why: >
       Stafford practiced fully Wednesday (Adam Caplan, ESPN feed Dec 10 00:17 UTC) and Mac Jones has no injury designation for Sunday
-      (Matt Barrows, ESPN feed Dec 11 23:07 UTC). Both are public and more than half a day old. A search found no newer report on
-      either team's quarterback or on the weather. Nothing sourced says the total is wrong.
+      (Matt Barrows, ESPN feed Dec 11 23:07 UTC). A Saturday search found no newer report on either quarterback or the weather. Nothing
+      sourced says the total is wrong.
     source: "https://www.espn.com/nfl/team/injuries/_/name/sf"
   - key: "401873123|total|over"
     verdict: hold
     why: >
-      Rudolph and Lawrence both played all of last week's games, and neither appears on the ESPN injury feed this week. A search found
-      no Friday report naming either quarterback, so nothing new turned up. Finding nothing is a hold.
+      Rudolph played all of last week's game and the ESPN feed has nothing newer on him; Lawrence is not on the feed this week. A
+      Saturday search found only Thursday's Steelers practice report (no quarterback listed) and older-season Lawrence stories that do
+      not apply. Finding nothing is a hold.
     source: "https://www.steelers.com/news/week-14-injury-report-jaguars"

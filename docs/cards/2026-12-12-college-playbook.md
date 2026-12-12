@@ -2,7 +2,7 @@
 
 How these are made: PLAYBOOK.md. Our team points come from the College game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4). Full-game picks: tracked, not sent (issued and graded at $0; decision 0044). Props: off. Units: $25; A = 1 unit, B = half a unit; a $0 stake is tracked, not sent: do not bet it. No cap per game or on the number of bets (decision 0041); a pick Pinnacle has moved against since we first priced it is not issued.
 
-**Record:** 31-21-0, +3.86 units at the grade's size (+1.61 staked), closing-line value +0.4% win chance; 3 open.
+**Record:** 32-21-0, +4.26 units at the grade's size (+1.61 staked), closing-line value +0.4% win chance; 2 open.
 
 ## Issued (frozen at the number shown; $0 = tracked, not sent)
 
