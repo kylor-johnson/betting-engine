@@ -1,0 +1,70 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  08:15 MT scheduled run. The only new quarterback news since yesterday is Malik Willis (groin) listed questionable for Miami
+  (Sun Sentinel via the ESPN feed, Dec 11 20:29 UTC), with no starter named over McCord, plus Burrow confirmed to play and Mac
+  Jones carrying no designation. The one flagged side is the wind model's Under in Bears at Dolphins, still a Conditional, though
+  the forecast has eased since yesterday. Denver and Baltimore are no longer flagged and stay Passes.
+decisions:
+  - game: "Chicago Bears at Miami Dolphins"
+    market: total
+    side: under
+    status: Conditional
+    summary: >
+      The tested wind model's pick: Hard Rock Stadium is open-air and the forecast still has strong wind at kickoff, which the model
+      says takes points off the total; it holds only if the forecast is still that windy two hours before kickoff.
+    condition: "Forecast still at or above 15 mph two hours before kickoff."
+    reasons:
+      price: >
+        This is the wind model's pick. The sheet puts the forecast at 15.1 mph at kickoff (Open-Meteo, about 27 hours out) and takes
+        1.3 points off the total, so the numbers flag the Under on that model alone. That is down from 20.9 mph yesterday.
+      matchup: >
+        Context only. Miami's offense ranks last or near last in the league: 1.5 points a drive (#31), success rate #32, plays a game
+        #32, and a 52% red-zone touchdown rate against a league 62%. Chicago scores 2.38 points a drive. The efficiency total is
+        above the market and is not a reason.
+      situation: >
+        Open-air stadium, and the forecast is still more than a day out and has already eased. Miami has not named its starter:
+        Willis (groin) is questionable and McCord has started the last four. Both possibilities are public and priced.
+      priced_in: >
+        DraftKings opened 42.5 and is 41.5 now, with Pinnacle and Wagerhouse at 41, so the market has come down and may already
+        price part of the wind. The model's edge is on top of that, and the reason to wait is that Wagerhouse can lag Pinnacle once
+        the forecast firms up.
+      kills_it: >
+        The forecast falls below 15 mph by two hours before kickoff, or the game is moved.
+  - game: "Denver Broncos at New York Jets"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      No longer flagged. Nix played Sunday with no injury in the ESPN feed (Dec 7 02:22 UTC), and Glenn said Geno Smith stays the
+      Jets' starter (Dec 7 19:21 UTC). I found no news this week that the market has missed. A price gap with nothing behind it is not
+      a reason.
+  - game: "Tampa Bay Buccaneers at Baltimore Ravens"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      No longer flagged. Jackson is on injured reserve (ESPN feed Dec 12 14:57 UTC says only that a return later this season is not
+      ruled out) and Brissett starts; that has been known since Nov 30. Tampa Bay's injuries were public by Dec 9. There is no unpriced
+      news.
+  - game: "Los Angeles Chargers at Las Vegas Raiders"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept from Dec 8. Not flagged. Herbert played Sunday, Mendoza has no injury listed in the ESPN feed, and I found no dated news on
+      either team that the market has missed.
+  - game: "Kansas City Chiefs at Cincinnati Bengals"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Not flagged. Zac Taylor confirmed Friday that Burrow (ankle/ribs) is good to go (Kelsey Conway, ESPN feed Dec 11 17:47 UTC),
+      which agrees with a market that already assumes he plays.
+  - game: "Indianapolis Colts at Philadelphia Eagles"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept from Dec 8. Hurts being on injured reserve with Milton starting is weeks old and priced, and Steichen said Richardson stays
+      the starter (ESPN feed Dec 7 19:46 UTC). This is a price gap only.
