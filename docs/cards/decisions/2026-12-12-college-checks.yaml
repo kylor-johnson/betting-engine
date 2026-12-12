@@ -1,0 +1,35 @@
+checks:
+  - key: "401862844|total|over"
+    verdict: hold
+    why: >-
+      Searched again on game morning for Army and Navy quarterback or availability news. The SportsBettingDime tracker (updated
+      Dec 12 10:03 AM ET) lists nothing for Army or Navy, and a search found no dated 2026 quarterback update. Finding nothing is a
+      hold; the model's high total most likely misses how two option offenses shorten this game.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401932016|side|home"
+    verdict: hold
+    why: >-
+      No South Alabama or Fresno State quarterback, opt-out or portal news on the SportsBettingDime tracker as of Dec 12 10:03 AM ET.
+      Bishop Davenport's return for South Alabama was reported Dec 8, so the market has it. Nothing found that the market has wrong.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401874404|side|home"
+    verdict: hold
+    why: >-
+      North Texas starter Tayven Jackson (collarbone) still has no announced bowl status; previews through Dec 8 call his
+      availability in question, and the tracker (Dec 12 10:03 AM ET) lists nothing for North Texas or Buffalo. The doubt has been
+      public since Dec 6, so the market is pricing it. No new update. Hold.
+    source: "https://thegamehaus.com/college-football/2026-frisco-football-classic-preview/2026/12/08/"
+  - key: "401874297|side|away"
+    verdict: hold
+    why: >-
+      Texas's listed absences on the tracker (Dec 12 10:03 AM ET: Goosby, Smothers, Kanu, Black, Townsend) are season injuries the
+      market has had for weeks, and nothing new on Arch Manning beyond the earlier precautionary sling report. No Boise State entries.
+      Nothing the market has wrong, so hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401874296|total|over"
+    verdict: hold
+    why: >-
+      Tennessee's Faizon Brandon (knee) is out for the playoff game and has been public since late November; the total has sat at
+      36.5 to 37 since it opened. Iowa's tracker entries (DB Tyler Brown uncertain, RB Kamari Moulton out since October) are old news.
+      No quarterback news for Iowa. Hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
