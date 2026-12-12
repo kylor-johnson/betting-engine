@@ -210,34 +210,61 @@ def _hist_entry(r: dict) -> tuple:
     return (r["season"], st, r["implied"])
 
 
-def load_out_reports(last_season: int) -> dict[tuple, set[str]]:
-    """(season, week, team) -> players listed Out or Doubtful on that week's nflverse injury report."""
+def load_reports(last_season: int) -> dict[tuple, dict[str, tuple[str, str]]]:
+    """(season, week, team) -> {player: (game status or "", last practice: DNP, LP, FP or none)} from nflverse's
+    weekly injury reports. Everyone on the report, with or without a game status."""
     inj = [str(p) for y in range(FIRST_SEASON, last_season + 1) if (p := injuries_file(y, y == last_season)) is not None]
     if not inj:
         return {}
-    out: dict[tuple, set[str]] = defaultdict(set)
-    for gid, season, week, team in duckdb.connect().execute(f"""
-        SELECT gsis_id, CAST(season AS INTEGER), CAST(week AS INTEGER), team FROM read_parquet({inj!r}, union_by_name=true)
-        WHERE report_status IN ('Out', 'Doubtful') AND gsis_id IS NOT NULL""").fetchall():
-        out[(season, week, team)].add(gid)
+    out: dict[tuple, dict] = defaultdict(dict)
+    for gid, season, week, team, status, practice in duckdb.connect().execute(f"""
+        SELECT gsis_id, CAST(season AS INTEGER), CAST(week AS INTEGER), team, report_status, practice_status
+        FROM read_parquet({inj!r}, union_by_name=true) WHERE gsis_id IS NOT NULL""").fetchall():
+        out[(season, week, team)][gid] = (status or "", props_news.PRACTICE.get(practice, "none"))
     return out
 
 
-def history_projections(rows: list[dict], out_reports: dict | None = None) -> list[dict]:
+def miss_rates(q_counts: dict, before: int) -> dict[str, float]:
+    """Share of Questionable regulars who then did not play, by last practice, in seasons before `before`
+    (needs 30 of a kind; otherwise that kind counts as playing)."""
+    rates = {}
+    for b in ("DNP", "LP", "FP", "none"):
+        n = sum(v[0] for (s, k), v in q_counts.items() if k == b and s < before)
+        m = sum(v[1] for (s, k), v in q_counts.items() if k == b and s < before)
+        rates[b] = round(m / n, 3) if n >= 30 else 0.0
+    return rates
+
+
+def history_projections(rows: list[dict], reports: dict | None = None, q_counts: dict | None = None) -> list[dict]:
     """For every player-game: weighted averages under each decay and the injury/role news it had (no look-ahead:
-    only games before it, plus who was missing from this game, which the inactive list shows before kickoff)."""
+    only games before it, plus who was missing from this game, which the inactive list shows before kickoff).
+    A missing regular counts as out only if he was on that week's injury report (decision 0060). `q_counts`, if given,
+    is filled with (season, last practice) -> [Questionable regulars, how many did not play]."""
     hist: dict[str, list[tuple]] = defaultdict(list)
     teams = props_news.TeamState()
+    positions: dict[str, str] = {}
     out = []
     for _, grp in groupby(rows, key=lambda r: (r["game_id"], r["team"])):
         grp = list(grp)
         team, season = grp[0]["team"], grp[0]["season"]
         played = {r["player_id"] for r in grp}
+        for r in grp:
+            positions[r["player_id"]] = r["position"]
         regs = teams.regulars(team)
-        reported = (out_reports or {}).get((season, grp[0]["week"], team), set())
-        boost, _ = props_news.vacated(regs, (regs - played) | (regs & reported), hist, season)
+        rep_ = (reports or {}).get((season, grp[0]["week"], team), {})
+        gone = ((regs - played) & set(rep_)) | {p for p in regs if rep_.get(p, ("",))[0] in ("Out", "Doubtful")}
+        if q_counts is not None:
+            for p in regs:
+                if rep_.get(p, ("",))[0] == "Questionable":
+                    c = q_counts.setdefault((season, rep_[p][1]), [0, 0])
+                    c[0] += 1
+                    c[1] += p not in played
+        boosts = {g: props_news.vacated(regs, gone, hist, season, positions, g)[0]
+                  for g in {props_news.GROUP.get(r["position"]) for r in grp} if g}
+        none = {u: 0.0 for u in props_news.SHARE_KEY}
         for r in grp:
             h = hist[r["player_id"]]
+            boost = boosts.get(props_news.GROUP.get(r["position"]), none)
             rec = {"row": r, "by_decay": {},
                    "news": props_news.features(r["player_id"], hist, season, boost, bool(r.get("questionable")))}
             for d in DECAYS + (1.0,):          # 1.0 = plain average, the comparison baseline only
@@ -327,7 +354,7 @@ def backtest(first_test: int = 2023, last: int | None = None) -> dict:
     Lines for the probability check come from the base model's median, so all three face the same lines."""
     last = last or datetime.now().year
     rows = load_rows(last)
-    recs = history_projections(rows, load_out_reports(last))
+    recs = history_projections(rows, load_reports(last))
     report = {}
     for stat in STATS:
         kind = KIND[stat]
@@ -439,9 +466,17 @@ class Model:
 
     def __init__(self, season: int):
         rows = load_rows(season)
-        recs = history_projections(rows, load_out_reports(season))
+        reports = load_reports(season)
+        q_counts: dict = {}
+        recs = history_projections(rows, reports, q_counts)
         train = [r for r in recs if FIRST_SEASON < r["row"]["season"] < season]
         self.season = season
+        self.miss = miss_rates(q_counts, season)
+        # this season's latest practice report per player (nflverse, refreshed every 12 hours)
+        self.practice: dict[str, str] = {}
+        for (s_, w_, _), d in sorted(reports.items(), key=lambda kv: kv[0][1]):
+            if s_ == season:
+                self.practice.update({p: v[1] for p, v in d.items()})
         self.params, self.dists, self.news_params = {}, {}, {}
         for stat in STATS:
             d, a = fit_stat(train, stat)
@@ -456,12 +491,14 @@ class Model:
         self.teams = props_news.TeamState()
         self.players: dict[tuple[str, str], str] = {}     # (normalized name, team) -> player_id
         self.names: dict[str, str] = {}
+        self.positions: dict[str, str] = {}
         self.last_week: dict[str, tuple] = {}
         for _, grp in groupby(rows, key=lambda r: (r["game_id"], r["team"])):
             grp = list(grp)
             for r in grp:
                 self.hist[r["player_id"]].append(_hist_entry(r))
                 self.names[r["player_id"]] = r["name"]
+                self.positions[r["player_id"]] = r["position"]
                 if r["season"] == season:
                     self.players[(norm_name(r["name"]), r["team"])] = r["player_id"]
                     self.last_week[r["player_id"]] = (r["week"], r["team"], r["name"])
@@ -473,10 +510,19 @@ class Model:
         hits = [pid for t in teams if (pid := self.players.get((n, t)))]
         return hits[0] if len(hits) == 1 else None
 
-    def team_out(self, team: str, injuries: "Injuries | None") -> set[str]:
+    def team_out(self, team: str, injuries: "Injuries | None") -> dict[str, float]:
+        """{regular: chance he misses}: 1 for Out, Doubtful, IR or suspended; a Questionable teammate at earlier
+        seasons' miss rate for his last practice (decision 0060)."""
         if injuries is None:
-            return set()
-        return {p for p in self.teams.regulars(team) if injuries.of(self.names.get(p, ""), team) in props_news.OUT_STATUSES}
+            return {}
+        out = {}
+        for p in self.teams.regulars(team):
+            st = injuries.of(self.names.get(p, ""), team)
+            if st in props_news.OUT_STATUSES:
+                out[p] = 1.0
+            elif st == "Questionable" and self.miss.get(self.practice.get(p, "none"), 0.0) > 0:
+                out[p] = self.miss[self.practice.get(p, "none")]
+        return out
 
     def price(self, pid: str, stat: str, line: float, implied: float, injuries: "Injuries | None" = None) -> dict | None:
         d, a = self.params[stat]
@@ -491,14 +537,19 @@ class Model:
         if own in props_news.OUT_STATUSES:
             return {"skip": f"{self.names.get(pid)} is listed {own}"}
         out = self.team_out(team, injuries)
-        boost, named = props_news.vacated(self.teams.regulars(team), out, self.hist, self.season)
+        group = props_news.GROUP.get(self.positions.get(pid))
+        if group:
+            boost, named = props_news.vacated(self.teams.regulars(team), out, self.hist, self.season, self.positions, group)
+        else:
+            boost, named = {u: 0.0 for u in props_news.SHARE_KEY}, []
         news = props_news.features(pid, self.hist, self.season, boost, own == "Questionable")
         npar = self.news_params[stat]
         base = avg[stat] * (implied / avg_imp if avg_imp > 0 else 1.0) ** a
         proj = base * props_news.factor(news, stat, npar)
         ls, rs = props_news.long_share(self.hist[pid], self.season), props_news.recent_share(self.hist[pid])
         u = props_news.USAGE_OF.get(stat)
-        note = props_news.describe(news, stat, npar, [self.names.get(p, p) for p, _ in named],
+        note = props_news.describe(news, stat, npar, [self.names.get(p, p) + ("" if m >= 1 else
+                                   f" (Questionable, {self.practice.get(p, 'none')}; {m:.0%} of such players sit)") for p, _, m in named],
                                    rs[props_news.SHARE_KEY[u]] if u and rs else None, ls[props_news.SHARE_KEY[u]] if u and ls else None)
         dist = self.dists[stat]
         return {"projection": round(proj, 2), "base_projection": round(base, 2), "median": dist.median(proj),
@@ -772,8 +823,9 @@ def write_sheet(rows: list[dict], sc: dict, pc: dict, model, now: datetime, spor
     edge = pc.get("edge", 0.05)
     kinds = kinds or KIND
     about = about or ("These are not bets. The model projects each player from his recent games and his team's expected points "
-           f"(stats through week {model.through_week}), with today's injury report and reporter news: teammates listed Out or Doubtful "
-           "hand their share to the rest, a role that changed in the last two games counts, and Questionable players are "
+           f"(stats through week {model.through_week}), with today's injury report and reporter news: teammates at his position listed Out or Doubtful "
+           "hand their share to the rest of the position (a Questionable teammate counts at the share of such players who sat, "
+           "by his last practice), a role that changed in the last two games counts, and Questionable players are "
            "trimmed. Players listed Out or Doubtful themselves are not priced. It still cannot see a coach's plan, a "
            "new signing or late inactives, so a big disagreement can still be news it missed. "
            "Every prop is graded after the game to find out whether the model knows anything Pinnacle does not.")

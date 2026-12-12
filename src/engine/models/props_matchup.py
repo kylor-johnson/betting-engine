@@ -111,7 +111,7 @@ def factors(last: int) -> tuple[dict, State]:
 def fit(last: int) -> dict:
     fac, _ = factors(last)
     rows = props.load_rows(last)
-    recs = props.history_projections(rows, props.load_out_reports(last))
+    recs = props.history_projections(rows, props.load_reports(last))
     res = {}
     for stat, kind in STATS.items():
         train = [r for r in recs if props.FIRST_SEASON < r["row"]["season"] <= 2022]

@@ -87,8 +87,49 @@ def test_vacated_counts_only_real_roles_that_are_out():
     boost, named = props_news.vacated(regs, {"star", "scrub"}, hist, 2026)
     # the scrub (6%) does not count as vacated; the star's 30% goes to the 35% still playing
     assert boost["t"] == pytest.approx(0.30 / (0.20 + 0.15))
-    assert [p for p, _ in named] == ["star"]
+    assert [p for p, _, _ in named] == ["star"]
     assert props_news.vacated(regs, set(), hist, 2026)[0]["t"] == 0.0
+
+
+def test_a_backs_carries_go_to_the_backs_at_his_recent_size_and_a_questionable_teammate_counts_in_part():
+    """Decision 0060 (research 39): same position group, the larger of season-long and last-two-games share, and a
+    Questionable teammate counted at the share of such players who sat (Seth McGowan, Dec 2026: DNP, Questionable)."""
+    hist = {"rb1": [_h(2026, 0.05, 0.60)] * 8,
+            "rb2": [_h(2026, 0.02, 0.05)] * 6 + [_h(2026, 0.02, 0.30)] * 2,      # a backup whose role grew
+            "qb": [_h(2026, 0.0, 0.10)] * 8, "wr": [_h(2026, 0.25, 0.02)] * 8}
+    regs = set(hist)
+    pos = {"rb1": "RB", "rb2": "RB", "qb": "QB", "wr": "WR"}
+    boost, named = props_news.vacated(regs, {"rb2"}, hist, 2026, pos, "RB")
+    assert boost["c"] == pytest.approx(0.30 / 0.60)        # his recent 30%, shared only with the other back (the QB's runs don't count)
+    assert props_news.vacated(regs, {"rb2"}, hist, 2026)[0]["c"] < boost["c"]     # the old team-wide rule dilutes it
+    part, named = props_news.vacated(regs, {"rb2": 0.58}, hist, 2026, pos, "RB")
+    assert part["c"] == pytest.approx(0.30 * 0.58 / (0.90 - 0.30 * 0.58))
+    assert named[0][0] == "rb2" and named[0][2] == 0.58
+    assert props_news.vacated(regs, {"rb2"}, hist, 2026, pos, "WR")[0]["c"] == 0.0     # receivers get nothing from a back
+
+
+def test_history_counts_only_reported_absences_and_measures_questionable_miss_rates():
+    from engine.models import props
+    rows, wk = [], 0
+    def game(week, players):
+        tc = sum(c for _, _, c in players)
+        for pid, pos_, car in players:
+            rows.append({"player_id": pid, "position": pos_, "season": 2025, "week": week, "game_id": f"g{week}", "team": "IND",
+                         "implied": 22.0, "carries": car, "targets": 0, "questionable": False, "team_carries": tc, "team_targets": 0,
+                         **{k: 0.0 for k in props.STATS if k != "carries"}, **{u: 0 for u in props.USAGE if u not in ("carries", "targets")}})
+    for w in range(1, 4):
+        game(w, [("rb1", "RB", 15), ("rb2", "RB", 8)])
+    game(4, [("rb1", "RB", 22)])            # rb2 missing, on the report (Questionable, did not practice)
+    game(5, [("rb1", "RB", 15), ("rb2", "RB", 8)])
+    game(6, [("rb1", "RB", 22)])            # rb2 missing, NOT on the report: a healthy scratch moves nothing
+    reports = {(2025, 4, "IND"): {"rb2": ("Questionable", "DNP")}}
+    q = {}
+    recs = props.history_projections(rows, reports, q)
+    by = {(r["row"]["week"], r["row"]["player_id"]): r["news"]["B"]["c"] for r in recs}
+    assert by[(4, "rb1")] > 0 and by[(6, "rb1")] == 0.0
+    assert q == {(2025, "DNP"): [1, 1]}
+    assert props.miss_rates({(2024, "DNP"): [40, 23]}, 2025)["DNP"] == pytest.approx(0.575)
+    assert props.miss_rates({(2024, "DNP"): [10, 9]}, 2025)["DNP"] == 0.0      # too few to measure
 
 
 def test_role_ratio_and_factor():

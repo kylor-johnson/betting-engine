@@ -25,7 +25,7 @@ def _margin(r: dict) -> float:
 
 def fit(last_season: int) -> dict:
     rows = props.load_rows(last_season)
-    recs = props.history_projections(rows, props.load_out_reports(last_season))
+    recs = props.history_projections(rows, props.load_reports(last_season))
     out = {}
     for stat in props.STATS:
         train = [r for r in recs if props.FIRST_SEASON < r["row"]["season"] <= TRAIN_LAST]
