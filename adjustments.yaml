@@ -21,6 +21,21 @@ adjustments:
     source: "https://www.espn.com/nba/team/injuries/_/name/por"
     added: "2026-12-12 08:04 MT"
     news_at: "2026-12-11 18:18 MT"
+  - game: "Golden State Warriors at Cleveland Cavaliers"
+    team: "Golden State Warriors"
+    market: spread
+    points: -1.5
+    reason: "Draymond Green (shoulder) listed as out for Saturday's game in Cleveland (ESPN NBA injury feed, Dec 12 10:43 MT); he was questionable on Dec 11. Starting forward, a regular, not star class: measured regular-out 1.5 (research 35)."
+    source: "https://www.espn.com/nba/team/injuries/_/name/gs"
+    added: "2026-12-12 12:33 MT"
+    news_at: "2026-12-12 10:43 MT"
+  - game: "Golden State Warriors at Cleveland Cavaliers"
+    market: total
+    points: 1.0
+    reason: "Draymond Green (shoulder) listed as out Saturday (ESPN NBA injury feed, Dec 12 10:43 MT). A regular, not a star, out: about +1 on the total (research 35)."
+    source: "https://www.espn.com/nba/team/injuries/_/name/gs"
+    added: "2026-12-12 12:33 MT"
+    news_at: "2026-12-12 10:43 MT"
   - game: "Atlanta Hawks at Portland Trail Blazers"
     market: total
     points: 1.0

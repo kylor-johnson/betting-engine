@@ -1,13 +1,13 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Sat Dec 12, 8:03 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Sat Dec 12, 12:33 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
 | **Model** (every staked pick, at the stake and number sent) | 78 sent, 76 graded | 38-38-0 | -1.53u (−$54.50) | 40.5 units ($1,250.00) recommended in all; luck range ±8.70u (±$280.74) |
-| **Model, tracked, not sent** (no money; graded at the stake they would carry) | 44 issued, 34 graded | 24-10-0 | +5.35u (+$114.39) | not sent: tracked lanes, holds, a stop |
+| **Model, tracked, not sent** (no money; graded at the stake they would carry) | 46 issued, 34 graded | 24-10-0 | +5.35u (+$114.39) | not sent: tracked lanes, holds, a stop |
 | **You, on the model's picks** | 90 | 38-36 | −$34.20 | followed 65 of 78 picks |
 | **You, your own bets** | 129 | 75-50 | +$177.93 | not on the model's list |
 | **You, everything** | 227 (22 open) | 115-88 | +$138.23 | the account's own grading |

@@ -1,7 +1,18 @@
-slate_note: "Eight games tonight; the numbers flag one side, Charlotte +1 at Washington. A stale number started this run: Wagerhouse has Washington laying 1 while Pinnacle and DraftKings have Washington getting 1.5, and DraftKings opened there too. I found no news from the last few hours on either team in the injury feed or on the web: Charlotte's last item is Kon Knueppel still without a timetable (Dec 10 15:44 MT), and Washington's is older, so nothing explains a move. Starters newly ruled out elsewhere: Jaylen Brown for Philadelphia (Dec 11 15:06 MT, AllPHLY.com) and Jrue Holiday for Portland (Dec 11 18:18 MT). Both are entered and both show as already priced. Luke Kennard is doubtful for Phoenix (Dec 12 07:46 MT)."
+slate_note: "Eight games tonight; the numbers flag Charlotte at a pick'em in Washington and Cleveland -3 against Golden State. This stale-number run found two new items in the injury feed: Deandre Ayton questionable with illness for Washington (Dec 12 10:33 MT) and Draymond Green moved from questionable to out for Golden State (Dec 12 10:43 MT). Pinnacle's total in Golden State at Cleveland rose about 2 points after the Green news, but its spread has stayed at Cleveland -3. Nothing new explains the Charlotte gap: Pinnacle moved slightly toward Washington, the opposite of what an Ayton scare would do."
 decisions:
   - game: "Charlotte Hornets at Washington Wizards"
     market: spread
     side: away
     status: Pass
-    why_pass: "The gap is Wagerhouse sitting off a market that has not moved: Pinnacle and DraftKings both have Washington +1.5, and DraftKings opened at +1.5. I looked for news on either team in the last day (injury feed, web search) and found none: Knueppel's no-timetable update is from Dec 10 and nothing on Washington is newer. A price gap with no timestamped news behind it is not a reason, so this stays a $0 Pass. The Wagerhouse-trailing-Pinnacle test lane already tracks it."
+    why_pass: "Wagerhouse has come down to a pick'em, and Pinnacle has Washington getting about a point, so the gap is smaller than this morning but still has no news behind it. The only new item is Deandre Ayton questionable with illness (Dec 12 10:33 MT), and Pinnacle moved toward Washington after it, not toward Charlotte. An unresolved questionable is a status every book will move on, so waiting on it is not useful. With no timestamped news explaining a price gap, this stays a $0 Pass, and the Wagerhouse-trailing-Pinnacle test lane tracks it."
+  - game: "Golden State Warriors at Cleveland Cavaliers"
+    market: spread
+    side: home
+    status: Bet
+    summary: "Draymond Green was ruled out for Golden State late this morning, Pinnacle's total moved for it, but its spread has not, so Cleveland has not been priced for the missing starter."
+    reasons:
+      price: "Pinnacle and Wagerhouse are both still on Cleveland -3, the same number as before the Green news at 10:43 MT; only our news entry moves the fair line."
+      matchup: "Context only: Golden State is already without Jimmy Butler, Moses Moody and Kristaps Porzingis, with Charles Bassey questionable and De'Anthony Melton probable."
+      situation: "Green went from questionable on Dec 11 to listed out on Dec 12 10:43 MT (ESPN injury feed), so he is a starting forward out tonight, not a guess."
+      priced_in: "The spread was -3 with Green questionable and is -3 now; DraftKings even moved from -3.5 toward Golden State. So the side number assumed a real chance he plays. A regular out is about 1.5 points (research 35), and the total's 2-point rise shows the market saw the news but the spread did not move for it."
+      kills_it: "Pinnacle moving Cleveland to -4 or more before the bet (the news is then priced), or a Cleveland starter being ruled out."
