@@ -8,7 +8,6 @@ How these are made: PLAYBOOK.md. Our team points come from the College game-scri
 
 | Pick | Game | Grade | Stake | Don't bet past | Start (MT) | Why |
 |---|---|---|---|---|---|---|
-| Navy team total over 20.5 (-125) | Navy at Army | B | tracked, not sent | Navy team total over 21 | Sat 1:00 PM | our handicap Navy 26.9, Army 30.4 (market Navy 21.2, Army 18.2). Blended at the playbook weight, our team total number is 23.4 against Wagerhouse's 20.5; win chance 60.0% against 55.6% needed. |
 | Florida Atlantic +3 (-110) | Connecticut at Florida Atlantic | B | tracked, not sent | Florida Atlantic +3 | Fri 9:00 AM | our handicap Connecticut 30.2, Florida Atlantic 33.3 (market Connecticut 34.1, Florida Atlantic 31.5). Blended at the playbook weight, our side number is 1.2 against Wagerhouse's 3; win chance 57.8% against 52.4% needed. |
 | Over 43.5 (-110) | Indiana at BYU | B | tracked, not sent | Over 44 | Fri 6:00 PM | our handicap Indiana 24.8, BYU 24.8 (market Indiana 21.2, BYU 22.7). Blended at the playbook weight, our total number is 45.9 against Wagerhouse's 43.5; win chance 56.2% against 52.4% needed. |
 
@@ -22,7 +21,7 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | South Alabama +4 (-110) | Fresno St at South Alabama | +7.9% | 2.1 / 4.0 / -3.8 | CHECK held: No South Alabama or Fresno State quarterback, opt-out or portal news on the SportsBettingDime tracker as of Dec 12 10:03 AM ET. Bishop Davenport's return for South Alabama was reported Dec 8, so the market has it. Nothing found that the market has wrong. | `401932016|side|home` |
 | Boise St +20 (-110) | Boise St at Texas | +7.3% | -15.5 / -20.4 / -0.9 | CHECK held: Texas's listed absences on the tracker (Dec 12 10:03 AM ET: Goosby, Smothers, Kanu, Black, Townsend) are season injuries the market has had for weeks, and nothing new on Arch Manning beyond the earlier precautionary sling report. No Boise State entries. Nothing the market has wrong, so hold. | `401874297|side|away` |
 | Over 37 (-110) | Iowa at Tennessee | +6.6% | 39.5 / 36.7 / 44.8 | CHECK held: Tennessee's Faizon Brandon (knee) is out for the playoff game and has been public since late November; the total has sat at 36.5 to 37 since it opened. Iowa's tracker entries (DB Tyler Brown uncertain, RB Kamari Moulton out since October) are old news. No quarterback news for Iowa. Hold. | `401874296|total|over` |
-| Under 64.5 (-110) | Texas Tech at Miami Florida | +2.5% | 62.4 / 64.7 / 58.0 | under the minimum edge | `401874298|total|under` |
+| Over 44 (-110) | Indiana at BYU | +2.7% | 45.9 / 43.9 / 49.6 | under the minimum edge | `401874295|total|over` |
 
 ## News on this card (adjustments.yaml)
 
@@ -32,11 +31,6 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
-| Wagerhouse trailing Pinnacle | Army pick (Navy at Army) | -110 | Wagerhouse -0, Pinnacle -1 (home spread) |
-| Wagerhouse trailing Pinnacle | Navy pick (Navy at Army) | -110 | Wagerhouse -0, Pinnacle +1 (home spread) |
-| Wagerhouse trailing Pinnacle | Over 38 (Navy at Army) | -110 | Wagerhouse 38, Pinnacle 39 |
-| College team totals, level corrected | Navy team total over 18.5 (Navy at Army) | -155 | ours 22.9 (script 26.5 -0.4 level) against the market 20.7, +4.7% |
-| Wagerhouse trailing Pinnacle | Under 40 (Navy at Army) | -110 | Wagerhouse 40, Pinnacle 39 |
 | Wagerhouse trailing Pinnacle | Buffalo +12 (North Texas at Buffalo) | -110 | Wagerhouse +12, Pinnacle +11 (home spread) |
 | Wagerhouse trailing Pinnacle | Fresno St -5.5 (Fresno St at South Alabama) | -110 | Wagerhouse +5.5, Pinnacle +6.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Indiana +2 (Indiana at BYU) | -110 | Wagerhouse -2, Pinnacle -1 (home spread) |
