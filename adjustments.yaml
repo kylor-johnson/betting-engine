@@ -5,18 +5,26 @@
 # `game` and `team` must be written exactly as Wagerhouse names them ("Away at Home"); `uv run engine news` lists any entry that matches
 # no game. Sizes per sport: ops/agent_prompt_<sport>.md. Remove an entry once the game is played.
 adjustments:
-  - game: "San Antonio Spurs at Boston Celtics"
-    team: "San Antonio Spurs"
+  - game: "Orlando Magic at Philadelphia 76ers"
+    team: "Philadelphia 76ers"
     market: spread
     points: -1.5
-    reason: "Tobias Harris (calf) ruled out for Friday's NBA Cup final against Boston (ESPN NBA injury feed, Dec 10 10:28 MT). Sized at the measured regular-out 1.5 (research 35). Keldon Johnson (hamstring, out a few weeks, Shams Charania, Dec 10 09:22 MT) is also out but I could not verify his minutes, so he is not sized. Wembanyama is questionable and not included."
-    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
-    added: "2026-12-10 15:00 MT"
-    news_at: "2026-12-10 10:28 MT"
-  - game: "San Antonio Spurs at Boston Celtics"
+    reason: "Jaylen Brown (hamstring) won't play Saturday against Orlando, Kyle Neubeck of AllPHLY.com (ESPN NBA injury feed, Dec 11 15:06 MT). Starter well above 25 minutes; sized at the measured regular-out 1.5 (research 35), not the star tier. No total entry: a high-usage scorer out does not fit the role-player +1 rule and he is not star class."
+    source: "https://www.espn.com/nba/team/injuries/_/name/phi"
+    added: "2026-12-12 08:04 MT"
+    news_at: "2026-12-11 15:06 MT"
+  - game: "Atlanta Hawks at Portland Trail Blazers"
+    team: "Portland Trail Blazers"
+    market: spread
+    points: -1.5
+    reason: "Jrue Holiday (shoulder) won't play Saturday against Atlanta (ESPN NBA injury feed, Dec 11 18:18 MT). Starting guard; measured regular-out 1.5 (research 35). Damian Lillard is doubtful, not ruled out, and is not included."
+    source: "https://www.espn.com/nba/team/injuries/_/name/por"
+    added: "2026-12-12 08:04 MT"
+    news_at: "2026-12-11 18:18 MT"
+  - game: "Atlanta Hawks at Portland Trail Blazers"
     market: total
     points: 1.0
-    reason: "Tobias Harris (calf) ruled out Friday (ESPN NBA injury feed, Dec 10 10:28 MT). A regular, not a star, out: about +1 on the total (research 35). Wembanyama (questionable) not included."
-    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
-    added: "2026-12-10 15:00 MT"
-    news_at: "2026-12-10 10:28 MT"
+    reason: "Jrue Holiday (shoulder) ruled out Saturday (ESPN NBA injury feed, Dec 11 18:18 MT). A regular, not a star, out: about +1 on the total (research 35). Lillard (doubtful) not included."
+    source: "https://www.espn.com/nba/team/injuries/_/name/por"
+    added: "2026-12-12 08:04 MT"
+    news_at: "2026-12-11 18:18 MT"

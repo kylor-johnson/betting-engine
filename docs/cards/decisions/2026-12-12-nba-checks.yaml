@@ -1,0 +1,9 @@
+checks:
+  - key: "401910093|team_total|home_under"
+    verdict: hold
+    why: "I checked Cleveland and Golden State availability. Cleveland has only Craig Porter Jr. and Meleek Thomas questionable with illness (Dec 11 12:47-12:49 MT), both fringe guards. Golden State has Draymond Green, De'Anthony Melton and Charles Bassey questionable (Dec 11 11:33-11:39 MT), and Butler, Moody and Porzingis out. Questionable Golden State defenders, if anything, support Cleveland scoring, and the game total has stayed in the 232s from a 234.5 open. I found nothing the market has wrong; the model's low Cleveland number looks like noise."
+    source: "https://www.espn.com/nba/team/injuries/_/name/cle"
+  - key: "401910095|total|over"
+    verdict: hold
+    why: "The total fell from a DraftKings open of 219.5 to 215.5-216, and the news explains it. LaMelo Ball will stay out Saturday (Dane Moore, Dec 11 16:40 MT), Anthony Edwards is out after knee surgery, Jaylen Clark and Joan Beringer are questionable, and Luke Kennard is doubtful for Phoenix (Dec 12 07:46 MT). The market has moved for absences the box-score model does not weight, so there is no positive reason to say the over is mispriced."
+    source: "https://www.espn.com/nba/team/injuries/_/name/min"

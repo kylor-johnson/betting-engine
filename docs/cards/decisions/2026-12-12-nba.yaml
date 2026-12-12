@@ -1,0 +1,7 @@
+slate_note: "Eight games tonight; the numbers flag one side, Charlotte +1 at Washington. A stale number started this run: Wagerhouse has Washington laying 1 while Pinnacle and DraftKings have Washington getting 1.5, and DraftKings opened there too. I found no news from the last few hours on either team in the injury feed or on the web: Charlotte's last item is Kon Knueppel still without a timetable (Dec 10 15:44 MT), and Washington's is older, so nothing explains a move. Starters newly ruled out elsewhere: Jaylen Brown for Philadelphia (Dec 11 15:06 MT, AllPHLY.com) and Jrue Holiday for Portland (Dec 11 18:18 MT). Both are entered and both show as already priced. Luke Kennard is doubtful for Phoenix (Dec 12 07:46 MT)."
+decisions:
+  - game: "Charlotte Hornets at Washington Wizards"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: "The gap is Wagerhouse sitting off a market that has not moved: Pinnacle and DraftKings both have Washington +1.5, and DraftKings opened at +1.5. I looked for news on either team in the last day (injury feed, web search) and found none: Knueppel's no-timetable update is from Dec 10 and nothing on Washington is newer. A price gap with no timestamped news behind it is not a reason, so this stays a $0 Pass. The Wagerhouse-trailing-Pinnacle test lane already tracks it."
