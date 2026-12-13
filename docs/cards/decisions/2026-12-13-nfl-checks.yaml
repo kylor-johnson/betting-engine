@@ -1,0 +1,24 @@
+# CHECK verdicts for the NFL playbook, 2026-12-13, 08:15 MT scheduled run. Status and reasons only.
+# Three CHECK rows, all held. The only new quarterback news since yesterday is Stafford playing through an elbow sprain.
+checks:
+  - key: "401873111|team_total|home_over"
+    verdict: hold
+    why: >
+      Checked Miami's quarterback and the Sunday-morning feed. McCord starts (Rapoport, ESPN feed Dec 12 21:02 UTC) and Willis was not
+      activated from injured reserve (ESPN feed Dec 12 22:00 UTC); McCord has started four straight, so the market has priced him. No
+      inactives were posted yet when searched. Nothing sourced says Miami's team total is too low; finding nothing is a hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/mia"
+  - key: "401873120|team_total|away_over"
+    verdict: hold
+    why: >
+      The market knows something the model does not: Ian Rapoport reported Stafford has been playing through a UCL sprain in his
+      throwing elbow, with no Week 14 designation (ESPN feed Dec 13 12:31 UTC, 05:31 MT). The model only knows he is the usual starter,
+      so a lower Rams number than ours fits that news. A search found no independent page with more detail; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/lar"
+  - key: "401873123|total|over"
+    verdict: hold
+    why: >
+      Kept from yesterday and rechecked. Rudolph has nothing newer on the ESPN feed and Lawrence is not listed. The Steelers' Thursday
+      report has no quarterback; it lists Dowdle (concussion, limited) and two tight ends who did not practice. Nothing says the total
+      is wrong; finding nothing is a hold.
+    source: "https://www.steelers.com/news/week-14-injury-report-jaguars"

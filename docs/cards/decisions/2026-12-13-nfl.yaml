@@ -1,0 +1,67 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  08:15 MT scheduled run. The slate sheet flags no side today. The only new quarterback news is Rapoport's report that Stafford is
+  playing through a UCL sprain in his throwing elbow with no designation (ESPN feed Dec 13 05:31 MT); Falcons elevated Daniel Jones to
+  back up Dalton (Dec 12). No starter is newly out, so no adjustment was added; the earlier Passes below are kept.
+decisions:
+  - game: "Los Angeles Chargers at Las Vegas Raiders"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept from yesterday and no longer flagged. A price gap with no news behind it: Herbert and Mendoza carry no listing and the
+      Thursday report items (Bowers, Crosby) are public. Nothing new on Sunday morning.
+  - game: "Buffalo Bills at Green Bay Packers"
+    market: total
+    side: under
+    status: Pass
+    why_pass: >
+      Kept from yesterday and no longer flagged. Jacobs being questionable is public and more than a day old; Allen and Love have no
+      listing. Nothing new explains the line.
+  - game: "Chicago Bears at Miami Dolphins"
+    market: total
+    side: under
+    status: Pass
+    why_pass: >
+      Kept from yesterday. The wind condition failed (forecast below it) and the sheet does not flag the Under. McCord starting is not
+      new to the market.
+  - game: "Chicago Bears at Miami Dolphins"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Not flagged. McCord starting and Willis staying on injured reserve is what the line already assumed (McCord has started four
+      straight). The engine's Miami quarterback entry from that post is marked priced and counts for nothing.
+  - game: "Denver Broncos at New York Jets"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept. Not flagged. Nix has no injury on the ESPN feed and Glenn said Geno Smith stays the starter (Dec 7). No unpriced news.
+  - game: "Tampa Bay Buccaneers at Baltimore Ravens"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept. Not flagged. Jackson is on injured reserve and Brissett starts, known since Nov 30. No unpriced news.
+  - game: "Kansas City Chiefs at Cincinnati Bengals"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept. Not flagged. Taylor confirmed Burrow is good to go (ESPN feed Dec 11 17:47 UTC), which the market already assumes.
+  - game: "Indianapolis Colts at Philadelphia Eagles"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Kept. Hurts on injured reserve with Milton starting is weeks old and priced, and Steichen said Richardson stays the starter
+      (ESPN feed Dec 7). A price gap only.
+  - game: "Los Angeles Rams at San Francisco 49ers"
+    market: total
+    side: over
+    status: Pass
+    why_pass: >
+      Not flagged. Stafford is playing through an elbow UCL sprain with no designation (Rapoport, ESPN feed Dec 13 05:31 MT) and Mac
+      Jones has no designation (Dec 11). If anything that news argues against an Over; no reason the market is wrong.
