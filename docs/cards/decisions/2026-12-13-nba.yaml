@@ -1,4 +1,4 @@
-slate_note: "Six NBA games today. This run was started by Payton Pritchard (personal) going to Out on the official report, published 08:25 MT Dec 13 (ESPN NBA injury feed; his ESPN player page shows OUT); he averages 28.3 minutes, a regular. Pinnacle has not moved the Boston spread since then (the total has gone up), so the entry counts and flags Brooklyn; the earlier Duren, Powell and Fox entries still count for nothing because no Pinnacle line was stored before that news. The two Luke Kornet prop CHECK rows stay held: Wembanyama is still questionable with no newer report."
+slate_note: "Three NBA games are left. This run was started by a relay item saying Fred VanVleet will not play, but I could not find it published anywhere: Houston has nobody on the official report or ESPN's feed, and pregame previews list him starting, so no entry. The other triggers (Celtics, Raptors, Magic) are for games already under way. New: Keegan Murray (Kings, 31.8 minutes) went from questionable to out at 14:29 MT (ESPN feed). Pinnacle had already moved Sacramento a point from DraftKings' 3.5 open while he was questionable, so I added only the total entry and passed the spread. Wembanyama is still questionable, so both Kornet prop CHECK rows stay held."
 decisions:
   - game: "Boston Celtics at Brooklyn Nets"
     market: spread
@@ -11,3 +11,8 @@ decisions:
       situation: "Pritchard (personal) listed Out on the official NBA injury report, Dec 13 08:25 MT, via the ESPN feed. He has played 26 to 35 minutes in each of his last 10 games (ESPN game log). Paul George and Neemias Queta are questionable for rest, unresolved."
       priced_in: "The spread is the same number it opened at Saturday and was at before the 08:25 MT report, so it looks to assume Pritchard plays. A regular out is worth about 1.5 points on average (research 35). Pinnacle's total has moved up since the news, which is how a role player being out usually moves a total, so Pinnacle may have part of this priced in some other way. That is the main doubt."
       kills_it: "Pinnacle had already shaded Boston for Pritchard before the report, or Boston's rest questionables resolve in a way the market has already priced. If George and Queta are cleared to play, the side gets weaker."
+  - game: "New Orleans Pelicans at Sacramento Kings"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: "Keegan Murray, a 32-minute regular, was ruled out at 14:29 MT (ESPN feed), and Pinnacle has not moved since. But he had been questionable since Dec 12, and Pinnacle had already moved Sacramento a point from DraftKings' 3.5 open, so the current number already assumes a good chance he sits. Counting the full regular-out size would mostly double-count that. I found no evidence the market has him wrong, so I passed and did not keep a spread entry. Mathurin (questionable) for New Orleans is unresolved."

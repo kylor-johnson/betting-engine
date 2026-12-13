@@ -40,3 +40,4 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 | Wagerhouse trailing Pinnacle | Over 50.5 (UL Lafayette at Jacksonville St) | -110 | Wagerhouse 50.5, Pinnacle 51.5 |
 | Wagerhouse trailing Pinnacle | Arizona -4 (Duke at Arizona) | -110 | Wagerhouse -4, Pinnacle -5.5 (home spread) |
 | Wagerhouse trailing Pinnacle | USC +1 (USC at Mississippi) | -110 | Wagerhouse -1, Pinnacle +1 (home spread) |
+| Wagerhouse trailing Pinnacle | Over 60.5 (USC at Mississippi) | -110 | Wagerhouse 60.5, Pinnacle 61.5 |

@@ -5,21 +5,6 @@
 # `game` and `team` must be written exactly as Wagerhouse names them ("Away at Home"); `uv run engine news` lists any entry that matches
 # no game. Sizes per sport: ops/agent_prompt_<sport>.md. Remove an entry once the game is played.
 adjustments:
-  - game: "Detroit Pistons at Indiana Pacers"
-    team: "Detroit Pistons"
-    market: spread
-    points: -1.5
-    reason: "Jalen Duren (ankle) won't play Sunday against the Pacers (ESPN NBA injury feed, Dec 12 14:40 MT). Starting center; measured regular-out 1.5 (research 35). Cade Cunningham has been out since before Dec 10 and is already in the line; Javonte Green and Paul Reed (also out) are bench players and not included."
-    source: "https://www.espn.com/nba/team/injuries/_/name/det"
-    added: "2026-12-13 08:19 MT"
-    news_at: "2026-12-12 14:40 MT"
-  - game: "Detroit Pistons at Indiana Pacers"
-    market: total
-    points: 1.0
-    reason: "Jalen Duren (ankle) ruled out Sunday (ESPN NBA injury feed, Dec 12 14:40 MT). A regular, not a star, out: about +1 on the total (research 35). Tyrese Haliburton (calf, questionable) is unresolved and not included."
-    source: "https://www.espn.com/nba/team/injuries/_/name/det"
-    added: "2026-12-13 08:19 MT"
-    news_at: "2026-12-12 14:40 MT"
   - game: "Los Angeles Clippers at San Antonio Spurs"
     team: "San Antonio Spurs"
     market: spread
@@ -43,21 +28,6 @@ adjustments:
     source: "https://www.espn.com/nba/team/injuries/_/name/chi"
     added: "2026-12-13 08:19 MT"
     news_at: "2026-12-12 13:37 MT"
-  - game: "Boston Celtics at Brooklyn Nets"
-    team: "Boston Celtics"
-    market: spread
-    points: -1.5
-    reason: "Payton Pritchard (personal) is listed as out for Sunday's game at Brooklyn (official NBA injury report, via ESPN NBA injury feed, Dec 13 08:25 MT; ESPN player page shows OUT). He averages 28.3 minutes this season (ESPN game log), a regular: measured regular-out 1.5 (research 35). Paul George and Neemias Queta (rest, questionable) are unresolved and not included."
-    source: "https://www.espn.com/nba/player/gamelog/_/id/4066354/payton-pritchard"
-    added: "2026-12-13 10:00 MT"
-    news_at: "2026-12-13 08:25 MT"
-  - game: "Boston Celtics at Brooklyn Nets"
-    market: total
-    points: 1.0
-    reason: "Payton Pritchard (personal) ruled out Sunday (official NBA injury report, via ESPN NBA injury feed, Dec 13 08:25 MT). A regular, not a star, out: about +1 on the total (research 35). George and Queta (rest, questionable) not included."
-    source: "https://www.espn.com/nba/player/gamelog/_/id/4066354/payton-pritchard"
-    added: "2026-12-13 10:00 MT"
-    news_at: "2026-12-13 08:25 MT"
   - game: "Houston Rockets at Chicago Bulls"
     market: total
     points: 1.0
@@ -65,3 +35,10 @@ adjustments:
     source: "https://www.espn.com/nba/team/injuries/_/name/chi"
     added: "2026-12-13 08:19 MT"
     news_at: "2026-12-12 13:37 MT"
+  - game: "New Orleans Pelicans at Sacramento Kings"
+    market: total
+    points: 1.0
+    reason: "Keegan Murray (ankle) ruled out Sunday (ESPN NBA injury feed, Dec 13 14:29 MT). A regular, not a star, out: about +1 on the total (research 35)."
+    source: "https://www.espn.com/nba/player/gamelog/_/id/4594327/keegan-murray"
+    added: "2026-12-13 15:00 MT"
+    news_at: "2026-12-13 14:29 MT"
