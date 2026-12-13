@@ -13,5 +13,5 @@ checks:
     source: "https://www.espn.com/nba/team/injuries/_/name/mia"
   - key: "401910095|total|over"
     verdict: hold
-    why: "The total fell from a DraftKings open of 219.5 to 216.5-217, and the news explains it. LaMelo Ball will stay out Saturday (Dane Moore, Dec 11 16:40 MT), Anthony Edwards is out after knee surgery, Jaylen Clark, Joan Beringer and Terrence Shannon Jr. (Dec 12 11:10 MT) are questionable, and Luke Kennard is doubtful for Phoenix (Dec 12 12:01 MT). The market has moved for absences the box-score model does not weight, so there is no positive reason to say the over is mispriced."
+    why: "The total fell from a DraftKings open of 219.5 to 216 (Pinnacle 216), and the news explains it. LaMelo Ball will stay out Saturday (Dane Moore, Dec 11 16:40 MT), Anthony Edwards is out after knee surgery, Jaylen Clark is now listed out, Joan Beringer is questionable, Terrence Shannon Jr. (wrist) was ruled out (ESPN feed, Dec 12 16:45 MT), and Luke Kennard is doubtful for Phoenix (Dec 12 12:01 MT). Shannon and Clark are bench guards; by research 35 a role player out nudges a total up, not enough to call a 3-point gap a market error. The market has moved for absences the box-score model does not weight, so there is no positive reason to say the over is mispriced."
     source: "https://www.espn.com/nba/team/injuries/_/name/min"
