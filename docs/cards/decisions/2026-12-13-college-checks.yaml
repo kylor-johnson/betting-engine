@@ -1,0 +1,39 @@
+checks:
+  - key: "401874404|side|home"
+    verdict: hold
+    why: >-
+      North Texas quarterback Tayven Jackson is still listed as injured on the Covers tracker (updated Dec 9 11:32 PM ET), with no
+      bowl status announced. SportsBettingDime (updated Dec 13 4:58 AM ET) lists nothing for North Texas or Buffalo. The doubt
+      about Jackson has been public since Dec 6, so the market is pricing it. No new update. Hold.
+    source: "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+  - key: "401915245|side|home"
+    verdict: hold
+    why: >-
+      The market knows something the model does not. Oregon State quarterback Braden Atkinson hurt his hand in November and was
+      ruled out against Boise State. He was still "status uncertain" after the Monday press conference (Dec 7, per SportsBettingDime,
+      updated Dec 13 4:58 AM ET), and Covers lists him as injured. Our efficiency numbers include games he started, so the short
+      price on Oregon State reflects his doubt. Stanford shows only coaching and depth injuries. Hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401874432|side|home"
+    verdict: hold
+    why: >-
+      No change at quarterback for either team. Oklahoma fired offensive coordinator Ben Arbuckle and has portal exits, including
+      quarterback Jett Niu (not named as the starter). Wisconsin has left tackle Kevin Heywood and safety Matt Jung out (Covers,
+      Dec 9; SportsBettingDime, Dec 13 4:58 AM ET). All of it has been public for days. I found nothing showing the market has
+      Wisconsin wrong. Hold.
+    source: "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+  - key: "401874416|side|home"
+    verdict: hold
+    why: >-
+      No quarterback news for either team. San Diego State has several receivers and a tight end in the portal, and UNLV has
+      edge Elias Rudolph opting out and two edge rushers in the portal (Covers, Dec 9 11:32 PM ET; SportsBettingDime, Dec 13 4:58
+      AM ET). These are depth losses on both sides, and none shows the market has UNLV wrong. Finding nothing is a hold.
+    source: "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+  - key: "401932016|side|home"
+    verdict: hold
+    why: >-
+      No South Alabama or Fresno State quarterback news. South Alabama has two offensive linemen and a defensive tackle in the
+      portal. Fresno State fired its offensive coordinator and has four defenders in the portal (Covers, Dec 9 11:32 PM ET).
+      SportsBettingDime (Dec 13 4:58 AM ET) adds nothing new. Bishop Davenport's return was reported Dec 8, so the market has it.
+      Nothing the market has wrong. Hold.
+    source: "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
