@@ -43,6 +43,21 @@ adjustments:
     source: "https://www.espn.com/nba/team/injuries/_/name/chi"
     added: "2026-12-13 08:19 MT"
     news_at: "2026-12-12 13:37 MT"
+  - game: "Boston Celtics at Brooklyn Nets"
+    team: "Boston Celtics"
+    market: spread
+    points: -1.5
+    reason: "Payton Pritchard (personal) is listed as out for Sunday's game at Brooklyn (official NBA injury report, via ESPN NBA injury feed, Dec 13 08:25 MT; ESPN player page shows OUT). He averages 28.3 minutes this season (ESPN game log), a regular: measured regular-out 1.5 (research 35). Paul George and Neemias Queta (rest, questionable) are unresolved and not included."
+    source: "https://www.espn.com/nba/player/gamelog/_/id/4066354/payton-pritchard"
+    added: "2026-12-13 10:00 MT"
+    news_at: "2026-12-13 08:25 MT"
+  - game: "Boston Celtics at Brooklyn Nets"
+    market: total
+    points: 1.0
+    reason: "Payton Pritchard (personal) ruled out Sunday (official NBA injury report, via ESPN NBA injury feed, Dec 13 08:25 MT). A regular, not a star, out: about +1 on the total (research 35). George and Queta (rest, questionable) not included."
+    source: "https://www.espn.com/nba/player/gamelog/_/id/4066354/payton-pritchard"
+    added: "2026-12-13 10:00 MT"
+    news_at: "2026-12-13 08:25 MT"
   - game: "Houston Rockets at Chicago Bulls"
     market: total
     points: 1.0
