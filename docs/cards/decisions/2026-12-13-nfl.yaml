@@ -1,11 +1,9 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  10:57 MT run, started by a stale number minutes before the 11:00 MT kickoffs. I found no news from the last few hours that explains a
-  Pinnacle move: the only quarterback items on the ESPN feed since 09:30 MT are inactive emergency third quarterbacks (Falcons, Browns,
-  Broncos, Chiefs, Bucs, Commanders, Bears, Panthers, 16:37-17:40 UTC), and a search found no posted inactives or weather story for
-  Texans-Commanders or Bears-Dolphins. Washington +3 is a price gap only (Pass); the Bears-Dolphins Under is the wind model's pick
-  (16.3 mph forecast at kickoff), kept as a Conditional, though the two-hour mark has passed and the 08:15 sheet did not flag it.
+  13:04 MT run, started by Jake Browning going from Active to Out for the Chargers. That item (ESPN feed 19:46 UTC, 12:46 MT) says
+  Browning is inactive as the emergency third quarterback; Herbert has no listing, so it changes nothing about who starts at Las Vegas.
+  No side on the 13:04 sheet is flagged; the earlier decisions are kept, and the 11:00 MT games below are already under way.
 decisions:
   - game: "Houston Texans at Washington Commanders"
     market: spread
@@ -52,8 +50,9 @@ decisions:
     side: home
     status: Pass
     why_pass: >
-      Kept and not flagged. A price gap with no news behind it: Herbert and Mendoza carry no listing and the Thursday report items
-      (Bowers, Crosby) are public. Nothing new by 10:57 MT.
+      Kept and not flagged. Rechecked at 13:04 MT after Jake Browning was listed Out: he is inactive as the Chargers' emergency third
+      quarterback (ESPN feed 12:46 MT), not a starter or backup change. Herbert and Mendoza carry no listing and the Thursday report
+      items (Bowers, Crosby) are public. No unpriced news.
   - game: "Buffalo Bills at Green Bay Packers"
     market: total
     side: under
