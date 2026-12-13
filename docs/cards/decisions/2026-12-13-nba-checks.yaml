@@ -1,0 +1,9 @@
+checks:
+  - key: "prop|3064560|reb|under|6.5|401910102"
+    verdict: hold
+    why: "The market knows something the model does not weigh. Victor Wembanyama is questionable with a left hip contusion (Paul Garcia, ProjectSpurs, via ESPN injury feed, Dec 12 16:27 MT), and Kornet is San Antonio's backup center. If Wembanyama sits, Kornet starts and his minutes and rebounds jump, so Pinnacle's line well above Kornet's usual output looks like it is pricing a real chance Wembanyama is out. The minutes model projects Kornet as a reserve, so the gap is the unresolved status, not a market error. I found no newer report on Wembanyama."
+    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
+  - key: "prop|3064560|pts|under|7.5|401910102"
+    verdict: hold
+    why: "Same reason as the rebounds row. Wembanyama is questionable (hip contusion, Dec 12 16:27 MT) and Fox is out (Dec 12 16:31 MT), and Kornet's points line sits well above his usual output, which fits a market pricing a real chance he starts at center. The model has him on reserve minutes. Finding the news the market is pricing is a hold, not a clear."
+    source: "https://www.espn.com/nba/team/injuries/_/name/sa"

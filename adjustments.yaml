@@ -5,18 +5,48 @@
 # `game` and `team` must be written exactly as Wagerhouse names them ("Away at Home"); `uv run engine news` lists any entry that matches
 # no game. Sizes per sport: ops/agent_prompt_<sport>.md. Remove an entry once the game is played.
 adjustments:
-  - game: "Atlanta Hawks at Portland Trail Blazers"
-    team: "Portland Trail Blazers"
+  - game: "Detroit Pistons at Indiana Pacers"
+    team: "Detroit Pistons"
     market: spread
     points: -1.5
-    reason: "Jrue Holiday (shoulder) won't play Saturday against Atlanta (ESPN NBA injury feed, Dec 11 18:18 MT). Starting guard; measured regular-out 1.5 (research 35). Damian Lillard is doubtful, not ruled out, and is not included."
-    source: "https://www.espn.com/nba/team/injuries/_/name/por"
-    added: "2026-12-12 08:04 MT"
-    news_at: "2026-12-11 18:18 MT"
-  - game: "Atlanta Hawks at Portland Trail Blazers"
+    reason: "Jalen Duren (ankle) won't play Sunday against the Pacers (ESPN NBA injury feed, Dec 12 14:40 MT). Starting center; measured regular-out 1.5 (research 35). Cade Cunningham has been out since before Dec 10 and is already in the line; Javonte Green and Paul Reed (also out) are bench players and not included."
+    source: "https://www.espn.com/nba/team/injuries/_/name/det"
+    added: "2026-12-13 08:19 MT"
+    news_at: "2026-12-12 14:40 MT"
+  - game: "Detroit Pistons at Indiana Pacers"
     market: total
     points: 1.0
-    reason: "Jrue Holiday (shoulder) ruled out Saturday (ESPN NBA injury feed, Dec 11 18:18 MT). A regular, not a star, out: about +1 on the total (research 35). Lillard (doubtful) not included."
-    source: "https://www.espn.com/nba/team/injuries/_/name/por"
-    added: "2026-12-12 08:04 MT"
-    news_at: "2026-12-11 18:18 MT"
+    reason: "Jalen Duren (ankle) ruled out Sunday (ESPN NBA injury feed, Dec 12 14:40 MT). A regular, not a star, out: about +1 on the total (research 35). Tyrese Haliburton (calf, questionable) is unresolved and not included."
+    source: "https://www.espn.com/nba/team/injuries/_/name/det"
+    added: "2026-12-13 08:19 MT"
+    news_at: "2026-12-12 14:40 MT"
+  - game: "Los Angeles Clippers at San Antonio Spurs"
+    team: "San Antonio Spurs"
+    market: spread
+    points: -1.5
+    reason: "De'Aaron Fox (hamstring) is out Sunday against the Clippers (Paul Garcia, ProjectSpurs, via ESPN NBA injury feed, Dec 12 16:31 MT). Starting guard; measured regular-out 1.5 (research 35). Wembanyama and Harper are questionable (unresolved, not included); Tobias Harris is expected to debut (not included)."
+    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
+    added: "2026-12-13 08:19 MT"
+    news_at: "2026-12-12 16:31 MT"
+  - game: "Los Angeles Clippers at San Antonio Spurs"
+    market: total
+    points: 1.0
+    reason: "De'Aaron Fox (hamstring) ruled out Sunday (ESPN NBA injury feed, Dec 12 16:31 MT). A regular, not a star, out: about +1 on the total (research 35). Wembanyama (questionable, hip) would be a star-sized move down if he sits; not included while unresolved."
+    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
+    added: "2026-12-13 08:19 MT"
+    news_at: "2026-12-12 16:31 MT"
+  - game: "Houston Rockets at Chicago Bulls"
+    team: "Chicago Bulls"
+    market: spread
+    points: -1.5
+    reason: "Norman Powell (hamstring management) is out Sunday against the Rockets (ESPN NBA injury feed, Dec 12 13:37 MT). Rotation regular; measured regular-out 1.5 (research 35). Leonard Miller (illness, questionable) not included."
+    source: "https://www.espn.com/nba/team/injuries/_/name/chi"
+    added: "2026-12-13 08:19 MT"
+    news_at: "2026-12-12 13:37 MT"
+  - game: "Houston Rockets at Chicago Bulls"
+    market: total
+    points: 1.0
+    reason: "Norman Powell (hamstring management) ruled out Sunday (ESPN NBA injury feed, Dec 12 13:37 MT). A regular, not a star, out: about +1 on the total (research 35)."
+    source: "https://www.espn.com/nba/team/injuries/_/name/chi"
+    added: "2026-12-13 08:19 MT"
+    news_at: "2026-12-12 13:37 MT"
