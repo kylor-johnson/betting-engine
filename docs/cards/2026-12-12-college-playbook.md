@@ -18,10 +18,10 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
 | Buffalo +11.5 (-110) | North Texas at Buffalo | +11.2% | 6.5 / 12.0 / -9.9 | CHECK held: North Texas starter Tayven Jackson (collarbone) still has no announced bowl status; previews through Dec 8 call his availability in question, and the tracker (Dec 12 10:03 AM ET) lists nothing for North Texas or Buffalo. The doubt has been public since Dec 6, so the market is pricing it. No new update. Hold. | `401874404|side|home` |
+| Middle Tennessee St +4.5 (-110) | Appalachian St at Middle Tennessee St | +8.4% | 2.2 / 4.6 / -5.1 | CHECK: our number is far from the market; held until the research agent finds what the market knows | `401874407|side|home` |
 | South Alabama +4 (-110) | Fresno St at South Alabama | +7.9% | 2.1 / 4.0 / -3.8 | CHECK held: No South Alabama or Fresno State quarterback, opt-out or portal news on the SportsBettingDime tracker as of Dec 12 10:03 AM ET. Bishop Davenport's return for South Alabama was reported Dec 8, so the market has it. Nothing found that the market has wrong. | `401932016|side|home` |
 | Boise St +20 (-110) | Boise St at Texas | +7.3% | -15.5 / -20.4 / -0.9 | CHECK held: Texas's listed absences on the tracker (Dec 12 10:03 AM ET: Goosby, Smothers, Kanu, Black, Townsend) are season injuries the market has had for weeks, and nothing new on Arch Manning beyond the earlier precautionary sling report. No Boise State entries. Nothing the market has wrong, so hold. | `401874297|side|away` |
 | Over 37 (-110) | Iowa at Tennessee | +6.6% | 39.5 / 36.7 / 44.8 | CHECK held: Tennessee's Faizon Brandon (knee) is out for the playoff game and has been public since late November; the total has sat at 36.5 to 37 since it opened. Iowa's tracker entries (DB Tyler Brown uncertain, RB Kamari Moulton out since October) are old news. No quarterback news for Iowa. Hold. | `401874296|total|over` |
-| Over 44 (-110) | Indiana at BYU | +2.7% | 45.9 / 43.9 / 49.6 | under the minimum edge | `401874295|total|over` |
 
 ## News on this card (adjustments.yaml)
 
@@ -32,5 +32,6 @@ No sourced news entries match games on this card. News is how a shown-only lane 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
 | Wagerhouse trailing Pinnacle | Buffalo +12 (North Texas at Buffalo) | -110 | Wagerhouse +12, Pinnacle +11 (home spread) |
+| Wagerhouse trailing Pinnacle | Over 57 (North Texas at Buffalo) | -110 | Wagerhouse 57, Pinnacle 58 |
 | Wagerhouse trailing Pinnacle | Fresno St -5.5 (Fresno St at South Alabama) | -110 | Wagerhouse +5.5, Pinnacle +6.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Indiana +2 (Indiana at BYU) | -110 | Wagerhouse -2, Pinnacle -1 (home spread) |

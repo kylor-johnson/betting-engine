@@ -5,14 +5,6 @@
 # `game` and `team` must be written exactly as Wagerhouse names them ("Away at Home"); `uv run engine news` lists any entry that matches
 # no game. Sizes per sport: ops/agent_prompt_<sport>.md. Remove an entry once the game is played.
 adjustments:
-  - game: "Orlando Magic at Philadelphia 76ers"
-    team: "Philadelphia 76ers"
-    market: spread
-    points: -1.5
-    reason: "Jaylen Brown (hamstring) won't play Saturday against Orlando, Kyle Neubeck of AllPHLY.com (ESPN NBA injury feed, Dec 11 15:06 MT). Starter well above 25 minutes; sized at the measured regular-out 1.5 (research 35), not the star tier. No total entry: a high-usage scorer out does not fit the role-player +1 rule and he is not star class."
-    source: "https://www.espn.com/nba/team/injuries/_/name/phi"
-    added: "2026-12-12 08:04 MT"
-    news_at: "2026-12-11 15:06 MT"
   - game: "Atlanta Hawks at Portland Trail Blazers"
     team: "Portland Trail Blazers"
     market: spread
@@ -21,21 +13,6 @@ adjustments:
     source: "https://www.espn.com/nba/team/injuries/_/name/por"
     added: "2026-12-12 08:04 MT"
     news_at: "2026-12-11 18:18 MT"
-  - game: "Golden State Warriors at Cleveland Cavaliers"
-    team: "Golden State Warriors"
-    market: spread
-    points: -1.5
-    reason: "Draymond Green (shoulder) listed as out for Saturday's game in Cleveland (ESPN NBA injury feed, Dec 12 10:43 MT); he was questionable on Dec 11. Starting forward, a regular, not star class: measured regular-out 1.5 (research 35)."
-    source: "https://www.espn.com/nba/team/injuries/_/name/gs"
-    added: "2026-12-12 12:33 MT"
-    news_at: "2026-12-12 10:43 MT"
-  - game: "Golden State Warriors at Cleveland Cavaliers"
-    market: total
-    points: 1.0
-    reason: "Draymond Green (shoulder) listed as out Saturday (ESPN NBA injury feed, Dec 12 10:43 MT). A regular, not a star, out: about +1 on the total (research 35)."
-    source: "https://www.espn.com/nba/team/injuries/_/name/gs"
-    added: "2026-12-12 12:33 MT"
-    news_at: "2026-12-12 10:43 MT"
   - game: "Atlanta Hawks at Portland Trail Blazers"
     market: total
     points: 1.0

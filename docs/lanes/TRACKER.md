@@ -1,6 +1,6 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Sat Dec 12, 4:33 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Sat Dec 12, 6:03 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
@@ -9,8 +9,8 @@ From 2026-11-23 (Mountain). Updated Sat Dec 12, 4:33 PM MT. Your wagers come fro
 | **Model** (every staked pick, at the stake and number sent) | 78 sent, 76 graded | 38-38-0 | -1.53u (−$54.50) | 40.5 units ($1,250.00) recommended in all; luck range ±8.70u (±$280.74) |
 | **Model, tracked, not sent** (no money; graded at the stake they would carry) | 47 issued, 35 graded | 25-10-0 | +5.75u (+$124.39) | not sent: tracked lanes, holds, a stop |
 | **You, on the model's picks** | 90 | 38-36 | −$34.20 | followed 65 of 78 picks |
-| **You, your own bets** | 129 | 75-50 | +$177.93 | not on the model's list |
-| **You, everything** | 227 (22 open) | 115-88 | +$138.23 | the account's own grading |
+| **You, your own bets** | 136 | 78-54 | +$158.88 | not on the model's list |
+| **You, everything** | 234 (22 open) | 118-92 | +$119.18 | the account's own grading |
 
 ## Money rules
 
@@ -270,6 +270,13 @@ Spreads, totals and team totals, all sports, after the price (the scale above). 
 | Thu 6:38 PM | G325751704  Football - New England Patriots vs Minnesota Vikings / Game / Point spread / Minnesota Vikings -3. | live | $28 | L −$28.00 |
 | Thu 6:40 PM | G325752161  Football - New England Patriots vs Minnesota Vikings / Game / Total / Under 34.5 -189 | live | $25 | W +$13.23 |
 | Fri 6:40 PM | Boxing #24966 T Fury -175 - For Game | M | $50 | L −$50.00 |
+| Sat 9:59 AM | Basketball #605 Wisconsin +3½ -110 - For Game | straight | $16.5 | L −$16.50 |
+| Sat 10:03 AM | G325930489  Basketball - Indiana vs Central Florida / Game / Point spread / Central Florida +14.5 -112 | live | $15 | W +$13.39 |
+| Sat 10:03 AM | Basketball #613 Minnesota -135 - For Game | M | $13.5 | L −$13.50 |
+| Sat 10:05 AM | Basketball #660 Alabama +3½ -110 - For Game | straight | $15 | W +$13.63 |
+| Sat 10:05 AM | Basketball #648 Notre Dame -1 -110 - For Game | straight | $15 | W +$13.63 |
+| Sat 11:22 AM | Basketball #613 Minnesota -130 - For Game | M | $15 | L −$15.00 |
+| Sat 2:39 PM | G325984786  Basketball - Kentucky vs Louisville / Game / Point spread / Louisville -1.5 -132 | live | $14.7 | L −$14.70 |
 
 Left out of the model comparison (still counted in your account total): Donovan Mitchell/3pt Shots Made U 2½ +105 ($12): placed by mistake instead of the Mitchell points+rebounds+assists under (Kylor, Nov 23); Los Angeles Clippers U 111 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Charlotte Hornets U 112.5 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Boston College/Miami Florida O 53.5 -110 ($12): placed by mistake: the pick was Boston College +25.5 (Kylor, Nov 25)
 

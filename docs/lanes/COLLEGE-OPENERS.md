@@ -1,6 +1,6 @@
 # College openers on paper
 
-Generated Sat Dec 12, 4:32 PM MT by the hourly read. Research 23 (test T4), decision 0034. $0: never sent, never staked.
+Generated Sat Dec 12, 6:02 PM MT by the hourly read. Research 23 (test T4), decision 0034. $0: never sent, never staked.
 
 Every college game Wagerhouse posts gets our college script's own number against Wagerhouse's first number. Where we differ by 3+ points on the side or 4+ on the total, a paper pick is frozen at that first number. Graded on the move to the close (Pinnacle's last number before kickoff) and on the result at the first number.
 
@@ -26,3 +26,5 @@ Kill rule checked at 150 graded picks (62 so far): off if the average move is un
 | Iowa at Tennessee | over 37 | 37 | 44.8 | Sat 10:00 AM |
 | Boise St at Texas | away +20.5 | -20.5 | home by +0.9 | Sat 1:30 PM |
 | Texas Tech at Miami Florida | under 64.5 | 64.5 | 58.0 | Sat 5:30 PM |
+| Appalachian St at Middle Tennessee St | home +4.5 | 4.5 | home by +5.1 | Mon 9:00 AM |
+| Western Michigan at Texas St | away +12 | -12 | home by +5.0 | Mon 12:30 PM |

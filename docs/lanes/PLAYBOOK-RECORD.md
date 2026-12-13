@@ -27,8 +27,8 @@ The last column puts every market on one scale (decision 0044): Pinnacle's closi
 | Sport | Market | Graded candidates | Fitted weight | Current weight | Enough to apply (40+) |
 |---|---|---|---|---|---|
 | College | side | 78 | 0.08 | 0.25 | yes |
-| College | team_total | 56 | 0.524 | 0.4 | yes |
-| College | total | 62 | 0.503 | 0.35 | yes |
+| College | team_total | 58 | 0.55 | 0.4 | yes |
+| College | total | 63 | 0.545 | 0.35 | yes |
 | NBA | prop | 4463 | 0.106 | 0.25 | yes |
 | NBA | side | 57 | 0.004 | 0.25 | yes |
 | NBA | team_total | 83 | 0.0 | 0.4 | yes |
