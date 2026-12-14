@@ -1,0 +1,8 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  09:33 MT run after Wagerhouse posted Week 15. No side is flagged: tonight's Steelers at Jaguars sits on Pinnacle's numbers, and
+  the Week 15 games have no fair line on the sheet yet (Pinnacle missing for Miami-Green Bay and New England-Kansas City), so nothing can flag. Quarterback news this morning (Maye out,
+  DeVito Questionable but expected to play, Mahomes Questionable after vowing to play) is on the ESPN feed and the engine reads it;
+  nothing needed an adjustments.yaml entry.
+decisions: []

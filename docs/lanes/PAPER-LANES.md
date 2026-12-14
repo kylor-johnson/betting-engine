@@ -1,6 +1,6 @@
 # Paper lanes (generated; do not edit)
 
-Generated Sun Dec 13, 6:32 PM MT by the hourly read. Decision 0036, research 24 (tests L1, F1, D1b). $0: never sent to Telegram, never staked.
+Generated Mon Dec 14, 9:02 AM MT by the hourly read. Decision 0036, research 24 (tests L1, F1, D1b). $0: never sent to Telegram, never staked.
 
 Each pick is frozen at first sight and graded on closing-line value: the win chance at the frozen number if Pinnacle's last read before the start is fair, minus the chance the frozen price needs (above 0 = beat the close after the price). Kill rule: at 150 graded picks a lane (per sport for L1) is turned off with a decision note unless its average closing-line value is above zero with its 95% range above zero.
 
@@ -12,10 +12,10 @@ Each pick is frozen at first sight and graded on closing-line value: the win cha
 | Wagerhouse trailing Pinnacle | College | 73 | 30-33-1 | 38-62% | -1.7% (-2.5 to -1.0) | checked at 150 (64 so far) |
 | &nbsp;&nbsp;of which fresh gap: Pinnacle just moved | College | 13 | 6-5-0 | 20-80% | -0.8% (-2.9 to +1.2) | label only |
 | &nbsp;&nbsp;of which standing gap | College | 60 | 24-28-1 | 36-64% | -1.9% (-2.7 to -1.2) | label only |
-| Wagerhouse trailing Pinnacle | NBA | 52 | 26-25-0 | 36-64% | -1.9% (-2.9 to -0.8) | checked at 150 (51 so far) |
+| Wagerhouse trailing Pinnacle | NBA | 53 | 26-26-0 | 36-64% | -1.7% (-2.8 to -0.6) | checked at 150 (52 so far) |
 | &nbsp;&nbsp;of which fresh gap: Pinnacle just moved | NBA | 12 | 7-5-0 | 22-78% | -1.8% (-3.7 to +0.2) | label only |
-| &nbsp;&nbsp;of which standing gap | NBA | 40 | 19-20-0 | 34-66% | -1.9% (-3.1 to -0.7) | label only |
-| Early-week NFL against public ratings | NFL | 20 | 9-10-0 | 28-72% | -0.6% (-1.9 to +0.7) | checked at 150 (19 so far) |
+| &nbsp;&nbsp;of which standing gap | NBA | 41 | 19-21-0 | 35-65% | -1.7% (-2.9 to -0.4) | label only |
+| Early-week NFL against public ratings | NFL | 20 | 10-10-0 | 28-72% | -0.7% (-2.0 to +0.5) | checked at 150 (20 so far) |
 | NFL derivatives (halves, team totals) | NFL | 19 | 7-11-0 | 27-73% | -2.0% (-3.0 to -1.0) | checked at 150 (18 so far) |
 | College team totals, level corrected | College | 1 | 1-0-0 | -48-148% | +0.8% | checked at 60 (1 so far) |
 
@@ -23,8 +23,7 @@ Each pick is frozen at first sight and graded on closing-line value: the win cha
 
 | Lane | Game | Bet | Price | Why | Start (MT) |
 |---|---|---|---|---|---|
-| L1 NBA | Los Angeles Clippers at San Antonio Spurs | San Antonio Spurs -6.5 | -110 | Wagerhouse -6.5, Pinnacle -7.5 (home spread) | Sun 5:00 PM |
-| F1 NFL | Buffalo Bills at Green Bay Packers | Buffalo Bills -2.5 | -110 | ratings home margin -4.1, Wagerhouse home spread +2.5 | Sun 6:20 PM |
+| L1 NBA | Philadelphia 76ers at Orlando Magic | Under 210.5 | -110 | Wagerhouse 210.5, Pinnacle 209.5 | Mon 5:00 PM |
 | L1 NFL | Pittsburgh Steelers at Jacksonville Jaguars | Under 41.5 | -110 | Wagerhouse 41.5, Pinnacle 40.5 | Mon 6:15 PM |
 | D1b NFL | Pittsburgh Steelers at Jacksonville Jaguars | 1st Half Over 20.5 | +133 | 1st Half total: ours 19.8 against Pinnacle 20.5 (+133), +4.0% | Mon 6:15 PM |
 | L1 College | North Texas at Buffalo | Over 57 | -110 | Wagerhouse 57, Pinnacle 58 | Tue 7:00 PM |

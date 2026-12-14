@@ -6,14 +6,14 @@ Pass: average closing-line value above +4 points of chance over 100 graded picks
 
 | Graded | Record | Average closing-line value | Picks with a close | Open | Pinnacle had already moved toward us (average, points) | Verdict |
 |---|---|---|---|---|---|---|
-| 33 | 13-20 | +0.2 | 33 | 4 | -0.3 on 28 | not enough yet |
+| 37 | 17-20 | +0.1 | 37 | 0 | -0.3 on 28 | not enough yet |
 
 | Logged (UTC) | Prop | Pinnacle price | Edge | Minutes after news | Why | Result | Closing-line value |
 |---|---|---|---|---|---|---|---|
-| Mon Dec 14 00:02 | Stephon Castle under 8.5 ast | -123 | +8.5% | 53 | out: De'Aaron Fox, Dylan Harper, Keldon Johnson; blowout risk (spread 9.5) (+11% on the projection) | open | n/a |
-| Mon Dec 14 00:02 | Devin Vassell under 15.5 pts | -128 | +11.2% | 53 | out: De'Aaron Fox, Dylan Harper, Keldon Johnson; blowout risk (spread 9.5) (+11% on the projection) | open | n/a |
-| Mon Dec 14 00:02 | Victor Wembanyama over 47.5 pra | -113 | +21.9% | 53 | out: De'Aaron Fox, Dylan Harper, Keldon Johnson; blowout risk (spread 9.5) (+11% on the projection) | open | n/a |
-| Mon Dec 14 00:02 | Victor Wembanyama over 31.5 pts | -115 | +14.4% | 53 | out: De'Aaron Fox, Dylan Harper, Keldon Johnson; blowout risk (spread 9.5) (+11% on the projection) | open | n/a |
+| Mon Dec 14 00:02 | Stephon Castle under 8.5 ast | -123 | +8.5% | 53 | out: De'Aaron Fox, Dylan Harper, Keldon Johnson; blowout risk (spread 9.5) (+11% on the projection) | W | +0.0 |
+| Mon Dec 14 00:02 | Devin Vassell under 15.5 pts | -128 | +11.2% | 53 | out: De'Aaron Fox, Dylan Harper, Keldon Johnson; blowout risk (spread 9.5) (+11% on the projection) | W | +0.0 |
+| Mon Dec 14 00:02 | Victor Wembanyama over 47.5 pra | -113 | +21.9% | 53 | out: De'Aaron Fox, Dylan Harper, Keldon Johnson; blowout risk (spread 9.5) (+11% on the projection) | W | +0.0 |
+| Mon Dec 14 00:02 | Victor Wembanyama over 31.5 pts | -115 | +14.4% | 53 | out: De'Aaron Fox, Dylan Harper, Keldon Johnson; blowout risk (spread 9.5) (+11% on the projection) | W | +0.0 |
 | Sun Dec 13 22:02 | Jabari Smith Jr. over 13.5 pts | -116 | +5.2% | 10 | out: Fred VanVleet; blowout risk (spread 10.5) (+1% on the projection) | L | +0.4 |
 | Tue Dec 8 22:02 | Stephon Castle over 6.5 ast | -103 | +7.3% | 81 | out: Luke Kornet; blowout risk (spread 9.5) (-1% on the projection) | L | +1.1 |
 | Tue Dec 8 22:02 | Stephon Castle over 28.5 pra | -102 | +13.5% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | L | +0.0 |

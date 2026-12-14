@@ -1,0 +1,51 @@
+# CHECK verdicts for the NFL playbook, 2026-12-14, 09:33 MT run (retry after Wagerhouse posted Week 15).
+# Week 15 practice reports do not start until Wednesday; nothing below found news the market has wrong.
+checks:
+  - key: "401873135|side|home"
+    verdict: hold
+    why: >
+      Checked Arizona's and the Jets' quarterbacks on the ESPN feed and searched for Week 15 injury news. Carson Beck is still listed Out
+      (back, Dec 8) and Kedon Slovis is the starter the engine already uses (worth 0.9 points over his backup in qb-value); Geno Smith
+      started for the Jets Sunday. Nothing published says +3 is wrong. The gap is the script liking Arizona, whose defense is #29 in EPA a
+      play and whose turnover margin is -9: context, not a reason. Found nothing; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/ari"
+  - key: "401873139|side|away"
+    verdict: hold
+    why: >
+      The market knows what the script's number does not settle. Vrabel confirmed Maye (fibula) stays out and is "a ways away" (Doug
+      Kyed, Boston Herald, ESPN feed Dec 14 14:23 UTC), and DeVito (ribs) is Questionable though Vrabel "would imagine he'll be out
+      there" (14:17 UTC); Rapoport said Morton could start if DeVito cannot (Dec 13). On the other side, the engine prices Mahomes at a 44%
+      chance to sit on a Questionable tag, but the words say he "vowed" to be ready after tweaking his left hamstring (Rapoport, ESPN feed
+      Dec 14 13:47 UTC). Tag and words disagree; Kansas City -10.5 assumes Mahomes plays. No Pinnacle line yet. Hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/ne"
+  - key: "401873138|side|away"
+    verdict: hold
+    why: >
+      Checked both quarterbacks and searched for Lions and Vikings injury news. Goff played Sunday with no listing; Cousins started
+      Minnesota's Thursday win and is the starter in qb-value. No Week 15 report exists yet and nothing published explains a gap between
+      the script's pick'em and Minnesota -3.5, which opened there at DraftKings. Minnesota comes off a Thursday game with extra rest,
+      which the script does not see. Found nothing that says the market is wrong; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/det"
+  - key: "401873123|total|over"
+    verdict: hold
+    why: >
+      Rechecked at 09:33 MT for tonight's game. Nothing new on either quarterback since last night's hold: Rudolph starts for Pittsburgh,
+      Lawrence has no designation (Steelers.com Week 14 report, Dec 12; ESPN feed has nothing newer for either). The total opened 40.5 at
+      DraftKings and is 37.5 at Pinnacle and DraftKings; the sheet's forecast is now 7.5 mph and 0.4 mm of rain. Nothing says 37.5 is wrong.
+    source: "https://www.steelers.com/news/week-14-injury-report-jaguars"
+  - key: "401873130|total|over"
+    verdict: hold
+    why: >
+      Both quarterbacks are known and priced. Cleveland's Shedeur Sanders started Sunday's win over Atlanta; for the Giants, Jaxson Dart
+      is on injured reserve and Harbaugh said a return for the playoffs would "be a stretch" (Dan Duggan, The Athletic, ESPN feed Dec 11),
+      so J.J. McCarthy starts, as he did in Sunday's 38-10 loss at Seattle. Both are weak passers in qb-value (Sanders -0.090, McCarthy
+      -0.049 EPA a dropback). Nothing published says 39.5 is wrong; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/nyg"
+  - key: "401873127|total|over"
+    verdict: hold
+    why: >
+      Atlanta's starter Penix is on injured reserve with a Grade 2 AC sprain, aiming for Week 18 (Josh Kendall, The Athletic, ESPN feed
+      Dec 10), and Andy Dalton started Sunday's 27-13 loss at Cleveland. A 40.5 total that opened there assumes Dalton, the weaker passer
+      (EPA a dropback -0.106 in qb-value). Daniels played Sunday for Washington. Forecast 8.1 mph, 45 degrees, six days out. The market
+      has the quarterback news; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/atl"
