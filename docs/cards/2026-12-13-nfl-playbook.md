@@ -2,7 +2,7 @@
 
 How these are made: PLAYBOOK.md. Our team points come from the NFL game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4, props 0.15). Full-game picks: tracked, not sent (issued and graded at $0; decision 0044). Props: tracked, not sent (issued and graded, not staked; decision 0025). Units: $50; A = 1 unit, B = half a unit; a $0 stake is tracked, not sent: do not bet it. No cap per game or on the number of bets (decision 0041); a pick Pinnacle has moved against since we first priced it is not issued.
 
-**Record:** 15-14-1, +0.12 units at the grade's size (+0.36 staked), closing-line value +0.5% win chance; 2 open.
+**Record:** 17-14-1, +1.08 units at the grade's size (+0.36 staked), closing-line value +0.5% win chance; 0 open.
 
 ## Issued (frozen at the number shown; $0 = tracked, not sent)
 
@@ -14,23 +14,23 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Over 37.5 (-110) | Pittsburgh Steelers at Jacksonville Jaguars | +4.9% | 40.1 / 37.4 / 45.2 | CHECK held: Kept and rechecked at 13:04 MT (Monday night game). Rudolph has nothing newer on the ESPN feed and Lawrence is not listed. The Steelers' Thursday report has no quarterback; it lists Dowdle (concussion, limited) and two tight ends who did not practice. Nothing says the total is wrong; finding nothing is a hold. | `401873123|total|over` |
-| Green Bay Packers +2.5 (+100) | Buffalo Bills at Green Bay Packers | -0.5% | 2.6 / 2.8 / 1.9 | under the minimum edge | `401873122|side|home` |
+| Over 37.5 (-110) | Pittsburgh Steelers at Jacksonville Jaguars | +6.1% | 40.4 / 37.8 / 45.2 | CHECK held: Kept and rechecked at 13:04 MT (Monday night game). Rudolph has nothing newer on the ESPN feed and Lawrence is not listed. The Steelers' Thursday report has no quarterback; it lists Dowdle (concussion, limited) and two tight ends who did not practice. Nothing says the total is wrong; finding nothing is a hold. | `401873123|total|over` |
+| Green Bay Packers team total over 24.5 (-105) | Buffalo Bills at Green Bay Packers | +0.5% | 24.9 / 25.0 / 24.7 | under the minimum edge | `401873122|team_total|home_over` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Josh Jacobs under 15.5 Rush Attempts (Pinnacle -109) | Buffalo Bills at Green Bay Packers | +1.2% | typical outcome 12 against a line of 15.5; chance over: ours 47%, Pinnacle 50%; role down (41% share last two games vs 55%) (-7% on the projection) | under the minimum edge | `prop|00-0035700|carries|under|15.5|401873122` |
-| Kaleb Johnson over 6.5 Rushing Yards (Pinnacle -103) | Buffalo Bills at Green Bay Packers | +1.0% | typical outcome 17.9 against a line of 6.5; chance over: ours 52%, Pinnacle 48%; role up (38% share last two games vs 31%) (+5% on the projection) | under the minimum edge | `prop|00-0040142|rushing_yards|over|6.5|401873122` |
+| Kaleb Johnson over 6.5 Rushing Yards (Pinnacle -108) | Buffalo Bills at Green Bay Packers | +1.3% | typical outcome 19.7 against a line of 6.5; chance over: ours 53%, Pinnacle 50%; out: MarShawn Lloyd; role up (38% share last two games vs 31%) (+11% on the projection) | under the minimum edge | `prop|00-0040142|rushing_yards|over|6.5|401873122` |
 | Michael Pittman Jr. over 1.5 Receptions (Pinnacle +111) | Pittsburgh Steelers at Jacksonville Jaguars | +0.9% | typical outcome 3 against a line of 1.5; chance over: ours 48%, Pinnacle 44% | under the minimum edge | `prop|00-0036252|receptions|over|1.5|401873123` |
-| Josh Cameron under 35.5 Receiving Yards (Pinnacle -103) | Pittsburgh Steelers at Jacksonville Jaguars | +0.5% | typical outcome 19.2 against a line of 35.5; chance over: ours 49%, Pinnacle 53% | under the minimum edge | `prop|00-0041100|receiving_yards|under|35.5|401873123` |
+| Kaleb Johnson over 0.5 Touchdowns (Pinnacle +717) | Buffalo Bills at Green Bay Packers | +0.9% | typical outcome 0 against a line of 0.5; chance over: ours 13%, Pinnacle 12% | under the minimum edge | `prop|00-0040142|tds|over|0.5|401873122` |
+| Josh Cameron under 35.5 Receiving Yards (Pinnacle +102) | Pittsburgh Steelers at Jacksonville Jaguars | +0.9% | typical outcome 19.3 against a line of 35.5; chance over: ours 50%, Pinnacle 54% | under the minimum edge | `prop|00-0041100|receiving_yards|under|35.5|401873123` |
 | James Cook under 20.5 Rush Attempts (Pinnacle -108) | Buffalo Bills at Green Bay Packers | +0.4% | typical outcome 18 against a line of 20.5; chance over: ours 48%, Pinnacle 50% | under the minimum edge | `prop|00-0037248|carries|under|20.5|401873122` |
-| Josh Jacobs under 54.5 Rushing Yards (Pinnacle -116) | Buffalo Bills at Green Bay Packers | +0.3% | typical outcome 37.8 against a line of 54.5; chance over: ours 46%, Pinnacle 49%; role down (41% share last two games vs 55%) (-7% on the projection) | under the minimum edge | `prop|00-0035700|rushing_yards|under|54.5|401873122` |
-| Matthew Golden under 5.5 Receptions (Pinnacle -124) | Buffalo Bills at Green Bay Packers | +0.2% | typical outcome 4 against a line of 5.5; chance over: ours 44%, Pinnacle 47% | under the minimum edge | `prop|00-0040667|receptions|under|5.5|401873122` |
+| Matthew Golden under 5.5 Receptions (Pinnacle -125) | Buffalo Bills at Green Bay Packers | +0.2% | typical outcome 4 against a line of 5.5; chance over: ours 44%, Pinnacle 47% | under the minimum edge | `prop|00-0040667|receptions|under|5.5|401873122` |
 | Josh Allen under 6.5 Rush Attempts (Pinnacle +109) | Buffalo Bills at Green Bay Packers | +0.2% | typical outcome 5 against a line of 6.5; chance over: ours 52%, Pinnacle 54% | under the minimum edge | `prop|00-0034857|carries|under|6.5|401873122` |
-| Josh Jacobs under 0.5 Touchdowns (Pinnacle +110) | Buffalo Bills at Green Bay Packers | -0.1% | typical outcome 0 against a line of 0.5; chance over: ours 52%, Pinnacle 55% | under the minimum edge | `prop|00-0035700|tds|under|0.5|401873122` |
-| Josh Jacobs under 19.5 Receiving Yards (Pinnacle -122) | Buffalo Bills at Green Bay Packers | -0.2% | typical outcome 10.9 against a line of 19.5; chance over: ours 45%, Pinnacle 48% | under the minimum edge | `prop|00-0035700|receiving_yards|under|19.5|401873122` |
+| Josh Jacobs under 15.5 Rush Attempts (Pinnacle -109) | Buffalo Bills at Green Bay Packers | -0.1% | typical outcome 14 against a line of 15.5; chance over: ours 48%, Pinnacle 50%; out: MarShawn Lloyd; role down (41% share last two games vs 55%) (+1% on the projection) | under the minimum edge | `prop|00-0035700|carries|under|15.5|401873122` |
+| Josh Jacobs under 52.5 Rushing Yards (Pinnacle -110) | Buffalo Bills at Green Bay Packers | -0.2% | typical outcome 41.2 against a line of 52.5; chance over: ours 48%, Pinnacle 50%; out: MarShawn Lloyd; role down (41% share last two games vs 55%) (-1% on the projection) | under the minimum edge | `prop|00-0035700|rushing_yards|under|52.5|401873122` |
+| Josh Allen under 0.5 Touchdowns (Pinnacle +127) | Buffalo Bills at Green Bay Packers | -0.2% | typical outcome 0 against a line of 0.5; chance over: ours 56%, Pinnacle 58% | under the minimum edge | `prop|00-0034857|tds|under|0.5|401873122` |
 
 ## News on this card (adjustments.yaml)
 
