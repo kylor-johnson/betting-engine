@@ -4,41 +4,4 @@
 # remove (-) from the total. Do not net out what the market already did; the engine does that.
 # `game` and `team` must be written exactly as Wagerhouse names them ("Away at Home"); `uv run engine news` lists any entry that matches
 # no game. Sizes per sport: ops/agent_prompt_<sport>.md. Remove an entry once the game is played.
-adjustments:
-  - game: "Los Angeles Clippers at San Antonio Spurs"
-    team: "San Antonio Spurs"
-    market: spread
-    points: -1.5
-    reason: "De'Aaron Fox (hamstring) is out Sunday against the Clippers (Paul Garcia, ProjectSpurs, via ESPN NBA injury feed, Dec 12 16:31 MT). Starting guard; measured regular-out 1.5 (research 35). Wembanyama and Harper are questionable (unresolved, not included); Tobias Harris is expected to debut (not included)."
-    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
-    added: "2026-12-13 08:19 MT"
-    news_at: "2026-12-12 16:31 MT"
-  - game: "Los Angeles Clippers at San Antonio Spurs"
-    market: total
-    points: 1.0
-    reason: "De'Aaron Fox (hamstring) ruled out Sunday (ESPN NBA injury feed, Dec 12 16:31 MT). A regular, not a star, out: about +1 on the total (research 35). Wembanyama (questionable, hip) would be a star-sized move down if he sits; not included while unresolved."
-    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
-    added: "2026-12-13 08:19 MT"
-    news_at: "2026-12-12 16:31 MT"
-  - game: "Houston Rockets at Chicago Bulls"
-    team: "Chicago Bulls"
-    market: spread
-    points: -1.5
-    reason: "Norman Powell (hamstring management) is out Sunday against the Rockets (ESPN NBA injury feed, Dec 12 13:37 MT). Rotation regular; measured regular-out 1.5 (research 35). Leonard Miller (illness, questionable) not included."
-    source: "https://www.espn.com/nba/team/injuries/_/name/chi"
-    added: "2026-12-13 08:19 MT"
-    news_at: "2026-12-12 13:37 MT"
-  - game: "Houston Rockets at Chicago Bulls"
-    market: total
-    points: 1.0
-    reason: "Norman Powell (hamstring management) ruled out Sunday (ESPN NBA injury feed, Dec 12 13:37 MT). A regular, not a star, out: about +1 on the total (research 35)."
-    source: "https://www.espn.com/nba/team/injuries/_/name/chi"
-    added: "2026-12-13 08:19 MT"
-    news_at: "2026-12-12 13:37 MT"
-  - game: "New Orleans Pelicans at Sacramento Kings"
-    market: total
-    points: 1.0
-    reason: "Keegan Murray (ankle) ruled out Sunday (ESPN NBA injury feed, Dec 13 14:29 MT). A regular, not a star, out: about +1 on the total (research 35)."
-    source: "https://www.espn.com/nba/player/gamelog/_/id/4594327/keegan-murray"
-    added: "2026-12-13 15:00 MT"
-    news_at: "2026-12-13 14:29 MT"
+adjustments: []

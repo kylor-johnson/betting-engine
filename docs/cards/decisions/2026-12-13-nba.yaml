@@ -1,18 +1,12 @@
-slate_note: "Three NBA games are left. This run was started by a relay item saying Fred VanVleet will not play, but I could not find it published anywhere: Houston has nobody on the official report or ESPN's feed, and pregame previews list him starting, so no entry. The other triggers (Celtics, Raptors, Magic) are for games already under way. New: Keegan Murray (Kings, 31.8 minutes) went from questionable to out at 14:29 MT (ESPN feed). Pinnacle had already moved Sacramento a point from DraftKings' 3.5 open while he was questionable, so I added only the total entry and passed the spread. Wembanyama is still questionable, so both Kornet prop CHECK rows stay held."
+slate_note: "Only New Orleans at Sacramento is still to start. Every item that started this run (Jaylen Brown, Dean Wade, Knueppel, Jerome, Boozer, Porzingis) is about a Monday game or a long-term absence, not tonight. The only flagged side, Over 230, came entirely from my own Keegan Murray total entry. Pinnacle has not moved the total in the 2.5 hours since he was ruled out, after he had been questionable since Dec 12, so I read that as already priced. I passed it and removed the entry. I also removed the Spurs and Bulls entries because those games are under way or finished. Bennedict Mathurin (New Orleans, questionable) is still unresolved."
 decisions:
-  - game: "Boston Celtics at Brooklyn Nets"
-    market: spread
-    side: home
-    status: Bet
-    summary: "Boston's 28-minute guard Payton Pritchard was ruled out on this morning's official report, and Pinnacle's spread has not moved since; a $0 record, not a pick."
-    reasons:
-      price: "Wagerhouse, Pinnacle and DraftKings all sit on the same Boston number as DraftKings' opener; nobody's spread has moved for the Pritchard news yet."
-      matchup: "Context only: the model rates Boston well above Brooklyn, more than the market does; that gap is not a reason. Brooklyn is also without Grant Nelson and Moritz Wagner, which the line already carries from Dec 12 and earlier."
-      situation: "Pritchard (personal) listed Out on the official NBA injury report, Dec 13 08:25 MT, via the ESPN feed. He has played 26 to 35 minutes in each of his last 10 games (ESPN game log). Paul George and Neemias Queta are questionable for rest, unresolved."
-      priced_in: "The spread is the same number it opened at Saturday and was at before the 08:25 MT report, so it looks to assume Pritchard plays. A regular out is worth about 1.5 points on average (research 35). Pinnacle's total has moved up since the news, which is how a role player being out usually moves a total, so Pinnacle may have part of this priced in some other way. That is the main doubt."
-      kills_it: "Pinnacle had already shaded Boston for Pritchard before the report, or Boston's rest questionables resolve in a way the market has already priced. If George and Queta are cleared to play, the side gets weaker."
   - game: "New Orleans Pelicans at Sacramento Kings"
     market: spread
     side: away
     status: Pass
     why_pass: "Keegan Murray, a 32-minute regular, was ruled out at 14:29 MT (ESPN feed), and Pinnacle has not moved since. But he had been questionable since Dec 12, and Pinnacle had already moved Sacramento a point from DraftKings' 3.5 open, so the current number already assumes a good chance he sits. Counting the full regular-out size would mostly double-count that. I found no evidence the market has him wrong, so I passed and did not keep a spread entry. Mathurin (questionable) for New Orleans is unresolved."
+  - game: "New Orleans Pelicans at Sacramento Kings"
+    market: total
+    side: over
+    status: Pass
+    why_pass: "This edge exists only because of my own Murray +1 total entry. Without it, Pinnacle's no-vig total is right at Wagerhouse's number. Murray had been questionable since Dec 12, and Pinnacle usually moves within minutes of NBA news, yet it has not moved the total since he was ruled out at 14:29 MT. So the market most likely had his absence priced already. I found no sourced reason it is wrong, so I passed and removed the entry. Mathurin (New Orleans, questionable since Dec 12 17:35 MT) is unresolved and not counted."
