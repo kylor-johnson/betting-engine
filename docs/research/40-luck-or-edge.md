@@ -297,3 +297,53 @@ market can pay at Wagerhouse. Everything above is 0.1 or less. That bar can be j
   - average +3.4 units at the historical rate, +1.3 at the pessimistic rate;
   - the middle 90% of seasons ends between −3.7 and +10.6 units;
   - the 10-unit NFL stop trips 0.5% of the time, and 1.5% at the pessimistic rate.
+
+## Addendum 2 (Dec 14, 11:30 AM MT): key numbers on totals, and Sharp's two early overs (red team only)
+
+Kylor's question: Sharp sent Bears Over 53.5 (0.75 units) and Bengals Over 53.5 (1 unit) first thing this morning. Part of the reason is
+his projection, and part is that 53.5 wins a 30-24 final where 54.5 loses. Are there key totals to grab early? He sent five pages. Sharp
+is a red team here, never an input.
+
+**The pages.**
+- **Spirit Sports.** Key totals 44, 41, 51, 47 at about 3.2-3.8% each. 54 at 2.05%, 53 a "valley" at 1.38%. No sample, dates or source
+  given.
+- **Covers.** 2004-13 against 2014-23. 51 at 3.9%, 54 at 2.3%, 53 at 1.3%. "The most frequent totals appear about 4% of the time."
+  Mentions the 2015 extra-point move, not the 2024 kickoff rule.
+- **Sports Insights.** Spreads only (3 at 18.7%, 7 at 11.5%, since 2003). Its own text and table disagree on the count of 3s (411
+  against 479).
+- **Statz.ai.** Both pages refused the fetch (403), so I couldn't read them.
+
+**Our own count** (`scripts/research40/key_totals.py`, nflverse finals and closing totals):
+
+| Exact total | Every game, 2015-2023 | Every game, 2024-2026 | Games closing 51.5-56.5, since 2015 (299) |
+|---|---|---|---|
+| 51 | 3.8% | 4.2% | 4.7% |
+| 53 | 1.3% | 1.5% | 3.0% |
+| 54 | 2.4% | 1.7% | 3.7% (luck ±2.2) |
+| 55 | 2.5% | 1.5% | 3.3% |
+| 44 | 3.6% | 3.6% | — |
+
+**What this means.**
+- Key totals are real but weak. The best ones land about 4% of the time. On spreads, 3 lands about 15% and 7 about 9%.
+- Over 53.5 instead of 54.5 is worth about 2-4 points of win chance, roughly one whole −110 margin. So the half point matters about as
+  much as the juice. 51 is the bigger key total; 52.5 against 53.5 is worth little.
+- The engine already prices every total and grades its CLV on landing tables built from real NFL finals, so key numbers are in our
+  numbers.
+- What we lack is a total projection that is right before the market moves. The move test says our NFL totals don't have that yet
+  (+0.01, ±0.16).
+
+**Sharp's two picks against what we read** (11:28 AM MT):
+
+| Game | Our first read today | Pinnacle now | Wagerhouse now |
+|---|---|---|---|
+| Bears at Bills | 54.5 (10:02 AM) | 54.5 | 55 |
+| Bengals at Panthers | 54.5 (8:02 AM) | 55 | 55.5 |
+
+- If Sharp got 53.5, he is already 1-1.5 points ahead of Pinnacle, worth roughly 4-7 points of win chance at these landing rates.
+- Our first reads already had 54.5 everywhere, and Wagerhouse now sits half a point worse than Pinnacle on both. 53.5 was gone by the
+  time a reader of the morning email could bet it.
+- Published picks move lines through their followers' money, so part of that move may be his subscribers rather than his model. The
+  data can't separate the two.
+- Our own script has Bears-Bills at 53.2 against a market of 54.4, an under lean, and our totals model has no shown skill.
+- Read: the value in "early projection + key number" belongs to whoever bets before the move. Chasing these at 55.5 would mean paying
+  for the move, not getting it.
