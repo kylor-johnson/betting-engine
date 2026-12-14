@@ -221,13 +221,16 @@ lanes:
       news_props: {status: testing, switch: playbook.news_props.enabled, doc: docs/decisions/0025-research-18-paper-and-fixes.md, note: "news-timed props: a teammate ruled out, Pinnacle not moved yet (paper test, decision 0025)"}
     not_evaluating: ["any Wagerhouse prop price (Bet Builder is not readable; each pick says the worst line and price to take)", "props the model and Pinnacle disagree on by 15+ points until the research agent clears them"]
 
-# NFL Wong teasers, real money, 1 NFL unit a ticket (src/engine/picks/teasers.py, decision 0014, review 14 section 2f). Kylor approved 2026-11-23.
+# NFL Wong teasers, real money, `ticket_units` NFL units a ticket (decisions 0014, 0055, 0062). Decision 0062's rule (research 40): a ticket is
+# 2% of Kylor's betting bankroll (quarter Kelly at the low end of the underdog leg rate), rounded down to a half unit, at most 1.5 units:
+# 1.5 units ($75) needs a bankroll of $3,600 or more. Stays 1 unit until Kylor gives the figure (`bankroll` above is a placeholder).
 # Wagerhouse's 2-team 6-point teaser pays -110 ("WH 6/4 MIX" in his tickets); if that changes, change `price` here (a kill condition).
 teasers:
   enabled: true
   real_money: true            # decision 0055 (Kylor, Dec 2): underdog-only tickets sent again; 0054 had set false (tracked at $0)
   points: 6.0
   price: -110
+  ticket_units: 1.0           # decision 0062: NFL units a ticket (an A pick's stake times this); 1.5 once the bankroll rule allows it
   max_total: 49.0
   favorite: [-8.5, -7.5]      # this side's own spread
   underdog: [1.5, 2.5]

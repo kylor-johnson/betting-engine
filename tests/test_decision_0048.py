@@ -130,5 +130,5 @@ def test_live_config_sends_underdog_tickets_and_docs_say_so():
     note = cfg["lanes"]["nfl_teasers"]["models"]["wong_teasers"]["note"]
     assert "underdog legs only (decision 0048)" in note and "75.8%" not in note
     charter = (ROOT / "CHARTER.md").read_text()
-    assert "decision 0055" in charter and "underdog legs only, 1 NFL unit a ticket" in charter and "**Staked:** nothing." not in charter
+    assert "decision 0055" in charter and "underdog legs only, sized by decision 0062's rule (1 NFL unit today" in charter and "**Staked:** nothing." not in charter
     assert "decision 0048" in (ROOT / "PLAYBOOK.md").read_text()

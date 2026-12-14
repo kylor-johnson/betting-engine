@@ -226,7 +226,7 @@ def _paper_props(con, cfg: dict, sport: str, model, priced: list, now: datetime,
         kw = {"about": nba_props.ABOUT, "kinds": nba_props.KIND}
     else:
         kw = {}
-    props.write_sheet(priced, sc, pc, model, now, sport=sport, paper=props.paper_text(props.paper_record(con, sport, pv)), **kw)
+    props.write_sheet(priced, sc, pc, model, now, sport=sport, paper=props.paper_text(props.paper_record(con, sport)), **kw)
     out.append(f"{sport} props: {n} new paper suggestion(s) frozen.")
 
 

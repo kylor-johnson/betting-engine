@@ -12,7 +12,7 @@ What this does:
   * Legs are paired in the order they were first seen, within the same NFL week (Tuesday to Monday) and from different games, into 2-team tickets
     for the record. A ticket wins only if both legs win; a push leg makes the ticket a one-leg bet, graded as void here (house rules vary).
   * Real money since 2026-11-23 (Kylor: "yes", decision 0019): whenever two open legs from different games are not yet in a ticket, a 2-team
-    ticket is formed and sent to Telegram as an A pick (1 NFL unit; the NFL stop counts teaser tickets, and the weekly cap applies; decision 0027).
+    ticket is formed and sent to Telegram as an A pick (`ticket_units` NFL units, decision 0062; the NFL stop counts teaser tickets, and the weekly cap applies; decision 0027).
     `teasers.real_money: false` turns it back to paper. The kill rule: fewer than 72.4% of legs win after 150 graded, or Wagerhouse's 2-team 6-point
     price is no longer -110 (checked by Kylor, recorded in config as `teasers.price`).
   * Decision 0048 (research 33, Kylor Dec 1): `teasers.ticket_legs: underdog` pairs only underdog legs (+1.5 to +2.5) into tickets. Favorite
@@ -153,6 +153,9 @@ def tickets_to_send(cfg: dict, con, now: datetime, send: bool = True, sender=Non
         b = legs.pop(j)
         unit = config.unit_for(cfg, "NFL")
         units, dollars, note = playbook.stake(playbook.settings(cfg), "A", now, down, unit)
+        if dollars > 0:     # decision 0062 (research 40): a ticket is `ticket_units` NFL units, sized by quarter Kelly at the low end of the leg rate
+            size = float(st.get("ticket_units", 1.0))
+            units, dollars = round(units * size, 2), round(dollars * size, 2)
         cap = playbook.settings(cfg)["game_cap_units"] * unit
         # 0 = no per-game cap (decision 0041), as in playbook.py; reading 0 as a $0 cap made every ticket paper from Nov 25 (research 28)
         if dollars > 0 and cap > 0 and any(playbook.game_exposure(con, ev) + dollars > cap + 1e-9 for ev in (a[1], b[1])):

@@ -16,7 +16,7 @@ past" number, and I place them from there. Telegram carries only three things:
   handicap (no CANCELLED message when Pinnacle later moves a sent pick: I place picks when they arrive, so it is saved and shows as
   closing-line value on the tracker, not sent; decision 0042); a message that failed
   to send is sent again on the next read, marked SENT LATE (decision 0033);
-- **the 9am recap**: the record since Nov 23, each tracked (not sent) pick of the last 24 hours by name with why, in the order issued, yesterday's tracked results (decisions 0045, 0046), and the money rules (this week's total, units left
+- **the 9am recap**: the model's closing-line value after the price with its luck range, then the record since Nov 23 (decision 0061), each tracked (not sent) pick of the last 24 hours by name with why, in the order issued, yesterday's tracked results (decisions 0045, 0046), and the money rules (this week's total, units left
   before each stop); and on Mondays from 9am, **the scorecard**: one line per lane, sent and tracked together, with its record,
   closing-line value against its luck range, and how far it is from its verdict date (a report, not a bet; `engine scorecard`);
 - **system lines**: the engine is broken, or a lane changed (a model or lane switched, a stop tripped, a lane fell below its review line).
@@ -41,7 +41,7 @@ settings.
 Each lane is in one of three states, set in `config.yaml` and shown in `docs/lanes/STATUS.md`: **staked** (sent to Telegram), **paper**
 (issued and graded at $0, not sent; "tracked, not sent"), or **shown** (on the card only). Since decision 0054 (Dec 2, my call: "until this
 model is dialed then nothing is sent and just tracked so we can learn"):
-- **Staked:** NFL Wong teasers, underdog legs only, 1 NFL unit a ticket (decision 0055, Dec 2, my call: "yes send teasers"; its test was
+- **Staked:** NFL Wong teasers, underdog legs only, sized by decision 0062's rule (1 NFL unit today; decision 0055, Dec 2, my call: "yes send teasers"; its test was
   already passed on history, no model involved). Favorite legs stay tracked, not sent.
 - **Tracked, not sent:** every other lane in every sport: NFL and college spreads, totals, team totals, props and news picks; every
   NBA lane; the test lanes and college openers. Picks are still issued, frozen, graded and named in the 9am recap.
@@ -65,7 +65,7 @@ decisions are a $0 record on the card.
 ## Money
 
 - **Units:** NFL $50, NBA $25, college $25 (decision 0020).
-- **Stakes:** A = 1 unit, B = half a unit, C = nothing. A teaser ticket = 1 NFL unit. No cap per game or on the number of bets (decision 0041).
+- **Stakes:** A = 1 unit, B = half a unit, C = nothing. A teaser ticket = 2% of my betting bankroll, rounded down to a half NFL unit, 1 to 1.5 units; 1 unit until I give the figure (decision 0062). No cap per game or on the number of bets (decision 0041).
 - **No bankroll figure and no weekly dollar cap for now** (my call, Nov 23): everything is in units. The code keeps a weekly cap switch
   (`playbook.weekly_cap_dollars`, 0 = off) for when I want one.
 - **Stops:** each sport pauses to paper when its staked picks are down 10 units since `live_since`; NFL counts teaser tickets. A stop is a

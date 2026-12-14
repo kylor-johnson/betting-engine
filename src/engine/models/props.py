@@ -612,13 +612,23 @@ def paper_record(con, sport: str, version: str | None = None) -> dict:
         q += " AND model_version = ?"
         args.append(version)
     picks = con.execute(q, args).fetchall()
-    out = {"issued": len(picks), "graded": 0, "won": 0, "lost": 0, "units": 0.0, "by_side": {}, "versions": len({p[6] for p in picks})}
+    out = {"issued": len(picks), "graded": 0, "won": 0, "lost": 0, "units": 0.0, "by_side": {}, "versions": len({p[6] for p in picks}),
+           "luck": 0.0, "clv": None, "clv_luck": None, "n_clv": 0}
+    var, clvs = 0.0, []
     for side, price, line, pid, stat, start, _ in picks:
         r = con.execute("SELECT outcome FROM prop_evals WHERE player_id=? AND stat=? AND start_utc=? AND outcome IS NOT NULL LIMIT 1", [pid, stat, start]).fetchone()
         if r is None or r[0] == line:
             continue
         won = (r[0] > line) if side == "Over" else (r[0] < line)
-        u = (100 / -price if price < 0 else price / 100) if won else -1.0
+        need = implied_prob(price)
+        win_u = 100 / -price if price < 0 else price / 100
+        var += need * (1 - need) * (win_u + 1) ** 2          # a no-edge bettor's spread at these prices (research 40)
+        # closing-line value after Pinnacle's price: its last no-vig read before the start, at the same line only (research 40)
+        c = con.execute("""SELECT line, market_p_over FROM prop_evals WHERE player_id=? AND stat=? AND start_utc=? AND market_p_over IS NOT NULL
+                           AND ts_utc < CAST(replace(start_utc, 'Z', '') AS TIMESTAMP) ORDER BY ts_utc DESC LIMIT 1""", [pid, stat, start]).fetchone()
+        if c is not None and c[0] == line:
+            clvs.append((c[1] if side == "Over" else 1 - c[1]) - need)
+        u = win_u if won else -1.0
         out["graded"] += 1
         out["won"] += won
         out["lost"] += not won
@@ -628,15 +638,28 @@ def paper_record(con, sport: str, version: str | None = None) -> dict:
         b[1] += not won
         b[2] += u
     out["units"] = round(out["units"], 1)
+    out["luck"] = round(2 * var ** 0.5, 1)
+    if clvs:
+        m = sum(clvs) / len(clvs)
+        sd = (sum((x - m) ** 2 for x in clvs) / (len(clvs) - 1)) ** 0.5 if len(clvs) > 1 else None
+        out.update(clv=m, n_clv=len(clvs), clv_luck=None if sd is None else 2 * sd / len(clvs) ** 0.5)
     return out
 
 
 def paper_text(rec: dict) -> str:
+    """Decision 0061 (research 40): every model version counted together, closing-line value first, at Pinnacle's price (Wagerhouse's prop
+    prices cannot be read), each figure with its luck range, so a short hot streak of one version cannot read like a lead."""
     if not rec["issued"]:
         return "Paper suggestions: none recorded yet."
     sides = "; ".join(f"{k.lower()}s {a}-{b} ({u:+.1f} u)" for k, (a, b, u) in rec["by_side"].items())
-    return (f"Paper suggestions (the 5%+ disagreements, frozen at first sight, one flat unit each, never bet): {rec['issued']} issued, "
-            f"{rec['graded']} graded, {rec['won']}-{rec['lost']}, {rec['units']:+.1f} units at the first-seen price" + (f" ({sides})" if sides else "") + ".")
+    if rec.get("clv") is None:
+        clv = "against the close: no same-line close yet"
+    else:
+        lk = "" if rec.get("clv_luck") is None else f" (luck ±{100 * rec['clv_luck']:.1f})"
+        clv = f"against the close after Pinnacle's price: {100 * rec['clv']:+.1f}% on {rec['n_clv']}{lk}"
+    return (f"Paper suggestions (the 5%+ disagreements with Pinnacle, every model version, one flat unit each at Pinnacle's first-seen price, "
+            f"which Wagerhouse does not offer; never bet): {clv}; {rec['issued']} issued, {rec['graded']} graded, {rec['won']}-{rec['lost']}, "
+            f"{rec['units']:+.1f} units (luck ±{rec.get('luck', 0):.1f})" + (f" ({sides})" if sides else "") + ".")
 
 
 def game_implied(away: str, home: str, at, con, sport: str = "NFL") -> tuple[float, float] | None:

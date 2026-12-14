@@ -549,6 +549,25 @@ def tracked_results_line(con, now: datetime) -> list[str]:
     return [f"Tracked picks graded yesterday: {w}-{l}, {u:+.2f} units at their grade's size{clv} (not bets)."]
 
 
+CLV_WHERE = {"Model": "coalesce(p.units, 0) > 0", "Model, tracked, not sent": "coalesce(p.units, 0) = 0"}
+
+
+def clv_lead(con, name: str) -> str:
+    """Decision 0061 (research 40): the model's recap lines lead with closing-line value after the price, with its luck range and whether
+    it is inside luck, and give the record second, because a record inside its luck range reads like an edge. Empty for other lines."""
+    where = CLV_WHERE.get(name)
+    if where is None:
+        return ""
+    from engine.picks import playbook
+    mean, n, lk = playbook.clv_one_scale(con, where)
+    if mean is None:
+        return "against the close: none graded with a close yet; record "
+    if lk is None:
+        return f"{100 * mean:+.1f}% against the close after the price on {n}; record "
+    word = "inside luck" if abs(mean) <= lk else ("above zero beyond luck" if mean > 0 else "below zero beyond luck")
+    return f"{100 * mean:+.1f}% against the close after the price on {n} (luck ±{100 * lk:.1f}, {word}); record "
+
+
 def recap(con, cfg: dict) -> str:
     """Short phone version for the morning Telegram message."""
     text = report(con, cfg)
@@ -556,7 +575,9 @@ def recap(con, cfg: dict) -> str:
     keep = []
     for l in rows:
         cells = [c.strip() for c in l.strip("|").split("|")]
-        keep.append(f"{cells[0].replace('**', '').split(' (')[0]}: {cells[2]}, {cells[3]} ({cells[1]})")
+        name = cells[0].replace('**', '').split(' (')[0]
+        lead = clv_lead(con, name)
+        keep.append(f"{name}: {lead}{cells[2]}, {cells[3]} ({cells[1]})")
     now = datetime.now(timezone.utc)
     lk = re.search(r"luck range (±[\d.]+u \(±\$[\d,.]+\))", text)
     if lk:      # CLAUDE.md: results always come with the luck range (audit 24: the recap had none)

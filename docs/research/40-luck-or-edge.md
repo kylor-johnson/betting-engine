@@ -218,3 +218,82 @@ handicapper who keeps winning more than the close predicts might know something 
   - whether 3-team 6-point tickets are offered or what they pay;
   - Pinnacle's live (uncached) line;
   - whether the NFL totals weight survives with the scoring level taken out; that needs the 40-graded look.
+
+## Addendum (Dec 14, later): how to test the model so it isn't about luck, and the teaser stake
+
+Kylor, after the note: "what i am trying to figure out is how we get this in a place where it's not all about luck, so we can truly test if
+the model is working." Questions 2 and 3: yes, built as decision 0061. Question 1: "i am willing to do 1.5 unit plays, but only if there
+evidence ... some kind of way to mathematically figure that out": answered by decision 0062's rule.
+
+### You can't take luck out of results, so take results out of the test
+
+A final score is mostly noise: an NFL side lands about 13.5 points from the line on a typical game. Pinnacle's line between the minute we
+price a game and the close moves about one point. So test the model on the line instead of the score:
+
+**The move test** (`scripts/research40/movetest.py`). For every game and market the model priced, not just its picks: how far was our own
+number from the market's when we first priced it, and how much of that gap did Pinnacle's close move toward us? If the model knows
+something the market hasn't priced yet, the close comes our way. If it doesn't, the close ignores us. Three things make it the right test:
+
+1. **It is 100 to 500 times less noisy than the score.** In the table, "how many times noisier" is how many more games the final-score
+   version needs for the same certainty. A verdict needs about 100 games a market, not thousands.
+2. **It covers every game the model prices,** about 1,000 full-game markets and 6,400 props in three weeks, instead of the 1-2 picks a
+   day that get issued.
+3. **It tests the model alone.** Wagerhouse's price is left out. Whether an edge clears −110 is then separate arithmetic.
+
+| Sport | Market | Games | Share of our disagreement the close agreed with (luck) | Same fit on the final score (luck) | How many times noisier the score is | Verdict |
+|---|---|---|---|---|---|---|
+| NFL | side | 48 | −0.01 (±0.08) | +0.20 (±0.92) | 124x | inside luck, near zero |
+| NFL | total | 43 | +0.01 (±0.16) | +1.43 (±1.37) | 78x | inside luck, near zero |
+| NFL | team total | 34 | +0.07 (±0.10) | +0.18 (±0.85) | 71x | inside luck |
+| NFL | prop | 1,421 | +0.02 (±0.01) | +0.20 (±0.27) | 371x | a sliver, beyond luck |
+| College | side | 106 | +0.01 (±0.04) | +0.08 (±0.63) | 218x | inside luck, near zero |
+| College | total | 80 | +0.02 (±0.06) | +0.55 (±0.71) | 142x | inside luck, near zero |
+| College | team total | 39 | +0.07 (±0.09) | +0.52 (±0.67) | 57x | inside luck |
+| NBA | side | 69 | +0.10 (±0.09) | +0.02 (±1.14) | 160x | just above luck, one of 11 looks |
+| NBA | total | 109 | −0.09 (±0.06) | −0.19 (±0.65) | 108x | points the wrong way |
+| NBA | team total | 93 | −0.02 (±0.05) | −0.31 (±0.56) | 128x | inside luck, near zero |
+| NBA | prop | 4,986 | +0.05 (±0.01) | +0.14 (±0.20) | 500x | a sliver, beyond luck |
+
+**What this already says, with no luck in the way.**
+- The full-game models (NFL, college, NBA) see nothing the market doesn't learn on its own. College sides, for example: at most 5% of our
+  disagreement shows up in the close (+0.01, ±0.04).
+- NBA totals point the wrong way.
+- The props models see a sliver first: 5% of the gap in the NBA, 2% in the NFL. That is real but far too small to bet. A 10-point
+  disagreement buys half a point of win chance against a 2.5-point price.
+- The one to watch is NBA sides (+0.10, ±0.09), right at the edge of luck and one of 11 cuts.
+
+The NFL totals weight that looked promising on the final score (+1.43) shows nothing on the line (+0.01). Read that as the scoring
+fortnight, not skill.
+
+**What "the model is working" would look like, as a number.** A pick has to beat the close by about 2.4 points of win chance at −110.
+The engine's own numbers disagree with the market by roughly 12-17 points of win chance on the picks it issues (the claimed handicap edge,
++5.3%, divided by the 0.25-0.4 blend weights). So the close needs to agree with about **0.2 (a fifth) of our disagreement** before a
+market can pay at Wagerhouse. Everything above is 0.1 or less. That bar can be judged on about 100 games a market: weeks, not seasons.
+
+**How this becomes the engine's scorecard** (a build, with Kylor's yes):
+1. Log every game and market the model prices, both sides' numbers, at the first read and at the close. Today the candidate log keeps only
+   graded candidates, about half the games.
+2. Every Monday the self-review prints the move-test table above, per sport and market, with its luck range. That is one number per lane,
+   fixed in advance, so no new cuts.
+3. The way back to money (decision 0054) becomes three gates in order:
+   - the move test at 0.2 or more, beyond luck, on 100+ games;
+   - then CLV after the price above zero on that lane's tracked picks;
+   - then Kylor's yes.
+
+   The win-loss record is never a gate.
+4. Every model change is judged by whether it raises the move-test share on games it never saw. That is how the model gets better
+   without waiting for results.
+
+### The teaser stake: the math behind 1.5 units (`scripts/research40/teaser_stake.py`, decision 0062)
+
+- **Leg rate:** underdog legs won 362 of 459 (78.9%, history plus live). Luck ±3.8 points, so the pessimistic end is 75.1%.
+- **Kelly:** the stake size that grows money fastest when you know your edge. At 75.1% a ticket wins 56.3% at 0.909 to 1, so full
+  Kelly is 8.3% of the bankroll. Pros bet a quarter of Kelly or less when the edge is estimated, which gives **2.1%** a ticket. Using
+  only 2023-26: 1.4%.
+- **So the rule is: a ticket = 2% of your betting bankroll**, rounded down to a half unit, between 1 and 1.5 NFL units.
+  - **1.5 units ($75) is warranted if your betting bankroll is $3,600 or more.**
+  - At the $2,500 placeholder in the config, it stays 1 unit ($50).
+- **What 1.5 units does for the rest of this season** (about 12 tickets, 20,000 simulated seasons):
+  - average +3.4 units at the historical rate, +1.3 at the pessimistic rate;
+  - the middle 90% of seasons ends between −3.7 and +10.6 units;
+  - the 10-unit NFL stop trips 0.5% of the time, and 1.5% at the pessimistic rate.

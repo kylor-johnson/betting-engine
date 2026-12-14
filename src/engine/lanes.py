@@ -116,7 +116,7 @@ def record(con, cfg: dict, lane: dict) -> dict:
             pv = version.props_version(cfg)
             sc = props.scorecard(con, pc.get("edge", 0.05), sport=sport, version=pv)
             n = sc.get("graded", 0)
-            paper = props.paper_text(props.paper_record(con, sport, pv))
+            paper = props.paper_text(props.paper_record(con, sport))
         except Exception as e:
             return {**out, "line": f"Props record unavailable: {type(e).__name__}"}
         need = pc.get("min_graded", 300)

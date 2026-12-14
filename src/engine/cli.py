@@ -356,7 +356,7 @@ def cmd_props(args) -> int:
         props.stamp_versions(con, pv)
         sc = props.scorecard(con, pc.get("edge", 0.05), sport="NBA", version=pv)
         path = props.write_sheet(rows, sc, pc, m, now, sport="NBA", about=nba_props.ABOUT, kinds=nba_props.KIND,
-                                 paper=props.paper_text(props.paper_record(con, "NBA", pv)))
+                                 paper=props.paper_text(props.paper_record(con, "NBA")))
         con.close()
         print(f"Props sheet: {path}")
         print(f"Priced {len(rows)} NBA props from the latest Pinnacle read (box scores through {m.through}); graded {graded} new.")
@@ -370,7 +370,7 @@ def cmd_props(args) -> int:
     pv = version.props_version(cfg)
     props.stamp_versions(con, pv)
     sc = props.scorecard(con, pc.get("edge", 0.05), version=pv)
-    path = props.write_sheet(rows, sc, pc, m, now, paper=props.paper_text(props.paper_record(con, "NFL", pv)))
+    path = props.write_sheet(rows, sc, pc, m, now, paper=props.paper_text(props.paper_record(con, "NFL")))
     con.close()
     print(f"Props sheet: {path}")
     print(f"Priced {len(rows)} props from the latest Pinnacle read (stats through week {m.through_week}); graded {graded} new.")
