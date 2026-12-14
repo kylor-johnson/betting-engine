@@ -7,3 +7,11 @@ checks:
     verdict: hold
     why: "The market knows Orlando is short its two best forwards: Franz Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI (Shams Charania, ESPN feed, Dec 13 14:38 MT), and Paolo Banchero is still without a timetable (Orlando Sentinel, Dec 4); Isaac and Penda are also out. Philadelphia is without Jaylen Brown and Dean Wade (feed, Dec 13 15:14 and 15:13 MT). Orlando as a home underdog fits a market that has priced the Wagner and Banchero absences; the model's season box scores still carry much of Orlando with them. Finding what the market knows is a hold."
     source: "https://www.espn.com/nba/team/injuries/_/name/orl"
+  - key: "401910105|total|over"
+    verdict: hold
+    why: "Both teams lost rotation players today and the market has had time to price them. Brooklyn ruled out Trey Murphy III (32.9 minutes; ESPN feed, Dec 14 11:06 MT). Detroit listed Jalen Duren doubtful (11:20 MT) and ruled out Paul Reed and Javonte Green (11:23 and 11:25 MT), with Cade Cunningham already out at least two more weeks (Shams Charania, Dec 10). Pinnacle sits a little under DraftKings' unchanged opener, so it has moved on this news, not missed it. The model's number comes from season box scores that still include Cunningham and Duren. I found nothing that says the market total is wrong."
+    source: "https://www.espn.com/nba/team/injuries/_/name/det"
+  - key: "prop|4277811|pts|under|13.5|401910114"
+    verdict: hold
+    why: "The market knows Luka Doncic (calf) is out for Monday (ESPN Lakers page; feed, Dec 13 18:05 MT), and its line well above Collin Sexton's season scoring (10.2 points in 17.6 minutes, ESPN game log) says it expects him to absorb much of Doncic's minutes and shots. Sexton scored 16 in 20 minutes in his last game (Dec 10). The model adds only a small bump for Doncic's absence to a bench-role projection. That is the gap, and it is the kind of coach's-plan question the market usually has right. I found no report of Sexton's role or minutes being limited, so nothing says the market is wrong."
+    source: "https://www.espn.com/nba/player/gamelog/_/id/4277811/collin-sexton"

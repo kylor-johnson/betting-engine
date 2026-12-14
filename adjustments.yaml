@@ -52,3 +52,11 @@ adjustments:
     source: "https://www.espn.com/nba/team/injuries/_/name/atl"
     added: "2026-12-14 09:41 MT"
     news_at: "2026-12-13 17:06 MT"
+  - game: "Toronto Raptors at Charlotte Hornets"
+    team: "Toronto Raptors"
+    market: spread
+    points: -1.5
+    reason: "RJ Barrett (hamstring injury management) has been ruled out for Monday's game against the Hornets, per Josh Lewenberg of TSN.ca (ESPN injury feed, Dec 14 10:51 MT; ESPN Raptors injury page). Barrett plays 33.1 minutes and scores 20.3 a game (ESPN game log), so a regular out: about 1.5 points (research 35). Collin Murray-Boyles is questionable (feed, Dec 14 10:56 MT), not counted."
+    source: "https://www.espn.com/nba/team/injuries/_/name/tor"
+    added: "2026-12-14 13:04 MT"
+    news_at: "2026-12-14 10:51 MT"
