@@ -1,18 +1,12 @@
-# CHECK verdicts for the NFL playbook, 2026-12-13, rechecked at the 13:04 MT run (Jake Browning, Chargers emergency third QB, Out).
-# Two CHECK rows remain, both held. The ESPN feed has nothing newer on Stafford, Rudolph or Lawrence since the 10:57 run.
+# CHECK verdicts for the NFL playbook, 2026-12-13, rechecked at the 18:45 MT run. Only Steelers at Jaguars (Monday night) is left;
+# the Rams-49ers row is dropped because that game is under way.
 checks:
-  - key: "401873120|team_total|away_over"
-    verdict: hold
-    why: >
-      The market knows something the model does not: Ian Rapoport reported Stafford has been playing through a UCL sprain in his
-      throwing elbow, with no Week 14 designation (ESPN feed Dec 13 12:31 UTC, 05:31 MT). The model only knows he is the usual starter,
-      so a lower Rams number than ours fits that news. Rechecked at 13:04 MT: nothing newer on the feed and Rams-49ers inactives were not
-      yet posted in a search; hold.
-    source: "https://www.espn.com/nfl/team/injuries/_/name/lar"
   - key: "401873123|total|over"
     verdict: hold
     why: >
-      Kept and rechecked at 13:04 MT (Monday night game). Rudolph has nothing newer on the ESPN feed and Lawrence is not listed. The
-      Steelers' Thursday report has no quarterback; it lists Dowdle (concussion, limited) and two tight ends who did not practice.
-      Nothing says the total is wrong; finding nothing is a hold.
+      Rechecked at 18:45 MT. Neither quarterback is on either final report: Rudolph starts for Pittsburgh and Lawrence has no
+      designation (Steelers.com Week 14 report, Dec 12 2:35 PM; ESPN feed, nothing newer for either). The market knows something the
+      model does not. Rain is off in the model, but the sheet's Open-Meteo forecast has 3 mm of rain at kickoff, and Steelers.com's
+      "Four-Down Territory: Let it rain" says Pittsburgh "could be in for another wet one". The total opened 40.5 at DraftKings and is
+      37.5 now. Pittsburgh's offense is also #29 in points per drive over its last four games. Nothing says 37.5 is wrong; hold.
     source: "https://www.steelers.com/news/week-14-injury-report-jaguars"

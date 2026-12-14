@@ -16,22 +16,22 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Sacramento Kings team total over 113 (-115) | New Orleans Pelicans at Sacramento Kings | +1.6% | 114.4 / 113.1 / 116.4 | under the minimum edge | `401910103|team_total|home_over` |
+| Sacramento Kings team total over 113 (-115) | New Orleans Pelicans at Sacramento Kings | +1.9% | 114.5 / 113.2 / 116.4 | under the minimum edge | `401910103|team_total|home_over` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
 | Yves Missi over 5.5 Rebounds (Pinnacle -118) | New Orleans Pelicans at Sacramento Kings | +1.0% | typical outcome 7 against a line of 5.5; chance over: ours 55%, Pinnacle 51% | under the minimum edge | `prop|5061589|reb|over|5.5|401910103` |
-| Saddiq Bey over 3.5 Rebounds (Pinnacle -157) | New Orleans Pelicans at Sacramento Kings | -0.7% | typical outcome 4 against a line of 3.5; chance over: ours 60%, Pinnacle 57% | under the minimum edge | `prop|4397136|reb|over|3.5|401910103` |
 | Derik Queen over 5.5 Rebounds (Pinnacle -146) | New Orleans Pelicans at Sacramento Kings | -0.7% | typical outcome 7 against a line of 5.5; chance over: ours 59%, Pinnacle 55% | under the minimum edge | `prop|4869780|reb|over|5.5|401910103` |
+| Saddiq Bey over 3.5 Rebounds (Pinnacle -157) | New Orleans Pelicans at Sacramento Kings | -0.8% | typical outcome 5 against a line of 3.5; chance over: ours 60%, Pinnacle 57% | under the minimum edge | `prop|4397136|reb|over|3.5|401910103` |
 | Saddiq Bey over 12.5 Points (Pinnacle -100) | New Orleans Pelicans at Sacramento Kings | -1.2% | typical outcome 13 against a line of 12.5; chance over: ours 49%, Pinnacle 47% | under the minimum edge | `prop|4397136|pts|over|12.5|401910103` |
-| Darius Acuff under 7.5 Assists (Pinnacle -112) | New Orleans Pelicans at Sacramento Kings | -1.6% | typical outcome 7 against a line of 7.5; chance over: ours 49%, Pinnacle 51%; out: Keegan Murray (+3% on the projection) | under the minimum edge | `prop|5142620|ast|under|7.5|401910103` |
-| Darius Acuff over 3.5 Rebounds (Pinnacle -102) | New Orleans Pelicans at Sacramento Kings | -1.6% | typical outcome 4 against a line of 3.5; chance over: ours 49%, Pinnacle 47% | under the minimum edge | `prop|5142620|reb|over|3.5|401910103` |
-| Jeremiah Fears over 4.5 Assists (Pinnacle -158) | New Orleans Pelicans at Sacramento Kings | -1.7% | typical outcome 5 against a line of 4.5; chance over: ours 60%, Pinnacle 57% | under the minimum edge | `prop|5144091|ast|over|4.5|401910103` |
-| Zion Williamson under 3.5 Assists (Pinnacle -105) | New Orleans Pelicans at Sacramento Kings | -1.7% | typical outcome 3 against a line of 3.5; chance over: ours 51%, Pinnacle 52% | under the minimum edge | `prop|4395628|ast|under|3.5|401910103` |
+| Darius Acuff over 3.5 Rebounds (Pinnacle -102) | New Orleans Pelicans at Sacramento Kings | -1.5% | typical outcome 4 against a line of 3.5; chance over: ours 49%, Pinnacle 47% | under the minimum edge | `prop|5142620|reb|over|3.5|401910103` |
+| Jeremiah Fears over 4.5 Assists (Pinnacle -157) | New Orleans Pelicans at Sacramento Kings | -1.6% | typical outcome 5 against a line of 4.5; chance over: ours 59%, Pinnacle 57% | under the minimum edge | `prop|5144091|ast|over|4.5|401910103` |
+| Darius Acuff under 7.5 Assists (Pinnacle -112) | New Orleans Pelicans at Sacramento Kings | -1.7% | typical outcome 7 against a line of 7.5; chance over: ours 49%, Pinnacle 51%; out: Keegan Murray (+3% on the projection) | under the minimum edge | `prop|5142620|ast|under|7.5|401910103` |
+| Zion Williamson under 3.5 Assists (Pinnacle -105) | New Orleans Pelicans at Sacramento Kings | -1.9% | typical outcome 3 against a line of 3.5; chance over: ours 51%, Pinnacle 52% | under the minimum edge | `prop|4395628|ast|under|3.5|401910103` |
 | Yves Missi under 4.5 Points (Pinnacle -102) | New Orleans Pelicans at Sacramento Kings | -1.9% | typical outcome 4 against a line of 4.5; chance over: ours 51%, Pinnacle 53% | under the minimum edge | `prop|5061589|pts|under|4.5|401910103` |
-| Darius Acuff under 2.5 Threes Made (Pinnacle +122) | New Orleans Pelicans at Sacramento Kings | -1.9% | typical outcome 3 against a line of 2.5; chance over: ours 57%, Pinnacle 58% | under the minimum edge | `prop|5142620|fg3m|under|2.5|401910103` |
+| Darius Acuff under 2.5 Threes Made (Pinnacle +122) | New Orleans Pelicans at Sacramento Kings | -2.0% | typical outcome 3 against a line of 2.5; chance over: ours 57%, Pinnacle 58% | under the minimum edge | `prop|5142620|fg3m|under|2.5|401910103` |
 
 ## News on this card (adjustments.yaml)
 

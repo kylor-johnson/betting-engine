@@ -1,9 +1,9 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  13:04 MT run, started by Jake Browning going from Active to Out for the Chargers. That item (ESPN feed 19:46 UTC, 12:46 MT) says
-  Browning is inactive as the emergency third quarterback; Herbert has no listing, so it changes nothing about who starts at Las Vegas.
-  No side on the 13:04 sheet is flagged; the earlier decisions are kept, and the 11:00 MT games below are already under way.
+  18:45 MT scheduled run. Only Monday night's Steelers at Jaguars is still to play, and no side on it is flagged. Rudolph and
+  Lawrence are both off the final injury reports (Steelers.com, Dec 12), and Pittsburgh's report lists Dowdle as questionable, so there
+  is no unpriced quarterback news. The decisions below are kept as the record for games already played or under way.
 decisions:
   - game: "Houston Texans at Washington Commanders"
     market: spread
