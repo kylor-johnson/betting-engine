@@ -2,32 +2,33 @@ checks:
   - key: "401874404|side|home"
     verdict: hold
     why: >-
-      North Texas quarterback Tayven Jackson is still listed as injured and has not played since Week 11 (Covers, updated Dec 9
-      11:32 PM ET). SportsBettingDime's tracker (updated Dec 14 7:03 AM ET) adds nothing on him, and no bowl status has been
-      announced. His doubt has been public since early December, so the market is pricing it. The model's numbers include his starts.
-      Nothing new: hold.
-    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+      North Texas quarterback Tayven Jackson broke his collarbone in mid-November and has not played since (VSiN, Dec 13). Coach
+      Neal Brown says Jackson has practiced and his availability could come down to kickoff, and he would not be 100% (bowl
+      previews this week). If he cannot go, converted receiver James Tyre starts again. Circa had North Texas -11.5 on Dec 13 at
+      10:30 AM PT. With an emergency QB as the fallback, that number assumes a good chance Jackson plays. Nothing says he will not,
+      so I have no reason to say the market is wrong. Hold.
+    source: "https://vsin.com/college-football/north-texas-vs-buffalo-prediction-frisco-football-classic-bowl-december-15-2026/"
   - key: "401915245|side|home"
     verdict: hold
     why: >-
-      Oregon State quarterback Braden Atkinson (right hand) is still unresolved. He threw on Dec 6 but took no team reps. Coach
-      JaMarcus Shephard is considering playing both Atkinson and Maalik Murphy (247Sports). SportsBettingDime (Dec 14 7:03 AM ET)
-      still lists him "status uncertain." Our efficiency numbers come from his starts, and the short price reflects the doubt. Nothing
-      says he is cleared. Hold.
+      Oregon State quarterback Braden Atkinson (right hand) is still unresolved. He threw on Dec 6 but took no team reps, and
+      Maalik Murphy took every first-team snap at the first bowl practice. Coach JaMarcus Shephard is considering playing both
+      (247Sports). SportsBettingDime (Dec 14 7:03 AM ET) still lists him "status uncertain." Our efficiency numbers come largely
+      from his starts, and the short price reflects the doubt. Nothing new at 12:30 MT says he is cleared. Hold.
     source: "https://247sports.com/college/oregon-state/article/jamarcus-shephard-considering-playing-both-quarterbacks-in-oregon-states-bowl-game-294070021/"
   - key: "401874432|side|home"
     verdict: hold
     why: >-
       No quarterback change for either team. Oklahoma's Jett Niu (not the starter) and several Sooners linemen are in the portal.
       Wisconsin has OT Kevin Heywood and S Matt Jung out for the season (SportsBettingDime, Dec 14 7:03 AM ET; Covers, Dec 9). All of
-      it has been public for days. I found nothing showing the market has Wisconsin wrong. Hold.
+      it has been public for days, and I found nothing new at 12:30 MT. Nothing shows the market has Wisconsin wrong. Hold.
     source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
   - key: "401874416|side|home"
     verdict: hold
     why: >-
-      No quarterback news for either team. San Diego State is missing WR/KR Jaylon Hawkins (portal) and S Josh Hunter (injured).
-      UNLV is missing LB/EDGE Elias Rudolph (opt-out) (SportsBettingDime, Dec 14 7:03 AM ET; Covers, Dec 9). These are depth losses on
-      both sides, and none shows the market has UNLV wrong. Finding nothing is a hold.
+      No quarterback news for either team. San Diego State is missing WR/KR Jaylon Hawkins (portal, confirmed Dec 11 by goaztecs.com)
+      and S Josh Hunter (injured). UNLV is missing LB/EDGE Elias Rudolph (opt-out) (SportsBettingDime, Dec 14 7:03 AM ET; Covers,
+      Dec 9). These are depth losses on both sides, and none shows the market has UNLV wrong. Finding nothing is a hold.
     source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
   - key: "401874407|side|home"
     verdict: hold

@@ -1,8 +1,9 @@
 slate_note: >-
-  Fourteen bowl and playoff games are on the sheet, from Dec 15 to Dec 22, and one side is flagged: Miami (OH) +3. The flag is a
-  price gap with no news behind it, so it is a Pass. New this run: Middle Tennessee announced on Dec 12 that quarterback Roman
-  Gagliano will not play the Myrtle Beach Bowl. I added it to adjustments.yaml, but it counts for nothing: the story broke Dec 10,
-  before any stored Pinnacle line. I held all five CHECK rows.
+  Fourteen bowl and playoff games from Dec 15 to Dec 22; the only flagged side is still Miami (OH) +3, a price gap with no news
+  behind it, so it stays a Pass. In the 12:15 run I found no new starter news on the slate. Tulsa's starting quarterback Baylor
+  Hayes is in the portal and will not play the Salute to Veterans Bowl (portal news from ESPN, Dec 1; Predictem, Dec 11, says
+  backup Dexter Williams II starts). That is old news, and Tulsa has fallen from -7 at the opener to -6, so I added no entry. I
+  held all five CHECK rows.
 decisions:
   - game: "Delaware Blue Hens at Miami (OH) RedHawks"
     market: spread
@@ -11,6 +12,6 @@ decisions:
     why_pass: >-
       Wagerhouse and Pinnacle have the same spread, and Pinnacle charges more on Miami. The flag comes only from that price
       difference, and no news is behind it. Freshman Drew Bellisari has started Miami's last three games after injuries to David
-      McComb and Caleb Heavner (Miami Athletics bowl release, Dec 2), so the line already assumes him. Delaware's Nick Minicucci is
-      not listed as out on either tracker (SportsBettingDime, Dec 14 7:03 AM ET; Covers, Dec 9). A price gap with no news is not a
-      reason.
+      McComb and Caleb Heavner (Miami Athletics bowl release, Dec 2), so the line already assumes him. McComb is also listed in the
+      portal (Covers, Dec 9). Delaware's Nick Minicucci is not listed as out on either tracker (SportsBettingDime, Dec 14 7:03 AM
+      ET; Covers, Dec 9). I rechecked at 12:30 MT and found nothing new. A price gap with no news is not a reason.
