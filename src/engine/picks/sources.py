@@ -35,6 +35,9 @@ def _fetch_timed(url: str, what: str) -> tuple[str, datetime | None]:
             except (TypeError, ValueError):
                 made = None
             return r.read().decode("utf-8", "replace"), made
+    except urllib.error.HTTPError as e:     # the server answered with an error code (Dec 14: Pinnacle 503 "MAINTENANCE")
+        down = ", down for maintenance" if e.code == 503 else ""
+        raise SourceError(f"{what} is unreachable (HTTP {e.code}{down})") from None
     except (urllib.error.URLError, TimeoutError) as e:
         raise SourceError(f"{what} is unreachable ({type(e).__name__})") from None
 

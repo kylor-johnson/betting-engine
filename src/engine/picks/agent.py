@@ -388,6 +388,62 @@ def cooled_down(con, now: datetime, minutes: int, sport: str | None = None) -> b
     return last is None or (now.replace(tzinfo=None) - last) > timedelta(minutes=minutes)
 
 
+RETRY_WITHIN_HOURS = 12      # older failures wait for the next scheduled run
+RETRY_GAP_MINUTES = 30       # not again within this long of the failed attempt
+RETRY_MAX = 6                # failed attempts in the window before giving up until the next scheduled run
+RETRY_PREFIX = "retry after a failed run: "
+
+
+def _source_answers(note: str, sport: str) -> bool:
+    """For a Pinnacle failure, does Pinnacle answer now? Other sources are simply tried again."""
+    if "Pinnacle" not in note:
+        return True
+    try:
+        from engine.picks import sources
+        sources.pinnacle(sport)
+        return True
+    except Exception:
+        return False
+
+
+def retry_failed(cfg: dict, con, now: datetime, skip: set[str] = frozenset(), probe=None, start=None) -> list[str]:
+    """Dec 14: Pinnacle's guest API went down for maintenance (503) just after Wagerhouse posted 13 new NFL games. The run failed, and
+    nothing started it again before the next morning, because the new-games trigger fires only once. Each hourly read now starts the run
+    again for a sport whose latest research run failed on an unreachable source, once that source answers. `skip`: sports this read is
+    already starting a run for. Never raises into a read."""
+    acfg = cfg.get("agent") or {}
+    if not acfg.get("run_on_news", True):
+        return []
+    probe, start = probe or _source_answers, start or spawn
+    n = now.astimezone(timezone.utc).replace(tzinfo=None) if now.tzinfo else now
+    out = []
+    try:
+        con.execute(SCHEMA)
+        for sport in ("NFL", "College", "NBA"):
+            if sport in skip:
+                continue
+            last = con.execute("SELECT max(ts_utc) FROM agent_runs WHERE reason LIKE ?", [f"{sport}: %"]).fetchone()[0]
+            if last is None or n - last > timedelta(hours=RETRY_WITHIN_HOURS) or n - last < timedelta(minutes=RETRY_GAP_MINUTES):
+                continue
+            done = con.execute("SELECT reason, ok, note FROM agent_runs WHERE reason LIKE ? AND ts_utc = ? AND ok IS NOT NULL",
+                               [f"{sport}: %", last]).fetchall()
+            failed = [(r, note or "") for r, ok, note in done if ok is False and "unreachable" in (note or "")]
+            if not failed or any(ok for _, ok, _ in done):
+                continue          # still running, succeeded, or failed for a reason a retry won't fix
+            since_ok = con.execute("SELECT max(ts_utc) FROM agent_runs WHERE reason LIKE ? AND ok", [f"{sport}: %"]).fetchone()[0]
+            tries = con.execute("SELECT count(*) FROM agent_runs WHERE reason LIKE ? AND ok = false AND ts_utc > ? AND ts_utc > ?",
+                                [f"{sport}: %", n - timedelta(hours=RETRY_WITHIN_HOURS), since_ok or datetime(2000, 1, 1)]).fetchone()[0]
+            reason, note = failed[0]
+            if tries >= RETRY_MAX or not probe(note, sport):
+                continue
+            original = reason.split(": ", 1)[1].removeprefix(RETRY_PREFIX)
+            start((RETRY_PREFIX + original)[:300], sport)
+            out.append(f"Started a {sport} research run again: the last one failed ({note[:120]}).")
+    except Exception as e:
+        out.append(f"could not retry a failed research run: {type(e).__name__}: {e}")
+    return out
+
+
 def spawn(reason: str, sport: str = "NFL") -> None:
     """Start a research run in the background (used by the hourly read when news lands)."""
     env = dict(os.environ)

@@ -596,14 +596,21 @@ def run(force: bool = False, send_alerts: bool = True) -> tuple[int, list[str]]:
         stale_sports = stale.new_sports(con, now)
         if "NFL" in stale_sports:
             triggers.append("stale number at Wagerhouse (NFL)")
+        starting: set[str] = set()      # sports this read starts a research run for
         if send_alerts:
-            out += stale.start_research(cfg, con, now, [sp for sp in stale_sports if sp != "NFL"])
+            stale_out = stale.start_research(cfg, con, now, [sp for sp in stale_sports if sp != "NFL"])
+            starting |= {sp for sp in stale_sports if any(f"Started a {sp} research run" in l for l in stale_out)}
+            out += stale_out
         if triggers and send_alerts:
             from engine.picks import agent
             acfg = cfg.get("agent") or {}
             if acfg.get("run_on_news", True) and agent.cooled_down(con, now, acfg.get("cooldown_minutes", 90)):
                 agent.spawn("; ".join(triggers)[:300], "NFL")
                 out.append(f"Started a research run: {'; '.join(triggers)}")
+                starting.add("NFL")
+        if send_alerts:      # a run that failed on an unreachable source starts again once the source answers (Dec 14, Pinnacle 503)
+            from engine.picks import agent
+            out += agent.retry_failed(cfg, con, now, skip=starting)
         con.execute("INSERT INTO polls VALUES (?,?,?,?,?)",
                     [now.replace(tzinfo=None), True, len(wh_now), len(mk_now), "; ".join(problems)[:500] or None])
         out.append(f"Read {len(wh_now)} Wagerhouse games, {len(mk_now)} with a market line. {len(alerts)} alert candidates.")
