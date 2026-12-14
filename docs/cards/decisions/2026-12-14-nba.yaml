@@ -1,16 +1,10 @@
-slate_note: "This run was started by a stale number on Toronto at Charlotte. The news behind it is RJ Barrett (hamstring injury management) ruled out for Monday, per Josh Lewenberg of TSN.ca (ESPN injury feed, Dec 14 10:51 MT). Pinnacle has moved Charlotte two points since then and Wagerhouse is still on the old number, so Charlotte is a Bet: recorded at $0, never sent (decisions 0015, 0027, 0044). I also found Trey Murphy III (Brooklyn) ruled out at 11:06 MT, and Detroit losing Jalen Duren (doubtful, 11:20 MT), Javonte Green and Paul Reed (out, 11:23 to 11:25 MT) right after. Because the Detroit news cuts the other way, the engine's partly-priced reading of a Murphy entry was not real, so I Passed on Detroit and removed that entry. All four CHECK rows are holds."
+slate_note: "This run was started by the official injury report catching up to news already on the card (Barrett, Murphy, Duren, Reed, Cunningham, Traore); none of it is new. What changed is Toronto at Charlotte: Pinnacle moved two points toward Charlotte after RJ Barrett was ruled out (10:51 MT), then moved back to Charlotte +1.5 by 15:00 MT, and I found no news that explains the move back (Raptors Republic's gameday post also lists Kawhi Leonard out, which points the other way). Charlotte is now a Pass and the Barrett entry is removed; Fred VanVleet's absence was added and is priced, and entries for Tatum/Pritchard and Kuzma/Jaquez were left out because Pinnacle had not moved for them hours after our relay saw them, so I could not source when the market first knew."
 decisions:
   - game: "Toronto Raptors at Charlotte Hornets"
     market: spread
     side: home
-    status: Bet
-    summary: "Toronto ruled out RJ Barrett, a 33-minute, 20-point regular, at 10:51 MT. Pinnacle has since moved two points toward Charlotte and Wagerhouse has not moved at all."
-    reasons:
-      price: "Wagerhouse still has Charlotte at the number from before the news, while Pinnacle has moved past pick'em to make Charlotte the favorite. The engine reads the Barrett entry as fully priced at Pinnacle (moved two points since the news), so the gap is Wagerhouse lagging, not our own estimate."
-      matchup: "Context only: our script model already had Charlotte ahead before the news, and DraftKings opened and still sits with Charlotte as a small home underdog. Neither is a reason on its own."
-      situation: "Toronto is on the second night of a back-to-back, which Pinnacle prices and we do not add. Charlotte is still without Kon Knueppel (hamstring, no timetable, SI.com, Dec 10), which every number already carries."
-      priced_in: "Before the news, DraftKings opened Charlotte as a small underdog and Pinnacle had Charlotte as an underdog too. A regular out is about 1.5 points (research 35, measured). Pinnacle's two-point move since 10:51 MT covers that fully, and Wagerhouse's number still assumes Barrett plays, which the official ruling says he will not."
-      kills_it: "Wagerhouse moving to Pinnacle's number before the bet, Barrett's status being reversed, or Collin Murray-Boyles (questionable, 10:56 MT) being cleared, which would leave some of Pinnacle's move overdone."
+    status: Pass
+    why_pass: "The earlier Bet rested on Pinnacle moving two points toward Charlotte after RJ Barrett was ruled out (10:51 MT) while Wagerhouse stayed put. Pinnacle has since moved back to Charlotte +1.5, the same as DraftKings' first number, so Wagerhouse's Charlotte +1 is now worse than the market. I looked for what moved it back (Charlotte injuries, Toronto upgrades) and found nothing: Charlotte lists only Kon Knueppel, Collin Murray-Boyles is still questionable, and Raptors Republic lists Kawhi Leonard out too. An unexplained move is a Pass, so I removed the Barrett entry."
   - game: "Brooklyn Nets at Detroit Pistons"
     market: spread
     side: home

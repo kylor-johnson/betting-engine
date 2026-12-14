@@ -2,7 +2,7 @@
 
 How these are made: PLAYBOOK.md. Our team points come from the College game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.4). Full-game picks: tracked, not sent (issued and graded at $0; decision 0044). Props: off. Units: $25; A = 1 unit, B = half a unit; a $0 stake is tracked, not sent: do not bet it. No cap per game or on the number of bets (decision 0041); a pick Pinnacle has moved against since we first priced it is not issued.
 
-**Record:** 32-21-0, +4.26 units at the grade's size (+1.61 staked), closing-line value +0.4% win chance; 6 open.
+**Record:** 32-21-0, +4.26 units at the grade's size (+1.61 staked), closing-line value +0.4% win chance; 7 open.
 
 ## Issued (frozen at the number shown; $0 = tracked, not sent)
 
@@ -10,6 +10,7 @@ How these are made: PLAYBOOK.md. Our team points come from the College game-scri
 |---|---|---|---|---|---|---|
 | Florida Atlantic +3 (-110) | Connecticut at Florida Atlantic | B | tracked, not sent | Florida Atlantic +3 | Fri 9:00 AM | our handicap Connecticut 30.2, Florida Atlantic 33.3 (market Connecticut 34.1, Florida Atlantic 31.5). Blended at the playbook weight, our side number is 1.2 against Wagerhouse's 3; win chance 57.8% against 52.4% needed. |
 | Over 43.5 (-110) | Indiana at BYU | B | tracked, not sent | Over 44 | Fri 6:00 PM | our handicap Indiana 24.8, BYU 24.8 (market Indiana 21.2, BYU 22.7). Blended at the playbook weight, our total number is 45.9 against Wagerhouse's 43.5; win chance 56.2% against 52.4% needed. |
+| Iowa +4 (-110) | Iowa at Tennessee | B | tracked, not sent | Iowa +3.5 | Sat 10:00 AM | our handicap Iowa 22.2, Tennessee 22.5 (market Iowa 16.5, Tennessee 20.1). Blended at the playbook weight, our side number is -2.8 against Wagerhouse's -4; win chance 56.8% against 52.4% needed. |
 | Washington -6 (-110) | Arizona St at Washington | B | tracked, not sent | Washington -6.5 | Tue 6:30 PM | our handicap Arizona St 20.0, Washington 30.7 (market Arizona St 21.9, Washington 28.1). Blended at the playbook weight, our side number is -7.3 against Wagerhouse's -6; win chance 56.4% against 52.4% needed. |
 | Over 50 (-110) | UL Lafayette at Jacksonville St | B | tracked, not sent | Over 50.5 | Wed 12:00 PM | our handicap UL Lafayette 24.7, Jacksonville St 28.7 (market UL Lafayette 26.8, Jacksonville St 24.2). Blended at the playbook weight, our total number is 51.9 against Wagerhouse's 50; win chance 55.9% against 52.4% needed. |
 | Over 49.5 (-110) | Louisville at Auburn | B | tracked, not sent | Over 50.5 | Wed 9:30 AM | our handicap Louisville 27.3, Auburn 27.2 (market Louisville 21.3, Auburn 28.7). Blended at the playbook weight, our total number is 51.6 against Wagerhouse's 49.5; win chance 56.1% against 52.4% needed. |
@@ -21,17 +22,15 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Buffalo +11.5 (-110) | North Texas at Buffalo | +10.3% | 6.7 / 12.2 / -9.9 | CHECK held: North Texas quarterback Tayven Jackson broke his collarbone in mid-November and has not played since (VSiN, Dec 13). Coach Neal Brown says Jackson has practiced and his availability could come down to kickoff, and he would not be 100% (bowl previews this week). If he cannot go, converted receiver James Tyre starts again. Circa had North Texas -11.5 on Dec 13 at 10:30 AM PT. With an emergency QB as the fallback, that number assumes a good chance Jackson plays. Nothing says he will not, so I have no reason to say the market is wrong. Hold. | `401874404|side|home` |
+| Buffalo +12.5 (-110) | North Texas at Buffalo | +12.0% | 6.7 / 12.2 / -9.9 | CHECK held: North Texas quarterback Tayven Jackson broke his collarbone in mid-November and has not played since (VSiN, Dec 13). Coach Neal Brown says Jackson has practiced and his availability could come down to kickoff, and he would not be 100% (bowl previews this week). If he cannot go, converted receiver James Tyre starts again. Circa had North Texas -11.5 on Dec 13 at 10:30 AM PT. With an emergency QB as the fallback, that number assumes a good chance Jackson plays. Nothing says he will not, so I have no reason to say the market is wrong. Hold. | `401874404|side|home` |
 | Oregon St -2 (-110) | Stanford at Oregon St | +9.8% | -5.0 / -2.3 / -13.2 | CHECK held: Oregon State quarterback Braden Atkinson (right hand) is still unresolved. He threw on Dec 6 but took no team reps, and Maalik Murphy took every first-team snap at the first bowl practice. Coach JaMarcus Shephard is considering playing both (247Sports). SportsBettingDime (Dec 14 7:03 AM ET) still lists him "status uncertain." Our efficiency numbers come largely from his starts, and the short price reflects the doubt. Nothing new at 12:30 MT says he is cleared. Hold. | `401915245|side|home` |
 | Wisconsin +4 (-110) | Oklahoma at Wisconsin | +9.5% | 1.7 / 3.7 / -4.4 | CHECK held: No quarterback change for either team. Oklahoma's Jett Niu (not the starter) and several Sooners linemen are in the portal. Wisconsin has OT Kevin Heywood and S Matt Jung out for the season (SportsBettingDime, Dec 14 7:03 AM ET; Covers, Dec 9). All of it has been public for days, and I found nothing new at 12:30 MT. Nothing shows the market has Wisconsin wrong. Hold. | `401874432|side|home` |
 | UNLV -2 (-110) | San Diego St at UNLV | +8.9% | -4.1 / -2.4 / -9.3 | CHECK held: No quarterback news for either team. San Diego State is missing WR/KR Jaylon Hawkins (portal, confirmed Dec 11 by goaztecs.com) and S Josh Hunter (injured). UNLV is missing LB/EDGE Elias Rudolph (opt-out) (SportsBettingDime, Dec 14 7:03 AM ET; Covers, Dec 9). These are depth losses on both sides, and none shows the market has UNLV wrong. Finding nothing is a hold. | `401874416|side|home` |
-| Middle Tennessee St +4.5 (-110) | Appalachian St at Middle Tennessee St | +8.7% | 2.1 / 4.5 / -5.1 | CHECK held: The market knows something the model does not. Middle Tennessee announced that starting quarterback Roman Gagliano (2,595 yards, Conference USA-leading 24 touchdown passes) is entering the portal and will not play the Myrtle Beach Bowl (MTSU Athletics, Dec 12). WGNS Radio first reported it Dec 10 at 10:30 PM CT. Our model is built on his starts. With him out, the market's wider number on Middle Tennessee is right, and the model is wrong. Hold. | `401874407|side|home` |
+| South Alabama +4 (-110) | Fresno St at South Alabama | +8.8% | 1.8 / 3.7 / -3.8 | CHECK held: No South Alabama or Fresno State quarterback news. South Alabama has two offensive linemen and a defensive tackle in the portal. Fresno State fired its offensive coordinator and has four defenders in the portal (Covers, Dec 9 11:32 PM ET). SportsBettingDime (Dec 13 4:58 AM ET) adds nothing new. Bishop Davenport's return was reported Dec 8, so the market has it. Nothing the market has wrong. Hold. | `401932016|side|home` |
 
 ## News on this card (adjustments.yaml)
 
-| Game | Entry | Counted? |
-|---|---|---|
-| Appalachian St at Middle Tennessee St | Middle Tennessee St -4: Starting QB Roman Gagliano (2,595 yards, Conference USA-leading 24 TD passes) is entering the portal and will not play the Myrtle Beach Bowl (MTSU Athletics rel | NO: not applied: no Pinnacle line stored from before the news, so it cannot be shown unpriced |
+No sourced news entries match games on this card. News is how a shown-only lane gets a staked pick, so an empty section in a busy news week is worth a look.
 
 ## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)
 
@@ -42,6 +41,7 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | Wagerhouse trailing Pinnacle | North Texas -11.5 (North Texas at Buffalo) | -110 | Wagerhouse +11.5, Pinnacle +12.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Fresno St -5.5 (Fresno St at South Alabama) | -110 | Wagerhouse +5.5, Pinnacle +6.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Indiana +2 (Indiana at BYU) | -110 | Wagerhouse -2, Pinnacle -1 (home spread) |
+| Wagerhouse trailing Pinnacle | BYU pick (Indiana at BYU) | -110 | Wagerhouse -0, Pinnacle -1 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 50.5 (UL Lafayette at Jacksonville St) | -110 | Wagerhouse 50.5, Pinnacle 51.5 |
 | Wagerhouse trailing Pinnacle | Over 48 (Marshall at Central Michigan) | -110 | Wagerhouse 48, Pinnacle 49 |
 | Wagerhouse trailing Pinnacle | Arizona -4 (Duke at Arizona) | -110 | Wagerhouse -4, Pinnacle -5.5 (home spread) |
