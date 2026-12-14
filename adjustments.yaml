@@ -13,3 +13,42 @@ adjustments:
     source: "https://goblueraiders.com/news/2026/12/12/football-gagliano-to-enter-transfer-portal-will-not-play-in-myrtle-beach-bowl"
     added: "2026-12-14 09:36 MT"
     news_at: "2026-12-10 21:30 MT"
+  - game: "New Orleans Pelicans at Los Angeles Lakers"
+    team: "Los Angeles Lakers"
+    market: spread
+    points: -4.0
+    reason: "Luka Doncic (calf) is out for Monday's game against the Pelicans (ESPN injury feed, Dec 13 18:05 MT; ESPN Lakers injury page, Dec 13). A true star, so above the 1.5-point regular size (research 35, decision 0053); low end of the 4-6 star range because NBA per-player size is not measured. Pinnacle very likely priced it before Wagerhouse posted."
+    source: "https://www.espn.com/nba/team/injuries/_/name/lal"
+    added: "2026-12-14 09:41 MT"
+    news_at: "2026-12-13 18:05 MT"
+  - game: "New Orleans Pelicans at Los Angeles Lakers"
+    market: total
+    points: -2.0
+    reason: "Luka Doncic (calf) out for Monday (ESPN injury feed, Dec 13 18:05 MT). A star out lowers the total about 1.5 to 2 (research 35, decision 0053). Separate entry from the spread."
+    source: "https://www.espn.com/nba/team/injuries/_/name/lal"
+    added: "2026-12-14 09:41 MT"
+    news_at: "2026-12-13 18:05 MT"
+  - game: "Philadelphia 76ers at Orlando Magic"
+    team: "Orlando Magic"
+    market: spread
+    points: -1.5
+    reason: "Franz Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI, per Shams Charania (ESPN injury feed, Dec 13 14:38 MT; ESPN Magic injury page). A starter out: about 1.5 points (research 35). Banchero, Isaac and Penda were already out before this."
+    source: "https://www.espn.com/nba/team/injuries/_/name/orl"
+    added: "2026-12-14 09:41 MT"
+    news_at: "2026-12-13 14:38 MT"
+  - game: "Philadelphia 76ers at Orlando Magic"
+    team: "Philadelphia 76ers"
+    market: spread
+    points: -1.5
+    reason: "Jaylen Brown (hamstring) is listed as out for Monday's game versus Orlando (ESPN injury feed, Dec 13 15:14 MT; ESPN 76ers injury page). A starter out: about 1.5 points (research 35)."
+    source: "https://www.espn.com/nba/team/injuries/_/name/phi"
+    added: "2026-12-14 09:41 MT"
+    news_at: "2026-12-13 15:14 MT"
+  - game: "Atlanta Hawks at Phoenix Suns"
+    team: "Atlanta Hawks"
+    market: spread
+    points: -1.5
+    reason: "Jalen Johnson (ankle) won't play in Monday's game against the Suns (ESPN injury feed, Dec 13 17:06 MT; ESPN Hawks injury page). A starter out: about 1.5 points (research 35)."
+    source: "https://www.espn.com/nba/team/injuries/_/name/atl"
+    added: "2026-12-14 09:41 MT"
+    news_at: "2026-12-13 17:06 MT"

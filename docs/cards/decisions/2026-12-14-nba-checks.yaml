@@ -1,0 +1,9 @@
+checks:
+  - key: "401910113|total|over"
+    verdict: hold
+    why: "The total sits on statuses the model cannot settle. Minnesota is without Anthony Edwards (out since his Oct 29 knee procedure) and DiVincenzo, and has LaMelo Ball, Terrence Shannon Jr., Jaylen Clark and Joan Beringer all questionable (ESPN Timberwolves page, Dec 13); the feed's newer blurb says Ball is trending toward playing (Jace Frederick, Pioneer Press, Dec 14 08:43 MT). Utah's Jaren Jackson Jr. was upgraded to questionable (feed, Dec 13 17:08 MT) and Josh Green is out. The market total has barely moved (DraftKings opened 225.5, Pinnacle 225 now), so it is pricing these open statuses, and I found nothing that says it has them wrong. The gap is the model's box-score pace, not news the market missed."
+    source: "https://www.espn.com/nba/team/injuries/_/name/min"
+  - key: "401910106|side|home"
+    verdict: hold
+    why: "The market knows Orlando is short its two best forwards: Franz Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI (Shams Charania, ESPN feed, Dec 13 14:38 MT), and Paolo Banchero is still without a timetable (Orlando Sentinel, Dec 4); Isaac and Penda are also out. Philadelphia is without Jaylen Brown and Dean Wade (feed, Dec 13 15:14 and 15:13 MT). Orlando as a home underdog fits a market that has priced the Wagner and Banchero absences; the model's season box scores still carry much of Orlando with them. Finding what the market knows is a hold."
+    source: "https://www.espn.com/nba/team/injuries/_/name/orl"
