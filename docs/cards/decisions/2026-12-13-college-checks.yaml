@@ -12,7 +12,9 @@ checks:
       The market knows something the model does not. Oregon State quarterback Braden Atkinson hurt his hand in November and was
       ruled out against Boise State. He was still "status uncertain" after the Monday press conference (Dec 7, per SportsBettingDime,
       updated Dec 13 4:58 AM ET), and Covers lists him as injured. Our efficiency numbers include games he started, so the short
-      price on Oregon State reflects his doubt. Stanford shows only coaching and depth injuries. Hold.
+      price on Oregon State reflects his doubt. Stanford shows only coaching and depth injuries. Evening re-check: the newest item
+      (Yahoo, on Shephard's Dec 6 practice) says Atkinson threw routes but took no team reps, Maalik Murphy took all first-team reps,
+      and his bowl status is still open. Nothing says he is cleared. Hold.
     source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
   - key: "401874432|side|home"
     verdict: hold
@@ -22,6 +24,15 @@ checks:
       Dec 9; SportsBettingDime, Dec 13 4:58 AM ET). All of it has been public for days. I found nothing showing the market has
       Wisconsin wrong. Hold.
     source: "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker"
+  - key: "401874407|side|home"
+    verdict: hold
+    why: >-
+      The market knows something the model does not. Middle Tennessee quarterback Roman Gagliano has announced he will enter the
+      transfer portal (Daily News Journal via Yahoo, published Dec 11 8:15 AM MT). The school has not said whether he plays the
+      Myrtle Beach Bowl, and the only other MTSU passer this season, Peter Costelli, is 0 for 1. Some trackers already list
+      Gagliano as not playing. Our efficiency numbers are built on his starts, so a wider price on Middle Tennessee is the market
+      pricing his likely absence. Hold.
+    source: "https://sports.yahoo.com/college-football/articles/mtsu-football-quarterback-roman-gagliano-151509039.html"
   - key: "401874416|side|home"
     verdict: hold
     why: >-
