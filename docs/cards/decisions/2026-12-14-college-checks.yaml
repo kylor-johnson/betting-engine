@@ -1,0 +1,39 @@
+checks:
+  - key: "401874404|side|home"
+    verdict: hold
+    why: >-
+      North Texas quarterback Tayven Jackson is still listed as injured and has not played since Week 11 (Covers, updated Dec 9
+      11:32 PM ET). SportsBettingDime's tracker (updated Dec 14 7:03 AM ET) adds nothing on him, and no bowl status has been
+      announced. His doubt has been public since early December, so the market is pricing it. The model's numbers include his starts.
+      Nothing new: hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401915245|side|home"
+    verdict: hold
+    why: >-
+      Oregon State quarterback Braden Atkinson (right hand) is still unresolved. He threw on Dec 6 but took no team reps. Coach
+      JaMarcus Shephard is considering playing both Atkinson and Maalik Murphy (247Sports). SportsBettingDime (Dec 14 7:03 AM ET)
+      still lists him "status uncertain." Our efficiency numbers come from his starts, and the short price reflects the doubt. Nothing
+      says he is cleared. Hold.
+    source: "https://247sports.com/college/oregon-state/article/jamarcus-shephard-considering-playing-both-quarterbacks-in-oregon-states-bowl-game-294070021/"
+  - key: "401874432|side|home"
+    verdict: hold
+    why: >-
+      No quarterback change for either team. Oklahoma's Jett Niu (not the starter) and several Sooners linemen are in the portal.
+      Wisconsin has OT Kevin Heywood and S Matt Jung out for the season (SportsBettingDime, Dec 14 7:03 AM ET; Covers, Dec 9). All of
+      it has been public for days. I found nothing showing the market has Wisconsin wrong. Hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401874416|side|home"
+    verdict: hold
+    why: >-
+      No quarterback news for either team. San Diego State is missing WR/KR Jaylon Hawkins (portal) and S Josh Hunter (injured).
+      UNLV is missing LB/EDGE Elias Rudolph (opt-out) (SportsBettingDime, Dec 14 7:03 AM ET; Covers, Dec 9). These are depth losses on
+      both sides, and none shows the market has UNLV wrong. Finding nothing is a hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401874407|side|home"
+    verdict: hold
+    why: >-
+      The market knows something the model does not. Middle Tennessee announced that starting quarterback Roman Gagliano (2,595
+      yards, Conference USA-leading 24 touchdown passes) is entering the portal and will not play the Myrtle Beach Bowl (MTSU
+      Athletics, Dec 12). WGNS Radio first reported it Dec 10 at 10:30 PM CT. Our model is built on his starts. With him out, the
+      market's wider number on Middle Tennessee is right, and the model is wrong. Hold.
+    source: "https://goblueraiders.com/news/2026/12/12/football-gagliano-to-enter-transfer-portal-will-not-play-in-myrtle-beach-bowl"

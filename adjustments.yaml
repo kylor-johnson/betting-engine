@@ -4,4 +4,12 @@
 # remove (-) from the total. Do not net out what the market already did; the engine does that.
 # `game` and `team` must be written exactly as Wagerhouse names them ("Away at Home"); `uv run engine news` lists any entry that matches
 # no game. Sizes per sport: ops/agent_prompt_<sport>.md. Remove an entry once the game is played.
-adjustments: []
+adjustments:
+  - game: "Appalachian St at Middle Tennessee St"
+    team: "Middle Tennessee St"
+    market: spread
+    points: -4.0
+    reason: "Starting QB Roman Gagliano (2,595 yards, Conference USA-leading 24 TD passes) is entering the portal and will not play the Myrtle Beach Bowl (MTSU Athletics release, Dec 12). First reported Dec 10 10:30 pm CT (WGNS Radio, status then unknown). Only other MTSU passer this season is 0 for 1. Starter ruled out before the game: about 4 points (research 22); not a weak passer, so not 5."
+    source: "https://goblueraiders.com/news/2026/12/12/football-gagliano-to-enter-transfer-portal-will-not-play-in-myrtle-beach-bowl"
+    added: "2026-12-14 09:36 MT"
+    news_at: "2026-12-10 21:30 MT"
