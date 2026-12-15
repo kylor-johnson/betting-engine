@@ -2,7 +2,8 @@
 
 One Telegram line per lane, every Monday on the first read after 9am Mountain: is the lane beating the closing line, its luck range, and how
 far it is from its verdict (the count and date each lane is judged on, from decisions 0044 and 0048 and the charter's yardsticks). It is a
-report: it changes no pick, stake, lane state or threshold. Sent as kind `recap`; also `engine scorecard`.
+report: it changes no pick, stake, lane state or threshold. Sent as kind `recap`; also `engine scorecard`. Below the lanes, the move test
+(decision 0063, `move_test.py`): the share of the model's disagreement that Pinnacle's close later agreed with, per sport and market.
 
 Closing-line value is "after the price" on one scale for every market (decision 0044, `playbook.clv_one_scale`): Pinnacle's closing chance
 of the bet minus the chance Wagerhouse's price needed. Sent and tracked picks are counted together, because a tracked pick is the same
@@ -124,7 +125,14 @@ def text(con, cfg: dict, now: datetime | None = None) -> str:
     since = _since(cfg, "NFL", None).replace(tzinfo=timezone.utc).astimezone(config.display_tz(cfg))
     head = (f"SCORECARD, {local:%a %b %-d} (not a bet). Nothing to do. One line per lane since {since:%b %-d}, sent and tracked picks "
             "together: record, then closing-line value after Wagerhouse's price (above 0 = beating the market; it settles long before the record does).")
-    return "\n".join([head, teaser_line(con, cfg), *lane_lines(con, cfg)])
+    try:
+        from engine.reports import move_test
+        moves = move_test.lines(con)          # decision 0063: the luck-free yardstick, beside the closing-line value
+    except Exception as e:                    # a missing table never stops the scorecard
+        moves = [f"MOVE TEST: not available ({type(e).__name__})."]
+    from engine.reports import redteam
+    red = redteam.summary(con)                # decision 0063: outside picks, a check on them only
+    return "\n".join([head, teaser_line(con, cfg), *lane_lines(con, cfg), *moves, *([red] if red else [])])
 
 
 def due(now_local: datetime, last_sent: str | None) -> bool:

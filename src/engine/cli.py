@@ -487,6 +487,31 @@ def cmd_scorecard(args) -> int:
     return 0
 
 
+def cmd_redteam(args) -> int:
+    """Outside picks Kylor forwards, graded against Pinnacle's close (decision 0063). A check on the tipster, never an input."""
+    from engine.reports import redteam
+    cfg = config.load_config()
+    if args.action == "add":
+        received = datetime.fromisoformat(args.received)
+        if received.tzinfo is None:
+            received = received.replace(tzinfo=config.display_tz(cfg))
+        con = _db.connect(config.DB)
+        try:
+            pid = redteam.add(con, source=args.source, received_utc=received.astimezone(timezone.utc).replace(tzinfo=None),
+                              sport=args.sport, team=args.team, market=args.market, side=args.side, line=args.line,
+                              price=args.price, units=args.units, text=args.text or "")
+        finally:
+            con.close()
+        print(f"logged {pid}")
+        return 0
+    con = _db.connect(config.DB, read_only=True)
+    try:
+        print(redteam.text(con, cfg))
+    finally:
+        con.close()
+    return 0
+
+
 def cmd_review(args) -> int:
     """The weekly self-review (decision 0057). --dry-run prints what it would do and changes nothing."""
     from engine.reports import self_review
@@ -947,6 +972,19 @@ def main(argv=None) -> int:
     a = sub.add_parser("review", help="the weekly self-review: re-fit weights (tracked markets move by themselves) and judge lanes on their dates (decision 0057)")
     a.add_argument("--dry-run", action="store_true", help="print what it would do; change nothing")
     a.set_defaults(func=cmd_review)
+    a = sub.add_parser("redteam", help="outside picks you forwarded, graded against Pinnacle's close: a check on them, never an input (decision 0063)")
+    a.add_argument("action", nargs="?", choices=["show", "add"], default="show")
+    a.add_argument("--source", default="Sharp")
+    a.add_argument("--received", help="when you got it, Mountain time, e.g. 2026-12-14T07:00")
+    a.add_argument("--sport", choices=["NFL", "College", "NBA"], default="NFL")
+    a.add_argument("--team", help="full team name as the line log has it, e.g. 'Chicago Bears'")
+    a.add_argument("--market", choices=["side", "total", "prop"], default="total")
+    a.add_argument("--side", help="over / under for totals; the team for sides; free text for props")
+    a.add_argument("--line", type=float)
+    a.add_argument("--price", type=float)
+    a.add_argument("--units", type=float)
+    a.add_argument("--text", help="the pick as written")
+    a.set_defaults(func=cmd_redteam)
     a = sub.add_parser("scorecard", help="the Monday scorecard: each lane against the closing line, its luck range and its verdict date")
     a.set_defaults(func=cmd_scorecard)
     a = sub.add_parser("news", help="every adjustments.yaml entry for upcoming games and whether it counts in the playbook number now")

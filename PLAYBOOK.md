@@ -188,5 +188,6 @@ Data points to red-team, never inputs or reasons: Warren Sharp, ArmchairLogan's 
 | Underdog-only teaser tickets sent again | Live (decision 0055) | `teasers.real_money` |
 | The recap's model lines lead with closing-line value after the price and its luck range; props paper suggestions count every model version and lead with closing-line value after Pinnacle's price | Live (decision 0061, research 40) | `tracker.clv_lead`, `props.paper_record` |
 | Teaser ticket size: 2% of the betting bankroll (quarter Kelly at the low end of the leg rate), 1 to 1.5 NFL units | Built, 1 unit until Kylor gives a bankroll figure (decision 0062) | `teasers.ticket_units` |
+| The move test (the share of our disagreement Pinnacle's close later agreed with) in the Monday scorecard; step one of the path back to money: 0.2+ on 100+ games, low end above 0, then tracked picks beat the close after the price, then Kylor's yes. Outside picks Kylor forwards are logged and graded against Pinnacle's close (a red team, never an input) | Built (decision 0063) | `engine scorecard`, `engine redteam` |
 
 Commands: `engine playbook --dry-run [--sport NFL|NBA|College]` shows the current lists without sending or writing; `engine playbook-record`.
