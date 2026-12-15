@@ -202,11 +202,11 @@ lanes:
     kind: props
     inputs:
       pinnacle_props: {enabled: true, text: "Pinnacle's prop lines, priced against the engine's own model and graded against results."}
-      wagerhouse_props: {enabled: false, text: "Wagerhouse's own prop lines are not logged yet, so no prop can be compared with the book you bet at."}
+      wagerhouse_props: {enabled: true, text: "Wagerhouse's straight NFL prop lines are logged on every read since Dec 14 (decision 0065), to be measured against Pinnacle before any lane uses them."}
     models:
       nfl_props: {status: testing, switch: models.props.enabled, doc: docs/research/06-props-model.md, note: "forward test against Pinnacle"}
       playbook_props: {status: paper, switch: playbook.enabled, doc: docs/decisions/0054-nothing-sent-everything-tracked.md, note: "tracked, not sent since decision 0054 (Kylor, Dec 2). Before: props model fed by the game script, blended with Pinnacle; staked and sent to Telegram (decision 0040); best weight 0.00 on true first reads (research 24b)"}
-    not_evaluating: ["any Wagerhouse prop price (Bet Builder is not readable; each pick says the worst line and price to take)", "props the model and Pinnacle disagree on by 15+ points until the research agent clears them"]
+    not_evaluating: ["Wagerhouse Bet Builder prices (not readable; each pick says the worst line and price to take)", "props the model and Pinnacle disagree on by 15+ points until the research agent clears them"]
   nba_props:
     title: NBA player props
     short: NBA props

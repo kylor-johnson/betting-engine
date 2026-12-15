@@ -112,6 +112,20 @@ class Wagerhouse:
             raise SourceError(f"Wagerhouse {period} lines for {sport} came back without a 'Lines' field")
         return d["Lines"]
 
+    def prop_lines(self, sub: str = "NFLPLRPROPS") -> list[dict]:
+        """Raw straight player-prop rows (Team1ID = player, Team2ID = stat, TotalPoints = line, TtlPtsAdj1/2 = over/under prices).
+        Same read-only operation as lines(); research 41 found Wagerhouse serves its straight NFL props under this sub-type."""
+        if not self._token:
+            self.login()
+        d = self._post("Lines/Get_LeagueLines2", {
+            "customerID": self.customer_id, "operation": "Get_LeagueLines2", "sportType": "FOOTBALL",
+            "sportSubType": sub, "period": "Game", "hourFilter": 0, "propDescription": "",
+            "wagerType": "Straight", "keyword": "", "office": self.office, "correlationID": "",
+            "periodNumber": 0, "periods": 0, "rotOrder": 0, "placeLateFlag": False, "RRO": 1})
+        if "Lines" not in d:
+            raise SourceError(f"Wagerhouse {sub} lines came back without a 'Lines' field")
+        return d["Lines"]
+
     def lines(self, sport: str) -> list[BookLine]:
         if not self._token:
             self.login()

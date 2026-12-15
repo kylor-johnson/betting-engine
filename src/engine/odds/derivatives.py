@@ -73,7 +73,8 @@ def pinnacle_rows(sport: str) -> list[tuple]:
 
 
 def wagerhouse_rows(wh, sport: str, pause: float = 1.5) -> list[tuple]:
-    """First half, first quarter, and team totals from Wagerhouse. Spread rows are home-side prices."""
+    """First half, first quarter, and team totals from Wagerhouse. Spread rows are home-side prices. NFL player props:
+    `wagerhouse_prop_rows`."""
     from engine.odds.wagerhouse import normalize_line
     rows: list[tuple] = []
     seen_tt: set = set()
@@ -103,6 +104,23 @@ def wagerhouse_rows(wh, sport: str, pause: float = 1.5) -> list[tuple]:
     return rows
 
 
+def wagerhouse_prop_rows(wh) -> list[tuple]:
+    """Wagerhouse's straight NFL player props (decision 0065, research 41): one row per player and stat. Logged only, never drive a pick.
+    Wagerhouse does not say the teams on a prop row, so away/home are blank; the description is "<player> Total <stat>", the way
+    Pinnacle's prop rows read, so the two can be matched on player, stat and start time."""
+    from engine.bets.history import parse_wh_time
+    rows: list[tuple] = []
+    for r in wh.prop_lines("NFLPLRPROPS"):
+        player, stat = (r.get("Team1ID") or "").strip(), (r.get("Team2ID") or "").strip()
+        line, o, u = r.get("TotalPoints"), r.get("TtlPtsAdj1"), r.get("TtlPtsAdj2")
+        if not player or not stat or line is None:
+            continue
+        start = parse_wh_time(r.get("GameDateTime"))
+        rows.append(("NFL", "", "", start.isoformat() if start else "", "prop", "Game", f"{player} Total {stat}", float(line),
+                     float(o) if o is not None else None, float(u) if u is not None else None))
+    return rows
+
+
 def collect(wh, sports: list[str], now: datetime) -> tuple[list[tuple], list[str]]:
     """All rows for this read, plus a plain message for each source that failed (never silent)."""
     out: list[tuple] = []
@@ -114,6 +132,11 @@ def collect(wh, sports: list[str], now: datetime) -> tuple[list[tuple], list[str
                 out += [(ts, name, *r) for r in fn()]
             except SourceError as e:
                 problems.append(f"{name} {sport} period/team-total/prop read: {e}")
+    if "NFL" in sports:
+        try:
+            out += [(ts, "Wagerhouse", *r) for r in wagerhouse_prop_rows(wh)]
+        except SourceError as e:
+            problems.append(f"Wagerhouse NFL player-prop read: {e}")
     return out, problems
 
 
