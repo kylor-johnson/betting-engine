@@ -1,9 +1,10 @@
 # Handoff: build a college basketball portion of the engine, research first (Dec 14, 2026)
 
 You are a fresh session. Kylor (the owner, Denver, Mountain time) wants a men's college basketball (CBB) part of this betting engine,
-built on deep research. He will give you his own deep research on CBB after you have read this. Read in this order: `CHARTER.md`,
+built on deep research. His own deep research is `docs/research/context/cbb-research-pack-2026-12-14.md`. Read in this order: `CHARTER.md`,
 `PLAYBOOK.md`, `CLAUDE.md`, this file, then `docs/research/40-luck-or-edge.md` (what three weeks of evidence say) and
-`docs/decisions/0063-move-test-scorecard-and-red-team-log.md` (the bar any lane must clear). Then ask Kylor for his research.
+`docs/decisions/0063-move-test-scorecard-and-red-team-log.md` (the bar any lane must clear), then his research pack and the notes on
+it at the end of this file.
 
 ## Who you are working for
 
@@ -107,7 +108,7 @@ Commit the note and scripts (and any logging code, with its decision note and te
 
 ## Kylor's research pack: what the previous session already checked (Dec 14, late)
 
-Kylor will paste a "CBB betting research pack" (about 60 sources, graded A/B/C, with a backlog and tests E1-E5). The previous session
+Kylor's "CBB betting research pack" (`docs/research/context/cbb-research-pack-2026-12-14.md`) (about 60 sources, graded A/B/C, with a backlog and tests E1-E5). The previous session
 read it in full. Use it as the hypothesis list. Five things to know before you act on it:
 
 1. **Its repo facts are stale.** It read the public GitHub clone at an older commit. Next numbers are **decision 0067** and
