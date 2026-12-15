@@ -13,56 +13,33 @@ adjustments:
     source: "https://goblueraiders.com/news/2026/12/12/football-gagliano-to-enter-transfer-portal-will-not-play-in-myrtle-beach-bowl"
     added: "2026-12-14 09:36 MT"
     news_at: "2026-12-10 21:30 MT"
-  - game: "New Orleans Pelicans at Los Angeles Lakers"
-    team: "Los Angeles Lakers"
+  - game: "San Antonio Spurs at Cleveland Cavaliers"
+    team: "San Antonio Spurs"
     market: spread
-    points: -4.0
-    reason: "Luka Doncic (calf) is out for Monday's game against the Pelicans (ESPN injury feed, Dec 13 18:05 MT; ESPN Lakers injury page, Dec 13). A true star, so above the 1.5-point regular size (research 35, decision 0053); low end of the 4-6 star range because NBA per-player size is not measured. Pinnacle very likely priced it before Wagerhouse posted."
-    source: "https://www.espn.com/nba/team/injuries/_/name/lal"
-    added: "2026-12-14 09:41 MT"
-    news_at: "2026-12-13 18:05 MT"
-  - game: "New Orleans Pelicans at Los Angeles Lakers"
+    points: -1.5
+    reason: "De'Aaron Fox (right hamstring strain, 29.6 minutes a game per ESPN) is expected to miss several weeks (Shams Charania, ESPN; ESPN feed Dec 14 10:28 MT), so he is out Tuesday at Cleveland. A regular out is about 1.5 points (research 35, decision 0053); not star class. Dylan Harper (questionable) is not counted."
+    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
+    added: "2026-12-15 08:21 MT"
+    news_at: "2026-12-14 10:28 MT"
+  - game: "San Antonio Spurs at Cleveland Cavaliers"
     market: total
-    points: -2.0
-    reason: "Luka Doncic (calf) out for Monday (ESPN injury feed, Dec 13 18:05 MT). A star out lowers the total about 1.5 to 2 (research 35, decision 0053). Separate entry from the spread."
-    source: "https://www.espn.com/nba/team/injuries/_/name/lal"
-    added: "2026-12-14 09:41 MT"
-    news_at: "2026-12-13 18:05 MT"
-  - game: "Atlanta Hawks at Phoenix Suns"
-    team: "Atlanta Hawks"
+    points: 1.0
+    reason: "De'Aaron Fox out (Shams Charania, ESPN; feed Dec 14 10:28 MT). A non-star regular out raises the total about 1 (research 35, decision 0053). Separate entry from the spread."
+    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
+    added: "2026-12-15 08:21 MT"
+    news_at: "2026-12-14 10:28 MT"
+  - game: "Denver Nuggets at Portland Trail Blazers"
+    team: "Portland Trail Blazers"
     market: spread
-    points: 0.0
-    reason: "Two pieces of Atlanta news that cancel. Jalen Johnson (ankle) won't play Monday against the Suns (ESPN injury feed, Dec 13 17:06 MT; now re-evaluated in 10-14 days, Hawks official site, feed Dec 14 16:24 MT): a starter out, about -1.5 (research 35). Luguentz Dort (left shoulder, missed two games, 24.5 minutes a game per ESPN) is available Monday (RotoWire citing Brad Rowland, Locked On, Dec 14): a regular returning, about +1.5. Net zero. news_at is the earlier Johnson news."
-    source: "https://www.rotowire.com/basketball/headlines/luguentz-dort-news-ready-to-return-monday-543628"
-    added: "2026-12-14 18:30 MT"
-    news_at: "2026-12-13 17:06 MT"
-  - game: "Atlanta Hawks at Phoenix Suns"
+    points: -3.0
+    reason: "Jrue Holiday (shoulder, 28.0 minutes a game per ESPN) is ruled out Tuesday against Denver and Damian Lillard (calf, 29.9 minutes) is listed doubtful (ESPN Blazers injury page; feed Dec 14 18:06 and 18:11 MT). Two regulars out, about 1.5 each (research 35, decision 0053); Lillard is counted out because doubtful players rarely play. Toumani Camara (questionable, illness) is not counted."
+    source: "https://www.espn.com/nba/team/injuries/_/name/por"
+    added: "2026-12-15 08:21 MT"
+    news_at: "2026-12-14 18:06 MT"
+  - game: "Denver Nuggets at Portland Trail Blazers"
     market: total
-    points: 0.0
-    reason: "Two pieces of news that cancel on the total. Luke Kennard (17.2 minutes, ESPN) ruled out for Phoenix (ESPN injury feed, Dec 14 18:28 MT): a role player out raises the total about 1 (research 35). Luguentz Dort (24.5 minutes, ESPN) returns for Atlanta (RotoWire, Dec 14): the reverse, about -1 (returns are not measured separately). Net zero. Separate entry from the spreads."
-    source: "https://www.espn.com/nba/team/injuries/_/name/phx"
-    added: "2026-12-14 18:30 MT"
-    news_at: "2026-12-14 10:08 MT"
-  - game: "Minnesota Timberwolves at Utah Jazz"
-    team: "Minnesota Timberwolves"
-    market: spread
-    points: 1.5
-    reason: "LaMelo Ball (left ankle sprain, missed seven games) is available Monday at Utah per the NBA injury report (ClutchPoints, updated Dec 14 8:19 PM ET). A starter returning: about 1.5 points (research 35). news_at is when the market first heard he was trending toward playing (Jace Frederick, Pioneer Press, ESPN feed Dec 14 08:43 MT), after he was listed questionable."
-    source: "https://clutchpoints.com/nba/nba-stories/timberwolves-jazz-injury-report-lamelo-ball-jaren-jackson-jr-updates"
-    added: "2026-12-14 18:30 MT"
-    news_at: "2026-12-14 08:43 MT"
-  - game: "Minnesota Timberwolves at Utah Jazz"
-    team: "Utah Jazz"
-    market: spread
-    points: 1.5
-    reason: "Jaren Jackson Jr. (right MCL tear, four games played this season, out since October) is available Monday against Minnesota per the NBA injury report (ClutchPoints, updated Dec 14 8:19 PM ET). A starter returning: about 1.5 points (research 35); a minutes limit is possible but not reported. news_at is his upgrade to questionable (ESPN injury feed, Dec 13 17:08 MT)."
-    source: "https://clutchpoints.com/nba/nba-stories/timberwolves-jazz-injury-report-lamelo-ball-jaren-jackson-jr-updates"
-    added: "2026-12-14 18:30 MT"
-    news_at: "2026-12-13 17:08 MT"
-  - game: "Minnesota Timberwolves at Utah Jazz"
-    market: total
-    points: -2.0
-    reason: "Jaren Jackson Jr. (Utah) and LaMelo Ball (Minnesota) both return Monday (ClutchPoints citing the NBA injury report, updated Dec 14 8:19 PM ET). Each is the reverse of research 35's role-player-out effect on totals (about +1), so about -1 each, -2 together; returns are not measured separately. news_at is the earlier of the two (Jackson's upgrade to questionable). Separate entry from the spreads."
-    source: "https://clutchpoints.com/nba/nba-stories/timberwolves-jazz-injury-report-lamelo-ball-jaren-jackson-jr-updates"
-    added: "2026-12-14 18:30 MT"
-    news_at: "2026-12-13 17:08 MT"
+    points: 2.0
+    reason: "Jrue Holiday out and Damian Lillard doubtful for Portland (ESPN Blazers injury page; feed Dec 14 18:06 MT). Two non-star regulars out, about +1 each on the total (research 35, decision 0053). Separate entry from the spread."
+    source: "https://www.espn.com/nba/team/injuries/_/name/por"
+    added: "2026-12-15 08:21 MT"
+    news_at: "2026-12-14 18:06 MT"

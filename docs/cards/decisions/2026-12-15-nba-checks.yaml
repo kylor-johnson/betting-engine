@@ -1,0 +1,5 @@
+checks:
+  - key: "prop|6440|pts|over|8.5|401910115"
+    verdict: hold
+    why: "The market knows something the model does not: Tobias Harris only just came back from a long absence. He made his season debut Sunday against the Clippers after missing the preseason and the start of the season with a calf strain (ESPN headline, Dec 13), and played 15 minutes for 6 points. His ESPN page says he will likely need time to build his conditioning and that his minutes are worth monitoring. A line of 8.5 assumes about that limited role, even with Fox and Keldon Johnson out. The model's 13.1 looks to come from a full-minutes baseline that one 15-minute game cannot support, so I found nothing that says the market is wrong."
+    source: "https://www.espn.com/nba/player/_/id/6440/tobias-harris"
