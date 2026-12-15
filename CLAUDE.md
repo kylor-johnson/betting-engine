@@ -31,7 +31,9 @@ Owner: Kylor (Denver, Mountain time). Research is in `docs/research/`, decisions
 - **Wagerhouse:** Kylor's own account, read-only. Login is a JSON POST to `/cloud/api/System/authenticateCustomer`; lines and the history
   reports under `/cloud/api/Report/`. The client refuses any operation not on its read-only list. Reads are scheduled (hours in
   `config.yaml`), never a constant poll. The history report does not return open bets. Bet Builder props are not readable; straight NFL player props are
-  (sub-type `NFLPLRPROPS`, logged on every read into `derivative_snapshots`, decision 0065).
+  (sub-type `NFLPLRPROPS`, logged on every read into `derivative_snapshots`, decision 0065). Men's college basketball (`BASKETBALL` / `NCAA`)
+  is logged with Pinnacle's league 493 into its own tables (`cbb_lines`, `cbb_reads`, `cbb_results`), matched by rotation number; it is data
+  only, not in config `sports` (decision 0067).
 - **Pinnacle** guest lines and props: the market reference. Vig removed before use.
 - **ESPN:** DraftKings lines (kept for history and the bet audit, not the reference), NFL injuries and their player-news blurbs, NBA box scores.
 - **Other books:** FanDuel, BetMGM, bet365, BetRivers, consensus and opener from Action Network's public scoreboard (no key; decision 0056).

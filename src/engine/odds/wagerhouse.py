@@ -25,7 +25,8 @@ READ_ONLY = {
     "Report/getDailyFiguresByCustomer",
     "Report/getWagersByFigureDate",
 }
-SPORTS = {"NFL": ("FOOTBALL", "NFL"), "College": ("FOOTBALL", "College"), "NBA": ("BASKETBALL", "NBA")}
+SPORTS = {"NFL": ("FOOTBALL", "NFL"), "College": ("FOOTBALL", "College"), "NBA": ("BASKETBALL", "NBA"),
+          "CBB": ("BASKETBALL", "NCAA")}   # CBB: logged only (cbb_log, decision 0067); not in config `sports`, so no lane reads it
 
 
 @dataclass

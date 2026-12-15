@@ -336,7 +336,19 @@ def run(force: bool = False, send_alerts: bool = True) -> tuple[int, list[str]]:
             else:
                 out.append(f"Line read FAILED: {msg}")
             return 1, out
+        cbb = None
+        if (cfg.get("cbb_log") or {}).get("enabled"):       # decision 0067: CBB lines logged in their own tables; no lane, no alert
+            try:
+                from engine.odds import cbb_log
+                cbb = cbb_log.collect(wh, now)
+            except Exception as e:
+                out.append(f"CBB log failed: {type(e).__name__}: {e}")
         con = snap.connect(config.DB)
+        if cbb is not None:
+            try:
+                out.append(cbb_log.store(con, *cbb, now, "read"))
+            except Exception as e:
+                out.append(f"CBB log not saved: {type(e).__name__}: {e}")
 
         wh_now = {s.event_id: s for s in snaps if s.source == snap.WH}
         mk_now = {s.event_id: s for s in snaps if s.source == snap.MKT}

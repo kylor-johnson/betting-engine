@@ -191,4 +191,6 @@ Data points to red-team, never inputs or reasons: Warren Sharp, ArmchairLogan's 
 | The move test (the share of our disagreement Pinnacle's close later agreed with) in the Monday scorecard; step one of the path back to money: 0.2+ on 100+ games, low end above 0, then tracked picks beat the close after the price, then Kylor's yes. Outside picks Kylor forwards are logged and graded against Pinnacle's close (a red team, never an input) | Built (decision 0063) | `engine scorecard`, `engine redteam` |
 | Props lanes the pick rule cannot issue (at -110 the disagreement needed, 4% / weight + the price, is at or above the 15-point CHECK line: today 26 points NBA, 43 NFL) are judged in the scorecard on their paper suggestions and the move test, not on a pick count | Built (decision 0064) | `engine scorecard` |
 
+| College basketball (CBB) lines: Wagerhouse and Pinnacle on every read and 8-25 minutes before each tip time, ESPN results daily, matched by rotation number; data only, no lane (research 42) | Logging (decision 0067) | `odds/cbb_log.py` |
+
 Commands: `engine playbook --dry-run [--sport NFL|NBA|College]` shows the current lists without sending or writing; `engine playbook-record`.

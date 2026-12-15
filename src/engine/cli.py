@@ -133,6 +133,11 @@ def cmd_burst(args) -> int:
         lines += burst.closing()            # decision 0039: the closing read before NFL and college kickoffs
     except Exception as e:
         lines.append(f"Closing read check failed: {type(e).__name__}: {e}")
+    try:                                    # decision 0067: CBB closing reads and yesterday's results (log only)
+        from engine.odds import cbb_log
+        lines += cbb_log.tick(config.load_config(), config.load_env())
+    except Exception as e:
+        lines.append(f"CBB log tick failed: {type(e).__name__}: {e}")
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%SZ")
     for line in lines:
         print(f"{stamp} {line}")
