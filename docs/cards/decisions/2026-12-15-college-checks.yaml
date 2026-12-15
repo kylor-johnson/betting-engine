@@ -1,0 +1,39 @@
+checks:
+  - key: "401874404|team_total|away_under"
+    verdict: hold
+    why: >-
+      North Texas quarterback Tayven Jackson (collarbone, hurt Nov 14, missed the last three games) is a game-time decision tonight
+      (Southern Sports Today, Dec 15 1:47 AM). Backup QB Chaston Ditta is ruled out (SportsBettingDime, updated Dec 15 8:54 AM ET). If
+      Jackson cannot go, converted receiver James Tyre plays. Tyre ran for 109 yards and threw for 149 and two scores against UTSA,
+      and North Texas scored 38 with him in the title game. The market total already prices the chance Jackson sits. I found nothing
+      that says it is wrong. Hold.
+    source: "https://www.southernsportstoday.com/2026/12/15/north-texas-buffalo-hope-to-move-past-brutal-losses-in-frisco-football-classic/"
+  - key: "401874432|side|home"
+    verdict: hold
+    why: >-
+      Neither team has a quarterback change. Wisconsin's OT Kevin Heywood and S Matt Jung are out for the season, and the
+      SportsBettingDime tracker (updated Dec 15 8:54 AM ET) lists no Oklahoma players. Venables said there was never any doubt the
+      Sooners would play the bowl (News9). All of this has been public for days. Nothing shows the market has Wisconsin wrong. Hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401915245|side|home"
+    verdict: hold
+    why: >-
+      Oregon State quarterback Braden Atkinson (hand, missed three games) is still unresolved. He threw in part of Sunday's practice
+      (SportsBettingDime, updated Dec 15 8:54 AM ET), and Maalik Murphy has started in his place. Shephard has said Atkinson has a
+      "strong chance" to return (Poinsettia Bowl previews). Our efficiency numbers come mostly from Atkinson's starts, and the short price reflects that doubt.
+      Nothing new says he is cleared. Hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401874416|side|home"
+    verdict: hold
+    why: >-
+      Neither team has quarterback news. San Diego State is missing WR/KR Jaylon Hawkins (portal) and S Josh Hunter (injured), and
+      UNLV is missing LB Elias Rudolph (opt-out) (SportsBettingDime, updated Dec 15 8:54 AM ET). These are depth losses on both sides
+      and have been public for days. None of it shows the market has UNLV wrong. Finding nothing is a hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401932016|side|home"
+    verdict: hold
+    why: >-
+      Neither South Alabama nor Fresno State has quarterback news. Jayden Mandal has been Fresno State's starter all season
+      (TheGameHaus preview, Dec 9), and the SportsBettingDime tracker (updated Dec 15 8:54 AM ET) lists no players out for either
+      team. Fresno State's coordinator firing and both teams' portal losses are days old. Finding nothing is a hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
