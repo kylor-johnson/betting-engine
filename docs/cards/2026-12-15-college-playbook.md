@@ -24,7 +24,7 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| North Texas team total under 35.5 (-120) | North Texas at Buffalo | +14.4% | 30.1 / 34.8 / 23.1 | CHECK held: North Texas quarterback Tayven Jackson (collarbone, hurt Nov 14, missed the last three games) is a game-time decision tonight (Southern Sports Today, Dec 15 1:47 AM). Backup QB Chaston Ditta is ruled out (SportsBettingDime, updated Dec 15 8:54 AM ET). If Jackson cannot go, converted receiver James Tyre plays. Tyre ran for 109 yards and threw for 149 and two scores against UTSA, and North Texas scored 38 with him in the title game. The market total already prices the chance Jackson sits. I found nothing that says it is wrong. Hold. | `401874404|team_total|away_under` |
+| Buffalo team total over 21.5 (+100) | North Texas at Buffalo | +15.0% | 25.7 / 21.0 / 32.9 | CHECK held: I looked for anything about Buffalo's offense or North Texas's defense that the market lacks. Buffalo has no quarterback news; its listed absences are RB Messiah Burch (ankle, questionable as of Friday Dec 11 practice) and C Nino Francavilla (knee, out), both on the SportsBettingDime tracker (updated Dec 15 2:12 PM ET) for days. The only quarterback news in this game is North Texas's Tayven Jackson, a game-time decision since Neal Brown's Monday Dec 14 update, which the market already has. Finding nothing is a hold. | `401874404|team_total|home_over` |
 | Wisconsin +4 (-110) | Oklahoma at Wisconsin | +9.5% | 1.7 / 3.7 / -4.4 | CHECK held: Neither team has a quarterback change. Wisconsin's OT Kevin Heywood and S Matt Jung are out for the season, and the SportsBettingDime tracker (updated Dec 15 8:54 AM ET) lists no Oklahoma players. Venables said there was never any doubt the Sooners would play the bowl (News9). All of this has been public for days. Nothing shows the market has Wisconsin wrong. Hold. | `401874432|side|home` |
 | UNLV -2 (-110) | San Diego St at UNLV | +8.9% | -4.1 / -2.4 / -9.3 | CHECK held: Neither team has quarterback news. San Diego State is missing WR/KR Jaylon Hawkins (portal) and S Josh Hunter (injured), and UNLV is missing LB Elias Rudolph (opt-out) (SportsBettingDime, updated Dec 15 8:54 AM ET). These are depth losses on both sides and have been public for days. None of it shows the market has UNLV wrong. Finding nothing is a hold. | `401874416|side|home` |
 | South Alabama +4 (-110) | Fresno St at South Alabama | +7.9% | 2.1 / 4.0 / -3.8 | CHECK held: Neither South Alabama nor Fresno State has quarterback news. Jayden Mandal has been Fresno State's starter all season (TheGameHaus preview, Dec 9), and the SportsBettingDime tracker (updated Dec 15 8:54 AM ET) lists no players out for either team. Fresno State's coordinator firing and both teams' portal losses are days old. Finding nothing is a hold. | `401932016|side|home` |
@@ -40,11 +40,11 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
-| Wagerhouse trailing Pinnacle | Tulsa -4.5 (Kennesaw St at Tulsa) | -110 | Wagerhouse -4.5, Pinnacle -5.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Buffalo +12 (North Texas at Buffalo) | -110 | Wagerhouse +12, Pinnacle +11 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 57 (North Texas at Buffalo) | -110 | Wagerhouse 57, Pinnacle 58 |
 | Wagerhouse trailing Pinnacle | North Texas -11.5 (North Texas at Buffalo) | -110 | Wagerhouse +11.5, Pinnacle +12.5 (home spread) |
 | Wagerhouse trailing Pinnacle | Fresno St -5.5 (Fresno St at South Alabama) | -110 | Wagerhouse +5.5, Pinnacle +6.5 (home spread) |
+| Wagerhouse trailing Pinnacle | Under 67.5 (Connecticut at Florida Atlantic) | -110 | Wagerhouse 67.5, Pinnacle 66.5 |
 | Wagerhouse trailing Pinnacle | Indiana +2 (Indiana at BYU) | -110 | Wagerhouse -2, Pinnacle -1 (home spread) |
 | Wagerhouse trailing Pinnacle | BYU pick (Indiana at BYU) | -110 | Wagerhouse -0, Pinnacle -1 (home spread) |
 | Wagerhouse trailing Pinnacle | Over 52 (Appalachian St at Middle Tennessee St) | -110 | Wagerhouse 52, Pinnacle 53 |

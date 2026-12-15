@@ -14,23 +14,23 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Portland Trail Blazers +2 (-110) | Denver Nuggets at Portland Trail Blazers | +0.6% | 1.1 / 2.0 / -1.7 | under the minimum edge | `401910116|side|home` |
-| San Antonio Spurs -5.5 (-110) | San Antonio Spurs at Cleveland Cavaliers | -0.1% | 6.2 / 5.6 / 7.8 | under the minimum edge | `401910115|side|away` |
+| San Antonio Spurs -5.5 (-110) | San Antonio Spurs at Cleveland Cavaliers | +1.0% | 6.5 / 6.0 / 7.8 | under the minimum edge | `401910115|side|away` |
+| Portland Trail Blazers +2 (-110) | Denver Nuggets at Portland Trail Blazers | +0.7% | 1.1 / 2.0 / -1.7 | under the minimum edge | `401910116|side|home` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Tobias Harris over 8.5 Points (Pinnacle +101) | San Antonio Spurs at Cleveland Cavaliers | +4.7% | typical outcome 13.1 against a line of 8.5; chance over: ours 54%, Pinnacle 46%; out: Keldon Johnson, De'Aaron Fox (+6% on the projection) | CHECK held: The market knows something the model does not: Tobias Harris only just came back from a long absence. He made his season debut Sunday against the Clippers after missing the preseason and the start of the season with a calf strain (ESPN headline, Dec 13), and played 15 minutes for 6 points. His ESPN page says he will likely need time to build his conditioning and that his minutes are worth monitoring. A line of 8.5 assumes about that limited role, even with Fox and Keldon Johnson out. The model's 13.1 looks to come from a full-minutes baseline that one 15-minute game cannot support, so I found nothing that says the market is wrong. | `prop|6440|pts|over|8.5|401910115` |
-| Victor Wembanyama over 48.5 Pts & Rebs & Asts (Pinnacle -122) | San Antonio Spurs at Cleveland Cavaliers | +1.8% | typical outcome 53.9 against a line of 48.5; chance over: ours 57%, Pinnacle 51%; out: Keldon Johnson, De'Aaron Fox (+6% on the projection) | under the minimum edge | `prop|5104157|pra|over|48.5|401910115` |
-| Nikola Jokic under 45.5 Pts & Rebs & Asts (Pinnacle -120) | Denver Nuggets at Portland Trail Blazers | +1.2% | typical outcome 39.3 against a line of 45.5; chance over: ours 44%, Pinnacle 49% | under the minimum edge | `prop|3112335|pra|under|45.5|401910116` |
-| Nikola Jokic under 24.5 Points (Pinnacle +111) | Denver Nuggets at Portland Trail Blazers | +0.7% | typical outcome 22.2 against a line of 24.5; chance over: ours 52%, Pinnacle 56% | under the minimum edge | `prop|3112335|pts|under|24.5|401910116` |
+| Tobias Harris over 8.5 Points (Pinnacle +103) | San Antonio Spurs at Cleveland Cavaliers | +5.9% | typical outcome 14.1 against a line of 8.5; chance over: ours 55%, Pinnacle 46%; out: Keldon Johnson, De'Aaron Fox, Dylan Harper (+11% on the projection) | CHECK held: The market knows something the model does not: Tobias Harris only just came back from a long absence. He made his season debut Sunday against the Clippers after missing the preseason and the start of the season with a calf strain (ESPN headline, Dec 13), and played 15 minutes for 6 points. His ESPN page says he will likely need time to build his conditioning and that his minutes are worth monitoring. A line of 8.5 assumes about that limited role, even with Fox and Keldon Johnson out. The model's 13.1 looks to come from a full-minutes baseline that one 15-minute game cannot support, so I found nothing that says the market is wrong. | `prop|6440|pts|over|8.5|401910115` |
+| Nikola Jokic under 45.5 Pts & Rebs & Asts (Pinnacle -114) | Denver Nuggets at Portland Trail Blazers | +1.6% | typical outcome 39.3 against a line of 45.5; chance over: ours 45%, Pinnacle 50% | under the minimum edge | `prop|3112335|pra|under|45.5|401910116` |
+| Victor Wembanyama over 31.5 Points (Pinnacle -136) | San Antonio Spurs at Cleveland Cavaliers | +0.9% | typical outcome 37.2 against a line of 31.5; chance over: ours 59%, Pinnacle 54%; out: Keldon Johnson, De'Aaron Fox, Dylan Harper (+11% on the projection) | under the minimum edge | `prop|5104157|pts|over|31.5|401910115` |
+| Nikola Jokic under 24.5 Points (Pinnacle +114) | Denver Nuggets at Portland Trail Blazers | +0.9% | typical outcome 22.2 against a line of 24.5; chance over: ours 52%, Pinnacle 56% | under the minimum edge | `prop|3112335|pts|under|24.5|401910116` |
+| Stephon Castle over 17.5 Points (Pinnacle -123) | San Antonio Spurs at Cleveland Cavaliers | +0.8% | typical outcome 20.9 against a line of 17.5; chance over: ours 56%, Pinnacle 52%; out: Keldon Johnson, De'Aaron Fox, Dylan Harper (+11% on the projection) | under the minimum edge | `prop|4845367|pts|over|17.5|401910115` |
+| Julian Strawther over 8.5 Points (Pinnacle -102) | Denver Nuggets at Portland Trail Blazers | +0.6% | typical outcome 10 against a line of 8.5; chance over: ours 51%, Pinnacle 47% | under the minimum edge | `prop|4432181|pts|over|8.5|401910116` |
 | Scoot Henderson under 15.5 Points (Pinnacle -103) | Denver Nuggets at Portland Trail Blazers | +0.4% | typical outcome 13 against a line of 15.5; chance over: ours 49%, Pinnacle 53% | under the minimum edge | `prop|4683678|pts|under|15.5|401910116` |
-| Julian Strawther over 8.5 Points (Pinnacle -106) | Denver Nuggets at Portland Trail Blazers | +0.3% | typical outcome 10 against a line of 8.5; chance over: ours 52%, Pinnacle 48% | under the minimum edge | `prop|4432181|pts|over|8.5|401910116` |
-| Victor Wembanyama over 31.5 Points (Pinnacle -133) | San Antonio Spurs at Cleveland Cavaliers | -0.0% | typical outcome 35.5 against a line of 31.5; chance over: ours 57%, Pinnacle 53%; out: Keldon Johnson, De'Aaron Fox (+6% on the projection) | under the minimum edge | `prop|5104157|pts|over|31.5|401910115` |
+| Donovan Clingan under 12.5 Points (Pinnacle +111) | Denver Nuggets at Portland Trail Blazers | +0.1% | typical outcome 11 against a line of 12.5; chance over: ours 53%, Pinnacle 56% | under the minimum edge | `prop|5105565|pts|under|12.5|401910116` |
+| Nikola Jokic under 1.5 Threes Made (Pinnacle +104) | Denver Nuggets at Portland Trail Blazers | -0.1% | typical outcome 1 against a line of 1.5; chance over: ours 51%, Pinnacle 54% | under the minimum edge | `prop|3112335|fg3m|under|1.5|401910116` |
 | Christian Braun over 1.5 Threes Made (Pinnacle +131) | Denver Nuggets at Portland Trail Blazers | -0.2% | typical outcome 1 against a line of 1.5; chance over: ours 43%, Pinnacle 40% | under the minimum edge | `prop|4431767|fg3m|over|1.5|401910116` |
-| Julian Strawther over 1.5 Threes Made (Pinnacle +116) | Denver Nuggets at Portland Trail Blazers | -0.6% | typical outcome 2 against a line of 1.5; chance over: ours 46%, Pinnacle 43% | under the minimum edge | `prop|4432181|fg3m|over|1.5|401910116` |
-| Meleek Thomas over 1.5 Threes Made (Pinnacle -102) | San Antonio Spurs at Cleveland Cavaliers | -0.7% | typical outcome 2 against a line of 1.5; chance over: ours 50%, Pinnacle 47% | under the minimum edge | `prop|5041951|fg3m|over|1.5|401910115` |
 
 ## News on this card (adjustments.yaml)
 
@@ -45,4 +45,5 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
+| Wagerhouse trailing Pinnacle | Over 222.5 (San Antonio Spurs at Cleveland Cavaliers) | -110 | Wagerhouse 222.5, Pinnacle 223.5 |
 | Wagerhouse trailing Pinnacle | Under 234 (Denver Nuggets at Portland Trail Blazers) | -110 | Wagerhouse 234, Pinnacle 233 |

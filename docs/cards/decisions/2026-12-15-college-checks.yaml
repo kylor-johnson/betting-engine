@@ -39,6 +39,17 @@ checks:
       UNLV is missing LB Elias Rudolph (opt-out) (SportsBettingDime, updated Dec 15 8:54 AM ET). These are depth losses on both sides
       and have been public for days. None of it shows the market has UNLV wrong. Finding nothing is a hold.
     source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401874296|total|over"
+    verdict: hold
+    why: >-
+      I checked both quarterbacks and the injury lists for the Iowa at Tennessee playoff game (Neyland Stadium, Sat Dec 19). Tennessee
+      starts George MacIntyre, who said the week off let his knee heal and Heupel said Dec 14 he is "feeling his best" (SI, Dec 14);
+      Faizon Brandon has been out after knee surgery since late November. Iowa starts Hank Brown, and the Dec 13 depth chart says the
+      two-deep is healthy (SI). The SportsBettingDime tracker (updated Dec 15 3:27 PM ET) lists only Iowa RB Kamari Moulton (out) and
+      DB Tyler Brown (uncertain), and Tennessee S Edrees Farooq (out). The total of 37 already prices these lineups and two of the best
+      defenses on the sheet (Tennessee first and Iowa eighth in per-play efficiency allowed, Iowa 112th in plays run; context only). I found
+      nothing the market has wrong. Hold.
+    source: "https://www.si.com/college/tennessee/football/everything-josh-heupel-said-ahead-of-tennessee-vs-iowa-in-the-college-football-playoff-01m9tx5veahn"
   - key: "401932016|side|home"
     verdict: hold
     why: >-
