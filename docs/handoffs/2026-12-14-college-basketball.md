@@ -104,3 +104,42 @@ built on deep research. He will give you his own deep research on CBB after you 
 - at most five plain yes/no questions, each with an example bet.
 
 Commit the note and scripts (and any logging code, with its decision note and tests).
+
+## Kylor's research pack: what the previous session already checked (Dec 14, late)
+
+Kylor will paste a "CBB betting research pack" (about 60 sources, graded A/B/C, with a backlog and tests E1-E5). The previous session
+read it in full. Use it as the hypothesis list. Five things to know before you act on it:
+
+1. **Its repo facts are stale.** It read the public GitHub clone at an older commit. Next numbers are **decision 0067** and
+   **research 42**, not 0061 and 40. Its "unverified" Wagerhouse sub-type and Pinnacle league are verified above (NCAA, 493). The
+   Action Network league key is still unverified.
+2. **E1 is done, and it fails, as it did for football and the NBA.** The 23 Prediction Tracker season files download fine from this
+   machine. They are saved in `data.nosync/raw/tracker/cbb/`; `scripts/research42/e1_precheck.py` runs the test. Results:
+   - 94,110 games; the tracker's `line` misses the final margin by 11.33 points RMS, which confirms the pack's 11.3 spread SD. The opener
+     misses by 11.57 against 11.20 for the line on the same 90,768 games.
+   - Of 33 systems with 300+ picks 3+ points off the line, **none** clears 52.4% beyond luck and also stays above 50% in each of the last
+     three seasons. The best large samples: ESPN BPI 51.5% (50.7-52.3) on 14,744 games, Massey 51.4% on 14,629.
+   - KenPom's column (`linepom`) runs only to the 2011-12 season (51.2% on 4,525).
+   - The tracker records no publication times, so even these numbers are flattering.
+   - **Verdict: public ratings are not a reason for any CBB bet.** Don't build a ratings challenger to find an edge; build one only if
+     the market map (step 2) needs a number to measure moves against.
+3. **E5 is done and fails.** `scripts/research42/e5_precheck.py` tests the pack's in-sample rule (fade 15+ point favorites at neutral
+   sites in November and December). On 2005-2015, seasons the rule never saw, favorites covered **52.5%** (73-66, range 44-61): the
+   opposite sign, inside luck. On 2016-2025 they covered 46.2% (85-99, range 39-53), also inside luck. Treat the pack's other grade-C
+   situational spots the same way: one quick holdout test each, then drop them.
+   - Neutral flags exist from 2004-05 on; openers from 2003-04. The 2002-03 file has neither.
+4. **What's left from the pack is untested:**
+   - early-season roster turnover (the only grade-A lead: Hickman and Metz);
+   - totals level shifts early in the season and at the start of conference play (E4, needs CBBD totals history);
+   - venue and home court at neutral sites.
+   None of the three has been checked against Wagerhouse's price yet. The pack never asks the question this engine lives on: **is
+   Wagerhouse slow or stale on the CBB long tail** (low-major games, early lines, totals)? That is step 2 above, and it comes first.
+   - Caveat: Pinnacle's limits on low-major games are small, so its close is a weaker yardstick there. Report results by conference
+     tier.
+5. **Practical notes:**
+   - **CBBD:** the CollegeFootballData key in `.env` (`CFBD_API_KEY`) may work for CBBD, but the pack says both share one free monthly
+     allowance (1,000 calls). Check college football's usage before spending it.
+   - **cbbdata (Torvik):** needs a key emailed to a person. Ask Kylor only if a test truly needs point-in-time ratings. Never scrape
+     barttorvik.com (its robots rules block it).
+   - **Reads:** CBB should ride the existing scheduled reads as one more league call per read, not a new polling loop.
+   - **Markets:** full-game sides and totals only (the pack's integrity section: first halves are where the 2026 fixing case lived).
