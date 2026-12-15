@@ -73,12 +73,53 @@ def record(con, where: str, args: list) -> tuple[int, int, int, float]:
     return w, l, pu, sum(r[1] or 0 for r in rows)
 
 
-def lane_lines(con, cfg: dict) -> list[str]:
+def prop_gap_needed(st: dict, price: float = -110.0) -> float:
+    """How far (in chance) the props model must disagree with Pinnacle for a prop at `price` both ways to clear the edge bar, at the
+    model's weight in the blend: edge = weight x gap - (chance the price needs - 0.5)."""
+    from engine.picks import playbook
+    w = float(st["weights"]["prop"])
+    return float("inf") if w <= 0 else (st["min_edge"]["prop"] + playbook.chance_needed(price) - 0.5) / w
+
+
+def props_line(con, cfg: dict, label: str, sport: str, sql: str, moves: list | None) -> str:
+    """Decision 0064: a props lane whose pick rule cannot issue at today's settings is judged on its paper suggestions (the model's 5%+
+    disagreements with Pinnacle, every version, at Pinnacle's price) and on the move test, not on a pick count it can never reach."""
+    from engine.models import props
+    from engine.picks import playbook
+    st = playbook.settings(cfg, sport)
+    gap, check = prop_gap_needed(st), float(st["check_points"]["prop"])
+    if gap >= check:
+        rule = (f"The pick rule cannot issue at today's settings: the model counts {st['weights']['prop']:.0%} against Pinnacle, so a prop "
+                f"at -110 needs a {100 * gap:.0f}-point disagreement to clear the {100 * st['min_edge']['prop']:.0f}% bar, and "
+                f"{100 * check:.0f}+ points is held for research. Judged instead on")
+    else:
+        rule = "Also judged on"
+    try:
+        rec = props.paper_record(con, sport)
+    except Exception:
+        rec = {"graded": 0}
+    if rec.get("graded"):
+        clv = "" if rec.get("clv") is None else (f"; {100 * rec['clv']:+.1f}% against the close on {rec['n_clv']:,}"
+                                                 + ("" if rec.get("clv_luck") is None else f" (luck ±{100 * rec['clv_luck']:.1f}%)")
+                                                 + f". {verdict(rec['clv'], rec['n_clv'], rec.get('clv_luck')).capitalize()}")
+        paper = (f"the paper suggestions (the model's 5%+ disagreements, every version, at Pinnacle's price): {rec['won']}-{rec['lost']}, "
+                 f"{rec['units']:+.1f} units (luck ±{rec['luck']:.1f}){clv}.")
+    else:
+        paper = "the paper suggestions: none graded yet."
+    mv = next((m for m in (moves or []) if m[0] == sport and m[1] == "prop"), None)
+    move = "" if mv is None or mv[3] is None else f" Move test: {mv[3]:+.2f} (luck ±{mv[4]:.2f}) on {mv[2]:,}, {mv[5]}."
+    return f"• {label} ({_state(cfg, sport, sql)}): {rule} {paper}{move}"
+
+
+def lane_lines(con, cfg: dict, moves: list | None = None) -> list[str]:
     """Closing-line value and record over every pick since the sport went live (sent and tracked: the same method); the count toward the
-    verdict starts when the lane's current state began, as its path back says."""
+    verdict starts when the lane's current state began, as its path back says. Props lanes: `props_line` (decision 0064)."""
     from engine.picks import playbook
     out = []
     for label, sport, sql, day, target, when, rule in LANES:
+        if sql == "p.market = 'prop'":
+            out.append(props_line(con, cfg, label, sport, sql, moves))
+            continue
         start, since = _since(cfg, sport, None), _since(cfg, sport, day)
         where = f"p.sport = ? AND {sql} AND p.first_seen_utc >= ?"
         try:
@@ -125,14 +166,14 @@ def text(con, cfg: dict, now: datetime | None = None) -> str:
     since = _since(cfg, "NFL", None).replace(tzinfo=timezone.utc).astimezone(config.display_tz(cfg))
     head = (f"SCORECARD, {local:%a %b %-d} (not a bet). Nothing to do. One line per lane since {since:%b %-d}, sent and tracked picks "
             "together: record, then closing-line value after Wagerhouse's price (above 0 = beating the market; it settles long before the record does).")
+    from engine.reports import move_test, redteam
     try:
-        from engine.reports import move_test
-        moves = move_test.lines(con)          # decision 0063: the luck-free yardstick, beside the closing-line value
+        results = move_test.results(con)      # decision 0063: the luck-free yardstick, beside the closing-line value
+        moves = move_test.lines(con, results)
     except Exception as e:                    # a missing table never stops the scorecard
-        moves = [f"MOVE TEST: not available ({type(e).__name__})."]
-    from engine.reports import redteam
+        results, moves = None, [f"MOVE TEST: not available ({type(e).__name__})."]
     red = redteam.summary(con)                # decision 0063: outside picks, a check on them only
-    return "\n".join([head, teaser_line(con, cfg), *lane_lines(con, cfg), *moves, *([red] if red else [])])
+    return "\n".join([head, teaser_line(con, cfg), *lane_lines(con, cfg, results), *moves, *([red] if red else [])])
 
 
 def due(now_local: datetime, last_sent: str | None) -> bool:

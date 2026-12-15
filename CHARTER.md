@@ -75,7 +75,8 @@ decisions are a $0 record on the card.
 - **Review line:** a staked lane whose average closing-line value is below -1.5% win chance on 25 graded picks gets one Telegram line and a
   session review. It stays staked until I decide.
 - **Yardstick for keeping a lane staked** (research 18): full-game, closing-line value of +2.4 points of win chance on 100 picks; props, the
-  blend beats Pinnacle on 300 and closing-line value is above zero; teasers, 72.4% on 300 legs. Missing them is a review, not an automatic
+  blend beats Pinnacle on 300 and closing-line value is above zero (a props lane the pick rule cannot issue is judged on its paper
+  suggestions and the move test, decision 0064); teasers, 72.4% on 300 legs. Missing them is a review, not an automatic
   switch-off, because I chose to stake these lanes (decision 0026).
 
 Changing anything in this section needs a decision note I asked for.

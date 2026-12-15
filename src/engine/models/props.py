@@ -605,7 +605,10 @@ def log_paper(con, sport: str, edge: float, version: str, now: datetime) -> int:
 
 def paper_record(con, sport: str, version: str | None = None) -> dict:
     """Paper picks graded at the price they were first shown, one flat unit each (pushes void). By side and by model version."""
-    con.execute(SCHEMA)
+    try:
+        con.execute(SCHEMA)
+    except Exception:       # a read-only connection (the printed scorecard): the tables already exist, or the query below says so
+        pass
     q = "SELECT side, price, line, player_id, stat, start_utc, model_version FROM prop_paper_picks WHERE sport = ?"
     args = [sport]
     if version:

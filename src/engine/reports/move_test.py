@@ -105,12 +105,12 @@ def results(con) -> list[tuple[str, str, int, float | None, float | None, str]]:
     return out
 
 
-def lines(con) -> list[str]:
-    """Scorecard lines; one per sport and market."""
+def lines(con, res: list | None = None) -> list[str]:
+    """Scorecard lines; one per sport and market. Pass `res` (from `results`) to avoid computing it twice."""
     head = (f"MOVE TEST (is the model right before the market is? the share of our disagreement with the market that Pinnacle's close "
             f"later agreed with; 0 = knows nothing new; the bar back to money is {BAR} on {BAR_GAMES}+ games):")
     out = [head]
-    for sport, market, n, b, luck, word in results(con):
+    for sport, market, n, b, luck, word in (results(con) if res is None else res):
         share = "n/a" if b is None else f"{b:+.2f} (luck ±{luck:.2f})"
         out.append(f"• {sport} {NAMES.get(market, market)}: {share} on {n}. {word[0].upper() + word[1:]}.")
     return out
