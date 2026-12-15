@@ -1,4 +1,8 @@
 checks:
+  - key: "401910108|total|over"
+    verdict: hold
+    why: "The market has tonight's Heat and Bulls news. Chicago is on the second night of a back-to-back after beating Houston Sunday, Norman Powell was left off Chicago's official report and is back (On Tap Sports Net, citing the 10:30-10:45 a.m. CT report; ClutchPoints Dec 14 1:14 pm MT quotes the coach saying he will play), Leonard Miller (illness) was ruled out (ESPN feed, Dec 14 14:58 MT), Caleb Wilson stays out, and Miami's Pelle Larsson was upgraded to available on the 11:15 a.m. CT report with Giannis Antetokounmpo available. The total has come down from DraftKings' 235.5 opener to about 234 with all of that known hours ago. The model's gap comes from season pace and efficiency, and I found nothing that says the market total is wrong."
+    source: "https://ontapsportsnet.com/nba/chicago-bulls/bulls-notebook-december-14-2026/"
   - key: "401910114|total|over"
     verdict: hold
     why: "The market has the Lakers and Pelicans absences and has moved on them. Luka Doncic (calf) is out (ESPN feed, Dec 13 18:05 MT), and Pinnacle's total sits two points under DraftKings' first number, which fits a star out. Today New Orleans ruled out Bennedict Mathurin (14.5 minutes) and Karlo Matkovic (16.0 minutes) at 13:51 and 13:48 MT, and the Lakers ruled out Bronny James (illness, 14:04 MT); these are bench pieces (ESPN team stats). The model's pace and efficiency come from season box scores that include Doncic, which is the gap. I found nothing that says the market total is wrong."

@@ -28,22 +28,6 @@ adjustments:
     source: "https://www.espn.com/nba/team/injuries/_/name/lal"
     added: "2026-12-14 09:41 MT"
     news_at: "2026-12-13 18:05 MT"
-  - game: "Philadelphia 76ers at Orlando Magic"
-    team: "Orlando Magic"
-    market: spread
-    points: -1.5
-    reason: "Franz Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI, per Shams Charania (ESPN injury feed, Dec 13 14:38 MT; ESPN Magic injury page). A starter out: about 1.5 points (research 35). Banchero, Isaac and Penda were already out before this."
-    source: "https://www.espn.com/nba/team/injuries/_/name/orl"
-    added: "2026-12-14 09:41 MT"
-    news_at: "2026-12-13 14:38 MT"
-  - game: "Philadelphia 76ers at Orlando Magic"
-    team: "Philadelphia 76ers"
-    market: spread
-    points: -1.5
-    reason: "Jaylen Brown (hamstring) is listed as out for Monday's game versus Orlando (ESPN injury feed, Dec 13 15:14 MT; ESPN 76ers injury page). A starter out: about 1.5 points (research 35)."
-    source: "https://www.espn.com/nba/team/injuries/_/name/phi"
-    added: "2026-12-14 09:41 MT"
-    news_at: "2026-12-13 15:14 MT"
   - game: "Atlanta Hawks at Phoenix Suns"
     team: "Atlanta Hawks"
     market: spread
@@ -60,3 +44,11 @@ adjustments:
     source: "https://www.espn.com/nba/team/injuries/_/name/hou"
     added: "2026-12-14 15:00 MT"
     news_at: "2026-12-14 12:12 MT"
+  - game: "Milwaukee Bucks at Dallas Mavericks"
+    team: "Dallas Mavericks"
+    market: spread
+    points: -1.5
+    reason: "Kyrie Irving (fractured left thumb) was ruled out for Monday's game against the Bucks (FantasyPros, Dec 14 4:13 pm MT; Dallas Sports Journal, Dec 14 4:09 pm MT). He was first listed doubtful on Sunday's report (CBS Sports/RotoWire, Dec 13 4:28 pm MT; FantasyPros Dec 14 12:59 am MT), so news_at is the doubtful listing: the market has had him as likely out since then. A regular out: about 1.5 points (research 35); not counted above 2 because he is not in the Jokic class."
+    source: "https://dallassportsjournal.com/mavericks-kyrie-irving-out-moussa-cisse-bucks/"
+    added: "2026-12-14 17:00 MT"
+    news_at: "2026-12-13 16:28 MT"
