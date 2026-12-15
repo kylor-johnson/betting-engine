@@ -31,24 +31,38 @@ adjustments:
   - game: "Atlanta Hawks at Phoenix Suns"
     team: "Atlanta Hawks"
     market: spread
-    points: -1.5
-    reason: "Jalen Johnson (ankle) won't play in Monday's game against the Suns (ESPN injury feed, Dec 13 17:06 MT; ESPN Hawks injury page). A starter out: about 1.5 points (research 35)."
-    source: "https://www.espn.com/nba/team/injuries/_/name/atl"
-    added: "2026-12-14 09:41 MT"
+    points: 0.0
+    reason: "Two pieces of Atlanta news that cancel. Jalen Johnson (ankle) won't play Monday against the Suns (ESPN injury feed, Dec 13 17:06 MT; now re-evaluated in 10-14 days, Hawks official site, feed Dec 14 16:24 MT): a starter out, about -1.5 (research 35). Luguentz Dort (left shoulder, missed two games, 24.5 minutes a game per ESPN) is available Monday (RotoWire citing Brad Rowland, Locked On, Dec 14): a regular returning, about +1.5. Net zero. news_at is the earlier Johnson news."
+    source: "https://www.rotowire.com/basketball/headlines/luguentz-dort-news-ready-to-return-monday-543628"
+    added: "2026-12-14 18:30 MT"
     news_at: "2026-12-13 17:06 MT"
-  - game: "New York Knicks at Houston Rockets"
-    team: "Houston Rockets"
+  - game: "Atlanta Hawks at Phoenix Suns"
+    market: total
+    points: 0.0
+    reason: "Two pieces of news that cancel on the total. Luke Kennard (17.2 minutes, ESPN) ruled out for Phoenix (ESPN injury feed, Dec 14 18:28 MT): a role player out raises the total about 1 (research 35). Luguentz Dort (24.5 minutes, ESPN) returns for Atlanta (RotoWire, Dec 14): the reverse, about -1 (returns are not measured separately). Net zero. Separate entry from the spreads."
+    source: "https://www.espn.com/nba/team/injuries/_/name/phx"
+    added: "2026-12-14 18:30 MT"
+    news_at: "2026-12-14 10:08 MT"
+  - game: "Minnesota Timberwolves at Utah Jazz"
+    team: "Minnesota Timberwolves"
     market: spread
-    points: -1.5
-    reason: "Fred VanVleet (knee) has been ruled out for Monday's game against the Knicks (ESPN injury feed, Dec 14 12:12 MT; ESPN Rockets injury page). VanVleet plays 29.8 minutes a game (ESPN team stats), so a regular out: about 1.5 points (research 35). Alperen Sengun (illness) is questionable, not counted."
-    source: "https://www.espn.com/nba/team/injuries/_/name/hou"
-    added: "2026-12-14 15:00 MT"
-    news_at: "2026-12-14 12:12 MT"
-  - game: "Milwaukee Bucks at Dallas Mavericks"
-    team: "Dallas Mavericks"
+    points: 1.5
+    reason: "LaMelo Ball (left ankle sprain, missed seven games) is available Monday at Utah per the NBA injury report (ClutchPoints, updated Dec 14 8:19 PM ET). A starter returning: about 1.5 points (research 35). news_at is when the market first heard he was trending toward playing (Jace Frederick, Pioneer Press, ESPN feed Dec 14 08:43 MT), after he was listed questionable."
+    source: "https://clutchpoints.com/nba/nba-stories/timberwolves-jazz-injury-report-lamelo-ball-jaren-jackson-jr-updates"
+    added: "2026-12-14 18:30 MT"
+    news_at: "2026-12-14 08:43 MT"
+  - game: "Minnesota Timberwolves at Utah Jazz"
+    team: "Utah Jazz"
     market: spread
-    points: -1.5
-    reason: "Kyrie Irving (fractured left thumb) was ruled out for Monday's game against the Bucks (FantasyPros, Dec 14 4:13 pm MT; Dallas Sports Journal, Dec 14 4:09 pm MT). He was first listed doubtful on Sunday's report (CBS Sports/RotoWire, Dec 13 4:28 pm MT; FantasyPros Dec 14 12:59 am MT), so news_at is the doubtful listing: the market has had him as likely out since then. A regular out: about 1.5 points (research 35); not counted above 2 because he is not in the Jokic class."
-    source: "https://dallassportsjournal.com/mavericks-kyrie-irving-out-moussa-cisse-bucks/"
-    added: "2026-12-14 17:00 MT"
-    news_at: "2026-12-13 16:28 MT"
+    points: 1.5
+    reason: "Jaren Jackson Jr. (right MCL tear, four games played this season, out since October) is available Monday against Minnesota per the NBA injury report (ClutchPoints, updated Dec 14 8:19 PM ET). A starter returning: about 1.5 points (research 35); a minutes limit is possible but not reported. news_at is his upgrade to questionable (ESPN injury feed, Dec 13 17:08 MT)."
+    source: "https://clutchpoints.com/nba/nba-stories/timberwolves-jazz-injury-report-lamelo-ball-jaren-jackson-jr-updates"
+    added: "2026-12-14 18:30 MT"
+    news_at: "2026-12-13 17:08 MT"
+  - game: "Minnesota Timberwolves at Utah Jazz"
+    market: total
+    points: -2.0
+    reason: "Jaren Jackson Jr. (Utah) and LaMelo Ball (Minnesota) both return Monday (ClutchPoints citing the NBA injury report, updated Dec 14 8:19 PM ET). Each is the reverse of research 35's role-player-out effect on totals (about +1), so about -1 each, -2 together; returns are not measured separately. news_at is the earlier of the two (Jackson's upgrade to questionable). Separate entry from the spreads."
+    source: "https://clutchpoints.com/nba/nba-stories/timberwolves-jazz-injury-report-lamelo-ball-jaren-jackson-jr-updates"
+    added: "2026-12-14 18:30 MT"
+    news_at: "2026-12-13 17:08 MT"

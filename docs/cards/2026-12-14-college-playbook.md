@@ -30,9 +30,7 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 ## News on this card (adjustments.yaml)
 
-| Game | Entry | Counted? |
-|---|---|---|
-| Appalachian St at Middle Tennessee St | Middle Tennessee St -4: Starting QB Roman Gagliano (2,595 yards, Conference USA-leading 24 TD passes) is entering the portal and will not play the Myrtle Beach Bowl (MTSU Athletics rel | NO: not applied: no Pinnacle line stored from before the news, so it cannot be shown unpriced |
+No sourced news entries match games on this card. News is how a shown-only lane gets a staked pick, so an empty section in a busy news week is worth a look.
 
 ## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)
 
