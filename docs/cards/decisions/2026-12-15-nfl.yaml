@@ -1,0 +1,9 @@
+# The agent's decisions for this card. Status and reasons only: every number on the
+# card comes from the slate sheet. A Bet the numbers do not support is refused.
+slate_note: >
+  07:04 MT run on quarterback news; no side on the Week 15 sheet is flagged. Carson Beck's ESPN tag went from Out to Questionable this
+  morning (05:03 MT), but his return after the bye was reported Dec 4-7 and Arizona +3.5 opened after it, so nothing is unpriced.
+  Trevor Lawrence entered concussion protocol after Monday's win over Pittsburgh (SI.com via ESPN feed, Dec 14 22:22 MT) and Drew
+  Allar was only Pittsburgh's emergency quarterback in that finished game; Jacksonville has no game on this sheet, so neither needed
+  an adjustments.yaml entry.
+decisions: []

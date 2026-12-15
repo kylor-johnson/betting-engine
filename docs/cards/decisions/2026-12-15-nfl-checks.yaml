@@ -1,0 +1,30 @@
+# CHECK verdicts for the NFL playbook, 2026-12-15, 07:04 MT run (quarterback news: Beck Out to Questionable, Lawrence concussion
+# protocol, Allar emergency QB). Week 15 practice reports have not started; nothing below found news the market has wrong.
+checks:
+  - key: "401873135|side|home"
+    verdict: hold
+    why: >
+      This run was started by Carson Beck's ESPN tag moving from Out to Questionable (ESPN feed, Dec 15 05:03 MT, no blurb, no practice
+      report yet: Arizona plays Sunday). Beck's return after the bye was public well before Week 15 lines: LaFleur called the chance
+      "high" (Arizona Sports, Dec 4) and said he "should be healthy and available heading into the Jets game", without naming a starter
+      over Kedon Slovis (FantasyPros citing Darren Urban, Dec 7 14:54 MT). DraftKings opened Arizona +3.5 after that and Pinnacle is
+      +3.5 now, so the number already assumes a real chance Beck plays; the tag change adds nothing the market did not have. Beck is
+      also not clearly better than Slovis (17 of 23, 309 yards, 3 TD in his start). The gap is still the script liking Arizona; hold.
+    source: "https://www.fantasypros.com/nfl/news/625004/carson-beck-back-expected-to-be-healthy-week-15-after-bye.php"
+  - key: "401873139|side|away"
+    verdict: hold
+    why: >
+      Nothing new since yesterday's hold. Maye (fibula) stays out (Vrabel, Doug Kyed, Boston Herald, ESPN feed Dec 14 07:23 MT); DeVito
+      (ribs) is Questionable with Vrabel saying "I would imagine he'll be out there". Mahomes (left hamstring) is tagged Questionable,
+      but he said after Sunday's loss he expects to play Monday (Rapoport, ESPN feed Dec 14 06:47 MT; RotoBaller, Dec 13), and no Reid
+      update or practice report exists yet. Tag and words disagree: the engine's 44% chance he sits comes from the tag, while Pinnacle
+      -10.5 (posted since yesterday) assumes he plays. Nothing published says the market is wrong; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/kc"
+  - key: "401873130|total|over"
+    verdict: hold
+    why: >
+      Rechecked both quarterbacks on the ESPN feed: Shedeur Sanders started Cleveland's win Sunday and J.J. McCarthy starts for the
+      Giants with Jaxson Dart on injured reserve ("be a stretch" to return for the playoffs, Dan Duggan, The Athletic, Dec 11). Nothing
+      newer for either team. The total opened 39.5 at DraftKings and is 39.5 at Pinnacle with a 5.9 mph forecast. The market has the
+      quarterback news; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/nyg"

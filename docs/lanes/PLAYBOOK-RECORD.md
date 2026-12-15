@@ -14,9 +14,9 @@ The last column puts every market on one scale (decision 0044): Pinnacle's closi
 | College | team_total | 19 | 10-9 | +0.24 | ±4.28 | -1.8% on 12 | -1.8% on 12 (±1.3) |
 | College | total | 9 | 7-2 | +2.18 | ±2.86 | +0.5% on 9 | -1.9% on 9 (±2.0) |
 | NBA | prop | 5 | 3-2 | +0.67 | ±2.51 | -3.0% on 5 | -3.0% on 5 (±0.4) |
-| NBA | side | 6 | 4-2 | +0.82 | ±2.34 | +1.6% on 6 | -0.7% on 6 (±2.4) |
+| NBA | side | 8 | 6-2 | +1.73 | ±2.70 | +2.0% on 8 | -0.3% on 8 (±2.2) |
 | NBA | team_total | 21 | 9-12 | -2.09 | ±4.28 | -1.5% on 20 | -1.5% on 20 (±2.0) |
-| NBA | total | 5 | 4-1 | +1.32 | ±2.13 | -2.9% on 5 | -5.3% on 5 (±2.3) |
+| NBA | total | 6 | 5-1 | +1.77 | ±2.34 | -2.4% on 6 | -4.8% on 6 (±2.1) |
 | NFL | prop | 4 | 2-2 | +0.04 | ±2.16 | -2.1% on 2 | -2.1% on 2 (±0.2) |
 | NFL | side | 9 | 4-5 | -0.59 | ±2.92 | +0.4% on 9 | -0.9% on 9 (±2.1) |
 | NFL | team_total | 12 | 7-5 | +0.82 | ±3.38 | +0.7% on 12 | +0.7% on 12 (±1.5) |
@@ -29,11 +29,11 @@ The last column puts every market on one scale (decision 0044): Pinnacle's closi
 | College | side | 78 | 0.08 | 0.25 | yes |
 | College | team_total | 58 | 0.55 | 0.4 | yes |
 | College | total | 63 | 0.545 | 0.35 | yes |
-| NBA | prop | 5053 | 0.108 | 0.25 | yes |
-| NBA | side | 66 | 0.016 | 0.25 | yes |
-| NBA | team_total | 93 | 0.0 | 0.0 | yes |
-| NBA | total | 99 | 0.0 | 0.35 | yes |
-| NFL | prop | 1998 | 0.177 | 0.15 | yes |
-| NFL | side | 39 | 0.202 | 0.25 | no |
-| NFL | team_total | 34 | 0.184 | 0.4 | no |
-| NFL | total | 37 | 1.0 | 0.35 | no |
+| NBA | prop | 5437 | 0.089 | 0.25 | yes |
+| NBA | side | 71 | 0.384 | 0.25 | yes |
+| NBA | team_total | 99 | 0.0 | 0.0 | yes |
+| NBA | total | 109 | 0.0 | 0.35 | yes |
+| NFL | prop | 2043 | 0.146 | 0.15 | yes |
+| NFL | side | 40 | 0.162 | 0.25 | yes |
+| NFL | team_total | 35 | 0.103 | 0.4 | no |
+| NFL | total | 38 | 1.0 | 0.35 | no |

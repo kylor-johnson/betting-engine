@@ -21,8 +21,8 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 | New England Patriots +11 (-110) | New England Patriots at Kansas City Chiefs | +9.7% | -7.1 / -10.4 / 3.0 | CHECK held: The market knows what the script's number does not settle. Vrabel confirmed Maye (fibula) stays out and is "a ways away" (Doug Kyed, Boston Herald, ESPN feed Dec 14 14:23 UTC), and DeVito (ribs) is Questionable though Vrabel "would imagine he'll be out there" (14:17 UTC); Rapoport said Morton could start if DeVito cannot (Dec 13). On the other side, the engine prices Mahomes at a 44% chance to sit on a Questionable tag, but the words say he "vowed" to be ready after tweaking his left hamstring (Rapoport, ESPN feed Dec 14 13:47 UTC). Tag and words disagree; Kansas City -10.5 assumes Mahomes plays. No Pinnacle line yet. Hold. | `401873139|side|away` |
 | Arizona Cardinals +3 (+105) | New York Jets at Arizona Cardinals | +8.5% | 1.9 / 3.2 / -2.0 | CHECK held: Checked Arizona's and the Jets' quarterbacks on the ESPN feed and searched for Week 15 injury news. Carson Beck is still listed Out (back, Dec 8) and Kedon Slovis is the starter the engine already uses (worth 0.9 points over his backup in qb-value); Geno Smith started for the Jets Sunday. Nothing published says +3 is wrong. The gap is the script liking Arizona, whose defense is #29 in EPA a play and whose turnover margin is -9: context, not a reason. Found nothing; hold. | `401873135|side|home` |
 | Over 39.5 (-110) | Cleveland Browns at New York Giants | +3.9% | 41.1 / 39.5 / 44.0 | CHECK held: Both quarterbacks are known and priced. Cleveland's Shedeur Sanders started Sunday's win over Atlanta; for the Giants, Jaxson Dart is on injured reserve and Harbaugh said a return for the playoffs would "be a stretch" (Dan Duggan, The Athletic, ESPN feed Dec 11), so J.J. McCarthy starts, as he did in Sunday's 38-10 loss at Seattle. Both are weak passers in qb-value (Sanders -0.090, McCarthy -0.049 EPA a dropback). Nothing published says 39.5 is wrong; hold. | `401873130|total|over` |
-| Detroit Lions +3.5 (-110) | Detroit Lions at Minnesota Vikings | +3.5% | -2.8 / -3.7 / -0.4 | CHECK held: Checked both quarterbacks and searched for Lions and Vikings injury news. Goff played Sunday with no listing; Cousins started Minnesota's Thursday win and is the starter in qb-value. No Week 15 report exists yet and nothing published explains a gap between the script's pick'em and Minnesota -3.5, which opened there at DraftKings. Minnesota comes off a Thursday game with extra rest, which the script does not see. Found nothing that says the market is wrong; hold. | `401873138|side|away` |
-| Los Angeles Chargers +11 (-110) | San Francisco 49ers at Los Angeles Chargers | +2.6% | 9.6 / 10.7 / 6.2 | under the minimum edge | `401873124|side|home` |
+| Buffalo Bills -2.5 (-115) | Chicago Bears at Buffalo Bills | +2.5% | -3.2 / -2.8 / -4.2 | under the minimum edge | `401873126|side|home` |
+| Los Angeles Chargers +11 (-110) | San Francisco 49ers at Los Angeles Chargers | +2.5% | 9.7 / 10.8 / 6.2 | under the minimum edge | `401873124|side|home` |
 
 ## Props: best of the rest (C: shown, not staked)
 
@@ -30,13 +30,17 @@ None (props are priced on each hourly read).
 
 ## News on this card (adjustments.yaml)
 
-No sourced news entries match games on this card. News is how a shown-only lane gets a staked pick, so an empty section in a busy news week is worth a look.
+| Game | Entry | Counted? |
+|---|---|---|
+| New England Patriots at Kansas City Chiefs | Kansas City Chiefs -2.8: Engine quarterback value (decisions 0050, 0051): ESPN: not listed to Questionable. Patrick Mahomes is worth 6.4 points over Chris Oladokun (EPA a dropback +0.10 | NO: priced: the news broke 2026-12-13 16:02 MT, more than 6 hours ago, so the market has it; the model counts the starter out instead, decision 0050 |
+| New England Patriots at Kansas City Chiefs | total -2.1: Engine quarterback value (decisions 0050, 0051): ESPN: not listed to Questionable. Patrick Mahomes is worth 6.4 points over Chris Oladokun (EPA a dropback +0.10 | NO: not applied: the script counts Kansas City Chiefs's backup quarterback, so its total has the absence already, decision 0056 |
 
 ## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)
 
 | Lane | Bet | Price | Why |
 |---|---|---|---|
 | Wagerhouse trailing Pinnacle | San Francisco 49ers -11.5 (San Francisco 49ers at Los Angeles Chargers) | -110 | Wagerhouse +11.5, Pinnacle +13.5 (home spread) |
+| Wagerhouse trailing Pinnacle | Over 49.5 (San Francisco 49ers at Los Angeles Chargers) | -110 | Wagerhouse 49.5, Pinnacle 50.5 |
 | Wagerhouse trailing Pinnacle | Tennessee Titans pick (Indianapolis Colts at Tennessee Titans) | -110 | Wagerhouse +0, Pinnacle -1 (home spread) |
 | Wagerhouse trailing Pinnacle | Indianapolis Colts pick (Indianapolis Colts at Tennessee Titans) | -110 | Wagerhouse +0, Pinnacle +1 (home spread) |
 | Wagerhouse trailing Pinnacle | Cleveland Browns +3 (Cleveland Browns at New York Giants) | -120 | Wagerhouse -3, Pinnacle -2.5 (home spread) |
