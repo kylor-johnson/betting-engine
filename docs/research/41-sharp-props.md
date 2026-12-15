@@ -117,3 +117,19 @@ Bar for any of them: the move test (decision 0063) and CLV against Pinnacle's cl
 Graded against Pinnacle: 23 picks. Average CLV at his number and price: +2.7% (luck ±2.8).
 Positive CLV on 15 of 23. Record on these: 15-5, +5.61 units at his sizes.
 Markets Pinnacle does not post (longest reception/rush/completion): 15 picks.
+
+## Addendum (Dec 14, late): ideas from Kylor's props research pack, parked for the post-freeze session
+
+The pack (`~/Downloads/Player props research pack ...md`, read at commit 76b3d95, before this note and decision 0065) mostly repeats
+this note. Three things in it are new:
+
+1. **Price paid at Wagerhouse vs Sharp's card.** On the 13 winning bets that match the card, Kylor's Wagerhouse break-even averaged
+   55.9% against the card's 53.4%: about 2.5 points of win chance. Sharp's +2.7% CLV (±2.8) is measured at his best-of-five-books
+   price, so tailing him at Wagerhouse likely keeps little or none of it. Lines differ too, in both directions (Cam Ward over 229.5 at
+   Wagerhouse against 233.5 on the card, which helped). Post-freeze test: grade Kylor's own tailed props at his Wagerhouse line and
+   price against Pinnacle's close, not Sharp's.
+2. **Related lines that disagree.** The card pairs volume unders (9 of 11 receptions and attempts bets) with yardage overs (all 8
+   receiving-yards bets). Test on the Wagerhouse prop log: for each player with both a receptions line and a receiving-yards line, the
+   yards per catch the two lines imply, compared with his history. Pre-register the bar; judge on CLV after the −115 price.
+3. **NBA totals scoring level** (from the CBB pack): if the NBA script carries last season's scoring level, it would lean over in a
+   season when scoring fell, which may explain why NBA totals fail the move test (−0.07, wrong way). One check, after the freeze.
