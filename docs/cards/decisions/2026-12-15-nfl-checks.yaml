@@ -28,3 +28,14 @@ checks:
       newer for either team. The total opened 39.5 at DraftKings and is 39.5 at Pinnacle with a 5.9 mph forecast. The market has the
       quarterback news; hold.
     source: "https://www.espn.com/nfl/team/injuries/_/name/nyg"
+  - key: "401873128|total|over"
+    verdict: hold
+    why: >
+      08:15 MT run, new CHECK row. The script alone is far above the market because its season play-by-play still carries Pittsburgh's
+      Aaron Rodgers games; the Steelers benched Rodgers for Mason Rudolph before the Week 12 Denver game and released him (announced
+      Nov 25, Steelers.com and wire reports), and Rudolph has started the three games since, the last a 27-9 loss at Jacksonville on
+      Monday (ESPN feed, Dec 15 05:22 MT). Baltimore is on Jacoby Brissett with Lamar Jackson on injured reserve (ESPN feed, Dec 12).
+      Pittsburgh's last-four offense is #29 in EPA a play and #32 in touchdowns a drive, which the market has. DraftKings opened 38.5
+      and Pinnacle is 39 with an 8.7 mph forecast; no Week 15 injury report or new quarterback news exists yet. Nothing says the market
+      is wrong; hold.
+    source: "https://www.steelers.com/news/steelers-release-rodgers"

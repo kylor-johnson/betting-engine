@@ -1,20 +1,20 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Tue Dec 15, 7:04 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Tue Dec 15, 8:03 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
 | | Bets | Record | Net | Notes |
 |---|---|---|---|---|
-| **Model** (every staked pick, at the stake and number sent) | 78 sent, 78 graded | 40-38-0 | +0.28u (+$36.40) | 40.5 units ($1,250.00) recommended in all; luck range ±9.11u (±$311.44) |
+| **Model** (every staked pick, at the stake and number sent) | 79 sent, 78 graded | 40-38-0 | +0.28u (+$36.40) | 41.5 units ($1,300.00) recommended in all; luck range ±9.11u (±$311.44) |
 | **Model, tracked, not sent** (no money; graded at the stake they would carry) | 64 issued, 53 graded | 35-17-1 | +6.87u (+$162.52) | not sent: tracked lanes, holds, a stop |
-| **You, on the model's picks** | 93 | 41-36 | +$76.23 | followed 67 of 78 picks |
+| **You, on the model's picks** | 93 | 41-36 | +$76.23 | followed 67 of 79 picks |
 | **You, your own bets** | 164 | 96-63 | +$330.27 | not on the model's list |
 | **You, everything** | 268 (22 open) | 141-101 | +$452.81 | the account's own grading |
 
 ## Money rules
 
-- This week (Monday to Sunday MT): 0 units ($0.00) recommended (no weekly cap).
+- This week (Monday to Sunday MT): 1 units ($50.00) recommended (no weekly cap).
 
 ## Where the edge came from (staked picks)
 
@@ -136,6 +136,7 @@ Spreads, totals and team totals, all sports, after the price (the scale above). 
 | Mon 3:51 PM | NFL | Teaser Green Bay Packers +8 / Pittsburgh Steelers +8.5 | -110 |  | 1 unit ($50) | L (-1.00 units, −$50.00) | bet: 2 wagers on it | L −$25.00; L −$25.00 |
 | Mon 9:02 AM | NFL | Teaser Tampa Bay Buccaneers +8 / Cincinnati Bengals +7.5 | -110 |  | 1 unit ($50) | W (+0.91 units, +$45.45) | bet: as sent | W +$45.45 |
 | Tue 7:32 PM | NFL | Teaser Washington Commanders +8.5 / New York Jets +8.5 | -110 |  | 1 unit ($50) | W (+0.91 units, +$45.45) | bet: as sent | W +$45.45 |
+| Tue 8:02 AM | NFL | Teaser Cleveland Browns +8.5 / Baltimore Ravens +8.5 | -110 |  | 1 unit ($50) | open | not bet | — |
 
 ## Your bets that were not on the model's list
 

@@ -14,24 +14,30 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Denver Nuggets team total under 117.5 (-115) | Denver Nuggets at Portland Trail Blazers | +3.0% | 115.7 / 115.7 / 114.2 | under the minimum edge | `401910116|team_total|away_under` |
-| San Antonio Spurs -4.5 (-110) | San Antonio Spurs at Cleveland Cavaliers | +0.5% | 5.5 / 4.7 / 7.8 | under the minimum edge | `401910115|side|away` |
+| Under 234 (-110) | Denver Nuggets at Portland Trail Blazers | +1.1% | 232.3 / 233.5 / 230.2 | under the minimum edge | `401910116|total|under` |
+| San Antonio Spurs -4.5 (-110) | San Antonio Spurs at Cleveland Cavaliers | +0.5% | 5.4 / 4.7 / 7.8 | under the minimum edge | `401910115|side|away` |
 
 ## Props: best of the rest (C: shown, not staked)
 
 | Prop | Game | Edge | Why | Note | Key |
 |---|---|---|---|---|---|
-| Victor Wembanyama over 32.5 Points (Pinnacle -101) | San Antonio Spurs at Cleveland Cavaliers | +1.4% | typical outcome 35.6 against a line of 32.5; chance over: ours 52%, Pinnacle 47%; out: De'Aaron Fox, Keldon Johnson (+6% on the projection) | under the minimum edge | `prop|5104157|pts|over|32.5|401910115` |
+| Tobias Harris over 8.5 Points (Pinnacle +101) | San Antonio Spurs at Cleveland Cavaliers | +4.7% | typical outcome 13.1 against a line of 8.5; chance over: ours 54%, Pinnacle 46%; out: De'Aaron Fox, Keldon Johnson (+6% on the projection) | CHECK: the model and Pinnacle disagree by 15+ points of chance; held until researched | `prop|6440|pts|over|8.5|401910115` |
+| Victor Wembanyama over 48.5 Pts & Rebs & Asts (Pinnacle -110) | San Antonio Spurs at Cleveland Cavaliers | +2.5% | typical outcome 53.9 against a line of 48.5; chance over: ours 55%, Pinnacle 49%; out: De'Aaron Fox, Keldon Johnson (+6% on the projection) | under the minimum edge | `prop|5104157|pra|over|48.5|401910115` |
 | Meleek Thomas over 1.5 Threes Made (Pinnacle +115) | San Antonio Spurs at Cleveland Cavaliers | +1.1% | typical outcome 2 against a line of 1.5; chance over: ours 48%, Pinnacle 43% | under the minimum edge | `prop|5041951|fg3m|over|1.5|401910115` |
-| Dylan Harper under 4.5 Assists (Pinnacle -104) | San Antonio Spurs at Cleveland Cavaliers | -0.5% | typical outcome 4 against a line of 4.5; chance over: ours 49%, Pinnacle 52%; out: De'Aaron Fox, Keldon Johnson; listed Questionable (official report); not adjusted (+5% on the projection) | under the minimum edge | `prop|5037871|ast|under|4.5|401910115` |
-| Stephon Castle over 17.5 Points (Pinnacle -118) | San Antonio Spurs at Cleveland Cavaliers | -0.6% | typical outcome 19.1 against a line of 17.5; chance over: ours 53%, Pinnacle 51%; out: De'Aaron Fox, Keldon Johnson (+6% on the projection) | under the minimum edge | `prop|4845367|pts|over|17.5|401910115` |
-| Victor Wembanyama over 2.5 Threes Made (Pinnacle +124) | San Antonio Spurs at Cleveland Cavaliers | -1.0% | typical outcome 2 against a line of 2.5; chance over: ours 44%, Pinnacle 42% | under the minimum edge | `prop|5104157|fg3m|over|2.5|401910115` |
-| James Harden over 2.5 Threes Made (Pinnacle +111) | San Antonio Spurs at Cleveland Cavaliers | -1.4% | typical outcome 2 against a line of 2.5; chance over: ours 46%, Pinnacle 44% | under the minimum edge | `prop|3992|fg3m|over|2.5|401910115` |
-| Donovan Mitchell over 4.5 Assists (Pinnacle +112) | San Antonio Spurs at Cleveland Cavaliers | -1.5% | typical outcome 4 against a line of 4.5; chance over: ours 46%, Pinnacle 44% | under the minimum edge | `prop|3908809|ast|over|4.5|401910115` |
-| Stephon Castle over 1.5 Threes Made (Pinnacle -178) | San Antonio Spurs at Cleveland Cavaliers | -1.6% | typical outcome 2 against a line of 1.5; chance over: ours 62%, Pinnacle 60% | under the minimum edge | `prop|4845367|fg3m|over|1.5|401910115` |
-| Evan Mobley under 15.5 Points (Pinnacle -112) | San Antonio Spurs at Cleveland Cavaliers | -2.0% | typical outcome 14.9 against a line of 15.5; chance over: ours 49%, Pinnacle 51% | under the minimum edge | `prop|4432158|pts|under|15.5|401910115` |
-| Jarrett Allen over 10.5 Points (Pinnacle -118) | San Antonio Spurs at Cleveland Cavaliers | -2.1% | typical outcome 11 against a line of 10.5; chance over: ours 52%, Pinnacle 51% | under the minimum edge | `prop|4066328|pts|over|10.5|401910115` |
+| Victor Wembanyama over 31.5 Points (Pinnacle -118) | San Antonio Spurs at Cleveland Cavaliers | +0.9% | typical outcome 35.5 against a line of 31.5; chance over: ours 55%, Pinnacle 51%; out: De'Aaron Fox, Keldon Johnson (+6% on the projection) | under the minimum edge | `prop|5104157|pts|over|31.5|401910115` |
+| Nikola Jokic under 45.5 Pts & Rebs & Asts (Pinnacle -122) | Denver Nuggets at Portland Trail Blazers | +0.8% | typical outcome 39.3 against a line of 45.5; chance over: ours 44%, Pinnacle 49% | under the minimum edge | `prop|3112335|pra|under|45.5|401910116` |
+| Nikola Jokic under 1.5 Threes Made (Pinnacle -112) | Denver Nuggets at Portland Trail Blazers | -0.1% | typical outcome 1 against a line of 1.5; chance over: ours 47%, Pinnacle 51% | under the minimum edge | `prop|3112335|fg3m|under|1.5|401910116` |
+| Devin Vassell over 3.5 Assists (Pinnacle +144) | San Antonio Spurs at Cleveland Cavaliers | -0.2% | typical outcome 3 against a line of 3.5; chance over: ours 41%, Pinnacle 38%; out: De'Aaron Fox, Keldon Johnson (+5% on the projection) | under the minimum edge | `prop|4395630|ast|over|3.5|401910115` |
+| Nikola Jokic under 24.5 Points (Pinnacle -110) | Denver Nuggets at Portland Trail Blazers | -0.2% | typical outcome 21.9 against a line of 24.5; chance over: ours 48%, Pinnacle 51% | under the minimum edge | `prop|3112335|pts|under|24.5|401910116` |
+| Julian Strawther over 8.5 Points (Pinnacle -111) | Denver Nuggets at Portland Trail Blazers | -0.3% | typical outcome 10 against a line of 8.5; chance over: ours 52%, Pinnacle 49% | under the minimum edge | `prop|4432181|pts|over|8.5|401910116` |
+| Stephon Castle over 31.5 Pts & Rebs & Asts (Pinnacle -106) | San Antonio Spurs at Cleveland Cavaliers | -0.4% | typical outcome 33 against a line of 31.5; chance over: ours 51%, Pinnacle 48%; out: De'Aaron Fox, Keldon Johnson (+6% on the projection) | under the minimum edge | `prop|4845367|pra|over|31.5|401910115` |
 
 ## News on this card (adjustments.yaml)
 
 No sourced news entries match games on this card. News is how a shown-only lane gets a staked pick, so an empty section in a busy news week is worth a look.
+
+## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)
+
+| Lane | Bet | Price | Why |
+|---|---|---|---|
+| Wagerhouse trailing Pinnacle | Under 234 (Denver Nuggets at Portland Trail Blazers) | -110 | Wagerhouse 234, Pinnacle 233 |
