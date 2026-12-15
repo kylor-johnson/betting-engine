@@ -1,4 +1,13 @@
 checks:
+  - key: "401874404|team_total|home_over"
+    verdict: hold
+    why: >-
+      I looked for anything about Buffalo's offense or North Texas's defense that the market lacks. Buffalo has no quarterback news;
+      its listed absences are RB Messiah Burch (ankle, questionable as of Friday Dec 11 practice) and C Nino Francavilla (knee, out),
+      both on the SportsBettingDime tracker (updated Dec 15 2:12 PM ET) for days. The only quarterback news in this game is North
+      Texas's Tayven Jackson, a game-time decision since Neal Brown's Monday Dec 14 update, which the market already has. Finding
+      nothing is a hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
   - key: "401874404|team_total|away_under"
     verdict: hold
     why: >-

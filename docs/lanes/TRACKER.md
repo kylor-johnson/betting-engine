@@ -1,6 +1,6 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Tue Dec 15, 8:03 AM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Tue Dec 15, 12:32 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
@@ -9,8 +9,8 @@ From 2026-11-23 (Mountain). Updated Tue Dec 15, 8:03 AM MT. Your wagers come fro
 | **Model** (every staked pick, at the stake and number sent) | 79 sent, 78 graded | 40-38-0 | +0.28u (+$36.40) | 41.5 units ($1,300.00) recommended in all; luck range ±9.11u (±$311.44) |
 | **Model, tracked, not sent** (no money; graded at the stake they would carry) | 64 issued, 53 graded | 35-17-1 | +6.87u (+$162.52) | not sent: tracked lanes, holds, a stop |
 | **You, on the model's picks** | 93 | 41-36 | +$76.23 | followed 67 of 79 picks |
-| **You, your own bets** | 164 | 96-63 | +$330.27 | not on the model's list |
-| **You, everything** | 268 (22 open) | 141-101 | +$452.81 | the account's own grading |
+| **You, your own bets** | 174 | 103-66 | +$498.60 | not on the model's list |
+| **You, everything** | 280 (22 open) | 150-104 | +$648.40 | the account's own grading |
 
 ## Money rules
 
@@ -299,13 +299,23 @@ Spreads, totals and team totals, all sports, after the price (the scale above). 
 | Sat 10:05 AM | Basketball #648 Notre Dame -1 -110 - For Game | straight | $15 | W +$13.63 |
 | Sat 11:22 AM | Basketball #613 Minnesota -130 - For Game | M | $15 | L −$15.00 |
 | Sat 2:39 PM | G325984786  Basketball - Kentucky vs Louisville / Game / Point spread / Louisville -1.5 -132 | live | $14.7 | L −$14.70 |
+| Sat 3:07 PM | Football #132 Steelers/Jaguars U 38½ -130 - buying 1 For Game | L | $35 | W +$26.92 |
 | Sat 5:09 PM | G17027415  Football - Atlanta Falcons vs Cleveland Browns / Game / Total Player Receptions / Denzel Boston Und | same-game builder | $20 | W +$17.86 |
 | Sat 5:09 PM | G17027460  Football - Tampa Bay Buccaneers vs Baltimore Ravens / Game / Total Player Receptions / Chris Godwin | same-game builder | $16 | X +$0.00 |
 | Sun 1:54 PM | G17110196  Football - Los Angeles Chargers vs Las Vegas Raiders / Game / Total Player Receiving Yds / Ladd Mcc | same-game builder | $25 | L −$25.00 |
 | Sun 1:56 PM | G17110558  Football - New York Giants vs Seattle Seahawks / Game / Total Player Longest Reception / Cooper Kup | same-game builder | $15 | W +$13.89 |
 | Sun 1:58 PM | G17111148  Football - Los Angeles Chargers vs Las Vegas Raiders / Game / Total Player Receiving Yds / Brock Bo | same-game builder | $25 | L −$25.00 |
+| Sun 5:37 PM | Football #130 Green Bay Packers +8½  - For Game Football #132 Jacksonville Jaguars -½  - For Game | teaser | $50 | W +$45.45 |
 | Sun 5:37 PM | FOOTBALL - #NFL Anytime TD Scorer - #Bills vs Packers - #Bills vs Packers Anytime TD Scorer - Josh Jacobs -155 | prop | $31 | W +$20.00 |
 | Sun 6:26 PM | G326235404  Football - Green Bay Packers vs Buffalo Bills / Game / Point spread / Green Bay Packers +2.5 -159 | live | $79.5 | L −$79.50 |
+| Mon 3:45 PM | FOOTBALL - #NFL Anytime TD Scorer - #Steelers vs Jaguars - #Steelers vs Jaguars  Anytime TD Scorer - Brenton S | prop | $20 | L −$20.00 |
+| Mon 3:46 PM | Football #1131093 Pat Freiermuth/Receiving Yards O 20½ -120 - For Game | L | $24 | W +$20.00 |
+| Mon 3:46 PM | Football #1131131 Chris Boswell/Points O 5½ -130 - For Game | L | $26 | W +$20.00 |
+| Mon 3:49 PM | Football #132 Steelers/Jaguars U 38½ -130 - buying 1 For Game | L | $32.5 | W +$25.00 |
+| Mon 4:40 PM | G17181602  Football - Pittsburgh Steelers vs Jacksonville Jaguars / Game / Total Player Rushing Yds / J.K. Dob | same-game builder | $50 | W +$35.71 |
+| Mon 5:42 PM | Basketball #877 Arizona St PK -110 - For Game | straight | $11 | L −$11.00 |
+| Mon 5:54 PM | FOOTBALL - #NFL Anytime TD Scorer - #Steelers vs Jaguars - #Steelers vs Jaguars  Anytime TD Scorer - Jakobi Me | prop | $25 | W +$41.25 |
+| Mon 5:54 PM | FOOTBALL - #NFL Anytime TD Scorer - #Steelers vs Jaguars - #Steelers vs Jaguars  Anytime TD Scorer - Pat Freie | prop | $15 | L −$15.00 |
 
 Left out of the model comparison (still counted in your account total): Donovan Mitchell/3pt Shots Made U 2½ +105 ($12): placed by mistake instead of the Mitchell points+rebounds+assists under (Kylor, Nov 23); Los Angeles Clippers U 111 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Charlotte Hornets U 112.5 -115 ($12): placed by mistake on the under: the pick was the over (Kylor, Nov 25); offset with a $25 over; Boston College/Miami Florida O 53.5 -110 ($12): placed by mistake: the pick was Boston College +25.5 (Kylor, Nov 25)
 
