@@ -16,17 +16,17 @@ adjustments:
   - game: "San Antonio Spurs at Cleveland Cavaliers"
     team: "San Antonio Spurs"
     market: spread
-    points: -1.5
-    reason: "De'Aaron Fox (right hamstring strain, 29.6 minutes a game per ESPN) is expected to miss several weeks (Shams Charania, ESPN; ESPN feed Dec 14 10:28 MT), so he is out Tuesday at Cleveland. A regular out is about 1.5 points (research 35, decision 0053); not star class. Dylan Harper (questionable) is not counted."
-    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
-    added: "2026-12-15 08:21 MT"
+    points: -3.0
+    reason: "Two regulars out Tuesday at Cleveland, about 1.5 points each (research 35, decision 0053); neither is star class. De'Aaron Fox (right hamstring strain, 29.6 minutes a game per ESPN) is expected to miss several weeks (Shams Charania, ESPN; ESPN feed Dec 14 10:28 MT). Dylan Harper (right ankle soreness; 30.0 minutes, 18.9 points a game per ESPN), questionable since Dec 14, was ruled out (Matt Guzman, SI.com; ESPN feed Dec 15 16:38 MT); his second straight missed game. news_at is the earlier (Fox) story, so Pinnacle's whole move since then is netted out."
+    source: "https://www.espn.com/nba/player/_/id/5037871/dylan-harper"
+    added: "2026-12-15 17:00 MT"
     news_at: "2026-12-14 10:28 MT"
   - game: "San Antonio Spurs at Cleveland Cavaliers"
     market: total
-    points: 1.0
-    reason: "De'Aaron Fox out (Shams Charania, ESPN; feed Dec 14 10:28 MT). A non-star regular out raises the total about 1 (research 35, decision 0053). Separate entry from the spread."
-    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
-    added: "2026-12-15 08:21 MT"
+    points: 2.0
+    reason: "De'Aaron Fox out (Shams Charania, ESPN; feed Dec 14 10:28 MT) and Dylan Harper ruled out (Matt Guzman, SI.com; feed Dec 15 16:38 MT). Two non-star regulars out, about +1 each on the total (research 35, decision 0053). Separate entry from the spread; news_at is the earlier story."
+    source: "https://www.espn.com/nba/player/_/id/5037871/dylan-harper"
+    added: "2026-12-15 17:00 MT"
     news_at: "2026-12-14 10:28 MT"
   - game: "Denver Nuggets at Portland Trail Blazers"
     team: "Portland Trail Blazers"
