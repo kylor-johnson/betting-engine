@@ -1,10 +1,34 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  07:04 MT run on quarterback news; no side on the Week 15 sheet is flagged. Carson Beck's ESPN tag went from Out to Questionable this
-  morning (05:03 MT), but his return after the bye was reported Dec 4-7 and Arizona +3.5 opened after it, so nothing is unpriced.
-  Trevor Lawrence entered concussion protocol after Monday's win over Pittsburgh (SI.com via ESPN feed, Dec 14 22:22 MT) and Drew
-  Allar was only Pittsburgh's emergency quarterback in that finished game; Jacksonville has no game on this sheet, so neither needed
-  an adjustments.yaml entry. 08:15 MT scheduled run: still no side flagged; the new Baltimore at Pittsburgh Over 39 CHECK row is held
-  because the market already has Mason Rudolph starting for Pittsburgh (Rodgers released Nov 25) and Brissett for Baltimore.
-decisions: []
+  19:03 MT stale-number run. The biggest move today is Arizona, Pinnacle +4.5 against the Jets (+3.5 this morning; Wagerhouse +4), and I
+  found no timestamped news behind it: Carson Beck is still Questionable with no blurb (ESPN, Dec 15), the Week 15 depth chart lists him
+  first (SI.com, undated), and LaFleur does not speak again until Wednesday. Trevor Lawrence's concussion (SI.com via ESPN, Dec 14 22:22 MT;
+  DiRocco says Quinn Ewers likely starts if he does not clear, ESPN feed Dec 15 17:29 MT) is already in Houston -3.5. The three flagged sides
+  are price gaps with no news behind them, so all three are Passes.
+decisions:
+  - game: "Chicago Bears at Buffalo Bills"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Wagerhouse has Buffalo -2.5 at a slightly better price than Pinnacle's -2.5; that price gap is the whole flag. Both quarterbacks
+      played Sunday with nothing on the injury feed (Allen and Williams active, ESPN), and I found no news Pinnacle has and Wagerhouse lacks.
+      A price gap alone is never a reason.
+  - game: "Jacksonville Jaguars at Houston Texans"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      The flag is Wagerhouse's +3.5 at -110 against Pinnacle's +3.5 at a shorter price; no news is behind it. The one story in this game,
+      Trevor Lawrence in concussion protocol (SI.com via ESPN feed, Dec 14 22:22 MT; Quinn Ewers likely starts if he does not clear, Michael
+      DiRocco, ESPN feed Dec 15 17:29 MT), is against Jacksonville and already priced: Pinnacle went from -3 this morning to -3.5 and the
+      engine marks it priced. Nothing makes the Jaguars side better.
+  - game: "Dallas Cowboys at Los Angeles Rams"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Pinnacle is +3.5 with its price leaning toward +3, and Wagerhouse is +3.5 at -110; the flag is that price lean only. Matthew Stafford
+      is expected to keep playing through his elbow UCL sprain (Nate Atkins, ESPN feed Dec 14 15:18 MT) and Prescott is active, so no
+      quarterback news is unpriced. Nothing found says the market is wrong.

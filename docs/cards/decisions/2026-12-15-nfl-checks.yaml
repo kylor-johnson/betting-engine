@@ -1,5 +1,6 @@
 # CHECK verdicts for the NFL playbook, 2026-12-15, 07:04 MT run (quarterback news: Beck Out to Questionable, Lawrence concussion
 # protocol, Allar emergency QB). Week 15 practice reports have not started; nothing below found news the market has wrong.
+# 19:03 MT stale-number run added holds for the two new CHECK rows (Jets at Arizona Over, Chargers +11).
 checks:
   - key: "401873135|side|home"
     verdict: hold
@@ -39,3 +40,22 @@ checks:
       and Pinnacle is 39 with an 8.7 mph forecast; no Week 15 injury report or new quarterback news exists yet. Nothing says the market
       is wrong; hold.
     source: "https://www.steelers.com/news/steelers-release-rodgers"
+  - key: "401873135|total|over"
+    verdict: hold
+    why: >
+      19:03 MT run, new CHECK row. The script alone is well above the market on this total; it cannot tell who starts for Arizona. Carson
+      Beck (back) is Questionable with no blurb or practice report (ESPN Cardinals injury page, Dec 15), the Week 15 depth chart lists him
+      over Kedon Slovis (SI.com, undated) and LaFleur next speaks Wednesday; the Jets list no quarterback injury (ESPN Jets page). DraftKings
+      opened 44.5 and Pinnacle is 43.5, while Pinnacle's spread went from Arizona +3.5 this morning to +4.5 with no story I could find
+      behind it. Nothing found says the market is wrong; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/ari"
+  - key: "401873124|side|home"
+    verdict: hold
+    why: >
+      19:03 MT run, new CHECK row (Chargers +11, Thursday night). Justin Herbert and Brock Purdy are not on either injury page. Chargers:
+      Kimani Vidal (knee) doubtful and not practicing Tuesday (Alex Insdorf, BoltBeat), Njoku and Tre Harris limited, Derwin James
+      designated to return from IR Monday. 49ers: Mac Jones (backup, ankle), Deebo Samuel and Mike Evans limited Tuesday (Barrows, The
+      Athletic), Lenoir MCL sprain (Shanahan, Tuesday). The line has already come toward the Chargers (DraftKings opened +12.5, Pinnacle
+      +11.5 now). Chargers' offense is 1.71 points a drive against San Francisco's 3.07 on the sheet, which the market prices; nothing says
+      it is wrong. Hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/sf"
