@@ -1,0 +1,38 @@
+checks:
+  - key: "401874409|side|home"
+    verdict: hold
+    why: >-
+      I looked for quarterback, opt-out and portal news for Delaware and Miami (OH). Freshman Drew Bellisari has started Miami's last
+      three games after injuries to the quarterbacks ahead of him (Miami bowl release, Dec 2), so the line already assumes him. The
+      SportsBettingDime tracker (updated Dec 16 6:45 AM ET) lists no player news for either team. Both books have the same spread and
+      it has not moved since it opened. Finding nothing is a hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401874420|side|home"
+    verdict: hold
+    why: >-
+      I checked both quarterbacks for the 68 Ventures Bowl on Dec 26. Carlos Del Rio-Wilson is still Marshall's starter, and the
+      incoming freshman Ethan Royal will practise but is not expected to play (WV MetroNews, Dec 15). Jadyn Glasser is Central
+      Michigan's listed starter. The SportsBettingDime tracker (updated Dec 16 6:45 AM ET) lists no player news for either team. I found
+      nothing the market has wrong. Hold.
+    source: "https://wvmetronews.com/2026/12/15/marshall-readies-for-68-ventures-bowl-as-gibson-relishes-extra-practices/"
+  - key: "401874432|side|home"
+    verdict: hold
+    why: >-
+      Neither team has a quarterback change. Wisconsin's OT Kevin Heywood and S Matt Jung are out for the season. The
+      SportsBettingDime tracker (updated Dec 16 6:45 AM ET) still lists no Oklahoma players out. All of this has been public for
+      days. Nothing shows the market has Wisconsin wrong. Hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401874416|side|home"
+    verdict: hold
+    why: >-
+      Neither team has quarterback news. San Diego State is missing WR/KR Jaylon Hawkins (portal) and S Josh Hunter (injured), and
+      UNLV is missing LB Elias Rudolph (opt-out) (SportsBettingDime, updated Dec 16 6:45 AM ET). These are depth losses on both sides,
+      public for days, and the spread has not moved from its opener. Finding nothing is a hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401932016|side|home"
+    verdict: hold
+    why: >-
+      The game is tonight. The SportsBettingDime tracker (updated Dec 16 6:45 AM ET) says "As of Dec. 16, we haven't confirmed a
+      player will sit out" for South Alabama. Fresno State is missing only OL Edward Fonua and RB Brandon Ramirez, both out since fall
+      camp, plus its departed coordinator. None of that is new. Finding nothing is a hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
