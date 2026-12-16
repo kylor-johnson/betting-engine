@@ -13,33 +13,48 @@ adjustments:
     source: "https://goblueraiders.com/news/2026/12/12/football-gagliano-to-enter-transfer-portal-will-not-play-in-myrtle-beach-bowl"
     added: "2026-12-14 09:36 MT"
     news_at: "2026-12-10 21:30 MT"
-  - game: "San Antonio Spurs at Cleveland Cavaliers"
-    team: "San Antonio Spurs"
+  - game: "Utah Jazz at Chicago Bulls"
+    team: "Utah Jazz"
     market: spread
-    points: -3.0
-    reason: "Two regulars out Tuesday at Cleveland, about 1.5 points each (research 35, decision 0053); neither is star class. De'Aaron Fox (right hamstring strain, 29.6 minutes a game per ESPN) is expected to miss several weeks (Shams Charania, ESPN; ESPN feed Dec 14 10:28 MT). Dylan Harper (right ankle soreness; 30.0 minutes, 18.9 points a game per ESPN), questionable since Dec 14, was ruled out (Matt Guzman, SI.com; ESPN feed Dec 15 16:38 MT); his second straight missed game. news_at is the earlier (Fox) story, so Pinnacle's whole move since then is netted out."
-    source: "https://www.espn.com/nba/player/_/id/5037871/dylan-harper"
-    added: "2026-12-15 17:00 MT"
-    news_at: "2026-12-14 10:28 MT"
-  - game: "San Antonio Spurs at Cleveland Cavaliers"
+    points: -1.5
+    reason: "Darryn Peterson (30.6 minutes a game in 27 games, ESPN Jazz stats 2026-27) is expected to miss one to two weeks with a strained groin (Tim MacMahon, ESPN; ESPN feed Dec 15 10:32 MT). One regular out, about 1.5 points (research 35, decision 0053); not star class."
+    source: "https://www.espn.com/nba/team/stats/_/name/utah"
+    added: "2026-12-16 08:21 MT"
+    news_at: "2026-12-15 10:32 MT"
+  - game: "Utah Jazz at Chicago Bulls"
     market: total
-    points: 2.0
-    reason: "De'Aaron Fox out (Shams Charania, ESPN; feed Dec 14 10:28 MT) and Dylan Harper ruled out (Matt Guzman, SI.com; feed Dec 15 16:38 MT). Two non-star regulars out, about +1 each on the total (research 35, decision 0053). Separate entry from the spread; news_at is the earlier story."
-    source: "https://www.espn.com/nba/player/_/id/5037871/dylan-harper"
-    added: "2026-12-15 17:00 MT"
-    news_at: "2026-12-14 10:28 MT"
-  - game: "Denver Nuggets at Portland Trail Blazers"
-    team: "Portland Trail Blazers"
+    points: 1.0
+    reason: "Darryn Peterson out (Tim MacMahon, ESPN; feed Dec 15 10:32 MT). A non-star regular out, about +1 on the total (research 35, decision 0053). Separate entry from the spread."
+    source: "https://www.espn.com/nba/team/stats/_/name/utah"
+    added: "2026-12-16 08:21 MT"
+    news_at: "2026-12-15 10:32 MT"
+  - game: "Phoenix Suns at Detroit Pistons"
+    team: "Phoenix Suns"
     market: spread
-    points: -3.0
-    reason: "Jrue Holiday (shoulder, 28.0 minutes a game per ESPN) is ruled out Tuesday against Denver and Damian Lillard (calf, 29.9 minutes) is listed doubtful (ESPN Blazers injury page; feed Dec 14 18:06 and 18:11 MT). Two regulars out, about 1.5 each (research 35, decision 0053); Lillard is counted out because doubtful players rarely play; ESPN moved him to Out on Dec 15 (under review by the fitness-to-play panel for a possible blood clot, Shams Charania; feed Dec 15 13:08 MT). Toumani Camara (questionable, illness) and Yang Hansen (out, 8.4 minutes a game, not a regular) are not counted."
-    source: "https://www.espn.com/nba/team/injuries/_/name/por"
-    added: "2026-12-15 08:21 MT"
-    news_at: "2026-12-14 18:06 MT"
-  - game: "Denver Nuggets at Portland Trail Blazers"
+    points: -1.5
+    reason: "Collin Gillespie (25.6 minutes a game in 25 games, ESPN Suns stats 2026-27) is out Wednesday at Detroit with a right ankle sprain (Kellan Olson, ArizonaSports.com; ESPN feed Dec 15 15:23 MT). One regular out, about 1.5 points (research 35, decision 0053). Luke Kennard (doubtful, 17.2 minutes) and Koa Peat (out, 4.4 minutes) are not regulars and are not counted."
+    source: "https://www.espn.com/nba/team/stats/_/name/phx"
+    added: "2026-12-16 08:21 MT"
+    news_at: "2026-12-15 15:23 MT"
+  - game: "Phoenix Suns at Detroit Pistons"
     market: total
-    points: 2.0
-    reason: "Jrue Holiday out and Damian Lillard doubtful for Portland (ESPN Blazers injury page; feed Dec 14 18:06 MT). Two non-star regulars out, about +1 each on the total (research 35, decision 0053). Separate entry from the spread."
-    source: "https://www.espn.com/nba/team/injuries/_/name/por"
-    added: "2026-12-15 08:21 MT"
-    news_at: "2026-12-14 18:06 MT"
+    points: 1.0
+    reason: "Collin Gillespie out (Kellan Olson, ArizonaSports.com; feed Dec 15 15:23 MT). A non-star regular out, about +1 on the total (research 35, decision 0053). Separate entry from the spread."
+    source: "https://www.espn.com/nba/team/stats/_/name/phx"
+    added: "2026-12-16 08:21 MT"
+    news_at: "2026-12-15 15:23 MT"
+  - game: "Cleveland Cavaliers at Orlando Magic"
+    team: "Orlando Magic"
+    market: spread
+    points: -1.5
+    reason: "Franz Wagner (35.6 minutes a game in 23 games, ESPN Magic stats 2026-27) is out with an ankle injury and will be re-evaluated in seven to 10 days (Shams Charania, ESPN; ESPN Magic injury page, Dec 13; feed Dec 13 14:38 MT). One regular out, about 1.5 points (research 35, decision 0053). Paolo Banchero (out, high ankle sprain) has played only 2 games this season, so his absence is already in Orlando's baseline and is not counted; Isaac and Penda are not in the minutes table."
+    source: "https://www.espn.com/nba/team/injuries/_/name/orl"
+    added: "2026-12-16 08:21 MT"
+    news_at: "2026-12-13 14:38 MT"
+  - game: "Cleveland Cavaliers at Orlando Magic"
+    market: total
+    points: 1.0
+    reason: "Franz Wagner out (Shams Charania, ESPN; feed Dec 13 14:38 MT). A non-star regular out, about +1 on the total (research 35, decision 0053). Separate entry from the spread."
+    source: "https://www.espn.com/nba/team/injuries/_/name/orl"
+    added: "2026-12-16 08:21 MT"
+    news_at: "2026-12-13 14:38 MT"
