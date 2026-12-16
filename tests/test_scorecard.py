@@ -49,7 +49,7 @@ def test_text_has_a_line_per_lane_with_record_and_close():
     out = scorecard.text(_con(), cfg, datetime(2026, 12, 7, 17, tzinfo=timezone.utc))
     lines = out.splitlines()
     assert lines[0].startswith("SCORECARD, Mon Dec 7 (not a bet). Nothing to do.")
-    assert len(lines) == 2 + len(scorecard.LANES) + 1 + 1          # + the news-led line (elite plan item 4)
+    assert len(lines) == 2 + len(scorecard.LANES) + 1 + 2          # + the news-led line (item 4) and the shadow-stakes line (item 6)
     assert any(x.startswith("• News-led picks") for x in lines)
     assert lines[-1].startswith("MOVE TEST: not available")          # decision 0063; this test database has no candidates table
     teaser = next(x for x in lines if "NFL underdog teaser legs" in x)

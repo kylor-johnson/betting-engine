@@ -230,6 +230,14 @@ def news_line(con, since: str = "2026-11-23") -> str:
             f"{qb_text}")
 
 
+def _shadow_line(con) -> str:
+    try:
+        from engine.picks import staking
+        return staking.summary(con)
+    except Exception as e:
+        return f"• Shadow stakes: not available ({type(e).__name__})."
+
+
 def _price_text(cfg: dict) -> str:
     """Kill rule (a) on the scorecard: what Kylor's graded teaser tickets actually paid (elite plan item 3)."""
     from engine.picks import teasers
@@ -279,7 +287,7 @@ def text(con, cfg: dict, now: datetime | None = None) -> str:
     except Exception:
         gate_moves = None
     red = redteam.summary(con)                # decision 0063: outside picks, a check on them only
-    return "\n".join([head, teaser_line(con, cfg), *lane_lines(con, cfg, results, gate_moves), news_line(con), *moves, *([red] if red else [])])
+    return "\n".join([head, teaser_line(con, cfg), *lane_lines(con, cfg, results, gate_moves), news_line(con), _shadow_line(con), *moves, *([red] if red else [])])
 
 
 def due(now_local: datetime, last_sent: str | None) -> bool:

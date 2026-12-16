@@ -596,6 +596,11 @@ def run(force: bool = False, send_alerts: bool = True) -> tuple[int, list[str]]:
         if "College" in cfg.get("sports", []):           # college openers on paper (research 23 T4, decision 0034); never sent
             from engine.picks import college_openers
             out += college_openers.run(con, cfg, now)
+        try:   # elite plan item 6 (decision 0073): the stake quarter Kelly and the caps WOULD give each new pick and ticket; shadow only
+            from engine.picks import staking
+            out += staking.shadow(con, cfg, now)
+        except Exception as e:
+            out.append(f"Shadow stakes not logged: {type(e).__name__}: {e}")
         try:   # rebuild the tracker after this read's picks and teaser tickets are issued, so the page shows them now, not next hour
             from engine.bets import tracker as _tr_after
             _tr_after.write(con, cfg)
