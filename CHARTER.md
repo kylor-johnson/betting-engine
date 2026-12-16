@@ -44,15 +44,16 @@ model is dialed then nothing is sent and just tracked so we can learn"):
 - **Staked:** NFL Wong teasers, underdog legs only, sized by decision 0062's rule (1 NFL unit today; decision 0055, Dec 2, my call: "yes send teasers"; its test was
   already passed on history, no model involved). Favorite legs stay tracked, not sent.
 - **Tracked, not sent:** every other lane in every sport: NFL and college spreads, totals, team totals, props and news picks; every
-  NBA lane; the test lanes and college openers. Picks are still issued, frozen, graded and named in the 9am recap.
+  NBA lane; the test lanes and college openers. Picks are still issued, frozen, graded and named in the 9am recap, except props and
+  college team totals, which are priced and logged but not issued since decision 0068.
 - A lane comes back only with a new decision note, on a model that beats the close on games it never saw, and my yes (decision 0054). First
   its market must pass the move test: Pinnacle's close agrees with 0.2+ of the model's disagreement, beyond luck, on 100+ games (decision 0063).
   The full bars, all five gates per lane and what kills each, were signed Dec 16 before the picks they count: decision 0069 and
   `docs/handoffs/2026-12-16-elite-plan/PLAN.md` §2. The scorecard prints each lane's gates.
 
-Four paper lanes run at $0 beside them (Wagerhouse trailing Pinnacle, early-week NFL against public ratings, NFL derivatives, college team
-totals with the level corrected; `docs/lanes/PAPER-LANES.md`, decisions 0036, 0044, 0047). The teaser record also shows, at $0, how the
-favorite legs would have done (decisions 0047, 0048). Thresholds are not tuned (decision 0041). Weights on tracked markets learn by themselves every Monday, only when the data says so beyond luck, and every lane is judged by fixed rules on the fixed review dates (Jan 5, Feb 15, Apr 20, Sep 1; decision 0074); money is never switched by code (decision 0057, `docs/lanes/SELF-REVIEW.md`).
+Two paper lanes run at $0 beside them (early-week NFL against public ratings, college team totals with the level corrected; `docs/lanes/PAPER-LANES.md`, decisions 0036, 0044, 0047). Wagerhouse trailing Pinnacle, NFL derivatives and NBA news-timed props were cut by decision 0068, as
+were college team totals and props as picks: those are still priced and logged for the move test, not issued. The teaser record also shows, at $0, how the
+favorite legs would have done (decisions 0047, 0048). Thresholds are not tuned (decision 0041). Weights are frozen at the ones in force (decision 0068; the Monday review still reports what the fit says), and every lane is judged by fixed rules on the fixed review dates (Jan 5, Feb 15, Apr 20, Sep 1; decision 0074); money is never switched by code (decision 0057, `docs/lanes/SELF-REVIEW.md`).
 
 Each sport has its own research-agent guide (`ops/agent_prompt_<sport>.md`) and its own record by market (`docs/lanes/PLAYBOOK-RECORD.md`),
 so no sport hides behind another's progress. A lane is never allowed to hide inside another lane's "no bets" message.

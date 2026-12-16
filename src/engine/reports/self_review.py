@@ -111,7 +111,9 @@ def learn_weights(con, cfg: dict, now: datetime, apply: bool = True) -> list[dic
         if f is not None and len(rows) >= MIN_N:
             r["new"] = weight_move(current, *f)
         if r["new"] is not None:
-            r["applied"] = bool(tracked and apply and (cfg.get("playbook") or {}).get("learned_weights"))
+            pc = cfg.get("playbook") or {}
+            # decision 0068: frozen weights are reported, never moved (a benchmark that keeps moving is not a benchmark)
+            r["applied"] = bool(tracked and apply and pc.get("learned_weights") and not pc.get("freeze_weights"))
             if r["applied"]:
                 store.setdefault(sport, {})[market] = {"weight": r["new"], "was": current, "n": len(rows), "se": r["se"],
                                                        "since": now.date().isoformat()}

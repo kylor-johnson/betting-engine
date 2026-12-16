@@ -20,6 +20,7 @@ def _cfg():
     sp = cfg["playbook"]["sports"]
     sp["NFL"].update(full_game="stake", news_picks=True, props_stake=True)
     sp["College"].update(full_game="stake", news_picks=True)
+    sp["College"].pop("off_markets", None)          # college team totals issued (tracked), as before decision 0068's cut
     cfg["teasers"]["real_money"] = True
     return cfg
 

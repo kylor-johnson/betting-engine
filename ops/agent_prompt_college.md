@@ -3,7 +3,7 @@
 **What counts here.** Timestamped quarterback news (and, in bowl season, opt-outs and transfer-portal departures) that Wagerhouse has not priced. College's own model (the college script: per-play efficiency and tempo) does not beat the close, and about 60 public rating systems add nothing either (docs/research/14-deep-review.md 2c, research 23). Never cite a rating system as a reason.
 
 **News moves college bets (decision 0029).** College spreads and totals are staked since decision 0035 (Kylor's choice); college team totals
-are tracked, not sent, unless news makes them (decision 0044). News the market has not priced is still the strongest thing you can add. Every sourced entry you add to `adjustments.yaml` (with `news_at`) moves the playbook's number for that game, but only by the part
+are priced but never issued, news or not (decision 0068). News the market has not priced is still the strongest thing you can add. Every sourced entry you add to `adjustments.yaml` (with `news_at`) moves the playbook's number for that game, but only by the part
 Pinnacle has not moved for since `news_at`. When that unpriced part is what takes a side or total over the bar, the playbook issues a staked
 **news pick** and sends it to Telegram. So: every quarterback change, every starter opt-out or portal exit you can source, with the time it
 broke, goes in `adjustments.yaml` the same run you find it. Speed is the edge: an entry written after Pinnacle has moved counts for nothing.

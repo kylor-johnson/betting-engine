@@ -70,6 +70,9 @@ def can_produce(cfg: dict, lane: dict) -> str:
     if lane["kind"] == "props":
         from engine.picks import playbook
         st = playbook.settings(cfg, lane["sport"])
+        if st.get("enabled") and st.get("props") and not st.get("props_issue", True):
+            return ("No picks: props are priced and logged every read for the move test, not issued (decision 0068). The props model's "
+                    "paper suggestions and the scorecard's props line carry on.")
         if st.get("enabled") and st.get("props"):
             money = "B, half a unit, real money" if st.get("props_stake", True) else "B, PAPER at $0, not staked (decision 0025)"
             return (f"Playbook prop picks ({money}): the props model fed by the game script and blended with Pinnacle at weight "
@@ -391,7 +394,8 @@ def parity_rows(cfg: dict) -> list[tuple[str, dict[str, str]]]:
         st = playbook.settings(cfg, sp)
         gl, pl = lane_for(cfg, sp, "game"), lane_for(cfg, sp, "props")
         full[sp] = lane_state(cfg, gl) if gl else "no lane"
-        props[sp] = lane_state(cfg, pl) if pl else "no lane (see Props model)"
+        props[sp] = ("not issued: priced and logged (decision 0068)" if pl and st.get("props") and not st.get("props_issue", True)
+                     else lane_state(cfg, pl) if pl else "no lane (see Props model)")
         news[sp] = ("staked lane: news moves staked picks" + ("; news picks staked in the tracked markets" if st.get("paper_markets") and st.get("news_picks") else "")
                     if st.get("full_game") == "stake" else
                     "on: news picks staked" if st.get("news_picks") else "OFF: news moves tracked picks only")

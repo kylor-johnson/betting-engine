@@ -6,7 +6,7 @@
 
 **News (decisions 0029, 0044).** NBA spreads, totals and team totals are tracked, not sent (decision 0044: the script runs about 2 points a team high this season and has no edge once that is corrected), and there are no NBA news picks: NBA sizes are measured now (research 35) but Pinnacle is faster than us on NBA news, so a news path was not built. Sourced news Pinnacle has not priced still moves their tracked number and the props. Every starter ruled out or returning that you can source, with the time it broke (`news_at`), goes in `adjustments.yaml` the same run; then run `uv run engine news --sport NBA`. Speed is the edge: an entry after Pinnacle moved counts for nothing.
 
-**Props.** Never issue a prop in the decisions file: playbook prop picks are issued by code (B picks, staked; decisions 0040, 0044).
+**Props.** Never issue a prop in the decisions file. Prop picks are not issued at all since decision 0068: props are priced and logged only.
 
 **Playbook CHECK picks (PLAYBOOK.md, decision 0022).** Open `docs/cards/{{DAY}}-nba-playbook.md` (or the latest one). Each row marked CHECK clears the edge, but the model's number (team points from pace and efficiency, or a player's projection from minutes) is far from the market. For each one, find out whether the market knows something the model does not: a player ruled out, questionable, returning or on a minutes limit; a starter resting; a trade. The models know box scores and the official injury report, not tonight's coach's plan. Then write `docs/cards/decisions/{{DAY}}-nba-checks.yaml`:
 

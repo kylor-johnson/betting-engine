@@ -465,6 +465,9 @@ def grade_all(cands: list[dict], st: dict, passed: set[str] = frozenset(), check
         cleared = c["check"] and valid_clear(verdict)
         c["cleared"] = bool(cleared)
         c["grade"] = ("A" if c["market"] in passed else "B") if clears and (not c["check"] or cleared) else "C"
+        if c["grade"] in ("A", "B") and c["market"] in (st.get("off_markets") or []):
+            # decision 0068: a cut market is still priced, but graded C, so it never takes a game's slot from a side or total
+            c["grade"] = "C"
         if clears and c["check"] and not cleared:
             if str(verdict.get("verdict", "")).lower() == "clear":
                 c["note"] = "CHECK held: a clear needs a positive sourced reason (`because`) and what the number already prices (`market_assumes`)"
@@ -1101,7 +1104,8 @@ def run(cfg: dict, env: dict, con, now: datetime, send: bool = True, props_ctx: 
             fail = _send_and_save(con, env, msg, st["lane"], key, now, send and dollars > 0)
             if fail:
                 out.append(fail)
-        out += _issue_props(con, cfg, env, props_graded, st, now, down, unit, rv, tz, send)
+        if st.get("props_issue", True):     # decision 0068: props priced and logged for the move test, not issued as picks
+            out += _issue_props(con, cfg, env, props_graded, st, now, down, unit, rv, tz, send)
         if sport == "College":
             try:        # decision 0046: a T1 failure is a problem line, not a failed College pass (its picks are already saved and sent)
                 from engine.picks import paper_lanes
@@ -1750,7 +1754,9 @@ def card(con, cfg: dict, graded: list[dict], st: dict, now: datetime, props_grad
         staked += ", except " + ", ".join(m.replace("_", " ") + "s" for m in st["paper_markets"]) + ", tracked, not sent (decision 0044)"
     if st.get("news_picks") and tracked_market(st, "side" if st["full_game"] != "stake" else (st.get("paper_markets") or ["side"])[0]):
         staked += "; news picks staked: sourced news Pinnacle has not priced is what clears the bar (decisions 0029, 0044)"
-    props_mode = "off" if not (st["props"] and props_graded is not None) else ("staked" if st.get("props_stake", True) else "tracked, not sent (issued and graded, not staked; decision 0025)")
+    props_mode = "off" if not (st["props"] and props_graded is not None) else \
+        "priced and logged for the move test, not issued as picks (decision 0068)" if not st.get("props_issue", True) else \
+        ("staked" if st.get("props_stake", True) else "tracked, not sent (issued and graded, not staked; decision 0025)")
     out = [f"# {sport} playbook picks", "",
            f"How these are made: PLAYBOOK.md. Our team points come from the {sport} game-script model; our number is pulled toward the market at the "
            f"playbook's starting weights (side {w['side']}, game total {w['total']}, team total {w['team_total']}{f", props {w['prop']}" if st["props"] else ""}). Full-game picks: {staked}. "
