@@ -1,6 +1,6 @@
 # Tracker: the model's picks against your bets (generated; do not edit)
 
-From 2026-11-23 (Mountain). Updated Wed Dec 16, 1:03 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
+From 2026-11-23 (Mountain). Updated Wed Dec 16, 3:03 PM MT. Your wagers come from the account history, which shows a bet once it is graded; open bets are entered from your open-bets screen (data.nosync/tracker/open_bets.yaml) until they settle. Picks come from what Telegram sent.
 
 ## Scoreboard
 
@@ -27,21 +27,21 @@ The charter says a price gap alone is never a reason. This shows how much of eac
 
 ## Closing-line value after the price (one scale)
 
-Was each pick worth money at Pinnacle's last number before the start, after the price you were given? Above 0 = yes. Sides, totals, team totals and props on the same scale (decision 0044). The range is two standard errors: a number inside it can be chance.
+Was each pick worth money at Pinnacle's last number before the start, after the price you were given? Above 0 = yes. Sides, totals, team totals and props on the same scale (decision 0044), graded on Pinnacle's closing price as well as its line (decision 0069). The range is two standard errors: a number inside it can be chance.
 
 | Sport | Market | Sent: value after the price | Tracked, not sent: value after the price |
 |---|---|---|---|
-| College | side | -0.3% on 20 (±1.5) | -3.4% on 5 (±1.5) |
+| College | side | +0.1% on 20 (±1.3) | -3.1% on 5 (±2.1) |
 | College | team total | -1.8% on 11 (±1.5) | -1.8% on 1 |
-| College | total | -2.4% on 7 (±2.4) | -0.2% on 2 (±2.5) |
+| College | total | -2.5% on 7 (±2.4) | +0.4% on 2 (±2.0) |
 | NBA | prop | -2.8% on 4 (±0.4) | -3.5% on 1 |
-| NBA | side | -2.4% on 2 (±0.0) | +0.3% on 6 (±2.8) |
+| NBA | side | -2.8% on 2 (±0.8) | +1.1% on 6 (±2.8) |
 | NBA | team total | -3.4% on 9 (±2.6) | +0.0% on 11 (±2.8) |
-| NBA | total | -5.4% on 1 | -4.7% on 5 (±2.5) |
-| NFL | prop | -2.1% on 2 (±0.2) | — |
-| NFL | side | +0.9% on 2 (±6.6) | -1.4% on 7 (±2.2) |
+| NBA | total | -4.4% on 1 | -4.7% on 5 (±2.9) |
+| NFL | prop | -6.5% on 4 (±7.5) | — |
+| NFL | side | +0.8% on 2 (±5.3) | -0.9% on 7 (±2.9) |
 | NFL | team total | +2.6% on 4 (±1.5) | -0.2% on 8 (±1.8) |
-| NFL | total | +0.0% on 3 (±4.2) | -2.3% on 4 (±7.0) |
+| NFL | total | +0.5% on 3 (±3.9) | -2.0% on 4 (±8.3) |
 
 ## Closing-line value by how early the pick was issued
 
@@ -49,10 +49,10 @@ Spreads, totals and team totals, all sports, after the price (the scale above). 
 
 | First issued before the start | Sent | Tracked, not sent |
 |---|---|---|
-| under 6 hours | -1.4% on 25 (±1.1) | -1.3% on 15 (±1.0) |
-| 6 to 24 hours | -3.8% on 7 (±2.8) | -0.1% on 17 (±2.4) |
-| 1 to 3 days | +1.0% on 6 (±4.1) | -2.9% on 7 (±1.2) |
-| 3+ days | -0.7% on 21 (±1.4) | -1.9% on 10 (±2.9) |
+| under 6 hours | -1.2% on 25 (±1.1) | -1.2% on 15 (±1.0) |
+| 6 to 24 hours | -3.8% on 7 (±2.8) | +0.1% on 17 (±2.5) |
+| 1 to 3 days | +1.6% on 6 (±3.4) | -2.6% on 7 (±1.7) |
+| 3+ days | -0.7% on 21 (±1.3) | -1.5% on 10 (±3.6) |
 
 ## Every pick sent, and what you did
 

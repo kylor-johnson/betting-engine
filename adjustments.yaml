@@ -97,6 +97,36 @@ adjustments:
     source: "https://hottakes.com/articles/pj-washington-listed-doubtful-with-finger-injury-as-mavericks-frontcourt-d967b374-dd2f-42f6-8ac8-59cba1809091"
     added: "2026-12-16 13:03 MT"
     news_at: "2026-12-15 14:32 MT"
+  - game: "Golden State Warriors at Indiana Pacers"
+    team: "Golden State Warriors"
+    market: spread
+    points: -4.0
+    reason: "Stephen Curry (29.4 points, 27.4 minutes a game in 14 of 25 games, ESPN Warriors stats 2026-27) won't play Wednesday at Indiana with an elbow injury (Brett Siegel, ClutchPoints; ESPN feed Dec 16 14:34 MT). First published as 'downgraded to questionable' on the ESPN Warriors injury page dated Dec 16 with no time shown, so news_at is the earliest moment that date allows (midnight Eastern) and the engine measures all of today's move against it. Star class (Curry): 4 to 6 points; low end because he plays 27.4 minutes and has already missed 11 games."
+    source: "https://www.espn.com/nba/team/injuries/_/name/gs"
+    added: "2026-12-16 15:00 MT"
+    news_at: "2026-12-15 22:00 MT"
+  - game: "Golden State Warriors at Indiana Pacers"
+    market: total
+    points: -1.5
+    reason: "Stephen Curry out (elbow; Brett Siegel, ClutchPoints; ESPN feed Dec 16 14:34 MT; first listed questionable on the ESPN page dated Dec 16, no time, news_at set to midnight Eastern). A star out lowers the total about 1.5 to 2 (research 35, decision 0053). Separate entry from the spread."
+    source: "https://www.espn.com/nba/team/injuries/_/name/gs"
+    added: "2026-12-16 15:00 MT"
+    news_at: "2026-12-15 22:00 MT"
+  - game: "San Antonio Spurs at Toronto Raptors"
+    team: "San Antonio Spurs"
+    market: spread
+    points: -1.5
+    reason: "De'Aaron Fox (29.6 minutes a game, 22 starts in 27 games, ESPN Spurs stats 2026-27) is expected to miss several weeks with a right hamstring strain (Shams Charania, ESPN; ESPN feed Dec 14 10:28 MT); on Wednesday's official report as out. One regular out, about 1.5 points (research 35, decision 0053). Tobias Harris (2 games, 18.5 minutes), Luke Kornet (14.9) and Keldon Johnson (23.3) are not regulars and are not counted; Wembanyama and Harper are questionable, not counted."
+    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
+    added: "2026-12-16 15:00 MT"
+    news_at: "2026-12-14 10:28 MT"
+  - game: "San Antonio Spurs at Toronto Raptors"
+    market: total
+    points: 1.0
+    reason: "De'Aaron Fox out (hamstring, several weeks; Shams Charania, ESPN; feed Dec 14 10:28 MT). A non-star regular out, about +1 on the total (research 35, decision 0053). Separate entry from the spread."
+    source: "https://www.espn.com/nba/team/injuries/_/name/sa"
+    added: "2026-12-16 15:00 MT"
+    news_at: "2026-12-14 10:28 MT"
   - game: "Dallas Mavericks at Brooklyn Nets"
     market: total
     points: 1.0

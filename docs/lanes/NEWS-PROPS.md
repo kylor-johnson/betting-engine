@@ -6,10 +6,13 @@ Pass: average closing-line value above +4 points of chance over 100 graded picks
 
 | Graded | Record | Average closing-line value | Picks with a close | Open | Pinnacle had already moved toward us (average, points) | Verdict |
 |---|---|---|---|---|---|---|
-| 41 | 18-23 | +0.1 | 41 | 0 | -0.3 on 32 | not enough yet |
+| 41 | 18-23 | +0.1 | 41 | 3 | -0.3 on 35 | not enough yet |
 
 | Logged (UTC) | Prop | Pinnacle price | Edge | Minutes after news | Why | Result | Closing-line value |
 |---|---|---|---|---|---|---|---|
+| Wed Dec 16 22:02 | Tyler Herro under 21.5 pts | -128 | +5.3% | 63 | out: Jaime Jaquez Jr., Nate Ament; blowout risk (spread 15) (-2% on the projection) | open | n/a |
+| Wed Dec 16 22:02 | Tyler Herro under 30.5 pra | -122 | +9.0% | 63 | out: Jaime Jaquez Jr., Nate Ament; blowout risk (spread 15) (-2% on the projection) | open | n/a |
+| Wed Dec 16 22:02 | Draymond Green over 5.5 ast | +121 | +11.2% | 18 | out: Stephen Curry; listed Questionable (official report); not adjusted (+5% on the projection) | open | n/a |
 | Tue Dec 15 01:32 | Amen Thompson under 29.5 pra | -115 | +4.7% | 2 | out: Alperen Sengun, Fred VanVleet, Steven Adams; second night of a back-to-back (+9% on the projection) | L | +0.0 |
 | Tue Dec 15 01:32 | Reed Sheppard under 10.5 pts | -102 | +9.2% | 2 | out: Alperen Sengun, Fred VanVleet, Steven Adams; second night of a back-to-back (+9% on the projection) | W | +0.0 |
 | Tue Dec 15 01:32 | Amen Thompson under 4.5 ast | -167 | +12.7% | 2 | out: Alperen Sengun, Fred VanVleet, Steven Adams; second night of a back-to-back (+9% on the projection) | L | +0.0 |
@@ -19,10 +22,10 @@ Pass: average closing-line value above +4 points of chance over 100 graded picks
 | Mon Dec 14 00:02 | Victor Wembanyama over 47.5 pra | -113 | +21.9% | 53 | out: De'Aaron Fox, Dylan Harper, Keldon Johnson; blowout risk (spread 9.5) (+11% on the projection) | W | +0.0 |
 | Mon Dec 14 00:02 | Victor Wembanyama over 31.5 pts | -115 | +14.4% | 53 | out: De'Aaron Fox, Dylan Harper, Keldon Johnson; blowout risk (spread 9.5) (+11% on the projection) | W | +0.0 |
 | Sun Dec 13 22:02 | Jabari Smith Jr. over 13.5 pts | -116 | +5.2% | 10 | out: Fred VanVleet; blowout risk (spread 10.5) (+1% on the projection) | L | +0.4 |
+| Tue Dec 8 22:02 | Julian Champagnie over 8.5 pts | +107 | +18.4% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | L | +0.5 |
 | Tue Dec 8 22:02 | Stephon Castle over 6.5 ast | -103 | +7.3% | 81 | out: Luke Kornet; blowout risk (spread 9.5) (-1% on the projection) | L | +1.1 |
 | Tue Dec 8 22:02 | Stephon Castle over 28.5 pra | -102 | +13.5% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | L | +0.0 |
 | Tue Dec 8 22:02 | Stephon Castle over 16.5 pts | -104 | +13.4% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | W | +0.6 |
-| Tue Dec 8 22:02 | Julian Champagnie over 8.5 pts | +107 | +18.4% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | L | +0.5 |
 | Tue Dec 8 22:02 | De'Aaron Fox under 13.5 pts | -107 | +6.1% | 81 | out: Luke Kornet; blowout risk (spread 9.5) | W | +4.0 |
 | Sun Dec 6 22:02 | Karl-Anthony Towns over 4.5 ast | +116 | +5.0% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | L | +0.0 |
 | Sun Dec 6 22:02 | Karl-Anthony Towns under 21.5 pts | -110 | +4.4% | 37 | out: OG Anunoby; blowout risk (spread 10) (+3% on the projection) | W | +0.0 |
@@ -36,7 +39,4 @@ Pass: average closing-line value above +4 points of chance over 100 graded picks
 | Tue Dec 1 00:02 | Nikola Jokic over 8.5 ast | -145 | +8.1% | 2 | out: Spencer Jones, Jamal Murray, Christian Braun, DeMar DeRozan, Aaron Gordon; second night of a back-to-back (+21% on the projection) | L | +0.0 |
 | Tue Dec 1 00:02 | Julian Strawther under 13.5 pts | -103 | +24.6% | 2 | out: Spencer Jones, Jamal Murray, Christian Braun, DeMar DeRozan, Aaron Gordon; second night of a back-to-back (+21% on the projection) | L | +0.0 |
 | Tue Dec 1 00:02 | Nikola Jokic over 48.5 pra | -106 | +8.1% | 2 | out: Spencer Jones, Jamal Murray, Christian Braun, DeMar DeRozan, Aaron Gordon; second night of a back-to-back (+21% on the projection) | W | +0.0 |
-| Mon Nov 30 22:02 | Jeremiah Fears over 5.5 ast | -153 | +8.0% | 49 | out: Yves Missi, Zion Williamson, Trey Murphy III, Herbert Jones; second night of a back-to-back (+15% on the projection) | W | -0.3 |
-| Mon Nov 30 22:02 | Stephon Castle under 36.5 pra | -116 | +6.6% | 2 | out: Dylan Harper, Victor Wembanyama; second night of a back-to-back; blowout risk (spread 8.5) (+7% on the projection) | L | -2.8 |
-| Mon Nov 30 22:02 | Jeremiah Fears over 18.5 pts | -134 | +5.2% | 49 | out: Yves Missi, Zion Williamson, Trey Murphy III, Herbert Jones; second night of a back-to-back (+19% on the projection) | W | +0.0 |
-| Mon Nov 30 22:02 | Jeremiah Fears over 31.5 pra | -103 | +9.2% | 49 | out: Yves Missi, Zion Williamson, Trey Murphy III, Herbert Jones; second night of a back-to-back (+19% on the projection) | L | +0.0 |
+| Mon Nov 30 22:02 | Jayson Tatum under 42.5 pra | -118 | +4.7% | 80 | out: Paul George; second night of a back-to-back (+2% on the projection) | W | +0.0 |
