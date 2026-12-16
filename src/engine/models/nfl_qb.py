@@ -404,7 +404,9 @@ def timeline(con, name: str, now: datetime, have: set[str], baseline_level: str 
             if lvl:
                 ev.append((ts, "practice", lvl, url, who))
             elif sig in ("playing", "not playing", "uncertain"):
-                ev.append((ts, "reporter", sig, url, who))
+                from engine.picks.player_news import names_player
+                if names_player(str(player), str(head)):      # a post filed under a teammate is not about him (elite plan item 4)
+                    ev.append((ts, "reporter", sig, url, who))
             if context(head):
                 ev.append((ts, "context", context(head), url, who))
     ev.sort(key=lambda e: e[0])

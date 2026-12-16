@@ -75,6 +75,8 @@ ALTER TABLE playbook_candidates ADD COLUMN IF NOT EXISTS last_own_value DOUBLE;
 ALTER TABLE playbook_candidates ADD COLUMN IF NOT EXISTS last_market_value DOUBLE;
 ALTER TABLE playbook_candidates ADD COLUMN IF NOT EXISTS last_seen_utc TIMESTAMP;
 ALTER TABLE playbook_picks ADD COLUMN IF NOT EXISTS slot VARCHAR;
+ALTER TABLE playbook_picks ADD COLUMN IF NOT EXISTS news_edge DOUBLE;
+ALTER TABLE playbook_picks ADD COLUMN IF NOT EXISTS news_led BOOLEAN;
 ALTER TABLE playbook_grades ADD COLUMN IF NOT EXISTS clv_priced DOUBLE;
 """
 # Picks made paper only because their game already carries a unit do not use up a weekly or daily cap slot (decision 0036).
@@ -237,6 +239,18 @@ def is_news_pick(c: dict, st: dict) -> bool:
     """True when unpriced sourced news is what takes this pick over the minimum edge: without the news it would not clear."""
     ne = c.get("news_edge") or 0.0
     return ne > 0 and c["edge"] >= st["min_edge"][c["market"]] and c["edge"] - ne < st["min_edge"][c["market"]]
+
+
+# The minimum edge for every full-game market when the news-led picks before the column were issued (3%, config min_edge): the backfill
+# uses it to tell whether news cleared the bar, since the setting in force then is not stored on the row.
+MIN_EDGE_AT_BACKFILL = 0.03
+
+
+def news_edge_from_text(text: str | None) -> float | None:
+    """The unpriced-news part of a pick's edge, from its message ("... (of which +13.4% is unpriced news)"), as a fraction."""
+    import re
+    m = re.search(r"of which ([+-]?[\d.]+)% is unpriced news", str(text or ""))
+    return float(m.group(1)) / 100 if m else None
 
 
 def tracked_market(st: dict, market: str) -> bool:
@@ -459,6 +473,9 @@ def grade_all(cands: list[dict], st: dict, passed: set[str] = frozenset(), check
                     "CHECK: our number is far from the market; held until the research agent finds what the market knows"
         else:
             c["note"] = ("CHECK cleared: " + str(verdict.get("because", "")).strip()) if cleared else ""
+        # elite plan item 4: whether news is what clears the bar is recorded on every full-game pick, whatever `news_picks` says. That
+        # switch decides staking only; since decision 0054 set it off, no pick could be told apart as a news pick and the news desk had no record.
+        c["news_led"] = bool(c["grade"] in ("A", "B") and c["market"] != "prop" and is_news_pick(c, st))
         if c["grade"] in ("A", "B") and c["market"] != "prop" and tracked_market(st, c["market"]) and st.get("full_game") != "show" \
                 and st.get("news_picks") and is_news_pick(c, st):
             # a tracked lane or market (decision 0044): the pick is issued either way; a news pick is staked, the rest are tracked at $0
@@ -1075,8 +1092,8 @@ def run(cfg: dict, env: dict, con, now: datetime, send: bool = True, props_ctx: 
                                c["grade"], c["edge"], c["our_line"], c["market_line"], c["own_line"], units, dollars, dbp,
                                c["kick"].astimezone(timezone.utc).replace(tzinfo=None), per, why(c), rv, nominal, c.get("price_edge")])
             # the weight in force at issue, so a later weight change can never cancel this pick (the FAIR_SINCE principle)
-            con.execute("UPDATE playbook_picks SET blend_weight = ?, paper_reason = ?, slot = ? WHERE pick_key = ?",
-                        [float(st["weights"][c["market"]]), note if dollars <= 0 else None, slot, key])
+            con.execute("UPDATE playbook_picks SET blend_weight = ?, paper_reason = ?, slot = ?, news_edge = ?, news_led = ? WHERE pick_key = ?",
+                        [float(st["weights"][c["market"]]), note if dollars <= 0 else None, slot, c.get("news_edge"), bool(c.get("news_led")), key])
             head = f"PLAYBOOK BET ({c['grade']})" if dollars > 0 else f"PLAYBOOK PAPER PICK ({c['grade']}), DO NOT BET"
             msg = (f"{sport} · {head}\n{c['pick']} ({int(c['price']):+d})\n{c['game']}, {c['kick'].astimezone(tz):%a %-I:%M %p} MT\n"
                    f"Stake: {config.units_text(units, dollars)} ({note})\nDon't bet past {dbp or 'this number'}.\n{edge_split(c)}\nWhy: {why(c)}" + (f"\n{c['note']}" if c.get("note") else ""))
@@ -1265,6 +1282,16 @@ def _backfill(con) -> None:
         con.execute("""UPDATE playbook_picks SET paper_reason = 'paper: already on this game (backfill)' WHERE paper_reason IS NULL
                        AND coalesce(dollars, 0) = 0 AND pick_key IN (SELECT substr(key, 10) FROM alerts_sent WHERE key LIKE 'playbook|%'
                        AND text LIKE '%already on this game%')""")
+    except Exception:
+        pass
+    try:      # elite plan item 4: news_edge of picks saved before the column, from the edge split their message gave; fills empty cells only
+        for key, txt, edge, market in con.execute("""SELECT p.pick_key, a.text, p.edge, p.market FROM playbook_picks p JOIN alerts_sent a
+                                                     ON a.key = 'playbook|' || p.pick_key WHERE p.news_edge IS NULL AND p.market <> 'prop'
+                                                     AND a.text LIKE '%is unpriced news%'""").fetchall():
+            ne = news_edge_from_text(txt)
+            if ne is not None:
+                con.execute("UPDATE playbook_picks SET news_edge = ?, news_led = ? WHERE pick_key = ? AND news_edge IS NULL",
+                            [ne, bool(ne > 0 and edge - ne < MIN_EDGE_AT_BACKFILL), key])
     except Exception:
         pass
     try:      # decision 0046: the slot of full-game rows saved before the column, once, from the words 0045 read

@@ -202,6 +202,34 @@ def teaser_line(con, cfg: dict) -> str:
             f"{_price_text(cfg)}")
 
 
+def news_line(con, since: str = "2026-11-23") -> str:
+    """Elite plan item 4: picks where unpriced news is what cleared the bar, whatever the lane, on one scale; and what became of the NFL
+    quarterback news the engine logged. Until Dec 16 these picks carried no mark, so the news desk looked as if it had never fired."""
+    from engine.picks import playbook
+    try:
+        rows = con.execute("""SELECT p.sport, g.result FROM playbook_picks p LEFT JOIN playbook_grades g USING (pick_key)
+                              WHERE p.news_led AND p.first_seen_utc >= ?""", [datetime.fromisoformat(since)]).fetchall()
+    except Exception:
+        return "• News-led picks: not available (no news column yet)."
+    by = {}
+    for sp, _ in rows:
+        by[sp] = by.get(sp, 0) + 1
+    w = sum(1 for _, r in rows if r == "W")
+    l = sum(1 for _, r in rows if r == "L")
+    mean, n, luck = playbook.clv_one_scale(con, "p.news_led AND p.first_seen_utc >= ?", [datetime.fromisoformat(since)])
+    clv = "no close yet" if mean is None else f"closing-line value after the price {100 * mean:+.1f}% on {n}" + \
+        ("" if luck is None else f" (luck ±{100 * luck:.1f})")
+    split = ", ".join(f"{k} {v}" for k, v in sorted(by.items())) or "none"
+    try:
+        qb = con.execute("SELECT count(*) FROM news_events WHERE sport = 'NFL' AND logged_utc >= ?", [datetime.fromisoformat(since)]).fetchone()[0]
+        qb_text = f" NFL quarterback news logged: {qb} events."
+    except Exception:
+        qb_text = ""
+    return (f"• News-led picks (unpriced news is what cleared the bar): {len(rows)} since {since} ({split}); "
+            f"{w}-{l}; {clv}. The money bar needs 30+ of them with the average at +1.0% or better and its low end above 0 (decision 0069)."
+            f"{qb_text}")
+
+
 def _price_text(cfg: dict) -> str:
     """Kill rule (a) on the scorecard: what Kylor's graded teaser tickets actually paid (elite plan item 3)."""
     from engine.picks import teasers
@@ -251,7 +279,7 @@ def text(con, cfg: dict, now: datetime | None = None) -> str:
     except Exception:
         gate_moves = None
     red = redteam.summary(con)                # decision 0063: outside picks, a check on them only
-    return "\n".join([head, teaser_line(con, cfg), *lane_lines(con, cfg, results, gate_moves), *moves, *([red] if red else [])])
+    return "\n".join([head, teaser_line(con, cfg), *lane_lines(con, cfg, results, gate_moves), news_line(con), *moves, *([red] if red else [])])
 
 
 def due(now_local: datetime, last_sent: str | None) -> bool:

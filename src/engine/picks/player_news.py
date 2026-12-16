@@ -92,6 +92,24 @@ def signal(headline: str) -> str | None:
     return None
 
 
+SUFFIXES = {"jr", "jr.", "sr", "sr.", "ii", "iii", "iv", "v"}
+
+
+def names_player(player: str | None, headline: str | None) -> bool:
+    """True when the headline names the player the post is filed under (his last name). Elite plan item 4: Rotoworld files some posts under
+    a teammate, and the signal then lands on the wrong man: "Kyle McCord will start" filed under Malik Willis read as Willis PLAYING
+    (+4.5 to Miami, Dec 12); an inactives list filed under Josh Johnson that never names him read as Johnson OUT. 4 of 448 NFL signals
+    were like this, all wrong, and 3 of 941 NBA ones (starting fives filed under a bench player). A post with no player name is left as it is."""
+    import unicodedata
+    fold = lambda t: unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower().replace("’", "'")
+    parts = [x for x in fold(player).split() if x not in SUFFIXES]
+    if not parts:
+        return True
+    h = fold(headline)
+    # the last name, or failing that the first name (a misspelt surname, "Niederhauder"); accents ignored ("Biberović")
+    return parts[-1] in h or (len(parts) > 1 and len(parts[0]) >= 3 and re.search(rf"\b{re.escape(parts[0])}\b", h) is not None)
+
+
 def tweet_time(url: str) -> datetime | None:
     m = re.search(r"(?:x|twitter)\.com/[^/]+/status/(\d+)", url or "")
     if not m:
@@ -113,7 +131,7 @@ class Post:
 
     @property
     def signal(self) -> str | None:
-        return signal(self.headline)
+        return signal(self.headline) if names_player(self.player, self.headline) else None
 
     @property
     def source_time(self) -> datetime | None:
@@ -230,7 +248,7 @@ def latest_signals(con, sport: str, now: datetime, hours: int = 36) -> dict[str,
                           WHERE sport = ? AND signal IN ('playing', 'not playing', 'uncertain') AND posted_utc >= ?
                           ORDER BY posted_utc""", [sport, (now - timedelta(hours=hours)).replace(tzinfo=None)]).fetchall()
     from engine.models.props import norm_name
-    return {norm_name(p): (s, t.replace(tzinfo=timezone.utc), h) for p, s, t, h in rows}
+    return {norm_name(p): (s, t.replace(tzinfo=timezone.utc), h) for p, s, t, h in rows if names_player(p, h)}
 
 
 def credit(p: Post, now: datetime) -> str:
