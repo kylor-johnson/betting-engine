@@ -1,44 +1,45 @@
 # The agent's decisions for this card. Status and reasons only: every number on the
 # card comes from the slate sheet. A Bet the numbers do not support is refused.
 slate_note: >
-  08:15 MT scheduled run. Two sides are flagged (Chargers +11 for Thursday night, Cowboys +3.5 at the Rams), and both are price gaps
-  against Pinnacle with no unpriced news behind them: every starting quarterback in those games is active, and the only overnight
-  quarterback item is 49ers backup Mac Jones limited Tuesday (Cam Inman, ESPN feed Dec 15 17:15 MT). The open quarterback questions
-  this week (Mahomes hamstring, Lawrence concussion, Beck back, Malik Willis returning from IR) are all unresolved and already public;
-  Wednesday practice reports are the next thing to watch. Both flagged sides are Passes.
+  12:11 MT stale-number run, started by Jaguars +3 at Wagerhouse against Pinnacle's +3.5. Pinnacle has stood at Houston -3.5 since
+  Monday's Lawrence concussion news, now at plus money on Houston, so this is a standing price gap, not a fresh move. I found no
+  Lawrence update newer than Coen's Tuesday comments (Ewers starts if Lawrence does not clear). The one fresh quarterback story is
+  Arizona: LaFleur said Wednesday that Kedon Slovis starts against the Jets with Carson Beck, healthy, as his backup (USA TODAY citing
+  ESPN's Josh Weinfuss, 12:03 MT). The engine already lists Slovis as Arizona's starter, so no entry is needed. That game is not
+  flagged. All three flagged sides are Passes.
 decisions:
-  - game: "San Francisco 49ers at Los Angeles Chargers"
-    market: spread
-    side: home
-    status: Pass
-    why_pass: >
-      The flag is Wagerhouse's +11 at -110 against Pinnacle's +11.5 at a heavy -126, a price gap with no news behind it. Justin Herbert
-      and Brock Purdy are both active with no injury note (ESPN feed); the overnight items are a 49ers backup quarterback (Mac Jones,
-      ankle, limited Tuesday, Cam Inman, ESPN feed Dec 15 17:15 MT), Mike Evans and Deommodore Lenoir on the 49ers side, and Kimani Vidal
-      doubtful for the Chargers, and the line has already come from DraftKings' +12.5 open toward the Chargers. Nothing says the market
-      is wrong; same finding as last night's CHECK hold.
-  - game: "Dallas Cowboys at Los Angeles Rams"
-    market: spread
-    side: away
-    status: Pass
-    why_pass: >
-      Pinnacle is +3.5 with its Dallas price at -114 and DraftKings opened and sits at +3.5; Wagerhouse's +3.5 at -110 is the whole flag.
-      Prescott is active; Stafford is expected to keep playing through his elbow UCL sprain (Nate Atkins, ESPN feed Dec 14 08:18 MT), and
-      the Rams' receiver losses (Davante Adams thigh, Puka Nacua on IR) were public before this week's line. The script itself
-      disagrees with the Dallas side. A price gap alone is never a reason.
-  - game: "Chicago Bears at Buffalo Bills"
-    market: spread
-    side: home
-    status: Pass
-    why_pass: >
-      Kept from Dec 15. The flag was Wagerhouse's Buffalo -2.5 at a slightly better price than Pinnacle's -2.5. Allen and Williams are
-      both active with nothing new on the feed (ESPN), and I found no news Pinnacle has and Wagerhouse lacks. A price gap alone is never
-      a reason.
   - game: "Jacksonville Jaguars at Houston Texans"
     market: spread
     side: away
     status: Pass
     why_pass: >
-      Kept from Dec 15. The only story is Trevor Lawrence in concussion protocol (SI.com via ESPN feed, Dec 14 22:22 MT; Quinn Ewers likely
-      starts if he does not clear, Michael DiRocco, ESPN feed Dec 15 10:29 MT), which is against Jacksonville and already priced: the
-      engine marks it priced and Pinnacle moved to Houston -3.5. Nothing makes the Jaguars side better.
+      This side is what triggered the run. Wagerhouse has Jacksonville +3 at -110. Pinnacle has +3.5, but with Houston at +114, which
+      is close to a field goal once the vig is out. DraftKings opened Houston -3.5 and is now -3. The only story is Trevor Lawrence in
+      concussion protocol (SI.com, ESPN feed Dec 14 22:22 MT). Coen said Tuesday that Ewers starts if Lawrence does not clear (Michael
+      DiRocco, ESPN feed Dec 15 10:29 MT). I searched for a Wednesday update and found nothing newer. That news cuts against
+      Jacksonville, and the engine marks it priced. Nothing makes the Jaguars better, and a price gap alone is never a reason.
+  - game: "San Francisco 49ers at Los Angeles Chargers"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Unchanged from 08:15. The flag is Wagerhouse's +11 at -110 against Pinnacle's +11.5 at a heavy -125: a price gap with no news
+      behind it. Herbert and Purdy are active with no injury note (ESPN feed). The only Chargers item I found is their estimated
+      Monday report: Derwin James limited, Henley and Vidal out of practice (chargers.com). The 49ers items are backup Mac Jones,
+      Mike Evans and Lenoir, which are already public. Nothing says the market is wrong.
+  - game: "Dallas Cowboys at Los Angeles Rams"
+    market: spread
+    side: away
+    status: Pass
+    why_pass: >
+      Unchanged from 08:15. DraftKings opened +3.5 and is still there. Pinnacle is +3.5 with Dallas at -119, and Wagerhouse's +3.5 at
+      -110 is the whole flag. Prescott is active. Stafford is expected to play through his elbow UCL sprain (Nate Atkins, ESPN feed
+      Dec 14 08:18 MT). The Rams' receiver losses were public before this week's line. The script itself prefers the Rams. A price gap
+      alone is never a reason.
+  - game: "Chicago Bears at Buffalo Bills"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >
+      Kept from Dec 15; this side is no longer flagged. Allen and Williams are both active, with nothing new on the feed (ESPN). I found
+      no news that Pinnacle has and Wagerhouse lacks. A price gap alone is never a reason.
