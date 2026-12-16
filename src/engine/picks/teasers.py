@@ -14,7 +14,8 @@ What this does:
   * Real money since 2026-11-23 (Kylor: "yes", decision 0019): whenever two open legs from different games are not yet in a ticket, a 2-team
     ticket is formed and sent to Telegram as an A pick (`ticket_units` NFL units, decision 0062; the NFL stop counts teaser tickets, and the weekly cap applies; decision 0027).
     `teasers.real_money: false` turns it back to paper. The kill rule: fewer than 72.4% of legs win after 150 graded, or Wagerhouse's 2-team 6-point
-    price is no longer -110 (checked by Kylor, recorded in config as `teasers.price`).
+    price is no longer -110 (recorded in config as `teasers.price`; since decision 0071 also checked on every graded ticket of Kylor's).
+  * All kill rules run on one path, `review_events` (decision 0071): price, history plus live legs, the 100-leg rule, the bet-time check.
   * Decision 0048 (research 33, Kylor Dec 1): `teasers.ticket_legs: underdog` pairs only underdog legs (+1.5 to +2.5) into tickets. Favorite
     legs are still frozen and graded, tracked, not sent. Kill rule: at `underdog_review_legs` graded underdog legs first seen on or after
     `underdog_since`, below break-even, one Telegram review line (`review_events`, through `playbook.lane_events`).
@@ -394,24 +395,111 @@ def by_kind_text(k: dict, be: float, dogs_only: bool = False) -> str:
             f"Underdog-only tickets ($0 comparison, decision 0047): {t['w']}-{t['l']}, {t['units']:+.2f} units.")
 
 
-def review_events(con, cfg: dict) -> list[tuple[str, str]]:
-    """Decision 0048's kill rule: at `underdog_review_legs` graded underdog legs first seen on or after `underdog_since`, a win rate below
-    break-even gets one Telegram review line (stable key, so it is sent once). The lane stays staked until Kylor decides."""
+def review_events(con, cfg: dict, wagers: list | None = None) -> list[tuple[str, str]]:
+    """Every teaser kill rule on one path (elite plan §2 and item 3), each a Telegram line with a stable key, sent once. None switches
+    the lane: it stays staked until Kylor decides (money is never switched by code, decision 0057).
+
+    (a) price: a graded 2-team 6-point ticket of Kylor's that paid other than `price` (`price_events`), STOP wording;
+    (b) history plus live underdog legs, pooled, with the low end of the luck range below break-even (`pooled_review`);
+    (c) decision 0048: at `underdog_review_legs` graded underdog legs since `underdog_since`, below break-even;
+    (d) decision 0069: the lines held at bet time worse than the closing lines beyond luck, on 30+ legs (`bet_time_review`).
+    Not here: (e) Wagerhouse limiting the account (nothing read-only shows it; Kylor sees it first) and (f) the 10-unit hard stop
+    (the NFL stop already counts tickets, `playbook.lane_events`; the cross-lane stop is elite plan item 6)."""
     st = settings(cfg)
+    out = []
+    if st["enabled"] and st.get("real_money"):
+        try:
+            out += price_events(st, _kylor_wagers() if wagers is None else wagers)
+        except Exception:
+            pass
     if not st["enabled"] or not underdog_only(st) or not st.get("underdog_since"):
-        return []
+        return out
     con.execute(SCHEMA)
     since = datetime.fromisoformat(str(st["underdog_since"]))
     w, l = con.execute("SELECT count(*) FILTER (WHERE g.result='W'), count(*) FILTER (WHERE g.result='L') FROM teaser_legs t "
                        "JOIN teaser_grades g USING (leg_key) WHERE t.line > 0 AND t.first_seen_utc >= ?", [since]).fetchone()
     n, be = w + l, breakeven(st["price"])
-    out = []
+    try:
+        out += pooled_review(w, l, history_rate(cfg), st)
+    except Exception:
+        pass
     if n >= int(st["underdog_review_legs"]) and w / n < be:
         out.append((f"review|NFL|teaser-underdog|{st['underdog_since']}",
                     f"REVIEW (not a bet): NFL underdog teaser legs are {w}-{l} ({w / n:.1%}) on {n} graded since {st['underdog_since']}, below the "
                     f"{be:.1%} break-even (decision 0048's kill rule). Still staked; a session should look at this lane."))
     out += bet_time_review(leg_check(con, cfg, since), st)
     return out
+
+
+PRICE_TOLERANCE = 1.5      # American-price points either side of `price`: to-win amounts are rounded to the cent
+
+
+def ticket_price(risk: float, to_win: float) -> float:
+    """The American price a ticket paid: 25 to win 22.73 is -110."""
+    return -100 * risk / to_win if to_win < risk else 100 * to_win / risk
+
+
+def price_events(st: dict, wagers: list) -> list[tuple[str, str]]:
+    """Kill rule (a): Kylor's own graded 2-team teasers at `points` (Wagerhouse's "6/4 MIX"), placed since teasers went real money, that
+    paid a price other than `price`. One STOP line per ticket. Graded tickets only: the history report does not return open ones, so this
+    catches a price change the day after the first ticket at the new price is graded."""
+    out = []
+    exp = float(st["price"])
+    for w in wagers:
+        legs = getattr(w, "legs", None) or []
+        if getattr(w, "type_code", "") != "T" or len(legs) != 2 or not all(abs((l.teaser_points or 0) - st["points"]) < 1e-9 for l in legs):
+            continue
+        if not w.risk or not w.to_win or not w.accepted or w.accepted < REAL_MONEY_SINCE:
+            continue
+        paid = ticket_price(w.risk, w.to_win)
+        if abs(paid - exp) <= PRICE_TOLERANCE:
+            continue
+        out.append((f"stop|NFL|teaser-price|{w.key}",
+                    f"STOP TEASER TICKETS (not a bet): your 2-team {st['points']:g}-point teaser placed {w.accepted:%b %-d} paid "
+                    f"${w.to_win:,.2f} to win on ${w.risk:,.2f}, a price of {paid:+.0f}, not {exp:+.0f}. At {paid:+.0f} each leg must win "
+                    f"{breakeven(paid):.1%} instead of {breakeven(exp):.1%}, which the edge may not cover. Don't place another teaser ticket "
+                    f"until a session looks at it; tickets keep arriving until teasers.price or teasers.real_money is changed (elite plan, kill rule a)."))
+    return out
+
+
+def _kylor_wagers() -> list:
+    from engine.bets import tracker
+    return tracker.wagers(REAL_MONEY_SINCE)
+
+
+REAL_MONEY_SINCE = datetime(2026, 11, 23, 7, 0, tzinfo=timezone.utc)      # Mountain midnight, Nov 23 (decision 0019, tracker.START)
+
+
+def pooled_review(w: int, l: int, hist: tuple[int, int] | None, st: dict) -> list[tuple[str, str]]:
+    """Kill rule (b): the 2015-2025 history at closing lines plus the live underdog legs, pooled; review once when the low end of the luck
+    range (two standard errors) falls below break-even. The history is about 413 legs, so it takes a long losing run to move it."""
+    import math
+    if hist is None:
+        return []
+    hw, hn = hist
+    W, N = hw + w, hn + w + l
+    if not N:
+        return []
+    p, be = W / N, breakeven(st["price"])
+    lo = p - 2 * math.sqrt(p * (1 - p) / N)
+    if lo >= be:
+        return []
+    return [(f"review|NFL|teaser-pooled|{st.get('underdog_since')}",
+             f"REVIEW (not a bet): NFL underdog teaser legs, history at closing lines plus live legs, are {W}-{N - W} ({p:.1%}); the low end "
+             f"of the luck range is {lo:.1%}, below the {be:.1%} break-even (elite plan, kill rule b). Still staked; a session should look at this lane.")]
+
+
+def price_status(st: dict, wagers: list) -> str:
+    """For the scorecard: 'Price on your 2-team 6-point tickets: -110 on all 9 graded since Nov 23.'"""
+    tix = [w for w in wagers if getattr(w, "type_code", "") == "T" and len(w.legs) == 2 and w.risk and w.to_win and w.accepted
+           and w.accepted >= REAL_MONEY_SINCE and all(abs((l.teaser_points or 0) - st["points"]) < 1e-9 for l in w.legs)]
+    if not tix:
+        return f"Price on your 2-team {st['points']:g}-point tickets: none graded yet."
+    off = [w for w in tix if abs(ticket_price(w.risk, w.to_win) - float(st["price"])) > PRICE_TOLERANCE]
+    if not off:
+        return f"Price on your 2-team {st['points']:g}-point tickets: {float(st['price']):+.0f} on all {len(tix)} graded since Nov 23."
+    return (f"Price on your 2-team {st['points']:g}-point tickets: {len(off)} of {len(tix)} paid other than {float(st['price']):+.0f} "
+            f"(latest {ticket_price(off[-1].risk, off[-1].to_win):+.0f}); STOP until a session looks.")
 
 
 BET_TIME_MIN_LEGS = 30

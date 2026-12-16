@@ -198,7 +198,17 @@ def teaser_line(con, cfg: dict) -> str:
     target = int(st.get("underdog_review_legs", 100))
     before = f" (before then: {bw}-{bl})" if bw + bl else ""
     return (f"• NFL underdog teaser legs (sent): {rate} since {since}{before}; needs {be:.1%}. {min(n, target)} of {target}; "
-            f"review if below {be:.1%} at {target} (decision 0048). {bet_time_text(con, cfg, datetime.fromisoformat(str(since)))}")
+            f"review if below {be:.1%} at {target} (decision 0048). {bet_time_text(con, cfg, datetime.fromisoformat(str(since)))}"
+            f"{_price_text(cfg)}")
+
+
+def _price_text(cfg: dict) -> str:
+    """Kill rule (a) on the scorecard: what Kylor's graded teaser tickets actually paid (elite plan item 3)."""
+    from engine.picks import teasers
+    try:
+        return " " + teasers.price_status(teasers.settings(cfg), teasers._kylor_wagers())
+    except Exception:
+        return ""
 
 
 def bet_time_text(con, cfg: dict, since: datetime) -> str:
