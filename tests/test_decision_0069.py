@@ -212,3 +212,29 @@ def test_move_test_since_counts_only_fresh_games():
         con.execute("INSERT INTO line_snapshots (ts_utc, source, event_id, total) VALUES (?, 'pinnacle', ?, 220.5)", [kick - timedelta(hours=1), f"e{i}"])
     assert len(move_test.full_game(con)[("NBA", "total")]) == 2
     assert len(move_test.full_game(con, gates.BARS_FROM)[("NBA", "total")]) == 1
+
+
+def test_backfill_never_changes_an_existing_value(monkeypatch):
+    """Kylor, Dec 16: purely additive. A prop whose Pinnacle line moved keeps clv_chance empty (its old meaning: no chance at a moved
+    line); the carried value goes to the new clv_priced column only. A value already in clv_chance is never rewritten."""
+    from engine.models import props
+    monkeypatch.setattr(closing, "prop_moved_chance", lambda *a, **k: 0.40)
+    con = duckdb.connect()
+    con.execute(playbook.SCHEMA)
+    con.execute(props.SCHEMA)
+    kick = datetime(2026, 12, 14, 18)
+    for key, line, close, cc in (("prop|p1|passing_yards|over|244.5|e1", 244.5, 215.5, None), ("prop|p2|receptions|under|4.5|e1", 4.5, 4.5, -0.0217)):
+        pid = key.split("|")[1]
+        con.execute("INSERT INTO playbook_picks (pick_key, sport, event_id, game, market, side, line, price, units, kickoff_utc) "
+                    "VALUES (?, 'NFL', 'e1', 'A at B', 'prop', 'over', ?, -110, 0.5, ?)", [key, line, kick])
+        con.execute("INSERT INTO playbook_grades (pick_key, result, profit_units, pinnacle_close, clv_chance) VALUES (?, 'L', -0.5, ?, ?)",
+                    [key, close, cc])
+        con.execute("INSERT INTO prop_evals (ts_utc, start_utc, away, home, player_id, stat, line, market_p_over, sport) "
+                    "VALUES (?, ?, 'A', 'B', ?, ?, ?, 0.5, 'NFL')", [kick - timedelta(hours=1), kick.isoformat() + "Z", pid, key.split("|")[2], close])
+    before = dict(con.execute("SELECT pick_key, clv_chance FROM playbook_grades").fetchall())
+    playbook.reprice_grades(con, {})
+    after = dict(con.execute("SELECT pick_key, clv_chance FROM playbook_grades").fetchall())
+    assert after == before
+    priced = dict(con.execute("SELECT pick_key, clv_priced FROM playbook_grades").fetchall())
+    assert priced["prop|p1|passing_yards|over|244.5|e1"] == pytest.approx(0.40 - 110 / 210, abs=1e-3)
+    assert priced["prop|p2|receptions|under|4.5|e1"] == -0.0217

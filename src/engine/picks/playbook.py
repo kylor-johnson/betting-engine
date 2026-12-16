@@ -1919,7 +1919,9 @@ def grade(con, cfg: dict, scorer=None) -> list[str]:
                 res = "W" if v > 0 else "L" if v < 0 else "P"
                 close, cp, cc = prop_close(con, sport, pid, stat, home, away, side_, line, price, kick)
                 hs = as_ = None
-                priced = cc                 # props are graded on Pinnacle's no-vig price already (moved lines carried, decision 0069)
+                priced = cc                 # props are graded on Pinnacle's no-vig price already; a moved line is carried in the new column only
+                if priced is None and close is not None:
+                    priced = prop_close(con, sport, pid, stat, home, away, side_, line, price, kick, moved=True)[2]
         else:
             try:        # one bad score must not stop the other picks' grading, the daily check or the recap (audit 24)
                 score = scorer(sport, eid)
@@ -1999,9 +2001,10 @@ def _naive(t):
     return t.astimezone(timezone.utc).replace(tzinfo=None) if getattr(t, "tzinfo", None) else t
 
 
-def prop_close(con, sport, pid, stat, home, away, side, line, price, kick) -> tuple:
+def prop_close(con, sport, pid, stat, home, away, side, line, price, kick, moved: bool = False) -> tuple:
     """(Pinnacle closing line, points our way, no-vig chance of our bet at the close minus the chance our price needed). The chance needs the
-    closing line to equal ours; otherwise only the points are kept."""
+    closing line to equal ours; otherwise only the points are kept, so the stored `clv_chance` keeps its old meaning. `moved=True`
+    (decision 0069, for the new `clv_priced` column only): a moved close is carried to our line on the stat's landing table."""
     row = con.execute("""SELECT line, market_p_over FROM prop_evals WHERE coalesce(sport, 'NFL') = ? AND player_id = ? AND stat = ? AND home = ?
                          AND away = ? AND market_p_over IS NOT NULL AND ts_utc < ? AND {SAME_GAME} ORDER BY ts_utc DESC LIMIT 1""".replace("{SAME_GAME}", SAME_GAME_LOOSE),
                       [sport, pid, stat, home, away, kick, _naive(kick)]).fetchone()
@@ -2009,6 +2012,8 @@ def prop_close(con, sport, pid, stat, home, away, side, line, price, kick) -> tu
         return None, None, None
     cl, p_over = row
     pts = (cl - line) if side == "over" else (line - cl)
+    if cl != line and not moved:
+        return cl, pts, None
     if cl != line:      # a moved close is carried to our line on the stat's own landing table (decision 0069; Dec 2 review proposal 3)
         from engine.picks import closing
         p = closing.prop_moved_chance(con, sport, stat, cl, p_over, line, side)
@@ -2068,8 +2073,8 @@ def side_total_close(con, cfg, sport, eid, mk, side, line, price, kick) -> tuple
 
 
 def reprice_grades(con, cfg: dict) -> int:
-    """Fill `clv_priced` for graded picks that predate decision 0069 (or whose close lacked a price then), and carry the closing chance of
-    props whose Pinnacle line moved. Idempotent: only empty values are filled. Returns how many grades changed."""
+    """Fill the new `clv_priced` column for graded picks that predate decision 0069 (or whose close lacked a price then), carrying props
+    whose Pinnacle line moved. Writes only that column and only where it is empty: no existing value is ever changed."""
     con.execute(SCHEMA)
     n = 0
     rows = con.execute("""SELECT g.pick_key, p.sport, p.event_id, p.market, p.side, p.line, p.price, p.kickoff_utc, p.game, g.clv_chance,
@@ -2083,14 +2088,11 @@ def reprice_grades(con, cfg: dict) -> int:
         elif market == "team_total":
             priced = cc
         elif market == "prop":
-            if cc is None:
+            priced = cc
+            if cc is None:          # a moved close, carried: written to the new column only; `clv_chance` is never touched
                 _, pid, stat, side_, _, _ = key.split("|")
                 away, home = game.split(" at ", 1)
-                _, _, cc_new = prop_close(con, sport, pid, stat, home, away, side_, line, price, kick)
-                if cc_new is not None:
-                    con.execute("UPDATE playbook_grades SET clv_chance=? WHERE pick_key=?", [cc_new, key])
-                cc = cc_new
-            priced = cc
+                priced = prop_close(con, sport, pid, stat, home, away, side_, line, price, kick, moved=True)[2]
         if priced is not None:
             con.execute("UPDATE playbook_grades SET clv_priced=? WHERE pick_key=?", [priced, key])
             n += 1
