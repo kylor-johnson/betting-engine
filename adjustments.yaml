@@ -74,3 +74,33 @@ adjustments:
     source: "https://www.espn.com/nba/team/injuries/_/name/orl"
     added: "2026-12-16 08:21 MT"
     news_at: "2026-12-13 14:38 MT"
+  - game: "Washington Wizards at Boston Celtics"
+    team: "Boston Celtics"
+    market: spread
+    points: -1.5
+    reason: "Derrick White (30.3 minutes a game in 25 games, second on the team, ESPN Celtics stats 2026-27) has been ruled out for Wednesday's game against Washington (rest), Bobby Manning of CLNS Media Network via the ESPN Celtics injury page; feed Dec 16 10:52 MT. One regular out, about 1.5 points (research 35, decision 0053); not star class."
+    source: "https://www.espn.com/nba/team/injuries/_/name/bos"
+    added: "2026-12-16 13:03 MT"
+    news_at: "2026-12-16 10:52 MT"
+  - game: "Washington Wizards at Boston Celtics"
+    market: total
+    points: 1.0
+    reason: "Derrick White out (rest; Bobby Manning, CLNS Media Network; feed Dec 16 10:52 MT). A non-star regular out, about +1 on the total (research 35, decision 0053). Separate entry from the spread."
+    source: "https://www.espn.com/nba/team/injuries/_/name/bos"
+    added: "2026-12-16 13:03 MT"
+    news_at: "2026-12-16 10:52 MT"
+  - game: "Dallas Mavericks at Brooklyn Nets"
+    team: "Dallas Mavericks"
+    market: spread
+    points: -1.5
+    reason: "P.J. Washington (30.5 minutes a game in 22 games, ESPN Mavericks stats 2026-27) has been ruled out for Wednesday's game at Brooklyn with a left finger sprain (ESPN feed Dec 16 10:36 MT). First published as doubtful for Wednesday on Dec 15 4:32 PM EST (Underdog NBA, via HotTakes; CBS Sports/RotoWire 4:38 PM ET), so news_at is the doubtful report. One regular out, about 1.5 points (research 35, decision 0053); not star class. Sergio de Larrea, also ruled out, is not counted."
+    source: "https://hottakes.com/articles/pj-washington-listed-doubtful-with-finger-injury-as-mavericks-frontcourt-d967b374-dd2f-42f6-8ac8-59cba1809091"
+    added: "2026-12-16 13:03 MT"
+    news_at: "2026-12-15 14:32 MT"
+  - game: "Dallas Mavericks at Brooklyn Nets"
+    market: total
+    points: 1.0
+    reason: "P.J. Washington out (finger; ruled out per ESPN feed Dec 16 10:36 MT, first listed doubtful Dec 15 4:32 PM EST per Underdog NBA via HotTakes). A non-star regular out, about +1 on the total (research 35, decision 0053). Separate entry from the spread."
+    source: "https://hottakes.com/articles/pj-washington-listed-doubtful-with-finger-injury-as-mavericks-frontcourt-d967b374-dd2f-42f6-8ac8-59cba1809091"
+    added: "2026-12-16 13:03 MT"
+    news_at: "2026-12-15 14:32 MT"

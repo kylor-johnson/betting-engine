@@ -1,9 +1,17 @@
 checks:
   - key: "401910121|side|home"
     verdict: hold
-    why: "The market knows what the model does not: Orlando is without Franz Wagner (35.6 minutes a game in 23 games, out since Dec 13, re-evaluated in seven to 10 days per Shams Charania), Paolo Banchero (high ankle sprain, ruled out Dec 15), Jonathan Isaac and Noah Penda (both ruled out Dec 15), per the ESPN Magic injury page. The model's Orlando -12.5 is built from season pace and efficiency that include Wagner's minutes, and it cannot see who is out. Cleveland lists only Nae'Qwan Tomlin and is on the second night of a back-to-back, which Pinnacle already prices. Orlando -4 assumes all of this, and I found nothing that says it is wrong."
+    why: "The market knows what the model does not: Orlando is without Franz Wagner (35.6 minutes a game in 23 games, out since Dec 13, re-evaluated in seven to 10 days per Shams Charania), Paolo Banchero (high ankle sprain), Jonathan Isaac and Noah Penda (all three ruled out Dec 15), per the ESPN Magic injury page. The model's Orlando -12.5 is built from season pace and efficiency that include Wagner's minutes, and it cannot see who is out. Cleveland lists only Nae'Qwan Tomlin and is on the second night of a back-to-back, which Pinnacle already prices. The line has come down further today (DraftKings opened Orlando -4.5, Pinnacle now -2.5) and I found no new Orlando or Cleveland news that explains it, so there is nothing that says the market is wrong."
     source: "https://www.espn.com/nba/team/injuries/_/name/orl"
   - key: "401910125|total|over"
     verdict: hold
     why: "I found nothing that says the market is wrong. Memphis is without Ty Jerome (29.2 minutes, out since Dec 10, at least three weeks per Marc Stein) and Cameron Boozer (30.9 minutes, out since Nov 23), both long known; Karim Lopez (ruled out Dec 15) plays 3.0 minutes a game. Miami lists only Nikola Jovic as questionable (elbow, 13.8 minutes). The total has come down since the opener (DraftKings opened 230.5, now 227.5; Pinnacle 226), and I cannot explain that move from the injury pages, so the gap between the model's 236.4 and the market is a hold, not a clear."
     source: "https://www.espn.com/nba/team/injuries/_/name/mem"
+  - key: "401910118|total|over"
+    verdict: hold
+    why: "I found nothing that says the market is wrong. Charlotte is without Kon Knueppel (hamstring, no timetable, out since Dec 10) and the Clippers without Bradley Beal (all season) and Jordan Miller (shoulder surgery), all long known, and neither ESPN injury page shows anything new today beyond a G League recall. The total has come down from DraftKings' 212.5 opener to 210.5 (Pinnacle 210.5) and I cannot explain that move from the injury pages, so the model's 218.7 being far above the market is a hold."
+    source: "https://www.espn.com/nba/team/injuries/_/name/cha"
+  - key: "401910117|side|home"
+    verdict: hold
+    why: "The market knows what the model does not: Derrick White (30.3 minutes a game, second on the Celtics) was ruled out for tonight (rest) by Bobby Manning of CLNS Media Network, on the ESPN feed at 10:52 MT today. The model's Boston -17.9 is built from season numbers that include White's minutes; Pinnacle's -11.5 already has him out, and Washington lists only long-term absences."
+    source: "https://www.espn.com/nba/team/injuries/_/name/bos"
