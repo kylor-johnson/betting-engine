@@ -494,7 +494,7 @@ def grade(con) -> int:
     open_rows = con.execute("SELECT DISTINCT player_id, stat, start_utc FROM prop_evals WHERE outcome IS NULL AND sport = 'NBA'").fetchall()
     if not open_rows:
         return 0
-    nba_data.download([current_season(datetime.now(timezone.utc))], log=lambda *_: None)
+    nba_data.refresh(current_season(datetime.now(timezone.utc)))
     east = ZoneInfo("America/New_York")
     by = {}
     for g in nba_data.load():

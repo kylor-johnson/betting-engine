@@ -421,7 +421,10 @@ def key_of(c: dict) -> str:
     return f"{c['event_id']}|{c['market']}|{c['side']}"
 
 
-NOTHING_FOUND = ("nothing found", "found nothing", "no news", "nothing else", "nothing on", "did not find", "could not find", "no reason")
+NOTHING_FOUND = ("nothing found", "found nothing", "no news", "nothing else", "nothing on", "did not find", "could not find", "no reason",
+                 # elite plan item 2 (Dec 2 review proposal 4): the Titans +15 clear's "do not explain the gap" and its cousins
+                 "nothing explains", "do not explain", "does not explain", "doesn't explain", "don't explain", "no absence", "no injur",
+                 "no clear reason")
 
 
 def valid_clear(v: dict) -> bool:
@@ -812,15 +815,31 @@ def live_games(con, now: datetime, sport: str = "NFL") -> tuple[list[dict], list
     return _live_nfl(con, now)
 
 
+def game_season(sport: str, start: datetime) -> int:
+    """The season a game belongs to, from its own start time (elite plan item 2). NBA seasons are labelled by the year they end (2026-27
+    is 2027, as `nba_data` stores them); football by the year they start (a January bowl or playoff game is the season before). Before
+    this, the live numbers used the newest season with a finished game, which in each sport's first weeks is LAST season."""
+    if sport == "NBA":
+        return start.year + 1 if start.month >= 8 else start.year
+    return start.year if start.month >= 3 else start.year - 1
+
+
+NBA_MIN_GAMES, COLLEGE_MIN_GAMES = 3, 2      # the same filters the models were fitted with (`nba_script.fit_live`, `college_script._usable`)
+
+
 def _live_nba(con, now: datetime) -> tuple[list[dict], list[str]]:
     from zoneinfo import ZoneInfo
     from engine.models import nba_script
     from engine.models.nba_props import NAME_TO_ABBR
     problems, state = [], {}
+    try:        # elite plan item 2: the NBA numbers fetch their own box scores; before, only props grading did, and only with a prop open
+        from engine.models import nba_data
+        nba_data.refresh(game_season("NBA", now))
+    except Exception as e:
+        problems.append(f"PROBLEM: NBA box scores not refreshed this read ({type(e).__name__}: {e}); the NBA numbers use the games stored")
     rows = nba_script.build(state=state)
     model = nba_script.fit_live(rows)
     from engine.models.script import predict
-    season = max(r["season"] for r in rows)
     wh, pin = _latest(con, snap.WH, now, "NBA"), _latest(con, snap.SHARP, now, "NBA")
     tt_wh, tt_pin = _team_totals(con, "Wagerhouse", "NBA"), _team_totals(con, "Pinnacle", "NBA")
     east = ZoneInfo("America/New_York")
@@ -833,9 +852,11 @@ def _live_nba(con, now: datetime) -> tuple[list[dict], list[str]]:
             problems.append(f"playbook NBA: skipped {away} at {home} (team name or line missing)")
             continue
         day = start.replace(tzinfo=timezone.utc).astimezone(east).date()
+        season = game_season("NBA", start)
         own = {}
         for team, opp, is_home, imp in ((ha, aa, 1, mi[2]), (aa, ha, 0, mi[3])):
-            v = nba_script.vector(nba_script.live_row(state, season, team, opp, is_home, imp, day))
+            r = nba_script.live_row(state, season, team, opp, is_home, imp, day)
+            v = nba_script.vector(r) if r["games"] >= NBA_MIN_GAMES else None
             own[is_home] = predict(model, v) if v else None
         if None in own.values():
             problems.append(f"playbook NBA: no form for {away} at {home}")
@@ -850,7 +871,7 @@ def _live_college(con, now: datetime) -> tuple[list[dict], list[str]]:
     problems, state = [], {}
     rows = college_script.build(state=state)
     model = college_script.fit_live(rows)
-    season = max(r["season"] for r in rows)
+    season = game_season("College", now)        # T1's season; each game below uses its own
     try:        # decision 0046: paper lane T1 is $0 and can never stop the College pass, whose sides and totals are sent
         t1 = _t1_prior(rows, season)
     except Exception as e:
@@ -866,9 +887,11 @@ def _live_college(con, now: datetime) -> tuple[list[dict], list[str]]:
         if teams is None or mi is None:
             continue        # FCS and games CollegeFootballData does not list are skipped quietly
         home_id, away_id, neutral = teams
+        season = game_season("College", w[6])
         own = {}
         for team, opp, is_home, imp in ((home_id, away_id, 1, mi[2]), (away_id, home_id, 0, mi[3])):
-            v = college_script.vector(college_script.live_row(state, season, team, opp, is_home, neutral, imp))
+            r = college_script.live_row(state, season, team, opp, is_home, neutral, imp)
+            v = college_script.vector(r) if min(r["games"], r["opp_games"]) >= COLLEGE_MIN_GAMES else None
             own[is_home] = predict(model, v) if v else None
         if None in own.values():
             problems.append(f"playbook College: no form for {w[4]} at {w[5]}")
@@ -906,6 +929,7 @@ def _t1_prior(rows: list[dict], season: int):
 
 def _live_nfl(con, now: datetime) -> tuple[list[dict], list[str]]:
     from engine.models import script
+    from engine.odds import espn
     from engine.models.props import TEAM_NAMES
     problems = []
     state: dict = {}
@@ -918,22 +942,24 @@ def _live_nfl(con, now: datetime) -> tuple[list[dict], list[str]]:
     except Exception:
         wind = {}
     qb_entries = _qb_entries()
+    returning: set = set()
     try:   # the engine's own quarterback-news entries count for the backup flag too (decision 0050)
         from engine.models import nfl_qb
         qb_table = nfl_qb.table()
         typed = slate_adjustments()
         auto, _ = nfl_qb.auto_entries(con, [(w[5], w[4], w[6].replace(tzinfo=timezone.utc)) for w in wh.values()], now, typed=typed)
         qb_entries += [a for a in auto if a.get("role") == "starter" and a["market"] == "spread" and abs(float(a["points"])) >= nfl_qb.MODEL_FLOOR]
+        returning = {(espn.norm(str(a.get("game"))), espn.norm(str(a.get("team")))) for a in auto if a.get("role") == "returning"}
     except Exception:
         qb_table = {}
     try:
         pin_hist = _pin_history(con, "NFL") if qb_entries else {}
     except Exception:
         pin_hist = {}
-    season = max(r["season"] for r in rows)
     games = []
     for eid, w in wh.items():
         _, _, _, _, away, home, start, hs, hsp, asp, _, _, tot, op, up = w
+        season = game_season("NFL", start)      # early-season form blends last season in by design (`script._pre`)
         ha, aa = TEAM_NAMES.get(home), TEAM_NAMES.get(away)
         if not ha or not aa or hs is None or tot is None:
             problems.append(f"playbook: skipped {away} at {home} (team name or line missing)")
@@ -946,8 +972,12 @@ def _live_nfl(con, now: datetime) -> tuple[list[dict], list[str]]:
         for team, opp, is_home, imp in ((ha, aa, 1, imp_h), (aa, ha, 0, imp_a)):
             out_ = qb_out(qb_entries, pin_hist.get(eid, []), home, away, home if is_home else away)
             qv = (qb_table.get(team) or {}).get("points")
+            qb_pts = (float(qv) if qv is not None else script.QB_FLAT) if out_ else 0.0
+            eo = (qb_table.get(team) or {}).get("established_out")
+            if not out_ and eo and (espn.norm(f"{away} at {home}"), espn.norm(home if is_home else away)) not in returning:
+                out_, qb_pts = True, float(eo["points"])    # a backup's 2nd+ start, as training counts it (elite plan item 2)
             r = script.live_row(state, season, team, opp, is_home, imp, -m_spread, m_total, backup_qb=int(out_),
-                                qb_pts=(float(qv) if qv is not None else script.QB_FLAT) if out_ else 0.0, wind=wd, rain=rn, dome=0 if wd is not None else 1)
+                                qb_pts=qb_pts, wind=wd, rain=rn, dome=0 if wd is not None else 1)
             v = script.vector(r)
             own[is_home] = script.predict(model, v) if v else None
         if None in own.values():

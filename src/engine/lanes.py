@@ -22,6 +22,11 @@ STATUS_WORDS = {
 }
 
 
+def cap_text(n, per: str) -> str:
+    """'at most 2 a game', or 'no cap a game' for 0: 0 turns a cap off (decision 0041, `playbook.py`); STATUS used to say 'at most 0'."""
+    return f"at most {n} {per}" if n else f"no cap {per}"
+
+
 def _get(cfg: dict, dotted: str):
     cur = cfg
     for part in dotted.split("."):
@@ -68,7 +73,8 @@ def can_produce(cfg: dict, lane: dict) -> str:
         if st.get("enabled") and st.get("props"):
             money = "B, half a unit, real money" if st.get("props_stake", True) else "B, PAPER at $0, not staked (decision 0025)"
             return (f"Playbook prop picks ({money}): the props model fed by the game script and blended with Pinnacle at weight "
-                    f"{st['weights']['prop']}; at most {st['props_per_game']} a game and {st['props_per_period']} a {st['period']} (decisions 0021, 0022).")
+                    f"{st['weights']['prop']}; {cap_text(st['props_per_game'], 'a game')} and {cap_text(st['props_per_period'], 'a ' + st['period'])} "
+                    "(decisions 0021, 0022, 0041).")
         need = ((cfg.get("models") or {}).get("props") or {}).get("min_graded", 300)
         return f"Nothing. Testing only until {need} props are graded and the test is passed."
     parts = []
@@ -155,7 +161,9 @@ def record(con, cfg: dict, lane: dict) -> dict:
 def rows(cfg: dict, con) -> list[dict]:
     out = []
     for key, lane in lanes(cfg).items():
-        models = [{"name": n, "on": model_on(cfg, m), "status": m["status"], "words": STATUS_WORDS[m["status"]],
+        models = [{"name": n, "on": model_on(cfg, m), "status": m["status"],
+                   # elite plan item 2: a model's latest check is printed beside its old test result, so STATUS cannot lag a newer check
+                   "words": STATUS_WORDS[m["status"]] + (f"; latest check: {m['latest_check']}" if m.get("latest_check") else ""),
                    "note": m.get("note", ""), "doc": m.get("doc", "")} for n, m in (lane.get("models") or {}).items()]
         rec = record(con, cfg, lane) if con is not None else {"line": "n/a", "last_pick": None, "graded": 0}
         out.append({"key": key, "title": lane["title"], "short": lane["short"], "sport": lane["sport"], "kind": lane["kind"],

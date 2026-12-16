@@ -101,6 +101,40 @@ def _one(ev: espn.Event, season: int, pause: float) -> bool:
     return True
 
 
+def season_window(season: int) -> tuple[date, date]:
+    """(first day, last day) to scan for a season. Seasons not in SEASONS (2027-28 on) get mid-October to the end of June, so next
+    October's first read does not stop on a missing entry (elite plan item 2)."""
+    return SEASONS.get(season) or (date(season - 1, 10, 15), date(season, 6, 30))
+
+
+_REFRESHED: dict[int, float] = {}
+
+
+def refresh(season: int, min_minutes: float = 10.0, log=lambda *_: None) -> int:
+    """Download the season's newly finished games, at most once every `min_minutes` in a process (the NBA pass and props grading both
+    call it on the same read). Past days' scoreboards are cached, so a refresh costs about one ESPN call plus one per new game."""
+    import time
+    if time.time() - _REFRESHED.get(season, 0.0) < min_minutes * 60:
+        return 0
+    n = download([season], log=log)
+    _REFRESHED[season] = time.time()
+    return n
+
+
+def newest_game_date(sample: int = 60) -> date | None:
+    """The latest game date among the most recently fetched box scores (reads only the newest `sample` files)."""
+    files = sorted(GAMES.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)[:sample] if GAMES.exists() else []
+    days = []
+    for p in files:
+        try:
+            g = json.loads(p.read_text())
+        except Exception:
+            continue
+        if g.get("date") and not g.get("skip"):
+            days.append(date.fromisoformat(g["date"]))
+    return max(days) if days else None
+
+
 def download(seasons: list[int] | None = None, pause: float = 0.25, workers: int = 4, log=print) -> int:
     """Each worker waits `pause` seconds between requests (about 4 x 4 = 16 requests a second at most)."""
     from concurrent.futures import ThreadPoolExecutor
@@ -109,7 +143,7 @@ def download(seasons: list[int] | None = None, pause: float = 0.25, workers: int
     today = date.today()
     todo: list[tuple] = []
     for season in seasons or sorted(SEASONS):
-        start, end = SEASONS[season]
+        start, end = season_window(season)
         day = start
         while day <= min(end, today):     # today too: same-night props grade on the evening reads (handoff 2026-11-24, gap 4); a
                                           # scoreboard is cached only once its day is past and every game final (espn.scoreboard)

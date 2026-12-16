@@ -13,7 +13,7 @@ wait until the model tracks more picks?", then on the recommendation: "yes to bo
   the model alone 0.7017. On the current model version alone, Pinnacle alone is best.
 - The model leans to unders: 45.2% chance of the over on average, 48.9% hit, Pinnacle 49.1%. Correcting the lean (learned on the first
   half of the props, tested on the second) still leaves the model adding nothing.
-- The 959 graded tracked disagreements (5%+ gaps) claimed a 12.4% edge, went 485-474 (50.6%), −36.8 units, and Pinnacle moved toward them
+- The 959 graded tracked disagreements (5%+ gaps) claimed a 12.4% edge, went 485-474 (50.6%), −36.8 units [corrected Dec 16, elite plan item 2: the engine's own record is 476-483, −63.8 units (Dec 2 review, finding F6); the verdict is unchanged], and Pinnacle moved toward them
   by 1.7 points of chance by the close. A 10%+ claimed edge did no better than 5%.
 - Sent NBA props: 3-2, +0.7 units, −3.0% against the close on 5.
 

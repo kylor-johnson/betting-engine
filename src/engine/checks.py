@@ -128,6 +128,9 @@ def run(con, cfg: dict, now: datetime | None = None) -> list[tuple[str, bool, st
     except Exception as e:
         out.append(("News entries carry news_at (warning only)", False, f"adjustments.yaml unreadable: {e}"))
 
+    # 9b. NBA box scores keep coming (elite plan item 2; a warning: an off day or the All-Star break also shows as a gap)
+    out.append(("NBA box scores fresh (warning only)", True, nba_box_scores_note(now)))
+
     # 10. sport parity
     pp = lanes.parity_problems(cfg)
     out.append(("Every sport has every component (parity)", not pp, "complete" if not pp else "; ".join(pp[:5])))
@@ -137,6 +140,26 @@ def run(con, cfg: dict, now: datetime | None = None) -> list[tuple[str, bool, st
     out.append(("No staked lane issuing only $0 picks", not isinstance(z, Exception) and not z,
                 f"could not read: {z}" if isinstance(z, Exception) else "none" if not z else "; ".join(z)))
     return out
+
+
+def nba_box_scores_note(now: datetime) -> str:
+    """'fresh (newest Dec 15)' or a WARNING when, inside the NBA season, the newest stored box score is more than a day and a half old."""
+    from datetime import timedelta
+    from engine.models import nba_data
+    from engine.picks import playbook
+    try:
+        start, end = nba_data.season_window(playbook.game_season("NBA", now))
+        today = now.date()
+        if not (start + timedelta(days=2) <= today <= end):
+            return "out of season"
+        newest = nba_data.newest_game_date()
+        if newest is None:
+            return "WARNING: no NBA box scores stored"
+        if newest < (now - timedelta(hours=36)).date():
+            return f"WARNING: newest NBA box score is from {newest:%b %d}; the NBA numbers may be missing games (fine on an off day)"
+        return f"fresh (newest {newest:%b %d})"
+    except Exception as e:
+        return f"WARNING: could not read ({type(e).__name__}: {e})"
 
 
 # Decision 0044: picks and tickets from before the teaser cap fix (84e2e95, Nov 30 21:57 UTC) are not counted, or the fixed bug would

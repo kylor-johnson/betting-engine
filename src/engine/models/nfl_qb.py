@@ -114,9 +114,12 @@ def _walk(first: int = 2015, last: int = 2026):
     return out, st
 
 
+TABLE_VERSION = "2"     # bumped when the table gains a field (2: `established_out`, elite plan item 2), so the cache is rebuilt once
+
+
 def _stamp() -> str:
     paths = [GAMES_CSV] + sorted(RAW.glob("pbp_*.parquet"))
-    return "|".join(f"{p.name}:{int(p.stat().st_mtime)}" for p in paths if p.exists())
+    return f"v{TABLE_VERSION}|" + "|".join(f"{p.name}:{int(p.stat().st_mtime)}" for p in paths if p.exists())
 
 
 def _cached() -> dict | None:
@@ -157,6 +160,13 @@ def build() -> dict:
         tab[team] = {"starter": st["names"].get(cur, cur), "starter_id": cur, "starter_epa": round(qs, 3), "dropbacks": round(db, 1),
                      "others": alts[:4], "last_game": st["last_game"].get((s, team)), **_with_backup(qs, db, alts, set())}
         usual = max(starts, key=starts.get)
+        tot = sum(starts.values())
+        if usual != cur and tot >= MIN_PRIOR and starts[usual] >= SHARE * tot:
+            # the training rule for `qb_pts` (`_walk`): the established starter is not the one playing. Live, the script read this only
+            # from fresh news, so a backup's second and later starts carried no flag (Dec 2 review proposal 2; elite plan item 2)
+            qu = st["quality"](usual, s)
+            tab[team]["established_out"] = {"name": st["names"].get(usual, usual), "starts": starts[usual], "of": tot,
+                                            "points": round(points(qu, qs, db), 2)}
         if usual != cur and starts[usual] >= 3:     # the season's usual starter is not the current one: he may come back
             qu = st["quality"](usual, s)
             tab[team]["usual"] = {"name": st["names"].get(usual, usual), "epa": round(qu, 3), "starts": starts[usual],
