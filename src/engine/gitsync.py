@@ -42,3 +42,25 @@ def commit_generated(label: str = "") -> str:
         return "Auto-commit: scheduled-run outputs committed."
     except Exception as e:
         return f"Auto-commit failed: {type(e).__name__}: {e}"
+
+
+AUTO_MARK = "[automatic commit by the engine]"
+
+
+def ahead_of_origin() -> str:
+    """One line for CHECKS.md (elite plan item 0): how many commits local `main` holds that GitHub's copy does not, and how many of them are
+    work rather than scheduled outputs. Read from the last fetched `origin/main`; no network. Information only: it never fails a check,
+    because the engine's own outputs are not pushed automatically and the push is Kylor's call. An outside review of the GitHub copy missed
+    a day of work on Dec 16 for exactly this reason."""
+    try:
+        r = _git("log", "--format=%s", "origin/main..main")
+        if r.returncode:
+            return "GitHub copy: unknown (no origin/main to compare)."
+        subjects = [s for s in r.stdout.splitlines() if s.strip()]
+        work = [s for s in subjects if AUTO_MARK not in s]
+        if not subjects:
+            return "GitHub copy: up to date with local main."
+        return (f"GitHub copy: local main is {len(subjects)} commits ahead ({len(work)} work, {len(subjects) - len(work)} scheduled "
+                "outputs). An outside reader of GitHub does not see them until Kylor pushes.")
+    except Exception as e:
+        return f"GitHub copy: unknown ({type(e).__name__})."
