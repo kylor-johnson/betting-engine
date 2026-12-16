@@ -40,9 +40,9 @@ checks:
   - key: "401915245|side|home"
     verdict: hold
     why: >-
-      Oregon State quarterback Braden Atkinson (hand, missed the last three games) is still not confirmed for Dec 23. He is throwing
-      again, but RotoWire (Dec 7, citing James Crepea of The Oregonian) says his status remains unclear. A search result says the
-      offensive coordinator expects both Atkinson and Maalik Murphy to play, but I could not open that page, so I do not count it. Our
-      efficiency numbers come mostly from Atkinson's starts, and the short price reflects the doubt. Nothing I could open says he is
-      cleared. Hold.
-    source: "https://www.rotowire.com/cfootball/headlines/braden-atkinson-injury-resumes-throwing-bowl-status-still-unclear-242775"
+      Oregon State quarterback Braden Atkinson (hand, missed the last three games) is not confirmed for Dec 23. The
+      SportsBettingDime tracker (updated Dec 16) now lists him as expected to play, citing Dec 15 comments, but names no starter.
+      It says the offensive coordinator plans to play both quarterbacks, and Covers still lists him as injured. If Atkinson plays,
+      it is only part of the game, and that is not a clear sign the market has this wrong. Our efficiency numbers come mostly from
+      his starts, and the spread has not moved from its opener. Hold.
+    source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"

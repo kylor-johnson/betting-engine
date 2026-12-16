@@ -13,6 +13,22 @@ adjustments:
     source: "https://goblueraiders.com/news/2026/12/12/football-gagliano-to-enter-transfer-portal-will-not-play-in-myrtle-beach-bowl"
     added: "2026-12-14 09:36 MT"
     news_at: "2026-12-10 21:30 MT"
+  - game: "Toledo at Georgia Southern"
+    team: "Toledo"
+    market: spread
+    points: -4.0
+    reason: "Starting QB John Alan Richter (MAC-leading 22 TD passes, 3,153 yards, 11-2 MAC champions) plans to enter the portal and will not play the Cure Bowl against Georgia Southern on Dec. 22 (Pete Nakos, On3, via RotoWire, updated Dec 16 8:05am, no time zone shown, read as Eastern; Pete Thamel, ESPN, Dec 16). Khamoni Robinson likely starts: 2 of 6 for 21 yards and an interception this season (RotoWire Dec 16 8:09am). Starter ruled out before the game: about 4 points (research 22); not a weak passer, so not 5."
+    source: "https://www.rotowire.com/cfootball/headlines/john-alan-richter-news-plans-to-enter-portal-opts-out-of-bowl-game-243052"
+    added: "2026-12-16 12:32 MT"
+    news_at: "2026-12-16 06:05 MT"
+  - game: "UL Lafayette at Jacksonville St"
+    team: "Jacksonville St"
+    market: spread
+    points: -4.0
+    reason: "Starting QB Caden Creel (Conference USA Player of the Year; 241 of 355 for 2,852 yards and 19 TD, plus 1,003 rushing yards) will not play the New Orleans Bowl against Louisiana on Dec. 23 after deciding to enter the portal; coach Charles Kelly said 'He chose to not to play' and named Jack Moran (4 passes this season, mop-up only) the starter (Gadsden Times via Yahoo, Dec 15 18:20 UTC). First reported Dec 10 (Pete Thamel, ESPN; abc3340 story Dec 10 5:49 PM, read as Central), bowl status then unknown. Starter ruled out before the game: about 4 points (research 22); not a weak passer, so not 5."
+    source: "https://sports.yahoo.com/college-football/articles/jacksonville-state-football-qb-caden-182004524.html"
+    added: "2026-12-16 12:32 MT"
+    news_at: "2026-12-10 16:49 MT"
   - game: "Utah Jazz at Chicago Bulls"
     team: "Utah Jazz"
     market: spread

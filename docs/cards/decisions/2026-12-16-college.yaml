@@ -1,28 +1,34 @@
 slate_note: >-
-  This run was started by a stale number in tonight's San Juan Bowl (South Alabama vs Fresno State): Pinnacle's total is 54.5 and
-  Wagerhouse is still on 56. I found no news published in the last few hours to explain the move. The SportsBettingDime tracker
-  (updated Dec 16 11:50 AM ET) still says no South Alabama player is confirmed out, Fresno State is missing only two players out
-  since fall camp, and the Fresno Bee preview names Jayden Mandal as Fresno State's quarterback, so the gap is a price gap with no
-  news behind it and both flagged sides are Passes. Texas Tech's Thomas Castellanos is still ineligible for Saturday at Miami unless
-  a new court filing restores him; I found no report of one as of this run, so I added no entry.
+  In the 12:15 bowl run I found two new starting-quarterback absences and added both to adjustments.yaml. Toledo's John Alan
+  Richter is skipping the Cure Bowl. Pete Nakos (On3, via RotoWire, Dec 16 8:05am) and Pete Thamel (ESPN, Dec 16) both reported
+  it, and Pinnacle has already moved 3 of the 4 points, so only 1 point counts. Jacksonville State's Caden Creel will not play
+  the New Orleans Bowl. Coach Kelly confirmed it Dec 15, and Moran starts. The portal report came Dec 10, before any stored
+  Pinnacle line, so that entry counts for nothing. The two flagged sides, Fresno State tonight and Miami (OH), are price gaps
+  with no news behind them, so both are Passes. Texas Tech's Thomas Castellanos is still ineligible after the Kentucky appeals
+  ruling. Texas Tech says he will play either way and is suing in Texas, but nothing is settled, so I added no entry.
 decisions:
+  - game: "South Alabama Jaguars at Fresno State Bulldogs"
+    market: spread
+    side: home
+    status: Pass
+    why_pass: >-
+      Both books have the same spread. Pinnacle charges more for Fresno State, so the flag is only the price difference. I
+      looked for news on both teams this afternoon. The SportsBettingDime tracker (page updated Dec 16, 2:20 PM ET) lists no
+      South Alabama player out. For Fresno State it lists only OL Edward Fonua and RB Brandon Ramirez, both out since fall camp.
+      Covers (updated Dec 15) lists only linemen, defenders and receivers in the portal or hurt, and no quarterback for either
+      team. The Fresno Bee preview names Jayden Mandal at quarterback. A price gap with no news is not a reason.
   - game: "South Alabama Jaguars at Fresno State Bulldogs"
     market: total
     side: under
     status: Pass
     why_pass: >-
-      Wagerhouse is a point and a half above Pinnacle on the total, and that gap is the whole flag. I looked for news from the last
-      few hours that would explain Pinnacle coming down: a quarterback out, an opt-out, a portal exit or weather. I found none. The
-      SportsBettingDime tracker (updated Dec 16 11:50 AM ET) says no South Alabama player is confirmed out. Fresno State is missing
-      only OL Edward Fonua and RB Brandon Ramirez, both out since fall camp. The Fresno Bee preview lists Jayden Mandal at
-      quarterback. Mandal hurt his ankle against Oregon State but finished most of that game (Field Level Media, Dec 15). Nothing
-      says he is in doubt. A price gap with no news is not a reason.
+      The earlier flag is gone. Pinnacle is back to 56, the same as Wagerhouse. The morning gap never had any news behind it.
   - game: "Delaware Blue Hens at Miami (OH) RedHawks"
     market: spread
     side: home
     status: Pass
     why_pass: >-
-      Wagerhouse and Pinnacle have the same spread, and Pinnacle charges more on Miami. The flag comes only from that price
-      difference, and no news is behind it. Freshman Drew Bellisari has started Miami's last three games after injuries to the
-      quarterbacks ahead of him (Miami bowl release, Dec 2), so the line already assumes him. The SportsBettingDime tracker (updated
-      Dec 16 11:50 AM ET) lists no player news for either team. A price gap with no news is not a reason.
+      The spread is the same at both books, and Pinnacle charges more on Miami. The flag is only that price difference. Covers
+      lists QB David McComb in the portal. Freshman Drew Bellisari has started Miami's last three games after injuries to the
+      quarterbacks ahead of him (Miami bowl release, Dec 2), so McComb's exit does not change the starter, and the line already
+      assumes Bellisari. Delaware's only listed absence is LB Colin Gallagher (Covers). A price gap with no news is not a reason.
