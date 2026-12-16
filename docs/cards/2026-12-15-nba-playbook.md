@@ -2,11 +2,13 @@
 
 How these are made: PLAYBOOK.md. Our team points come from the NBA game-script model; our number is pulled toward the market at the playbook's starting weights (side 0.25, game total 0.35, team total 0.0, props 0.25). Full-game picks: tracked, not sent (issued and graded at $0; decision 0044). Props: tracked, not sent (issued and graded, not staked; decision 0025). Units: $25; A = 1 unit, B = half a unit; a $0 stake is tracked, not sent: do not bet it. No cap per game or on the number of bets (decision 0041); a pick Pinnacle has moved against since we first priced it is not issued.
 
-**Record:** 23-17-0, +2.09 units at the grade's size (-2.50 staked), closing-line value -1.1% win chance; 0 open.
+**Record:** 23-17-0, +2.09 units at the grade's size (-2.50 staked), closing-line value -1.1% win chance; 1 open.
 
 ## Issued (frozen at the number shown; $0 = tracked, not sent)
 
-None open.
+| Pick | Game | Grade | Stake | Don't bet past | Start (MT) | Why |
+|---|---|---|---|---|---|---|
+| Boston Celtics team total over 110 (-115) | Washington Wizards at Boston Celtics | B | tracked, not sent | Boston Celtics team total over 113 | Wed 5:00 PM | our handicap Washington Wizards 101.5, Boston Celtics 119.4 (market Washington Wizards 102.4, Boston Celtics 114.5). Blended at the playbook weight, our team total number is 114.6 against Wagerhouse's 110; win chance 66.3% against 53.5% needed. |
 
 ## Best of the rest (C: shown, not staked)
 
@@ -14,32 +16,16 @@ CHECK rows clear the edge but our number is far from the market. The research ag
 
 | Pick | Game | Edge | Our number / market / our handicap alone | Note | Key |
 |---|---|---|---|---|---|
-| Portland Trail Blazers +2.5 (-110) | Denver Nuggets at Portland Trail Blazers | +0.9% | 1.6 / 2.6 / -1.7 | under the minimum edge | `401910116|side|home` |
+| Over 229 (-110) | Miami Heat at Memphis Grizzlies | +2.5% | 231.3 / 228.5 / 236.4 | under the minimum edge | `401910125|total|over` |
+| Sacramento Kings +15 (-110) | Sacramento Kings at Oklahoma City Thunder | +2.3% | -13.7 / -14.5 / -11.5 | under the minimum edge | `401910127|side|away` |
+| Over 236 (-110) | Utah Jazz at Chicago Bulls | +2.1% | 238.0 / 236.4 / 241.1 | under the minimum edge | `401910124|total|over` |
+| Over 213 (-110) | Los Angeles Clippers at Charlotte Hornets | +1.9% | 215.0 / 213.0 / 218.7 | under the minimum edge | `401910118|total|over` |
+| Over 225.5 (-110) | Dallas Mavericks at Brooklyn Nets | +0.6% | 226.7 / 225.5 / 229.0 | under the minimum edge | `401910122|total|over` |
 
 ## Props: best of the rest (C: shown, not staked)
 
-| Prop | Game | Edge | Why | Note | Key |
-|---|---|---|---|---|---|
-| Nikola Jokic under 45.5 Pts & Rebs & Asts (Pinnacle -119) | Denver Nuggets at Portland Trail Blazers | +1.1% | typical outcome 39.4 against a line of 45.5; chance over: ours 45%, Pinnacle 49% | under the minimum edge | `prop|3112335|pra|under|45.5|401910116` |
-| Nikola Jokic under 24.5 Points (Pinnacle +114) | Denver Nuggets at Portland Trail Blazers | +0.8% | typical outcome 22.8 against a line of 24.5; chance over: ours 53%, Pinnacle 56% | under the minimum edge | `prop|3112335|pts|under|24.5|401910116` |
-| Julian Strawther over 8.5 Points (Pinnacle -102) | Denver Nuggets at Portland Trail Blazers | +0.7% | typical outcome 10 against a line of 8.5; chance over: ours 51%, Pinnacle 47% | under the minimum edge | `prop|4432181|pts|over|8.5|401910116` |
-| Scoot Henderson under 15.5 Points (Pinnacle -112) | Denver Nuggets at Portland Trail Blazers | -0.1% | typical outcome 13 against a line of 15.5; chance over: ours 47%, Pinnacle 51% | under the minimum edge | `prop|4683678|pts|under|15.5|401910116` |
-| Donovan Clingan under 12.5 Points (Pinnacle +108) | Denver Nuggets at Portland Trail Blazers | -0.2% | typical outcome 11 against a line of 12.5; chance over: ours 52%, Pinnacle 55% | under the minimum edge | `prop|5105565|pts|under|12.5|401910116` |
-| Julian Strawther over 1.5 Threes Made (Pinnacle +122) | Denver Nuggets at Portland Trail Blazers | -0.2% | typical outcome 2 against a line of 1.5; chance over: ours 45%, Pinnacle 42% | under the minimum edge | `prop|4432181|fg3m|over|1.5|401910116` |
-| Christian Braun over 1.5 Threes Made (Pinnacle +131) | Denver Nuggets at Portland Trail Blazers | -0.2% | typical outcome 1 against a line of 1.5; chance over: ours 43%, Pinnacle 40% | under the minimum edge | `prop|4431767|fg3m|over|1.5|401910116` |
-| Ja Morant under 29.5 Pts & Rebs & Asts (Pinnacle -105) | Denver Nuggets at Portland Trail Blazers | -0.5% | typical outcome 27 against a line of 29.5; chance over: ours 49%, Pinnacle 52% | under the minimum edge | `prop|4279888|pra|under|29.5|401910116` |
-| Deni Avdija under 6.5 Assists (Pinnacle +109) | Denver Nuggets at Portland Trail Blazers | -0.6% | typical outcome 6 against a line of 6.5; chance over: ours 53%, Pinnacle 55% | under the minimum edge | `prop|4683021|ast|under|6.5|401910116` |
-| Deni Avdija under 40.5 Pts & Rebs & Asts (Pinnacle +101) | Denver Nuggets at Portland Trail Blazers | -0.8% | typical outcome 38 against a line of 40.5; chance over: ours 51%, Pinnacle 54% | under the minimum edge | `prop|4683021|pra|under|40.5|401910116` |
+None (props are priced on each hourly read).
 
 ## News on this card (adjustments.yaml)
 
-| Game | Entry | Counted? |
-|---|---|---|
-| Denver Nuggets at Portland Trail Blazers | Portland Trail Blazers -3: Jrue Holiday (shoulder, 28.0 minutes a game per ESPN) is ruled out Tuesday against Denver and Damian Lillard (calf, 29.9 minutes) is listed doubtful (ESPN Blaze | NO: not applied: no Pinnacle line stored from before the news, so it cannot be shown unpriced |
-| Denver Nuggets at Portland Trail Blazers | total +2: Jrue Holiday out and Damian Lillard doubtful for Portland (ESPN Blazers injury page; feed Dec 14 18:06 MT). Two non-star regulars out, about +1 each on the tota | NO: not applied: no Pinnacle line stored from before the news, so it cannot be shown unpriced |
-
-## Test lanes (tracked, not sent: $0; decision 0036; record in docs/lanes/PAPER-LANES.md)
-
-| Lane | Bet | Price | Why |
-|---|---|---|---|
-| Wagerhouse trailing Pinnacle | Under 234 (Denver Nuggets at Portland Trail Blazers) | -110 | Wagerhouse 234, Pinnacle 233 |
+No sourced news entries match games on this card. News is how a shown-only lane gets a staked pick, so an empty section in a busy news week is worth a look.

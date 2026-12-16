@@ -1,0 +1,56 @@
+# CHECK verdicts for the NFL playbook, 2026-12-16, 08:15 MT scheduled run. Wednesday practice reports are not out yet; no quarterback
+# question on this card has been resolved since last night, and nothing found says the market is wrong. All holds.
+checks:
+  - key: "401873133|total|over"
+    verdict: hold
+    why: >
+      New CHECK row. The script alone is well above the market mainly on Miami's points, and it cannot tell who starts for Miami. Malik
+      Willis (groin, on IR) had his practice window opened last week and turned in three limited practices; Hafley said Monday he will be
+      evaluated over the next few days before a decision on the Packers game (Marcel Louis-Jacques, ESPN feed Dec 14 10:49 MT; Rotowire
+      "status remains TBD"). Kyle McCord started the last game. DraftKings opened 42.5 and Pinnacle is still 42.5 and Green Bay -13.5,
+      so the number already carries the public chance Willis returns. Miami's offense is #32 in points a drive over the last four (sheet),
+      and the forecast is 11 mph at 38 degrees. Nothing says the market is wrong; hold until Willis's status is decided.
+    source: "https://www.rotowire.com/football/headlines/malik-willis-injury-status-remains-tbd-for-week-15-653224"
+  - key: "401873139|side|away"
+    verdict: hold
+    why: >
+      Nothing new since last night. Maye (fibula) stays out (Vrabel, Doug Kyed, ESPN feed Dec 14 07:23 MT); DeVito (rib) did not take part
+      in Tuesday's bonus practice (Mark Daniels, MassLive, ESPN feed Dec 15 10:14 MT), and Behren Morton could start (Rapoport, ESPN feed).
+      Mahomes (left hamstring) is tagged Questionable but said he expects to play Monday (Rapoport, ESPN feed Dec 14 06:47 MT) and Reid was
+      upbeat Monday ("doing good there"); no practice report yet. The engine's sit chance comes from the tag while Pinnacle -10.5 assumes
+      he plays; nothing published says he will not. Hold.
+    source: "https://www.arrowheadpride.com/kansas-city-chiefs-news/219147/patrick-mahomes-does-not-expect-to-miss-time-with-hamstring-injury"
+  - key: "401873135|side|home"
+    verdict: hold
+    why: >
+      Nothing new since yesterday. Carson Beck (back) is still Questionable with no blurb (ESPN feed Dec 15 05:03 MT); LaFleur said Monday
+      Beck should return after the bye but did not commit to him over Kedon Slovis, and he next speaks Wednesday. Beck's return was public
+      before the line, so the number already assumes a real chance he plays. The gap is the script liking Arizona; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/ari"
+  - key: "401873128|total|over"
+    verdict: hold
+    why: >
+      Unchanged from yesterday. The script's season play-by-play still carries Pittsburgh's Aaron Rodgers games; Mason Rudolph has started
+      since the Week 12 benching (last start a 27-9 loss at Jacksonville, ESPN feed Dec 15 05:22 MT), and Baltimore is on Jacoby Brissett
+      with Lamar Jackson on IR (Jackson not ruled out for the season, Jamison Hensley, ESPN feed Dec 15 18:44 MT, no return set). No Week 15
+      injury report yet. The market has both quarterback situations; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/bal"
+  - key: "401873124|side|home"
+    verdict: hold
+    why: >
+      Rechecked for Thursday night. Herbert and Purdy are active with no injury note; the overnight item is backup Mac Jones (ankle) limited
+      Tuesday (Cam Inman, ESPN feed Dec 15 17:15 MT). Evans and Lenoir are the 49ers' concerns, Vidal doubtful for the Chargers, and the line
+      has come from DraftKings' +12.5 open toward the Chargers. Nothing says the market is wrong; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/sf"
+  - key: "401873130|total|over"
+    verdict: hold
+    why: >
+      Kept from Dec 15. Shedeur Sanders starts for Cleveland and J.J. McCarthy for the Giants with Jaxson Dart on IR (Dan Duggan, The
+      Athletic, Dec 11); nothing newer for either quarterback. The market has it; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/nyg"
+  - key: "401873135|total|over"
+    verdict: hold
+    why: >
+      Kept from Dec 15. The script cannot tell whether Beck or Slovis starts for Arizona; Beck is still Questionable with no practice report
+      and the Jets list no quarterback injury. Nothing found says the market is wrong; hold.
+    source: "https://www.espn.com/nfl/team/injuries/_/name/ari"
