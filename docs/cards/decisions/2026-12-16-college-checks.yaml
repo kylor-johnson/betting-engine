@@ -32,7 +32,17 @@ checks:
   - key: "401932016|side|home"
     verdict: hold
     why: >-
-      The game is tonight. The SportsBettingDime tracker (updated Dec 16 6:45 AM ET) says "As of Dec. 16, we haven't confirmed a
-      player will sit out" for South Alabama. Fresno State is missing only OL Edward Fonua and RB Brandon Ramirez, both out since fall
-      camp, plus its departed coordinator. None of that is new. Finding nothing is a hold.
+      The game is tonight. I checked again at 10 AM MT. The SportsBettingDime tracker (updated Dec 16 11:50 AM ET) still says "As of
+      Dec. 16, we haven't confirmed a player will sit out" for South Alabama. Fresno State is missing only OL Edward Fonua and RB
+      Brandon Ramirez, both out since fall camp, plus its departed coordinator. The Fresno Bee preview lists Jayden Mandal at
+      quarterback. None of that is new. Finding nothing is a hold.
     source: "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/"
+  - key: "401915245|side|home"
+    verdict: hold
+    why: >-
+      Oregon State quarterback Braden Atkinson (hand, missed the last three games) is still not confirmed for Dec 23. He is throwing
+      again, but RotoWire (Dec 7, citing James Crepea of The Oregonian) says his status remains unclear. A search result says the
+      offensive coordinator expects both Atkinson and Maalik Murphy to play, but I could not open that page, so I do not count it. Our
+      efficiency numbers come mostly from Atkinson's starts, and the short price reflects the doubt. Nothing I could open says he is
+      cleared. Hold.
+    source: "https://www.rotowire.com/cfootball/headlines/braden-atkinson-injury-resumes-throwing-bowl-status-still-unclear-242775"
