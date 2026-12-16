@@ -110,23 +110,24 @@ def _con_with_picks(clv_after=-0.03, n=30, sport="NBA", market="total"):
 
 
 def test_lane_waits_for_its_date_then_fails_and_relooks():
+    # decision 0074: first look on its fixed date (NBA full-game: Feb 15), the next on the next fixed date (Apr 20), never a rolling date
     con = _con_with_picks(-0.03)
     cfg = _cfg()
-    before = self_review.review_lanes(con, cfg, datetime(2027, 1, 10, 17, tzinfo=timezone.utc))
+    before = self_review.review_lanes(con, cfg, datetime(2027, 2, 10, 17, tzinfo=timezone.utc))
     assert not [r for r in before if r["lane"] == "NBA full-game"]
-    on = self_review.review_lanes(con, cfg, datetime(2027, 1, 18, 17, tzinfo=timezone.utc))
+    on = self_review.review_lanes(con, cfg, datetime(2027, 2, 15, 17, tzinfo=timezone.utc))
     nba = next(r for r in on if r["lane"] == "NBA full-game")
-    assert nba["verdict"].startswith("FAILED") and "Stays tracked" in nba["action"]
-    again = self_review.review_lanes(con, cfg, datetime(2027, 1, 25, 17, tzinfo=timezone.utc))
-    assert not [r for r in again if r["lane"] == "NBA full-game"]               # next look 28 days on
-    later = self_review.review_lanes(con, cfg, datetime(2027, 2, 16, 17, tzinfo=timezone.utc))
+    assert nba["verdict"].startswith("FAILED") and "next fixed review date" in nba["action"]
+    again = self_review.review_lanes(con, cfg, datetime(2027, 3, 20, 17, tzinfo=timezone.utc))
+    assert not [r for r in again if r["lane"] == "NBA full-game"]               # 28 days on is no longer a look
+    later = self_review.review_lanes(con, cfg, datetime(2027, 4, 20, 17, tzinfo=timezone.utc))
     assert [r for r in later if r["lane"] == "NBA full-game"]
 
 
 def test_passed_lane_asks_and_never_stakes():
     con = _con_with_picks(+0.05)
     cfg = _cfg()
-    on = self_review.review_lanes(con, cfg, datetime(2027, 1, 18, 17, tzinfo=timezone.utc))
+    on = self_review.review_lanes(con, cfg, datetime(2027, 2, 15, 17, tzinfo=timezone.utc))
     nba = next(r for r in on if r["lane"] == "NBA full-game")
     assert nba["verdict"].startswith("PASSED") and "Nothing changes until you say yes" in nba["action"]
     assert cfg["playbook"]["sports"]["NBA"]["full_game"] == "paper"
@@ -139,7 +140,7 @@ def test_nothing_happened_sends_nothing_and_page_is_written():
     ws, lanes = self_review.run(con, cfg, datetime(2026, 12, 14, 17, tzinfo=timezone.utc))
     assert self_review.telegram_text(ws, lanes, datetime(2026, 12, 14, 10, tzinfo=MT)) is None
     page = self_review.OUT.read_text()
-    assert "## Review plan" in page and "NBA full-game | 2027-01-15" in page
+    assert "## Review plan" in page and "NBA full-game | 2027-02-15" in page
 
 
 def test_plan_covers_every_scorecard_lane():

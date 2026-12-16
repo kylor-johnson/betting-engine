@@ -7,10 +7,12 @@ Runs every Monday right after the scorecard (and as `engine review`). Two jobs, 
    candidate the engine priced. It moves only when the fitted weight sits outside the current weight's luck range (two standard errors),
    so a hot or cold week cannot move it. It moves by itself only on tracked ($0) markets. On a sent market the review says what it would
    do and waits for Kylor's yes.
-2. **Lanes are judged on their date.** Each lane in the scorecard has a written review date or count. On it, its closing-line value after
-   Wagerhouse's price decides, with no session needed:
-   - beating the close beyond luck and above its bar: PASSED, Kylor is asked (money is never switched on by code);
-   - losing beyond luck: FAILED, stays tracked, looked at again after the same span again;
+2. **Lanes are judged on fixed dates.** Since decision 0074 a lane is looked at only on the fixed review dates (Jan 5, Feb 15, Apr 20,
+   Sep 1; `gates.REVIEW_DAYS`), from its first look in `gates.FIRST_LOOK`. On it, its closing-line value after Wagerhouse's price decides,
+   with no session needed:
+   - beating the close beyond luck and above its bar: PASSED, Kylor is asked (money is never switched on by code, and it also needs the
+     five gates of decision 0069);
+   - losing beyond luck: FAILED, stays tracked, looked at again on the next fixed review date;
    - inside luck: extended once by the same span; inside luck again = FAILED (no edge shown in two windows).
    The NFL news desk (timing) and the teasers (a money lane: only ever a question to Kylor) are reviewed the same way.
 
@@ -39,20 +41,21 @@ CREATE TABLE IF NOT EXISTS weight_changes (
   changed_utc TIMESTAMP, sport VARCHAR, market VARCHAR, old_weight DOUBLE, new_weight DOUBLE, n INTEGER, se DOUBLE, applied BOOLEAN);
 """
 
-# Review plan per scorecard lane (labels match scorecard.LANES): first look by date or by picks counted since the scorecard's start for
-# it, and the closing-line value after the price it must clear to pass (decision 0044's paths back; the charter's yardsticks).
+# Review plan per scorecard lane (labels match scorecard.LANES): the first look, on a fixed review date (decision 0074, `gates.FIRST_LOOK`),
+# and the closing-line value after the price it must clear to pass (decision 0044's paths back). After a look that is not a pass, the next
+# look is the next fixed review date; there are no rolling dates or pick counts any more (they let a lane be judged on any day).
+from engine.reports import gates as _gates
 PLAN = {
-    "NFL spreads and totals": {"count": 25, "bar": 0.0},
-    "NFL team totals": {"date": "2027-01-05", "bar": 0.005},
-    "College spreads and totals": {"date": "2027-01-12", "bar": 0.0},
-    "College team totals": {"date": "2027-01-12", "bar": 0.0},
-    "NBA full-game": {"date": "2027-01-15", "bar": 0.0},
-    "NFL props": {"count": 300, "bar": 0.0},
-    "NBA props": {"count": 300, "bar": 0.0},
+    "NFL spreads and totals": {"date": _gates.FIRST_LOOK["NFL spreads and totals"].isoformat(), "bar": 0.0},
+    "NFL team totals": {"date": _gates.FIRST_LOOK["NFL team totals"].isoformat(), "bar": 0.005},
+    "College spreads and totals": {"date": _gates.FIRST_LOOK["College spreads and totals"].isoformat(), "bar": 0.0},
+    "College team totals": {"date": _gates.FIRST_LOOK["College team totals"].isoformat(), "bar": 0.0},
+    "NBA full-game": {"date": _gates.FIRST_LOOK["NBA full-game"].isoformat(), "bar": 0.0},
+    "NFL props": {"date": _gates.FIRST_LOOK["NFL props"].isoformat(), "bar": 0.0},
+    "NBA props": {"date": _gates.FIRST_LOOK["NBA props"].isoformat(), "bar": 0.0},
 }
-NEWS_DESK = {"label": "NFL news desk (timing)", "date": "2027-01-05", "min_events": 10}
-TEASERS = {"label": "NFL underdog teasers (sent)", "date": "2027-02-15"}
-RELOOK_DAYS = 28
+NEWS_DESK = {"label": "NFL news desk (timing)", "date": _gates.FIRST_LOOK["NFL news desk (timing)"].isoformat(), "min_events": 10}
+TEASERS = {"label": "NFL underdog teasers (sent)", "date": _gates.FIRST_LOOK["NFL underdog teasers (sent)"].isoformat()}
 
 
 # ---------- 1. weights ----------
@@ -157,10 +160,7 @@ def _due(con, lane: str, plan: dict, today: date, toward: int) -> tuple[bool, bo
 def _record(con, now, lane, n, mean, luck, verdict, action, extend, plan, toward, today):
     nd = nc = None
     if not verdict.startswith("PASSED"):
-        if "count" in plan:
-            nc = toward + plan["count"]
-        else:
-            nd = today + timedelta(days=RELOOK_DAYS)
+        nd = _gates.next_review(today)         # decision 0074: the next fixed review date, never a rolling one
     con.execute("INSERT INTO self_reviews VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 [now.replace(tzinfo=None), lane, n, mean, luck, verdict, action, nd, nc, extend])
 
@@ -187,12 +187,13 @@ def review_lanes(con, cfg: dict, now: datetime) -> list[dict]:
         state = scorecard._state(cfg, sport, sql)
         if verdict.startswith("PASSED"):
             action = (f"Send {label} again with real money? Example: its next pick at half a unit ({config.units_text(0.5, 0.5 * config.unit_for(cfg, sport))}). "
+                      "Money also needs all five gates on the scorecard (decision 0069). "
                       "Nothing changes until you say yes.") if state != "sent" else "Already sent; keeps going."
         elif verdict.startswith("FAILED"):
-            action = ("Stays tracked at $0; its weight keeps learning; looked at again after the same span." if state != "sent"
+            action = ("Stays tracked at $0; its weight keeps learning; looked at again on the next fixed review date." if state != "sent"
                       else f"It is sent. Stop sending {label}? Nothing changes until you say yes.")
         else:
-            action = "Looked at again after the same span."
+            action = "Looked at again on the next fixed review date."
         _record(con, now, label, n, mean, luck, verdict, action, extend, plan, toward, today)
         out.append({"lane": label, "n": n, "mean": mean, "luck": luck, "verdict": verdict, "action": action})
     out += _special(con, cfg, now, today)
@@ -311,11 +312,12 @@ def write(con, cfg: dict, now: datetime, weights: list[dict], inputs: list[dict]
     out += [""] + input_checks.page_lines(inputs)
     out += ["", "## Review plan", "", "| Lane | First look | Must clear (after the price) |", "|---|---|---|"]
     for k, p in PLAN.items():
-        out.append(f"| {k} | {p.get('date') or str(p['count']) + ' picks'} | {_pct(p['bar'])} beyond luck |")
+        out.append(f"| {k} | {p['date']} | {_pct(p['bar'])} beyond luck |")
     out.append(f"| {NEWS_DESK['label']} | {NEWS_DESK['date']} | first on QB news more often than behind, {NEWS_DESK['min_events']}+ events |")
     out.append(f"| {TEASERS['label']} | {TEASERS['date']} (each season end) | asked to stop only if below break-even beyond luck |")
-    out += ["", "Rules at each look: beating the close beyond luck and above the bar = PASSED (Kylor is asked); losing beyond luck = FAILED "
-            "(stays tracked, looked at again in 28 days or after the same count); inside luck = extended once; inside luck twice = FAILED.", "",
+    out += ["", "Rules at each look: beating the close beyond luck and above the bar = PASSED (Kylor is asked; money also needs the five "
+            "gates of decision 0069); losing beyond luck = FAILED (stays tracked, looked at again on the next fixed review date); inside luck = "
+            "extended once; inside luck twice = FAILED. Looks happen only on the fixed review dates: Jan 5, Feb 15, Apr 20, Sep 1 (decision 0074).", "",
             "## Every look so far", "", "| When (MT) | Lane | Graded | Closing-line value | Verdict | What happens |", "|---|---|---|---|---|---|"]
     rows = con.execute("SELECT looked_utc, lane, n, mean, luck, verdict, action FROM self_reviews ORDER BY looked_utc DESC").fetchall()
     for t, lane, n, mean, luck, verdict, action in rows:

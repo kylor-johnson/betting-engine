@@ -1213,21 +1213,24 @@ def record_markdown(con, cfg: dict) -> str:
            "Each principle is a sport and market. Results are staked picks; the weight re-fit uses every candidate the model priced (A, B and C), "
            "so it is not biased toward the picks that happened to be issued. A weight is changed only after 40 graded candidates, by a session, "
            "with a decision note (PLAYBOOK step 4).", "",
-           "Units are at the grade's size, paper picks included (decision 0025). Closing-line value: sides and totals, win chance gained on the line; "
-           "props and team totals, Pinnacle's no-vig closing chance of the bet minus the chance its price needed (above 0 = beat the close after the margin).", "",
+           "Units are at the grade's size, paper picks included (decision 0025).", "",
+           "Verdicts are not on this page: each lane's record, closing-line value, results check, drawdown, gates and fixed review date are on "
+           "the Monday scorecard (`engine scorecard`; decisions 0069, 0074). This page is the breakdown by market.", "",
            "Luck range: how far the units could land from zero by chance alone for a bettor with no edge (two standard deviations).", "",
            "The last column puts every market on one scale (decision 0044): Pinnacle's closing chance of the bet minus the chance the price "
            "taken needed, so above 0 means the bet was worth money at the close after Wagerhouse's price. Every path back for a tracked lane "
            "uses it (docs/research/29-proposal-review.md §4).", "",
-           "| Sport | Market | Graded picks | W-L | Units | Luck range | Closing-line value (as stored) | Closing-line value after the price (one scale) |",
-           "|---|---|---|---|---|---|---|---|"]
+           "| Sport | Market | Graded picks | W-L | Units | Luck range | Closing-line value after the price (one scale) |",
+           "|---|---|---|---|---|---|---|"]
+    # decision 0074: the "as stored" column is gone; it mixed sides and totals before the price with the rest after it (+1.3% where the
+    # one-scale figure was -0.5%), which is the drift the review of Dec 16 found
     for sport, market, n, w, l, units, clv, cn in rows:
         lk = luck_units(con, "p.sport = ? AND p.market = ?", [sport, market])
         one, on, ol = clv_one_scale(con, "p.sport = ? AND p.market = ?", [sport, market])
         one_txt = "n/a" if one is None else f"{100 * one:+.1f}% on {on}" + ("" if ol is None else f" (±{100 * ol:.1f})")
-        out.append(f"| {sport} | {market} | {n} | {w}-{l} | {units:+.2f} | ±{lk:.2f} | {'n/a' if clv is None else f'{100 * clv:+.1f}% on {cn}'} | {one_txt} |")
+        out.append(f"| {sport} | {market} | {n} | {w}-{l} | {units:+.2f} | ±{lk:.2f} | {one_txt} |")
     if not rows:
-        out.append("| none graded yet | | | | | | | |")
+        out.append("| none graded yet | | | | | | |")
     out += ["", "## Weight re-fit from graded candidates", "", "| Sport | Market | Graded candidates | Fitted weight | Current weight | Enough to apply (40+) |",
             "|---|---|---|---|---|---|"]
     rf = refit(con, cfg)

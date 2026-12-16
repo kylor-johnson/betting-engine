@@ -15,7 +15,39 @@ half the time, +1.5% about 92%); props 300 at 0. The news desk and the steam tes
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+
+# Elite plan item 7 (decision 0074): the only days a lane's state may change, every year: Jan 5, Feb 15 (football season end), Apr 20 (NBA
+# season end), Sep 1 (football preseason). A stop tripping or a bug fix is the only other way (charter drift guard 7).
+REVIEW_DAYS = ((1, 5), (2, 15), (4, 20), (9, 1))
+# Each lane's first look; after that, every fixed date until it passes or is cut. Labels match scorecard.LANES and the self-review.
+FIRST_LOOK = {
+    "NFL spreads and totals": date(2027, 2, 15),
+    "NFL team totals": date(2027, 1, 5),
+    "College spreads and totals": date(2027, 2, 15),
+    "College team totals": date(2027, 2, 15),
+    "NBA full-game": date(2027, 2, 15),
+    "NFL props": date(2027, 2, 15),
+    "NBA props": date(2027, 4, 20),
+    "NFL news desk (timing)": date(2027, 1, 5),
+    "NFL underdog teasers (sent)": date(2027, 2, 15),
+}
+
+
+def is_review_day(d: date) -> bool:
+    return (d.month, d.day) in REVIEW_DAYS
+
+
+def next_review(after: date) -> date:
+    """The first fixed review date strictly after `after`."""
+    return min(date(y, m, dd) for y in (after.year, after.year + 1) for m, dd in REVIEW_DAYS if date(y, m, dd) > after)
+
+
+def review_text(label: str) -> str:
+    """'Feb 15, then each fixed review date' for a lane's line on the scorecard."""
+    d = FIRST_LOOK.get(label)
+    return "on the fixed review dates" if d is None else f"{d:%b %-d}, then each fixed review date (Jan 5, Feb 15, Apr 20, Sep 1)"
+
 
 BARS_FROM = datetime(2026, 12, 17, 7, 0, tzinfo=timezone.utc)      # midnight Mountain after the bars were committed
 MOVE_BAR, MOVE_LOW, MOVE_GAMES = 0.20, 0.05, 100

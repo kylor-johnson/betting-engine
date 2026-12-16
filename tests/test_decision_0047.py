@@ -65,7 +65,7 @@ def test_tracker_timing_buckets_sent_and_tracked():
 
 def test_charter_holds_lane_states_and_no_stale_cap_wording():
     charter = (ROOT / "CHARTER.md").read_text()
-    assert "A lane's state holds until its review date" in charter and "0047" in charter
+    assert "A lane's state changes only on a fixed review date" in charter and "0047" in charter   # reworded by decision 0074
     assert "At most 1 unit on any one game" not in charter
     assert "one-unit-a-game cap, the weekly cap" not in (ROOT / "src/engine/bets/tracker.py").read_text()
     assert 'f"At most one unit a game across' not in (ROOT / "src/engine/picks/playbook.py").read_text()

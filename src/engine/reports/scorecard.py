@@ -18,19 +18,19 @@ from datetime import datetime, timezone
 # Targets and dates are the written paths back (decision 0044's table) and the charter's yardsticks; this file only reports them.
 LANES = [
     ("NFL spreads and totals", "NFL", "p.market IN ('side','total')", "2026-12-02", 25,
-     "at 25 staked picks", "review line below -1.5% (charter; decision 0049)"),
+     "Feb 15", "review line below -1.5% (charter; decision 0049)"),
     ("NFL team totals", "NFL", "p.market = 'team_total'", "2026-11-30", 40,
      "Jan 5", "back if above +0.5% (decision 0044)"),
     ("College spreads and totals", "College", "p.market IN ('side','total')", None, 60,
-     "about Jan 12", "kept above 0%, tracked below -1% (research 28)"),
+     "Feb 15", "kept above 0%, tracked below -1% (research 28)"),
     ("College team totals", "College", "p.market = 'team_total'", "2026-11-30", 60,
-     "about Jan 12", "back if above 0% and 53.5% at the price (decision 0044)"),
+     "Feb 15", "back if above 0% and 53.5% at the price (decision 0044)"),
     ("NBA full-game", "NBA", "p.market IN ('side','total','team_total')", "2026-11-30", 50,
-     "Jan 15", "back if above 0% and the level fix passes (decision 0044)"),
+     "Feb 15", "back if above 0% and the level fix passes (decision 0044)"),
     ("NFL props", "NFL", "p.market = 'prop'", None, 300,
-     "at 300 picks", "kept if above 0% (charter yardstick)"),
+     "Feb 15", "kept if above 0% (charter yardstick)"),
     ("NBA props", "NBA", "p.market = 'prop'", None, 300,
-     "at 300 picks", "kept if above 0% (charter yardstick)"),
+     "Apr 20", "kept if above 0% (charter yardstick)"),
 ]
 
 
@@ -111,7 +111,7 @@ def props_line(con, cfg: dict, label: str, sport: str, sql: str, moves: list | N
     from engine.reports import gates
     g = [("move test", gates.move_gate(gate_moves, sport, ("prop",))),
          ("money", ("open", "Wagerhouse's prop prices cannot be read, so CLV after its price cannot be measured"))]
-    return f"• {label} ({_state(cfg, sport, sql)}): {rule} {paper}{move} {gates.summary(g)}"
+    return f"• {label} ({_state(cfg, sport, sql)}): {rule} {paper}{move} {gates.summary(g)} Judged {gates.review_text(label)}."
 
 
 def lane_lines(con, cfg: dict, moves: list | None = None, gate_moves: list | None = None) -> list[str]:
@@ -158,7 +158,7 @@ def lane_lines(con, cfg: dict, moves: list | None = None, gate_moves: list | Non
              ("results", gates.results_gate(None if not g_rc else playbook.results_ok(g_rc)))]
         out.append(f"• {label} ({_state(cfg, sport, sql)}): {rec}; {clv}. {verdict(mean, n, luck).capitalize()}. "
                    f"{results_text(rc)} Drawdown from the peak: {worst:.1f} units at worst, {now_dd:.1f} now. "
-                   f"{gates.summary(g)} Judged {when}.")
+                   f"{gates.summary(g)} Judged {gates.review_text(label)}.")
     return out
 
 

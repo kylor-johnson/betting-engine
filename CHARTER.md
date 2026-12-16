@@ -52,7 +52,7 @@ model is dialed then nothing is sent and just tracked so we can learn"):
 
 Four paper lanes run at $0 beside them (Wagerhouse trailing Pinnacle, early-week NFL against public ratings, NFL derivatives, college team
 totals with the level corrected; `docs/lanes/PAPER-LANES.md`, decisions 0036, 0044, 0047). The teaser record also shows, at $0, how the
-favorite legs would have done (decisions 0047, 0048). Thresholds are not tuned (decision 0041). Weights on tracked markets learn by themselves every Monday, only when the data says so beyond luck, and every lane is judged on its written date by fixed rules; money is never switched by code (decision 0057, `docs/lanes/SELF-REVIEW.md`).
+favorite legs would have done (decisions 0047, 0048). Thresholds are not tuned (decision 0041). Weights on tracked markets learn by themselves every Monday, only when the data says so beyond luck, and every lane is judged by fixed rules on the fixed review dates (Jan 5, Feb 15, Apr 20, Sep 1; decision 0074); money is never switched by code (decision 0057, `docs/lanes/SELF-REVIEW.md`).
 
 Each sport has its own research-agent guide (`ops/agent_prompt_<sport>.md`) and its own record by market (`docs/lanes/PLAYBOOK-RECORD.md`),
 so no sport hides behind another's progress. A lane is never allowed to hide inside another lane's "no bets" message.
@@ -67,8 +67,10 @@ decisions are a $0 record on the card.
 
 ## Money
 
-- **Units:** NFL $50, NBA $25, college $25 (decision 0020).
-- **Stakes:** A = 1 unit, B = half a unit, C = nothing. A teaser ticket = 2% of my betting bankroll, rounded down to a half NFL unit, 1 to 1.5 units; 1 unit until I give the figure (decision 0062). No cap per game or on the number of bets (decision 0041).
+- **Units:** $50 in every sport once one of that sport's lanes passes the bars of decision 0069 (my call, Dec 16). Until then NFL $50, NBA
+  $25, college $25 (decision 0020), and nothing is bet in the NBA or college.
+- **Stakes:** A = 1 unit, B = half a unit, C = nothing. A teaser ticket = 2% of my betting bankroll, rounded down to a half NFL unit, 1 to 1.5 units; 1 unit until I give the figure (decision 0062). No cap per game or on the number of bets (decision 0041). Quarter-Kelly stakes with caps (1 unit a game, 3 a day, 8 a week) and a
+  10-unit hard stop across every lane run in shadow beside these (decision 0073); they replace them only with my yes on a review date.
 - **No bankroll figure and no weekly dollar cap for now** (my call, Nov 23): everything is in units. The code keeps a weekly cap switch
   (`playbook.weekly_cap_dollars`, 0 = off) for when I want one.
 - **Stops:** each sport pauses to paper when its staked picks are down 10 units since `live_since`; NFL counts teaser tickets. A stop is a
@@ -76,10 +78,12 @@ decisions are a $0 record on the card.
   `playbook.live_since` to the restart day (decision 0033).
 - **Review line:** a staked lane whose average closing-line value is below -1.5% win chance on 25 graded picks gets one Telegram line and a
   session review. It stays staked until I decide.
-- **Yardstick for keeping a lane staked** (research 18): full-game, closing-line value of +2.4 points of win chance on 100 picks; props, the
-  blend beats Pinnacle on 300 and closing-line value is above zero (a props lane the pick rule cannot issue is judged on its paper
-  suggestions and the move test, decision 0064); teasers, 72.4% on 300 legs. Missing them is a review, not an automatic
-  switch-off, because I chose to stake these lanes (decision 0026).
+- **What it takes to stake a lane** (decision 0069, elite plan §2; it replaces research 18's yardsticks of +2.4 points on 100 full-game
+  picks, props on 300 and teasers 72.4% on 300): all five gates on picks issued since Dec 17, 2026. They are honest scoring on Pinnacle's
+  priced close; the move test (0.2+ on 100+ games); money (closing-line value after the price at or above the lane's floor, with its low
+  end above 0, on its sample); a results check; and drawdown at the proposed stake. The scorecard prints every lane's gates. Then a
+  decision note and my yes on a fixed review date. The teasers are staked already; what stops them is the kill rules of decision 0071.
+- **Maximum loss:** 20% of a notional 50-unit bankroll = 10 units ($500), across every lane (my call, Dec 16).
 
 Changing anything in this section needs a decision note I asked for.
 
@@ -123,11 +127,17 @@ This is the rule that stops me finding out a week later that the engine is only 
 6. **One shape for all three sports.** `STATUS.md` has a sport parity table: the same components for NFL, college and NBA. Anything built
    for one sport says in the same commit what the other two get, or updates their cell with the reason they don't (decision 0030). We
    kept drifting to the NFL; this is the rule that stops it.
-7. **A lane's state holds until its review date** (decision 0047, research 32). Between Nov 23 and Nov 30 the lanes flipped between sent
-   and tracked five times, each time on a few days of results. Now a lane moves between staked, paper and shown only: on the date and test
-   in its written path back (decision 0044's table), when a stop trips, or to fix a bug (code that does not do what a decision says). A
-   session may propose a change before then, but it is built only with a decision note I asked for that names this rule and says why the
-   date cannot wait.
+7. **A lane's state changes only on a fixed review date** (decisions 0047 and 0074, research 32). Between Nov 23 and Nov 30 the lanes
+   flipped between sent and tracked five times, each time on a few days of results. The review dates are the same every year: **Jan 5,
+   Feb 15** (football season end), **Apr 20** (NBA season end) and **Sep 1** (football preseason). Each lane's first look is in
+   `gates.FIRST_LOOK`; the self-review and the scorecard read it, and a lane that is not passed is looked at again on the next fixed date,
+   never a rolling one. Between dates a lane changes only when a stop or kill rule trips, or to fix a bug (code that does not do what a
+   decision says). A session may propose a change before a date. It is built only with a decision note I asked for that names this rule
+   and says why the date cannot wait.
+8. **New research only against a gate** (decision 0074). A research question is written down first, as a pre-registration committed
+   before its data is looked at: its data, its one measurement, its pass bar and the decision 0069 gate it would move. No critique or
+   review rounds. No new lanes before Feb 15, 2027, apart from the two tests already queued: the multi-book steam test (research 43) and
+   college basketball's test W (research 42).
 
 What has been tested and its result is in `PLAYBOOK.md` (section 9) and `STATUS.md`. Do not edit the table by hand; change `config.yaml`
 (`lanes:` and the switches it points to).
