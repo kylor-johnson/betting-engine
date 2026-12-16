@@ -49,10 +49,11 @@ def verdict(b: float | None, se: float | None, n: int) -> str:
     return f"sees something first, too little to beat the price (bar {BAR})"
 
 
-def full_game(con) -> dict[tuple[str, str], list[tuple[float, float]]]:
+def full_game(con, since=None) -> dict[tuple[str, str], list[tuple[float, float]]]:
+    """`since`: only games first priced on or after it (the decision 0069 gates count games after the bars were committed)."""
     rows = con.execute("""SELECT sport, market, event_id, side, own_value, market_value, kickoff_utc, game FROM playbook_candidates
                           WHERE market IN ('side','total','team_total') AND own_value IS NOT NULL AND market_value IS NOT NULL
-                          ORDER BY first_seen_utc""").fetchall()
+                          AND first_seen_utc >= ? ORDER BY first_seen_utc""", [_since(since)]).fetchall()
     seen, out = set(), defaultdict(list)
     for sport, market, eid, side, own, mkt, kick, game in rows:
         ent = side.split("_")[0] if market == "team_total" else ""
@@ -75,10 +76,11 @@ def full_game(con) -> dict[tuple[str, str], list[tuple[float, float]]]:
     return out
 
 
-def props(con) -> dict[tuple[str, str], list[tuple[float, float]]]:
+def props(con, since=None) -> dict[tuple[str, str], list[tuple[float, float]]]:
     """Props: the disagreement and the move are in chance of the over, at the same line as Pinnacle's last read before the game."""
     rows = con.execute("""SELECT sport, cand_key, event_id, own_value, market_value, kickoff_utc, line FROM playbook_candidates
-                          WHERE market='prop' AND own_value IS NOT NULL AND market_value IS NOT NULL""").fetchall()
+                          WHERE market='prop' AND own_value IS NOT NULL AND market_value IS NOT NULL AND first_seen_utc >= ?""",
+                       [_since(since)]).fetchall()
     seen, out = set(), defaultdict(list)
     for sport, key, eid, own, mkt, kick, line in rows:
         parts = key.split("|")
@@ -94,10 +96,17 @@ def props(con) -> dict[tuple[str, str], list[tuple[float, float]]]:
     return out
 
 
-def results(con) -> list[tuple[str, str, int, float | None, float | None, str]]:
-    """(sport, market, games, share, luck, verdict) for every sport and market with a priced game."""
-    groups = full_game(con)
-    groups.update(props(con))
+def _since(since):
+    from datetime import datetime
+    if since is None:
+        return datetime(2000, 1, 1)
+    return since.replace(tzinfo=None) if getattr(since, "tzinfo", None) else since
+
+
+def results(con, since=None) -> list[tuple[str, str, int, float | None, float | None, str]]:
+    """(sport, market, games, share, luck, verdict) for every sport and market with a priced game (first priced on or after `since`)."""
+    groups = full_game(con, since)
+    groups.update(props(con, since))
     out = []
     for (sport, market), rs in sorted(groups.items()):
         b, se = fit([r[0] for r in rs], [r[1] for r in rs])

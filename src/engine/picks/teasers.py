@@ -33,6 +33,9 @@ CREATE TABLE IF NOT EXISTS teaser_tickets (
   ticket_key VARCHAR PRIMARY KEY, sent_utc TIMESTAMP, leg_a VARCHAR, leg_b VARCHAR, units DOUBLE, dollars DOUBLE, price DOUBLE, text VARCHAR);
 CREATE TABLE IF NOT EXISTS teaser_grades (
   leg_key VARCHAR PRIMARY KEY, team_margin INTEGER, result VARCHAR, pinnacle_close DOUBLE, graded_utc TIMESTAMP);
+ALTER TABLE teaser_grades ADD COLUMN IF NOT EXISTS close_nv_home DOUBLE;
+ALTER TABLE teaser_grades ADD COLUMN IF NOT EXISTS e_bet DOUBLE;
+ALTER TABLE teaser_grades ADD COLUMN IF NOT EXISTS e_close DOUBLE;
 """
 DEFAULTS = {"enabled": True, "real_money": True, "points": 6.0, "price": -110, "max_total": 49.0,
             "favorite": [-8.5, -7.5], "underdog": [1.5, 2.5], "kill_after_legs": 300,
@@ -204,11 +207,129 @@ def grade(con, scorer=None) -> list[str]:
         margin = (home - away) if side == "home" else (away - home)
         v = margin + teased
         res = "W" if v > 0 else "L" if v < 0 else "P"
-        close = con.execute("SELECT home_spread FROM line_snapshots WHERE event_id=? AND source=? AND ts_utc<=? AND home_spread IS NOT NULL "
-                            "ORDER BY ts_utc DESC LIMIT 1", [eid, snap.SHARP, kick]).fetchone()
-        con.execute("INSERT INTO teaser_grades VALUES (?,?,?,?,?)", [key, margin, res, None if close is None else close[0], now])
+        close, nv = _close(con, eid, kick)
+        con.execute("INSERT INTO teaser_grades (leg_key, team_margin, result, pinnacle_close, graded_utc, close_nv_home) VALUES (?,?,?,?,?,?)",
+                    [key, margin, res, close, now, nv])
         out.append(f"TEASER LEG GRADED {key}: {res}")
+    try:
+        k = expect_legs(con)
+        if k:
+            out.append(f"TEASER LEGS: {k} given their close-expected rate (decision 0069)")
+    except Exception as e:
+        out.append(f"TEASER LEG EXPECTATION FAILED ({type(e).__name__}: {e}); legs are graded, the bet-time check waits")
     return out
+
+
+def _close(con, eid: str, kick) -> tuple[float | None, float | None]:
+    """(Pinnacle's last home spread before the start, its no-vig chance of the home side) or Nones."""
+    from engine.picks import closing
+    try:
+        row = con.execute("SELECT home_spread, home_spread_price, away_spread_price FROM line_snapshots WHERE event_id=? AND source=? "
+                          "AND ts_utc<=? AND home_spread IS NOT NULL ORDER BY ts_utc DESC LIMIT 1", [eid, snap.SHARP, kick]).fetchone()
+    except Exception:       # a table with no price columns (older test databases): the line alone
+        row = con.execute("SELECT home_spread, NULL, NULL FROM line_snapshots WHERE event_id=? AND source=? AND ts_utc<=? "
+                          "AND home_spread IS NOT NULL ORDER BY ts_utc DESC LIMIT 1", [eid, snap.SHARP, kick]).fetchone()
+    if row is None:
+        return None, None
+    return row[0], closing.no_vig_first(row[1], row[2])
+
+
+def expect_legs(con, cfg: dict | None = None) -> int:
+    """Kylor's note 4 (decision 0069): each graded leg's E_bet (Pinnacle's priced closing chance that the teased line he held covers) and
+    E_close (the same for the closing line teased, which is what the 2015-2026 history's legs held). Fills only empty values; a close
+    with no stored price is read as a coin flip at its line. Returns how many legs changed."""
+    from engine import stale
+    from engine.picks import closing
+    con.execute(SCHEMA)
+    st = settings(cfg or {})
+    rows = con.execute("""SELECT g.leg_key, l.event_id, l.side, l.line, l.kickoff_utc, g.pinnacle_close, g.close_nv_home
+                          FROM teaser_grades g JOIN teaser_legs l USING (leg_key)
+                          WHERE g.e_bet IS NULL AND g.result IN ('W', 'L', 'P') AND l.line IS NOT NULL""").fetchall()
+    if not rows:
+        return 0
+    ls, _ = stale.landings("NFL", cfg or {})
+    n = 0
+    for key, eid, side, line, kick, close, nv in rows:
+        if close is None:
+            continue
+        if nv is None:
+            _, nv = _close(con, eid, kick)
+        e_bet, e_close = closing.teaser_leg_expectations(ls, close, nv if nv is not None else 0.5, side, line, float(st["points"]))
+        con.execute("UPDATE teaser_grades SET e_bet=?, e_close=?, close_nv_home=coalesce(close_nv_home, ?) WHERE leg_key=?",
+                    [round(e_bet, 4), round(e_close, 4), nv, key])
+        n += 1
+    return n
+
+
+def leg_check(con, cfg: dict, since: datetime | None = None) -> dict:
+    """The bet-time check on graded underdog legs (decision 0069, Kylor's note 4): live legs won, the average E_bet (what the close
+    expected of the line he held), the average E_close (what it expected of the closing line, the history's kind of leg), the leg CLV
+    (E_bet - E_close) with its luck range, and how many legs' closing spread had left the underdog range (in the live set, never in the
+    history). Each rate with two standard errors."""
+    st = settings(cfg)
+    q = ("SELECT g.result, g.e_bet, g.e_close, g.pinnacle_close, l.side, l.line FROM teaser_legs l JOIN teaser_grades g USING (leg_key) "
+         "WHERE l.line > 0 AND g.result IN ('W', 'L')")
+    args = []
+    if since is not None:
+        q += " AND l.first_seen_utc >= ?"
+        args.append(since.replace(tzinfo=None))
+    try:
+        rows = con.execute(q, args).fetchall()
+    except Exception:
+        rows = []
+    w = sum(r[0] == "W" for r in rows)
+    ex = [r for r in rows if r[1] is not None and r[2] is not None]
+
+    def mean_se(xs):
+        if not xs:
+            return None, None
+        m = sum(xs) / len(xs)
+        sd = (sum((x - m) ** 2 for x in xs) / (len(xs) - 1)) ** 0.5 if len(xs) > 1 else None
+        return m, None if sd is None else 2 * sd / len(xs) ** 0.5
+
+    lo, hi = st["underdog"]
+    left = sum(1 for r in ex if r[3] is not None and not (lo <= (r[3] if r[4] == "home" else -r[3]) <= hi))
+    eb, eb_l = mean_se([r[1] for r in ex])
+    ec, ec_l = mean_se([r[2] for r in ex])
+    clv, clv_l = mean_se([r[1] - r[2] for r in ex])
+    return {"n": len(rows), "w": w, "n_exp": len(ex), "e_bet": eb, "e_bet_luck": eb_l, "e_close": ec, "e_close_luck": ec_l,
+            "leg_clv": clv, "leg_clv_luck": clv_l, "left_range": left}
+
+
+HISTORY_FROM = 2015
+_HISTORY: dict = {}
+
+
+def history_rate(cfg: dict) -> tuple[int, int] | None:
+    """(won, legs) for underdog legs at nflverse CLOSING spreads, seasons 2015 to the last finished one, total at or under
+    `max_total`, teased by `points` (research 40: 352-95 since 2015 with this season in). Read from the stored file only, never fetched."""
+    from engine import config
+    st = settings(cfg)
+    key = (tuple(st["underdog"]), st["max_total"], st["points"])
+    if key in _HISTORY:
+        return _HISTORY[key]
+    import csv
+    p = config.DATA / "raw" / "nflverse_games.csv"
+    if not p.exists():
+        return None
+    rows = [r for r in csv.DictReader(p.open()) if r.get("result") not in ("", None) and r.get("spread_line") not in ("", None)
+            and r.get("total_line") not in ("", None)]
+    if not rows:
+        return None
+    last = max(int(r["season"]) for r in rows)
+    lo, hi = st["underdog"]
+    w = n = 0
+    for r in rows:
+        s, sl, res, tot = int(r["season"]), float(r["spread_line"]), float(r["result"]), float(r["total_line"])
+        if not (HISTORY_FROM <= s < last) or tot > st["max_total"]:
+            continue
+        for margin_plus in ((-res + sl) if lo <= sl <= hi else None, (res - sl) if lo <= -sl <= hi else None):
+            if margin_plus is None:
+                continue
+            n += 1
+            w += margin_plus + st["points"] > 0
+    _HISTORY[key] = (w, n) if n else None
+    return _HISTORY[key]
 
 
 def tickets(rows: list[tuple]) -> list[tuple[str, str]]:
@@ -284,11 +405,35 @@ def review_events(con, cfg: dict) -> list[tuple[str, str]]:
     w, l = con.execute("SELECT count(*) FILTER (WHERE g.result='W'), count(*) FILTER (WHERE g.result='L') FROM teaser_legs t "
                        "JOIN teaser_grades g USING (leg_key) WHERE t.line > 0 AND t.first_seen_utc >= ?", [since]).fetchone()
     n, be = w + l, breakeven(st["price"])
-    if n < int(st["underdog_review_legs"]) or w / n >= be:
+    out = []
+    if n >= int(st["underdog_review_legs"]) and w / n < be:
+        out.append((f"review|NFL|teaser-underdog|{st['underdog_since']}",
+                    f"REVIEW (not a bet): NFL underdog teaser legs are {w}-{l} ({w / n:.1%}) on {n} graded since {st['underdog_since']}, below the "
+                    f"{be:.1%} break-even (decision 0048's kill rule). Still staked; a session should look at this lane."))
+    out += bet_time_review(leg_check(con, cfg, since), st)
+    return out
+
+
+BET_TIME_MIN_LEGS = 30
+BET_TIME_MIN_GAP = 0.01     # a leg CLV below zero beyond luck must also be worse than 1 point of cover chance to count as "meaningfully"
+
+
+def bet_time_review(chk: dict, st: dict) -> list[tuple[str, str]]:
+    """Kylor's note 4 (decision 0069): review when the legs he holds at bet time are meaningfully worse than the closing-line legs the
+    history was measured on. On 30+ graded underdog legs with a close: the average leg CLV (E_bet - E_close) is below 0 beyond luck AND
+    worse than -1 point of cover chance. One Telegram line (stable key per 10 legs); the lane stays staked until a session looks.
+
+    Only the difference is tested, never E_bet alone: the landing table under both runs low for these legs (fitted on 2015-2022 it
+    expects 75.5% of 2023+ closing-line underdog legs to cover; 79.8% did), so an absolute E_bet bar would fire on the table's bias.
+    The same bias sits on both sides of the difference."""
+    if chk["n_exp"] < BET_TIME_MIN_LEGS or chk["leg_clv"] is None or chk["leg_clv_luck"] is None:
         return []
-    return [(f"review|NFL|teaser-underdog|{st['underdog_since']}",
-             f"REVIEW (not a bet): NFL underdog teaser legs are {w}-{l} ({w / n:.1%}) on {n} graded since {st['underdog_since']}, below the "
-             f"{be:.1%} break-even (decision 0048's kill rule). Still staked; a session should look at this lane.")]
+    if not (chk["leg_clv"] + chk["leg_clv_luck"] < 0 and chk["leg_clv"] < -BET_TIME_MIN_GAP):
+        return []
+    return [(f"review|NFL|teaser-bet-time|{chk['n_exp'] // 10 * 10}",
+             f"REVIEW (not a bet): on {chk['n_exp']} graded underdog teaser legs, the lines held were worth {100 * chk['leg_clv']:+.1f} points "
+             f"of cover chance against the closing lines (luck ±{100 * chk['leg_clv_luck']:.1f}): worse beyond luck, so the history's rate "
+             "at closing lines overstates what is being bet (decision 0069, bet-time check). Still staked; a session should look at this lane.")]
 
 
 def record(con, cfg: dict) -> dict:

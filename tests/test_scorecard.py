@@ -51,9 +51,11 @@ def test_text_has_a_line_per_lane_with_record_and_close():
     assert lines[0].startswith("SCORECARD, Mon Dec 7 (not a bet). Nothing to do.")
     assert len(lines) == 2 + len(scorecard.LANES) + 1
     assert lines[-1].startswith("MOVE TEST: not available")          # decision 0063; this test database has no candidates table
-    assert "NFL underdog teaser legs (sent): 1-0" in out and "(before then: 0-1)" in out and "0 of 100" not in out
+    teaser = next(x for x in lines if "NFL underdog teaser legs" in x)
+    assert "NFL underdog teaser legs (sent): 1-0" in teaser and "(before then: 0-1)" in teaser and "0 of 100" not in teaser
     college = next(x for x in lines if "College spreads and totals" in x)
-    assert "7-5, +1.4 units" in college and "+2.1% against the close on 12" in college and "12 of 60" in college
+    assert "7-5, +1.4 units" in college and "+2.1% against the close after the price on 12" in college
+    assert "Gates since Dec 17 (decision 0069): none judged yet" in college and "money: 0 of 100 picks" in college   # picks predate the bars
     assert "NBA props" in out and "no picks with a close yet" in out
 
 

@@ -41,7 +41,8 @@ def data(con, cfg: dict, now: datetime | None = None) -> dict:
     since = datetime.fromisoformat(tr.START).replace(tzinfo=tz).astimezone(timezone.utc)
     clv = {}
     try:
-        clv = {k: c for k, c in con.execute("SELECT pick_key, clv_chance FROM playbook_grades WHERE clv_chance IS NOT NULL").fetchall()}
+        from engine.picks import playbook as _pb       # one scale, after the price, on Pinnacle's priced close (decision 0069)
+        clv = _pb.one_scale_by_key(con)
     except Exception:
         pass
     picks = []

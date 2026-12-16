@@ -47,6 +47,8 @@ model is dialed then nothing is sent and just tracked so we can learn"):
   NBA lane; the test lanes and college openers. Picks are still issued, frozen, graded and named in the 9am recap.
 - A lane comes back only with a new decision note, on a model that beats the close on games it never saw, and my yes (decision 0054). First
   its market must pass the move test: Pinnacle's close agrees with 0.2+ of the model's disagreement, beyond luck, on 100+ games (decision 0063).
+  The full bars, all five gates per lane and what kills each, were signed Dec 16 before the picks they count: decision 0069 and
+  `docs/handoffs/2026-12-16-elite-plan/PLAN.md` §2. The scorecard prints each lane's gates.
 
 Four paper lanes run at $0 beside them (Wagerhouse trailing Pinnacle, early-week NFL against public ratings, NFL derivatives, college team
 totals with the level corrected; `docs/lanes/PAPER-LANES.md`, decisions 0036, 0044, 0047). The teaser record also shows, at $0, how the

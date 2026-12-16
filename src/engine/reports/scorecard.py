@@ -81,7 +81,7 @@ def prop_gap_needed(st: dict, price: float = -110.0) -> float:
     return float("inf") if w <= 0 else (st["min_edge"]["prop"] + playbook.chance_needed(price) - 0.5) / w
 
 
-def props_line(con, cfg: dict, label: str, sport: str, sql: str, moves: list | None) -> str:
+def props_line(con, cfg: dict, label: str, sport: str, sql: str, moves: list | None, gate_moves: list | None = None) -> str:
     """Decision 0064: a props lane whose pick rule cannot issue at today's settings is judged on its paper suggestions (the model's 5%+
     disagreements with Pinnacle, every version, at Pinnacle's price) and on the move test, not on a pick count it can never reach."""
     from engine.models import props
@@ -108,33 +108,75 @@ def props_line(con, cfg: dict, label: str, sport: str, sql: str, moves: list | N
         paper = "the paper suggestions: none graded yet."
     mv = next((m for m in (moves or []) if m[0] == sport and m[1] == "prop"), None)
     move = "" if mv is None or mv[3] is None else f" Move test: {mv[3]:+.2f} (luck ±{mv[4]:.2f}) on {mv[2]:,}, {mv[5]}."
-    return f"• {label} ({_state(cfg, sport, sql)}): {rule} {paper}{move}"
+    from engine.reports import gates
+    g = [("move test", gates.move_gate(gate_moves, sport, ("prop",))),
+         ("money", ("open", "Wagerhouse's prop prices cannot be read, so CLV after its price cannot be measured"))]
+    return f"• {label} ({_state(cfg, sport, sql)}): {rule} {paper}{move} {gates.summary(g)}"
 
 
-def lane_lines(con, cfg: dict, moves: list | None = None) -> list[str]:
-    """Closing-line value and record over every pick since the sport went live (sent and tracked: the same method); the count toward the
-    verdict starts when the lane's current state began, as its path back says. Props lanes: `props_line` (decision 0064)."""
+def lane_lines(con, cfg: dict, moves: list | None = None, gate_moves: list | None = None) -> list[str]:
+    """One line per lane in a fixed order (decision 0069): record; closing-line value after the price on Pinnacle's priced close; the
+    results check (wins and units against what that close expected); drawdown from the peak; then the five gates of the pre-registered
+    bars, counted on picks first issued since the bars were committed; then when the lane is judged. Sent and tracked picks together:
+    the same method. Props lanes: `props_line` (decision 0064)."""
     from engine.picks import playbook
+    from engine.reports import gates
     out = []
     for label, sport, sql, day, target, when, rule in LANES:
         if sql == "p.market = 'prop'":
-            out.append(props_line(con, cfg, label, sport, sql, moves))
+            out.append(props_line(con, cfg, label, sport, sql, moves, gate_moves))
             continue
-        start, since = _since(cfg, sport, None), _since(cfg, sport, day)
+        start = _since(cfg, sport, None)
         where = f"p.sport = ? AND {sql} AND p.first_seen_utc >= ?"
+        bars = gates.BARS_FROM.replace(tzinfo=None)
         try:
             mean, n, luck = playbook.clv_one_scale(con, where, [sport, start])
             w, l, pu, units = record(con, where, [sport, start])
-            _, toward, _ = playbook.clv_one_scale(con, where, [sport, since])
         except Exception:
-            mean, n, luck, w, l, pu, units, toward = None, 0, None, 0, 0, 0, 0.0, 0
+            mean, n, luck, w, l, pu, units = None, 0, None, 0, 0, 0, 0.0
+        try:                # each extra column on its own: a missing one never hides the record above
+            rc = playbook.results_check(con, where, [sport, start])
+        except Exception:
+            rc = None
+        try:
+            worst, now_dd = playbook.drawdown(con, where, [sport, start])
+        except Exception:
+            worst, now_dd = 0.0, 0.0
+        try:
+            g_mean, g_n, g_luck = playbook.clv_one_scale(con, where, [sport, bars])
+            g_rc = playbook.results_check(con, where, [sport, bars])
+            g_priced, g_graded = priced_count(con, where, [sport, bars])
+        except Exception:
+            g_mean, g_n, g_luck, g_rc, g_priced, g_graded = None, 0, None, None, 0, 0
         rec = f"{w}-{l}" + (f"-{pu}" if pu else "") + f", {units:+.1f} units at 1 unit a pick"
         clv = "no picks with a close yet" if mean is None else \
-            f"{100 * mean:+.1f}% against the close on {n}" + ("" if luck is None else f" (luck ±{100 * luck:.1f}%)")
-        so_far = f"{min(toward, target)} of {target}" + (f" since {day[5:7].lstrip('0')}/{day[8:].lstrip('0')}" if day else "")
+            f"{100 * mean:+.1f}% against the close after the price on {n}" + ("" if luck is None else f" (luck ±{100 * luck:.1f}%)")
+        need, floor, markets = gates.LANE_BARS[label]
+        g = [("scoring", gates.scoring_gate(g_priced, g_graded)),
+             ("move test", gates.move_gate(gate_moves, sport, markets)),
+             ("money", gates.money_gate(g_mean, g_n, g_luck, need, floor)),
+             ("results", gates.results_gate(None if not g_rc else playbook.results_ok(g_rc)))]
         out.append(f"• {label} ({_state(cfg, sport, sql)}): {rec}; {clv}. {verdict(mean, n, luck).capitalize()}. "
-                   f"{so_far}; judged {when}, {rule}.")
+                   f"{results_text(rc)} Drawdown from the peak: {worst:.1f} units at worst, {now_dd:.1f} now. "
+                   f"{gates.summary(g)} Judged {when}.")
     return out
+
+
+def results_text(rc: dict | None) -> str:
+    """'Results: won 25, the close expected 21.5 (luck ±6.5); +3.1 units against +-0.9 expected (luck ±12.4).'"""
+    if not rc or not rc["n"]:
+        return "Results check: nothing graded with a close yet."
+    return (f"Results check: won {rc['won']} of the {rc['n']} with a close, the close expected {rc['exp_wins']:.1f} (luck ±{rc['wins_luck']:.1f}); "
+            f"{rc['units']:+.1f} units against {rc['exp_units']:+.1f} expected (luck ±{rc['units_luck']:.1f}).")
+
+
+def priced_count(con, where: str, args: list) -> tuple[int, int]:
+    """(graded W/L/P picks with a closing-line value on Pinnacle's priced close, graded W/L/P picks) matching `where`."""
+    from engine.picks import playbook
+    pc = "g.clv_priced" if playbook.has_priced(con) else "NULL::DOUBLE"
+    r = con.execute(f"""SELECT count({pc}), count(*) FROM playbook_grades g JOIN playbook_picks p USING (pick_key)
+                        WHERE g.result IN ('W','L','P') AND {where}""", args).fetchone()
+    return int(r[0]), int(r[1])
 
 
 def teaser_line(con, cfg: dict) -> str:
@@ -156,7 +198,28 @@ def teaser_line(con, cfg: dict) -> str:
     target = int(st.get("underdog_review_legs", 100))
     before = f" (before then: {bw}-{bl})" if bw + bl else ""
     return (f"• NFL underdog teaser legs (sent): {rate} since {since}{before}; needs {be:.1%}. {min(n, target)} of {target}; "
-            f"review if below {be:.1%} at {target} (decision 0048).")
+            f"review if below {be:.1%} at {target} (decision 0048). {bet_time_text(con, cfg, datetime.fromisoformat(str(since)))}")
+
+
+def bet_time_text(con, cfg: dict, since: datetime) -> str:
+    """Kylor's note 4 (decision 0069): the live legs at the lines he held against what Pinnacle's close expected of them, the closing-line
+    legs the history was measured on, and the history itself, each with its luck range."""
+    from engine.picks import teasers
+    chk = teasers.leg_check(con, cfg, since)
+    hist = teasers.history_rate(cfg)
+    h = "history unavailable" if hist is None else (
+        f"history at closing lines {hist[0]}-{hist[1] - hist[0]} ({hist[0] / hist[1]:.1%}, luck range {teasers.luck(*hist)})")
+    if not chk["n_exp"]:
+        return f"Bet-time check: no graded leg with a Pinnacle close yet; {h}."
+    pct = lambda m, l: f"{m:.1%}" + ("" if l is None else f" (±{100 * l:.1f})")
+    left = f"; {chk['left_range']} closed outside the underdog range" if chk["left_range"] else ""
+    implied = "" if hist is None else f"; history plus leg CLV puts the lines held at {hist[0] / hist[1] + chk['leg_clv']:.1%}"
+    return (f"Bet-time check on {chk['n_exp']}: lines held {chk['w'] if chk['n'] == chk['n_exp'] else '?'}-"
+            f"{chk['n'] - chk['w'] if chk['n'] == chk['n_exp'] else '?'}; the close expected {pct(chk['e_bet'], chk['e_bet_luck'])} of them "
+            f"to cover against {pct(chk['e_close'], chk['e_close_luck'])} at the closing lines (leg CLV {100 * chk['leg_clv']:+.1f} points"
+            + ("" if chk["leg_clv_luck"] is None else f", luck ±{100 * chk['leg_clv_luck']:.1f}") + f"){left}; {h}{implied}. "
+            "Both expected rates run low on this table, so only their difference is judged: review if the lines held are worse beyond luck "
+            "by 1+ point on 30+ legs (decision 0069).")
 
 
 def text(con, cfg: dict, now: datetime | None = None) -> str:
@@ -172,8 +235,13 @@ def text(con, cfg: dict, now: datetime | None = None) -> str:
         moves = move_test.lines(con, results)
     except Exception as e:                    # a missing table never stops the scorecard
         results, moves = None, [f"MOVE TEST: not available ({type(e).__name__})."]
+    try:
+        from engine.reports import gates
+        gate_moves = move_test.results(con, since=gates.BARS_FROM)     # decision 0069: games priced since the bars were committed
+    except Exception:
+        gate_moves = None
     red = redteam.summary(con)                # decision 0063: outside picks, a check on them only
-    return "\n".join([head, teaser_line(con, cfg), *lane_lines(con, cfg, results), *moves, *([red] if red else [])])
+    return "\n".join([head, teaser_line(con, cfg), *lane_lines(con, cfg, results, gate_moves), *moves, *([red] if red else [])])
 
 
 def due(now_local: datetime, last_sent: str | None) -> bool:

@@ -61,8 +61,9 @@ Owner: Kylor (Denver, Mountain time). Research is in `docs/research/`, decisions
 - **Don't double-count:** a factor already in a rating or in Pinnacle's line is not added again by hand.
 - **Secrets** live in `.env`: never committed, printed or logged.
 - **Every report prints the luck range** next to results, so a hot streak cannot pass for an edge.
-- **Closing-line value:** sides, totals and moneylines on the line; props and team totals as Pinnacle's no-vig closing chance of the bet
-  minus the chance its price needed. A compass, not proof. A prop's *profit* is graded at the limit price its message gave (the worst
+- **Closing-line value:** every market on one scale, Pinnacle's no-vig closing chance of the bet minus the chance its price needed. Sides
+  and totals use Pinnacle's closing price as well as its line (`clv_priced`), and a moved prop line is carried along its landing table
+  (decision 0069, `picks/closing.py`). A compass, not proof. A prop's *profit* is graded at the limit price its message gave (the worst
   Wagerhouse price to take), not Pinnacle's; a pick with no result (player did not play, game not finished in 72 hours) is void (decision 0036).
 - **Units first** in anything Kylor reads ("½ unit ($12.50)"); his own wagers stay in dollars. The daily check's $0 guard reads the stake line.
 - **The YAML key `on` loads as `True`;** use `enabled`.

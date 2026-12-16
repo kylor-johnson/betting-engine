@@ -433,15 +433,17 @@ def clv_lines(con, since: datetime) -> list[str]:
     and market. Every tracked lane comes back on this number (docs/research/29-proposal-review.md §4)."""
     from engine.picks import playbook
     try:
-        groups = con.execute("""SELECT DISTINCT p.sport, p.market FROM playbook_picks p JOIN playbook_grades g USING (pick_key)
-                                WHERE g.clv_chance IS NOT NULL AND p.first_seen_utc >= ? ORDER BY 1, 2""", [since.replace(tzinfo=None)]).fetchall()
+        pc = "OR g.clv_priced IS NOT NULL" if playbook.has_priced(con) else ""       # decision 0069: a priced close counts on its own
+        groups = con.execute(f"""SELECT DISTINCT p.sport, p.market FROM playbook_picks p JOIN playbook_grades g USING (pick_key)
+                                 WHERE (g.clv_chance IS NOT NULL {pc}) AND p.first_seen_utc >= ? ORDER BY 1, 2""", [since.replace(tzinfo=None)]).fetchall()
     except Exception:
         return []
     if not groups:
         return []
     out = ["## Closing-line value after the price (one scale)", "",
            "Was each pick worth money at Pinnacle's last number before the start, after the price you were given? Above 0 = yes. Sides, totals, "
-           "team totals and props on the same scale (decision 0044). The range is two standard errors: a number inside it can be chance.", "",
+           "team totals and props on the same scale (decision 0044), graded on Pinnacle's closing price as well as its line (decision 0069). "
+           "The range is two standard errors: a number inside it can be chance.", "",
            "| Sport | Market | Sent: value after the price | Tracked, not sent: value after the price |", "|---|---|---|---|"]
     for sport, market in groups:
         cells = []

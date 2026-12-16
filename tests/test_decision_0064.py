@@ -26,4 +26,4 @@ def test_props_line_says_it_cannot_issue_and_uses_the_paper_record(monkeypatch):
     assert line.startswith("• NBA props (tracked, not sent): The pick rule cannot issue at today's settings: the model counts 25%")
     assert "needs a 26-point disagreement to clear the 4% bar, and 15+ points is held for research" in line
     assert "4-6, -2.4 units (luck ±6.3); -2.7% against the close on 40 (luck ±0.4%). Losing to the close, beyond luck." in line
-    assert line.endswith("Move test: +0.05 (luck ±0.01) on 5,223, sees something first, too little to beat the price (bar 0.2).")
+    assert "Move test: +0.05 (luck ±0.01) on 5,223, sees something first, too little to beat the price (bar 0.2). Gates since" in line

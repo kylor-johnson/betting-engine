@@ -37,7 +37,7 @@ class Landing:
         while len(sel) < self.min_n and w < 12:
             w += 1
             sel = [o for l, o in self.rows if abs(l - key) <= w]
-        if len(sel) < 100:
+        if len(sel) < min(100, self.min_n):     # a table built for fewer games (closing.py) says so through min_n
             raise ValueError(f"too few past games near a line of {fair}")
         # Use the real landing spots of games with similar lines, so 3, 7 and 10 keep their weight.
         # Only the share landing BETWEEN the fair line and the bet line is ever used.

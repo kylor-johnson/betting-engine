@@ -75,12 +75,14 @@ ALTER TABLE playbook_candidates ADD COLUMN IF NOT EXISTS last_own_value DOUBLE;
 ALTER TABLE playbook_candidates ADD COLUMN IF NOT EXISTS last_market_value DOUBLE;
 ALTER TABLE playbook_candidates ADD COLUMN IF NOT EXISTS last_seen_utc TIMESTAMP;
 ALTER TABLE playbook_picks ADD COLUMN IF NOT EXISTS slot VARCHAR;
+ALTER TABLE playbook_grades ADD COLUMN IF NOT EXISTS clv_priced DOUBLE;
 """
 # Picks made paper only because their game already carries a unit do not use up a weekly or daily cap slot (decision 0036).
 COUNTS_FOR_CAP = "NOT (coalesce(dollars, 0) = 0 AND coalesce(paper_reason, '') LIKE '%already on this game%')"
 PICK_COLS = ("pick_key, first_seen_utc, sport, event_id, game, market, side, pick, line, price, grade, edge, our_line, market_line, own_line, "
              "units, dollars, dont_bet_past, kickoff_utc, nfl_week, why, rule_version, nominal_units, price_edge")
-GRADE_COLS = "pick_key, home_score, away_score, result, profit_units, pinnacle_close, clv_points, clv_chance, graded_utc, nominal_profit"
+GRADE_COLS = ("pick_key, home_score, away_score, result, profit_units, pinnacle_close, clv_points, clv_chance, graded_utc, nominal_profit, "
+              "clv_priced")
 DEFAULTS = {"enabled": True, "weights": {"team_total": 0.4, "total": 0.35, "side": 0.25, "prop": 0.5},
             "min_edge": {"team_total": 0.03, "total": 0.03, "side": 0.03, "prop": 0.04},
             "check_points": {"team_total": 4.0, "total": 4.0, "side": 3.0, "prop": 0.15},
@@ -1744,7 +1746,9 @@ def record(con, sport: str | None = None) -> str:
                          args).fetchone()[0]
     if not n:
         return f"no graded picks yet; {open_n} open."
-    c = "closing-line value n/a" if clv is None else f"closing-line value {100 * clv:+.1f}% win chance"
+    clv, cn, cl = clv_one_scale(con, "p.sport = ?" if sport else "TRUE", args)      # one scale after the price (decision 0069)
+    c = "closing-line value after the price n/a" if clv is None else (f"closing-line value after the price {100 * clv:+.1f}% on {cn}"
+                                                                       + ("" if cl is None else f" (luck ±{100 * cl:.1f})"))
     return f"{w}-{l}-{p_}, {nom:+.2f} units at the grade's size ({units:+.2f} staked), {c}; {open_n} open."
 
 
@@ -1754,13 +1758,15 @@ def lane_record(con, sport: str, props: bool) -> str:
         con.execute(SCHEMA)
         cond = "p.market = 'prop'" if props else "p.market <> 'prop'"
         sent = con.execute(f"SELECT count(*), max(first_seen_utc) FROM playbook_picks p WHERE p.sport=? AND p.units > 0 AND {cond}", [sport]).fetchone()
-        w, l, pu, units, clv, cn = con.execute(
-            "SELECT count(*) FILTER (result='W'), count(*) FILTER (result='L'), count(*) FILTER (result='P'), coalesce(sum(profit_units), 0), "
-            f"avg(clv_chance), count(clv_chance) FROM playbook_grades g JOIN playbook_picks p USING (pick_key) WHERE p.sport=? AND p.units > 0 AND {cond}",
-            [sport]).fetchone()
+        w, l, pu, units = con.execute(
+            "SELECT count(*) FILTER (result='W'), count(*) FILTER (result='L'), count(*) FILTER (result='P'), coalesce(sum(profit_units), 0) "
+            f"FROM playbook_grades g JOIN playbook_picks p USING (pick_key) WHERE p.sport=? AND p.units > 0 AND {cond}", [sport]).fetchone()
+        # one scale after the price, on Pinnacle's priced close (decision 0069); the old average mixed scales (NFL read +2.7% on Dec 16)
+        clv, cn, cl = clv_one_scale(con, f"p.sport = ? AND p.units > 0 AND {cond}", [sport])
     except Exception as e:
         return f"Playbook record unavailable ({type(e).__name__})."
-    c = "closing-line value n/a" if not cn else f"closing-line value {100 * clv:+.1f}% on {cn}"
+    c = "closing-line value after the price n/a" if not cn else (f"closing-line value after the price {100 * clv:+.1f}% on {cn}"
+                                                                  + ("" if cl is None else f" (luck ±{100 * cl:.1f})"))
     try:
         lk = luck_units(con, f"p.sport = ? AND p.units > 0 AND {cond}", [sport])
     except Exception:
@@ -1805,10 +1811,13 @@ def lane_events(con, cfg: dict) -> list[tuple[str, str]]:
     return out
 
 
-def clv_after_price(market: str, clv_chance: float | None, price: float | None) -> float | None:
+def clv_after_price(market: str, clv_chance: float | None, price: float | None, clv_priced: float | None = None) -> float | None:
     """Closing-line value on ONE scale for every market (decision 0044, research 28 §1): Pinnacle's closing chance of the bet minus the
-    chance the price taken needed. Team totals and props are stored that way already; sides and totals are stored as win chance on the
-    number with the price left out (clv.py), so they become 0.5 + stored - the chance the price needed."""
+    chance the price taken needed. Since decision 0069 that closing chance uses Pinnacle's closing PRICE as well as its line
+    (`clv_priced`, `closing.py`). A pick whose close has no stored price falls back to the old reading: team totals and props as stored,
+    sides and totals as 0.5 + win chance on the number - the chance the price needed (the close read as a coin flip at its line)."""
+    if clv_priced is not None:
+        return clv_priced
     if clv_chance is None:
         return None
     if market in ("side", "total"):
@@ -1816,13 +1825,36 @@ def clv_after_price(market: str, clv_chance: float | None, price: float | None) 
     return clv_chance
 
 
+def has_priced(con) -> bool:
+    """True once `playbook_grades` has decision 0069's `clv_priced` column (a read-only report can open a database graded before it)."""
+    try:
+        return bool(con.execute("SELECT count(*) FROM information_schema.columns WHERE table_name = 'playbook_grades' "
+                                "AND column_name = 'clv_priced'").fetchone()[0])
+    except Exception:
+        return False
+
+
+def one_scale_by_key(con) -> dict[str, float]:
+    """Every graded pick's closing-line value after the price on one scale (decision 0069), by pick key, for the picks pages. Before this
+    the pages averaged the stored `clv_chance`, which mixes sides and totals before the price with team totals and props after it."""
+    pc = "g.clv_priced" if has_priced(con) else "NULL::DOUBLE"
+    out = {}
+    for key, m, c, pr, cp in con.execute(f"""SELECT g.pick_key, p.market, g.clv_chance, p.price, {pc} FROM playbook_grades g
+                                             JOIN playbook_picks p USING (pick_key)""").fetchall():
+        v = clv_after_price(m, c, pr, cp)
+        if v is not None:
+            out[key] = v
+    return out
+
+
 def clv_one_scale(con, where: str = "TRUE", args: list | None = None) -> tuple[float | None, int, float | None]:
     """(average closing-line value after the price, picks with a close, its luck range = 2 standard errors) over graded picks
     matching `where` (on playbook_picks p)."""
     import math
-    rows = con.execute(f"""SELECT p.market, g.clv_chance, p.price FROM playbook_grades g JOIN playbook_picks p USING (pick_key)
-                           WHERE g.clv_chance IS NOT NULL AND {where}""", args or []).fetchall()
-    xs = [clv_after_price(m, c, pr) for m, c, pr in rows]
+    pc = "g.clv_priced" if has_priced(con) else "NULL::DOUBLE"
+    rows = con.execute(f"""SELECT p.market, g.clv_chance, p.price, {pc} FROM playbook_grades g JOIN playbook_picks p USING (pick_key)
+                           WHERE (g.clv_chance IS NOT NULL OR {pc} IS NOT NULL) AND {where}""", args or []).fetchall()
+    xs = [clv_after_price(m, c, pr, cp) for m, c, pr, cp in rows]
     if not xs:
         return None, 0, None
     mean = sum(xs) / len(xs)
@@ -1857,8 +1889,8 @@ def grade(con, cfg: dict, scorer=None) -> list[str]:
     """Result for every finished pick, staked or paper (paper results are kept at the grade's size in `nominal_profit`), and the closing-line
     value against Pinnacle's last read before the start. Sides and totals: points and win chance on the line (clv.py). Team totals and props
     (research 18, item 6): `clv_chance` = Pinnacle's no-vig chance of our exact bet at the close minus the chance our price needed, so a
-    positive number means we beat the closing price after the margin; `clv_points` = how far the closing line moved our way."""
-    from engine import clv as clv_mod
+    positive number means we beat the closing price after the margin; `clv_points` = how far the closing line moved our way.
+    `clv_priced` (decision 0069): every market on one scale after the price, on Pinnacle's closing price as well as its line."""
     from engine.picks import grade as g
     scorer = scorer or g.final_score
     con.execute(SCHEMA)
@@ -1881,11 +1913,13 @@ def grade(con, cfg: dict, scorer=None) -> list[str]:
                 if void is None:
                     continue
                 res, close, cp, cc, hs, as_ = "V", None, None, None, None, None
+                priced = None
             else:
                 v = (row[0] - line) if side_ == "over" else (line - row[0])
                 res = "W" if v > 0 else "L" if v < 0 else "P"
                 close, cp, cc = prop_close(con, sport, pid, stat, home, away, side_, line, price, kick)
                 hs = as_ = None
+                priced = cc                 # props are graded on Pinnacle's no-vig price already (moved lines carried, decision 0069)
         else:
             try:        # one bad score must not stop the other picks' grading, the daily check or the recap (audit 24)
                 score = scorer(sport, eid)
@@ -1894,8 +1928,8 @@ def grade(con, cfg: dict, scorer=None) -> list[str]:
                 continue
             if score is None:
                 if now - kick > timedelta(hours=VOID_AFTER_HOURS["postponed"]):     # postponed or cancelled: void (decision 0036)
-                    con.execute(f"INSERT INTO playbook_grades ({GRADE_COLS}) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                                [key, None, None, "V", 0.0, None, None, None, now, 0.0])
+                    con.execute(f"INSERT INTO playbook_grades ({GRADE_COLS}) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                                [key, None, None, "V", 0.0, None, None, None, now, 0.0, None])
                     out.append(f"PLAYBOOK GRADED {key}: V (no final score {VOID_AFTER_HOURS['postponed']} hours after the start: postponed or cancelled)")
                 continue
             hs, as_ = score
@@ -1906,21 +1940,24 @@ def grade(con, cfg: dict, scorer=None) -> list[str]:
                 res = "W" if v > 0 else "L" if v < 0 else "P"
                 home, away = game.split(" at ", 1)[1], game.split(" at ", 1)[0]
                 close, cp, cc = team_total_close(con, cfg, sport, home, away, who, ou, line, price, kick)
+                priced = cc
             else:
                 mk = "spread" if market == "side" else "total"
                 res = g.result(mk, side, line, hs, as_)
-                col = "home_spread" if market == "side" else "total"
-                row = con.execute(f"SELECT {col} FROM line_snapshots WHERE event_id=? AND source=? AND ts_utc<=? AND {col} IS NOT NULL "
-                                  "ORDER BY ts_utc DESC LIMIT 1", [eid, snap.SHARP, kick]).fetchone()
-                close = None if row is None else row[0]
-                cp = None if close is None else g.clv_points(mk, side, line, close)
-                cc = None if close is None else clv_mod.chance(cfg, sport, mk, side, line, close)
+                close, cp, cc, priced = side_total_close(con, cfg, sport, eid, mk, side, line, price, kick)
         # props pay at the worst Wagerhouse price we said to take, not Pinnacle's (decision 0036); a void pays nothing
         pay = limit_price if (market == "prop" and limit_price is not None) else price
         prof = g.profit(units, pay, res) if units and res != "V" else 0.0
         nprof = g.profit(nominal, pay, res) if nominal and res != "V" else 0.0
-        con.execute(f"INSERT INTO playbook_grades ({GRADE_COLS}) VALUES (?,?,?,?,?,?,?,?,?,?)", [key, hs, as_, res, prof, close, cp, cc, now, nprof])
+        con.execute(f"INSERT INTO playbook_grades ({GRADE_COLS}) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    [key, hs, as_, res, prof, close, cp, cc, now, nprof, priced])
         out.append(f"PLAYBOOK GRADED {key}: {res} ({prof:+.2f} units staked, {nprof:+.2f} at the grade's size)")
+    try:        # older grades, and closes whose price arrived late, get the priced value too (decision 0069)
+        k = reprice_grades(con, cfg)
+        if k:
+            out.append(f"PLAYBOOK REPRICED {k} graded picks on Pinnacle's closing price (decision 0069)")
+    except Exception as e:
+        out.append(f"PLAYBOOK REPRICE FAILED ({type(e).__name__}: {e}); closing-line value falls back to the line-only reading")
     return out
 
 
@@ -1972,8 +2009,10 @@ def prop_close(con, sport, pid, stat, home, away, side, line, price, kick) -> tu
         return None, None, None
     cl, p_over = row
     pts = (cl - line) if side == "over" else (line - cl)
-    if cl != line:
-        return cl, pts, None
+    if cl != line:      # a moved close is carried to our line on the stat's own landing table (decision 0069; Dec 2 review proposal 3)
+        from engine.picks import closing
+        p = closing.prop_moved_chance(con, sport, stat, cl, p_over, line, side)
+        return cl, pts, None if p is None else round(p - chance_needed(price), 4)
     p = p_over if side == "over" else 1 - p_over
     return cl, pts, round(p - chance_needed(price), 4)
 
@@ -1995,3 +2034,118 @@ def team_total_close(con, cfg, sport, home, away, who, ou, line, price, kick) ->
     win, _, lose = land.probs(fair, line, ou)
     p = win / (win + lose) if win + lose else 0.5
     return cl, pts, round(p - chance_needed(price), 4)
+
+
+def side_total_close(con, cfg, sport, eid, mk, side, line, price, kick) -> tuple:
+    """(Pinnacle closing line, points our way, win chance on the number (clv.py, price left out), closing-line value after the price on
+    Pinnacle's priced close) for a side (`mk` = 'spread', line = home spread) or a game total. The last two use Pinnacle's last read
+    before the start; the priced value is None when that read has no price for both sides (decision 0069, `closing.py`)."""
+    from engine import clv as clv_mod
+    from engine.picks import closing
+    from engine.picks import grade as g
+    col, pa, pb = ("home_spread", "home_spread_price", "away_spread_price") if mk == "spread" else ("total", "over_price", "under_price")
+    try:
+        row = con.execute(f"SELECT {col}, {pa}, {pb} FROM line_snapshots WHERE event_id=? AND source=? AND ts_utc<=? AND {col} IS NOT NULL "
+                          "ORDER BY ts_utc DESC LIMIT 1", [eid, snap.SHARP, kick]).fetchone()
+    except Exception:       # a table with no price columns (older test databases): the line alone, no priced value
+        row = con.execute(f"SELECT {col}, NULL, NULL FROM line_snapshots WHERE event_id=? AND source=? AND ts_utc<=? AND {col} IS NOT NULL "
+                          "ORDER BY ts_utc DESC LIMIT 1", [eid, snap.SHARP, kick]).fetchone()
+    if row is None:
+        return None, None, None, None
+    close, p1, p2 = row
+    cp = g.clv_points(mk, side, line, close)
+    cc = clv_mod.chance(cfg, sport, mk, side, line, close)
+    nv = closing.no_vig_first(p1, p2)
+    priced = None
+    if nv is not None and price is not None:
+        try:
+            from engine import stale
+            ls, lt = stale.landings(sport, cfg)
+            priced = closing.clv_priced(ls if mk == "spread" else lt, mk, close, nv, line, side, price)
+        except (ValueError, KeyError):
+            priced = None
+    return close, cp, cc, priced
+
+
+def reprice_grades(con, cfg: dict) -> int:
+    """Fill `clv_priced` for graded picks that predate decision 0069 (or whose close lacked a price then), and carry the closing chance of
+    props whose Pinnacle line moved. Idempotent: only empty values are filled. Returns how many grades changed."""
+    con.execute(SCHEMA)
+    n = 0
+    rows = con.execute("""SELECT g.pick_key, p.sport, p.event_id, p.market, p.side, p.line, p.price, p.kickoff_utc, p.game, g.clv_chance,
+                                 coalesce(p.limit_price, p.price)
+                          FROM playbook_grades g JOIN playbook_picks p USING (pick_key)
+                          WHERE g.clv_priced IS NULL AND g.result IN ('W', 'L', 'P')""").fetchall()
+    for key, sport, eid, market, side, line, price, kick, game, cc, _ in rows:
+        priced = None
+        if market in ("side", "total"):
+            _, _, _, priced = side_total_close(con, cfg, sport, eid, "spread" if market == "side" else "total", side, line, price, kick)
+        elif market == "team_total":
+            priced = cc
+        elif market == "prop":
+            if cc is None:
+                _, pid, stat, side_, _, _ = key.split("|")
+                away, home = game.split(" at ", 1)
+                _, _, cc_new = prop_close(con, sport, pid, stat, home, away, side_, line, price, kick)
+                if cc_new is not None:
+                    con.execute("UPDATE playbook_grades SET clv_chance=? WHERE pick_key=?", [cc_new, key])
+                cc = cc_new
+            priced = cc
+        if priced is not None:
+            con.execute("UPDATE playbook_grades SET clv_priced=? WHERE pick_key=?", [priced, key])
+            n += 1
+    return n
+
+
+def results_check(con, where: str = "TRUE", args: list | None = None) -> dict:
+    """The results check beside closing-line value (decision 0069; the Dec 2 review's proposal 11). For graded W/L picks matching `where`
+    (pushes and voids left out): wins got against the wins Pinnacle's priced close expected, and units got (at each pick's nominal stake
+    and price) against the units it expected, each with two standard deviations of a bettor who is exactly as good as the close.
+
+    It can veto money, never grant it: results far BELOW what the close expected, beyond luck, mean a grading bug or a lane whose
+    closing-line value is flattering it (NFL totals earned +0.79 points of it from the opener while going 65-65)."""
+    import math
+    pc = "g.clv_priced" if has_priced(con) else "NULL::DOUBLE"
+    rows = con.execute(f"""SELECT g.result, p.market, g.clv_chance, p.price, {pc}, coalesce(p.nominal_units, p.units),
+                                  coalesce(g.nominal_profit, g.profit_units), coalesce(p.limit_price, p.price)
+                           FROM playbook_grades g JOIN playbook_picks p USING (pick_key)
+                           WHERE g.result IN ('W', 'L') AND {where}""", args or []).fetchall()
+    out = {"n": 0, "won": 0, "exp_wins": 0.0, "wins_luck": None, "units": 0.0, "exp_units": 0.0, "units_luck": None}
+    vw = vu = 0.0
+    for res, market, cc, price, cp, stake, prof, pay in rows:
+        v = clv_after_price(market, cc, price, cp)
+        if v is None:
+            continue
+        p = min(max(v + chance_needed(price or -110), 0.0), 1.0)      # Pinnacle's priced closing chance the bet wins
+        pay = pay if (market == "prop" and pay is not None) else (price or -110)
+        b = 100 / -pay if pay < 0 else pay / 100
+        s = stake or 0.5
+        out["n"] += 1
+        out["won"] += res == "W"
+        out["exp_wins"] += p
+        out["units"] += prof if prof is not None else (s * b if res == "W" else -s)
+        out["exp_units"] += s * (p * b - (1 - p))
+        vw += p * (1 - p)
+        vu += s * s * p * (1 - p) * (b + 1) ** 2
+    if out["n"]:
+        out["wins_luck"], out["units_luck"] = 2 * math.sqrt(vw), 2 * math.sqrt(vu)
+    return out
+
+
+def results_ok(rc: dict) -> bool | None:
+    """None with nothing graded; False when wins or units sit below what the close expected by more than luck (the veto)."""
+    if not rc["n"]:
+        return None
+    return rc["won"] - rc["exp_wins"] >= -rc["wins_luck"] and rc["units"] - rc["exp_units"] >= -rc["units_luck"]
+
+
+def drawdown(con, where: str = "TRUE", args: list | None = None) -> tuple[float, float]:
+    """(largest fall from a peak, fall from the peak today) in units at each pick's nominal stake, graded picks in start order."""
+    rows = con.execute(f"""SELECT coalesce(g.nominal_profit, g.profit_units) FROM playbook_grades g JOIN playbook_picks p USING (pick_key)
+                           WHERE g.result IN ('W', 'L', 'P') AND {where} ORDER BY p.kickoff_utc, p.pick_key""", args or []).fetchall()
+    run = peak = worst = 0.0
+    for (x,) in rows:
+        run += x or 0.0
+        peak = max(peak, run)
+        worst = max(worst, peak - run)
+    return round(worst, 2), round(peak - run, 2)

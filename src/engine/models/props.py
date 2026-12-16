@@ -626,11 +626,18 @@ def paper_record(con, sport: str, version: str | None = None) -> dict:
         need = implied_prob(price)
         win_u = 100 / -price if price < 0 else price / 100
         var += need * (1 - need) * (win_u + 1) ** 2          # a no-edge bettor's spread at these prices (research 40)
-        # closing-line value after Pinnacle's price: its last no-vig read before the start, at the same line only (research 40)
+        # closing-line value after Pinnacle's price: its last no-vig read before the start (research 40); a close at another line is
+        # carried to ours (decision 0069; before it, those were left out: about 89% of NBA and 67% of NFL suggestions)
         c = con.execute("""SELECT line, market_p_over FROM prop_evals WHERE player_id=? AND stat=? AND start_utc=? AND market_p_over IS NOT NULL
                            AND ts_utc < CAST(replace(start_utc, 'Z', '') AS TIMESTAMP) ORDER BY ts_utc DESC LIMIT 1""", [pid, stat, start]).fetchone()
         if c is not None and c[0] == line:
             clvs.append((c[1] if side == "Over" else 1 - c[1]) - need)
+        elif c is not None:         # a moved close is carried to our line on the stat's landing table (decision 0069)
+            from engine.picks import closing
+            p_close = closing.prop_moved_chance(con, sport, stat, c[0], c[1], line, side.lower())
+            if p_close is not None:
+                clvs.append(p_close - need)
+                out["n_moved"] = out.get("n_moved", 0) + 1
         u = win_u if won else -1.0
         out["graded"] += 1
         out["won"] += won
